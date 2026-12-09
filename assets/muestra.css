@@ -1,0 +1,112 @@
+/* Sample page: a short exchange read top to bottom.
+   Two edges only. The client's request, Kalista's note and the contact line sit on the page edge;
+   the workshop's reply is indented as an answer, and its files and attachment hang from that indent.
+   Everything stays on the page grey: rules and type carry the hierarchy, not filled panels. */
+
+.muestra { --sangria: clamp(0rem, 4vw, 3rem); max-width: 58rem; }
+
+/* Opening: one fiction notice, the title, who is speaking and what she delivers. */
+.muestra-cabeza { max-width: 40rem; }
+.reading-main .supuesto { margin: 0 0 1rem; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+.reading-main.muestra h1 { max-width: 21ch; margin-bottom: 1.1rem; }
+.reading-main .entrada { margin: 0; font-size: clamp(1.04rem, 1.5vw, 1.15rem); line-height: 1.6; }
+
+/* Attribution lines shared by the three voices: small, coloured by speaker. */
+.peticion figcaption,
+.reading-main > .contestacion > h2,
+.nota h2 { margin: 0 0 .55rem; font-size: .88rem; font-weight: 650; letter-spacing: .02em; line-height: 1.4; }
+.reading-main > section > h2::before { display: none; }
+
+/* 1. What arrives: the client's sentence at reading size, on the page edge. */
+.peticion { max-width: 31rem; margin: clamp(2.5rem, 5vw, 3.5rem) 0 0; padding-left: 1rem; border-left: 3px solid var(--ink); }
+.peticion figcaption { color: var(--muted); }
+.peticion blockquote { margin: 0; font-size: clamp(1.3rem, 2.3vw, 1.6rem); letter-spacing: -.015em; line-height: 1.3; }
+
+/* 2. What goes back: the workshop's letter, the largest text block, set as correspondence. */
+.reading-main > .contestacion { max-width: 49rem; margin-left: var(--sangria); padding-top: clamp(2.25rem, 4.5vw, 3rem); }
+.reading-main > .contestacion > h2 { color: var(--copper); }
+.carta { margin: 0; padding-top: 1.4rem; border-top: 2px solid var(--ink); }
+.carta blockquote { margin: 0; font-size: clamp(1.06rem, 1.55vw, 1.18rem); line-height: 1.62; }
+.reading-main .carta blockquote p { max-width: 42em; margin: 0 0 1rem; line-height: inherit; }
+.reading-main .carta .carta-firma { margin: 1.4rem 0 0; }
+.omision { color: var(--muted); white-space: nowrap; }
+.reading-main .carta-archivos { max-width: none; margin: .9rem 0 0; padding-top: .9rem; border-top: 1px solid var(--line); line-height: 1.7; }
+.carta-archivos a { font-weight: 650; text-decoration-thickness: 1px; }
+
+/* The attachment, opened on request: the full record and the three states of the report. */
+.adjunto { margin-top: .4rem; border-bottom: 1px solid var(--line); }
+.adjunto summary { padding-block: .7rem; color: var(--violet-deep); font-weight: 600; line-height: 1.4; cursor: pointer; }
+.adjunto summary:hover { color: var(--violet); }
+.adjunto-cuerpo { padding-bottom: 1.25rem; }
+.adjunto .record-wrap { max-width: 30rem; margin: .5rem 0 1.5rem; }
+.record-wrap:focus-visible { outline: 3px solid var(--copper); outline-offset: 5px; }
+.adjunto .record caption { font-weight: 600; }
+.estados { display: grid; gap: .8rem; max-width: 38rem; margin: 0; }
+.estados > div { display: grid; grid-template-columns: minmax(0, 11.5rem) minmax(0, 1fr); gap: .2rem 1.25rem; }
+.estados dt { font-weight: 650; font-size: .95rem; line-height: 1.5; }
+.estados dt span { display: inline-block; width: 1.1em; }
+.reading-main .estados dd { margin: 0; font-size: .95rem; line-height: 1.55; }
+
+/* 3. The author's note: portrait beside her own words, back on the page edge. */
+.reading-main > .nota {
+  display: grid;
+  grid-template-columns: clamp(3.5rem, 8vw, 5rem) minmax(0, 1fr);
+  gap: .85rem 1.15rem;
+  align-items: start;
+  max-width: 46rem;
+  padding-top: clamp(3rem, 6vw, 4rem);
+}
+.nota-retrato { width: 100%; height: auto; aspect-ratio: 1; background: var(--line); }
+.nota h2 { color: var(--violet); font-size: 1.05rem; }
+.reading-main .nota-texto p { max-width: 40rem; margin: 0 0 .9rem; }
+.reading-main .nota-texto .file { margin: 0; }
+.muestra .format { white-space: normal; }
+.nota .file .format { display: block; margin-top: .2rem; }
+.muestra .page-count { white-space: nowrap; }
+/* Contact follows the worked example. */
+.reading-main .cierre { max-width: 46rem; margin: clamp(2.5rem, 5vw, 3.5rem) 0 0; padding-top: 1.1rem; border-top: 1px solid var(--line); color: var(--muted); }
+.reading-main .cierre h2 { margin: 0 0 .65rem; }
+.reading-main .cierre p { margin: 0 0 .65rem; }
+.reading-main .cierre a { color: var(--ink); font-weight: 600; }
+.reading-main .cierre a.button-primary { color: #fff; }
+.cierre .phone-number { white-space: nowrap; }
+.sample-actions { margin: .5rem 0; }
+.print-origin { display: none; }
+
+@media (max-width: 760px) {
+  .muestra { --sangria: 0rem; }
+  .contestacion .carta { padding-left: 1rem; border-left: 3px solid var(--copper); }
+  .estados > div { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+  .skip-link, .reading-main .cierre[aria-labelledby="muestra-contacto"] { display: none; }
+  .reading-main .cierre[aria-labelledby="ejemplo-contratacion"] {
+    margin-top: .55rem;
+    padding-top: .4rem;
+    color: inherit;
+    break-inside: avoid;
+  }
+  #ejemplo-contratacion { font-size: 1rem; margin-bottom: .2rem; }
+  .reading-main .cierre[aria-labelledby="ejemplo-contratacion"] p { margin-bottom: .22rem; font-size: .92rem; line-height: 1.35; }
+  .carta { padding-top: .7rem; }
+  .carta blockquote { line-height: 1.45; }
+  .reading-main .carta blockquote p { margin-bottom: .65rem; }
+  .reading-main .carta .carta-firma { margin-top: .75rem; }
+  .reading-main .nota-texto p { margin-bottom: .4rem; font-size: .95rem; line-height: 1.38; }
+  .reading-main.muestra { padding-block: 1rem 0; }
+  .reading-main .peticion { margin-top: 1.25rem; }
+  .reading-main > .contestacion { padding-top: 1.25rem; }
+  .reading-main .nota { padding-top: .8rem; grid-template-columns: 3.5rem minmax(0, 1fr); }
+  .adjunto-cuerpo { padding-bottom: .7rem; }
+  .adjunto .record :is(th, td) { padding-block: .25rem; }
+  .adjunto .record-wrap { margin-bottom: .65rem; }
+  .estados { gap: .55rem; }
+  .estados > div { grid-template-columns: minmax(0, 10.5rem) minmax(0, 1fr); }
+  .record-wrap { padding-top: .5rem; break-inside: avoid; page-break-inside: avoid; }
+  .record-wrap:focus-visible { outline: none; }
+  .reading-main .print-origin { display: block; margin: .5rem 0 0; font-size: .85rem; overflow-wrap: anywhere; break-inside: avoid; }
+  .muestra + footer { display: none; }
+  .adjunto summary { display: none; }
+  .adjunto::details-content { display: block; content-visibility: visible; }
+  .adjunto > .adjunto-cuerpo { display: block; content-visibility: visible; }
+}
