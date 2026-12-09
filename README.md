@@ -1,10 +1,10 @@
 # Web corporativa de MKDL
 
-Sitio estático de servicio y contacto para Mysthrala Kurogane Defense Labs. Esta rama prepara la oferta OT Check; editarla o comprobarla en local no cambia lo publicado en mkdl.jp. Kurogane Hub tiene otro repositorio y una superficie pública propia; no forma parte de OT Check.
+Sitio estático de servicio y contacto para Mysthrala Kurogane Defense Labs. La portada se dirige a talleres que necesitan responder a una petición de evidencias de ciberseguridad de un comprador.
 
-OT Check revisa un proceso industrial delimitado para entregar decisiones, prioridades, responsables propuestos y comprobaciones con las que encargar mejoras. Euskadi es la base operativa; el público incluye industria de distintos tamaños y unidades de grupos. Alcance, profundidad, calendario, desplazamiento y precio se acuerdan por encargo. No se publica una tarifa firme ni se insinúan clientes o pilotos.
+La revisión documental entrega una respuesta editable y un informe breve con evidencias, carencias y próximos pasos. [Condiciones](detalle-servicio.html) reúne la cobertura, el precio de partida y los plazos, y [OT Check](ot-check.html) describe la revisión de un proceso industrial. El alcance y el precio final se fijan en el presupuesto.
 
-Kalista realiza personalmente el servicio. Consultoría, documentación y formación son la actividad ordinaria. No se incluyen por defecto implementación, integración, operación, incidentes ni disponibilidad permanente. La actividad sigue en preparación y no se declara alta, seguro o certificaciones Cisco efectivos.
+Kalista realiza personalmente el servicio. Kurogane Hub tiene su propio repositorio.
 
 ## Editar y comprobar
 
@@ -25,7 +25,9 @@ py -3 -m http.server 4174 --bind 127.0.0.1 --directory _site
 
 Abrir `http://127.0.0.1:4174/` y cerrar el servidor con Ctrl+C. Comprobar escritorio, móvil, teclado, enlaces, descargas, legibilidad y avisos legales. En Linux, sustituir `py -3` por `python3`.
 
-## Modelo de entrega sintético
+## Muestras de entrega sintéticas
+
+[`muestra-respuesta.html`](muestra-respuesta.html) presenta la muestra breve de la portada, con versiones descargables y ejemplos editables de presupuesto y contrato. El informe OT Check anterior y sus descargas conservan sus URL.
 
 `scripts/ot_check_case.py` contiene los datos de un ejercicio enteramente ficticio: seis activos, catálogo de recuperación por activo y 26 objetos trazables, quince fichas, cinco comprobaciones y cuatro acciones ordenadas. No acredita visita, cliente, seguimiento ni recuperación real. No es un procedimiento de intervención en un control CNC.
 
@@ -42,7 +44,8 @@ El generador conserva salida determinista. No editar los derivados como una segu
 ## Archivos y límites
 
 - `index.html`, `index.md` y `llms.txt`: explicación y descubrimiento de la oferta.
-- `muestra-ot-check.html` y `assets/MKDL_*`: ejercicio, documentos y tablas.
+- `muestra-respuesta.html` y `assets/ejemplo-*`: muestra breve y descargas.
+- `muestra-ot-check.html` y `assets/MKDL_*`: ejercicio anterior, documentos y tablas.
 - `assets/site.css` y `assets/mkdl-logo.svg`: identidad original conservada.
 - `assets/ot-check.css`, `assets/sample.css`, `assets/commercial.css`: ajustes de portada, informe y lectura de avisos.
 - Avisos legales, privacidad, cookies y accesibilidad: textos que requieren revisión contra actividad y proveedores reales antes de publicar.
@@ -51,6 +54,6 @@ El generador conserva salida determinista. No editar los derivados como una segu
 
 La ausencia de formularios, analítica o almacenamiento programado en las fuentes no acredita la configuración del alojamiento, CDN o correo. La identidad jurídica necesaria no se sustituye por el nombre profesional ni se rellena por inferencia. No introducir expedientes, radar, datos económicos personales, secretos ni documentos de cliente en este repositorio público.
 
-Revisión local, ensayo humano, revisión contractual, CI, publicación y comprobación pública son puertas distintas. Esta rama no autoriza push, PR, merge, despliegue o cambio de dominio. El workflow existente mantiene sus condiciones de publicación. La preparación de Cloudflare se describe en [su guía](cloudflare/README.md); no acredita un cambio de alojamiento ya ejecutado.
+El workflow valida los paquetes en cada pull request. GitHub Pages publica desde `main`. El paquete para Cloudflare se describe en [su guía](cloudflare/README.md).
 
 Usar exclusivamente información sintética en incidencias. Documentación y contenido visual conservan los términos de [LICENSE](LICENSE).

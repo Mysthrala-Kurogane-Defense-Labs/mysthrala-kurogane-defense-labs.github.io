@@ -1,0 +1,18 @@
+﻿EJEMPLO FICTICIO - SIN DATOS DE CLIENTES
+Muestra documental | 26/11/2026
+Borrador para revisión de gerencia. No enviar este ejemplo como evidencia real.
+
+Asunto: Vuestra solicitud de evidencias de recuperación: registro de copias de FICHEROS-01
+
+Buenos días:
+
+En relación con vuestra solicitud, adjuntamos el registro de la tarea Copia_documentos del equipo FICHEROS-01, del 2 al 6 de noviembre de 2026. Recoge cinco ejecuciones con estado «Correcto».
+
+En la documentación revisada no hay una prueba de restauración que permita acreditar la recuperación de los datos ni su duración. Esta respuesta se limita al equipo, la tarea y el periodo indicados.
+
+Para concretar qué prueba necesitáis, ¿podéis indicarnos qué datos deben recuperarse y qué tiempo máximo admitís? Esto permitiría valorar el alcance de la prueba antes de acordar su ejecución.
+
+Un saludo,
+Gerencia del taller (supuesto ficticio)
+
+Adjunto del supuesto: ejemplo-registro-copias.csv (cinco filas ficticias).
