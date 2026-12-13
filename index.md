@@ -37,7 +37,8 @@ Kalista realiza la visita y prepara la respuesta editable y el informe para gere
 
 ## Páginas públicas
 
-- [Servicios y precios](https://mkdl.jp/servicios.html)- [Servicio](https://mkdl.jp/#servicio)
+- [Servicios y precios](https://mkdl.jp/servicios.html)
+- [Servicio](https://mkdl.jp/#servicio)
 - [Precio](https://mkdl.jp/detalle-servicio.html#precio)
 - [Alcance y condiciones del servicio](https://mkdl.jp/detalle-servicio.html)
 - [Ejemplo ficticio breve de copias y restauración](https://mkdl.jp/muestra-respuesta.html)
