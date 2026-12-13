@@ -18,7 +18,7 @@ PUBLIC_FILES = (
     "index.html", "404.html", "aviso-legal.html", "privacidad.html",
     "cookies.html", "accesibilidad.html", "security-policy.html",
     "muestra-ot-check.html", "muestra-respuesta.html", "detalle-servicio.html",
-    "ot-check.html", "favicon.ico", "CNAME", "robots.txt",
+    "ot-check.html", "servicios.html", "favicon.ico", "CNAME", "robots.txt",
     "sitemap.xml", "llms.txt", "index.md", "security.txt", ".nojekyll",
 )
 PUBLIC_DIRECTORIES = ("assets", ".well-known")

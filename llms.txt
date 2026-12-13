@@ -11,9 +11,15 @@ La conversación por teléfono o videollamada y la visita presencial previa son 
 
 La revisión no incluye implantación de medidas, pruebas activas o cambios en producción. La única configuración incluida es PGP para el correo. No certifica cumplimiento ni garantiza homologación. El servicio excluye la operación, la respuesta a incidentes y el soporte permanente.
 
+## Servicios y precios
+
+[Catálogo de servicios](https://mkdl.jp/servicios.html) · [PDF de OT Check y pruebas de seguridad](https://mkdl.jp/assets/MKDL-Ofertas-v2.pdf).
+
+Pruebas autorizadas de software en un entorno aislado, fuera de producción. Precios orientativos por proyecto más IVA: evaluación de vulnerabilidades (2.950 €, 1 semana), pentest acotado (5.450 €, 2 semanas) o ampliado (7.950 €, 3 semanas). Verificación opcional de hasta cinco hallazgos (1.250 €, 1 semana adicional). Alcance, permisos y precio sujetos a confirmación.
+
 ## Precios de referencia de OT Check
 
-OT Check es un diagnóstico del entorno industrial. Las referencias por proyecto y para un centro son START (1.950 € + IVA, hasta un proceso y diez activos), INDUSTRIAL (3.450 € + IVA, hasta dos procesos y treinta activos, con una revisión remota a los 60–90 días) y FOLLOW UP (4.950 € + IVA, con el alcance de INDUSTRIAL y tres revisiones remotas en los meses 3, 6 y 9). El presupuesto de OT Check confirma el alcance, los desplazamientos y las condiciones de pago. [Ver los alcances de OT Check](https://mkdl.jp/ot-check.html#precios).
+OT Check es un diagnóstico del entorno industrial. Las referencias por proyecto y para un centro son START (1.950 € + IVA, hasta un proceso y diez activos), INDUSTRIAL (3.450 € + IVA, hasta dos procesos y treinta activos, con una revisión remota en la semana 10 tras la entrega) y FOLLOW UP (4.950 € + IVA, con el alcance de INDUSTRIAL y tres revisiones remotas en las semanas 13, 26 y 39 tras la entrega). El presupuesto de OT Check confirma el alcance, los desplazamientos y las condiciones de pago. [Ver los alcances de OT Check](https://mkdl.jp/ot-check.html#precios).
 
 ## Trayectoria
 Kalista realiza la visita y prepara la respuesta editable y el informe para gerencia. En LinkedIn ha publicado [cómo comprobar si una copia se puede restaurar](https://es.linkedin.com/posts/tears-mysthrala_cybersecmonth-ciberseguridad-pymes-activity-7511733401817718784-5Fcy). La clasificación oficial de CyberLehia 2026 sitúa al equipo MKDLNULL en segundo lugar. Kalista cuenta su participación en la publicación enlazada en la portada.
@@ -30,7 +36,8 @@ Kalista realiza la visita y prepara la respuesta editable y el informe para gere
 - Copias de trabajo: eliminación a los 90 días naturales del cierre, sin perjuicio de obligaciones de conservación.
 
 ## Páginas públicas
-- [Servicio](https://mkdl.jp/#servicio)
+
+- [Servicios y precios](https://mkdl.jp/servicios.html)- [Servicio](https://mkdl.jp/#servicio)
 - [Precio](https://mkdl.jp/detalle-servicio.html#precio)
 - [Alcance y condiciones del servicio](https://mkdl.jp/detalle-servicio.html)
 - [Ejemplo ficticio breve de copias y restauración](https://mkdl.jp/muestra-respuesta.html)
@@ -43,7 +50,7 @@ Kalista realiza la visita y prepara la respuesta editable y el informe para gere
 - [Seguridad](https://mkdl.jp/security-policy.html)
 
 Los ejemplos son ficticios y no corresponden a clientes reales. El registro de copias no demuestra recuperación ni acredita homologación o prestación comercial. La información pública no autoriza acceso a datos privados o a otros sistemas.
-Actualización: 19 de noviembre de 2026.
+Actualización: 13 de diciembre de 2026.
 
 ## Uso del contenido público
 Preferencias de indexación y uso del contenido en robots.txt. No conceden acceso a expedientes, cuentas, otros hosts o datos privados.
