@@ -1,0 +1,20 @@
+{
+  "assets/MKDL-Servicios.pdf": "26abc11f3fbf2958c7b701269a01450507318fb3905137ddf7b2f586c08dda4d",
+  "assets/catalog.css": "c20e1a7be9999f16f0fd21f920324fbf246d0e6b456dbd305b6d0b30aea825e8",
+  "contacto.html": "03eeea4d96a2851b5e07d984567c17c89be2bb79f8d719b3e4b86a7c17fef979",
+  "documentacion.html": "1a6b596610dcc9607f25cc7c5f9c6e2f4707888fd752ba85823358b2eeff0071",
+  "index.html": "637f075d3279db31adabefb0440ddf4558c93ccb04f28be90e995e9962575075",
+  "index.md": "05bfa59dd4153ca7c5052299fb7007b9bd10f8be7e3bac4291bc783e5b0180f9",
+  "llms.txt": "129a7a310131374ab56c62d2bb1c131e7032619dcc3ae807212067327abd4cc6",
+  "ot-check.html": "4d56f9937b92cebaf707f67ccc4afff09edd07db657d4d5a924d6aeebb594a81",
+  "pruebas-software.html": "d16657dca7754ada2e7f37b902bc613655d4e775b09ab6675d99d71fd48168f9",
+  "scripts/catalog/build.py": "673b84a0f4bc12a535460eb29a01c4844ce0f988d7888251d2c7baeedf02bbed",
+  "scripts/catalog/es.json": "a43881107a6c434277407982f0c02592a4ac0d8de04b5c222ec4a970e2d8bc02",
+  "scripts/catalog/eu.json": "00167c1e78ca40ef5a2d0176179347a8313c18e4033ac44c67c2052b5ff4c866",
+  "scripts/catalog/prices.json": "93abf454301d7a3e979077578d9adbb51192d520ca5b8d2e23e39644c61b1486",
+  "scripts/catalog/print.css": "b49abbd5ed9000db55cf864cd908b739cd8e7914275d32cd2a1b730fc440afe1",
+  "scripts/catalog/resources.md": "250ad260e37899607ef230154dbbcc25ad1744ae7610867a383c91559e3ce42b",
+  "scripts/catalog/style.css": "c20e1a7be9999f16f0fd21f920324fbf246d0e6b456dbd305b6d0b30aea825e8",
+  "servicios.html": "66363e852cd53ce8663e2bd978719e88b1eb401989d36724f740ee8b1829f618",
+  "sobre-mkdl.html": "7d7898e0f15d32d0b7df30d205a4cb90b2b0f3f6730e3ccb00b4ad6146727589"
+}

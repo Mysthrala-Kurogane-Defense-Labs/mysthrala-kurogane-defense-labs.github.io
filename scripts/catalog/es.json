@@ -1,0 +1,138 @@
+{
+  "groups": [
+    [
+      "Revisión documental",
+      "Tu cliente te pide pruebas de ciberseguridad. ¿Qué puedes responder con la documentación que ya tienes?",
+      [
+        [
+          "Respuesta para tu cliente",
+          "Plazo acordado",
+          "Una petición y un taller. Recibes una respuesta editable y un informe para dirección que distingue lo acreditado de lo pendiente."
+        ]
+      ]
+    ],
+    [
+      "OT Check",
+      "Quieres revisar un proceso de planta para establecer prioridades y decidir qué pedir a tus proveedores.",
+      [
+        [
+          "START",
+          "2 semanas",
+          "Un proceso, hasta 10 activos, 2 segmentos de red, 2 vías de acceso remoto y 2 proveedores críticos. Incluye informe inicial y reunión de entrega."
+        ],
+        [
+          "INDUSTRIAL",
+          "2 semanas + 1 revisión",
+          "Hasta 2 procesos, 30 activos, 4 segmentos de red, 4 vías de acceso remoto y 3 proveedores críticos. Revisión remota 10 semanas después de la entrega."
+        ],
+        [
+          "FOLLOW UP",
+          "2 semanas + 3 revisiones",
+          "El mismo alcance que INDUSTRIAL. Tres revisiones remotas a las 13, 26 y 39 semanas de la entrega."
+        ]
+      ]
+    ],
+    [
+      "Pruebas de seguridad de software",
+      "Estás preparando una versión nueva o un comprador te ha pedido un informe de seguridad. ¿Qué prueba necesitas?",
+      [
+        [
+          "Evaluación de vulnerabilidades",
+          "1 semana",
+          "Un módulo sencillo. Lista de riesgos por prioridad y recomendaciones de corrección. No incluye una prueba de intrusión."
+        ],
+        [
+          "Pentest acotado",
+          "2 semanas",
+          "Un módulo de complejidad moderada. Resumen para dirección, informe técnico y criterios para verificar las correcciones."
+        ],
+        [
+          "Pentest ampliado",
+          "3 semanas",
+          "Dos módulos relacionados de la misma versión en un entorno común. Resultados conjuntos y reunión de entrega."
+        ],
+        [
+          "Verificación de correcciones",
+          "1 semana adicional",
+          "Opcional. Una ronda para revisar hasta cinco hallazgos del informe original cuando esté lista la versión corregida. Recibes una adenda con el estado de cada punto."
+        ]
+      ]
+    ]
+  ],
+  "notes": [
+    "El precio final depende de las preguntas y del plazo. El desplazamiento está incluido en ocho municipios de Debabarrena.",
+    "Precios por centro. Las dos semanas cuentan desde la visita y la recepción de todos los documentos acordados. Los desplazamientos se presupuestan aparte.",
+    "Pruebas sobre una versión concreta, en un entorno aislado y con autorización escrita. Se excluyen sistemas en producción y maquinaria real."
+  ],
+  "details": [
+    [
+      [
+        "¿Qué incluyo en la primera consulta?",
+        "Cuéntame qué pide el cliente, para cuándo necesita la respuesta y dónde está el taller. Acordaremos después un canal seguro para intercambiar documentos."
+      ],
+      [
+        "¿Cómo prepararemos la respuesta?",
+        "En la visita contrastaremos las explicaciones de tu equipo con los documentos. Para cada pregunta distinguiremos lo comprobado, lo declarado y lo pendiente. El precio incluye una ronda de aclaraciones."
+      ],
+      [
+        "¿Qué recibiré?",
+        "Una respuesta editable para revisar antes de enviarla al cliente y un informe breve para dirección. El comprador decide si acepta la respuesta. El servicio no garantiza la homologación."
+      ],
+      [
+        "Plazos y revisión",
+        "Tras acordar las preguntas y los documentos en la visita previa, recibirás el presupuesto gratuito en un máximo de tres días laborables. La primera entrega llega en un máximo de diez días laborables desde la visita de revisión y la recepción de todos los documentos. Puedes enviar una ronda de comentarios en los diez días laborables siguientes. Corregiré los errores sin coste."
+      ]
+    ],
+    [
+      [
+        "¿Qué incluye la revisión?",
+        "Hablaremos con quienes conocen el proceso y contrastaremos la documentación con las observaciones acordadas. Un activo es un equipo o sistema con gestión propia. Una sola máquina puede contener varios activos."
+      ],
+      [
+        "¿Qué recibiré?",
+        "Un mapa del proceso, matrices de evidencias editables, un registro de carencias y un informe para dirección. Propondré una prioridad, un responsable y un criterio de cierre para cada medida. Repasaremos los resultados juntos."
+      ],
+      [
+        "¿Qué queda fuera?",
+        "OT Check excluye escaneos, pruebas de intrusión, cambios técnicos y restauraciones. Tampoco incluye certificación, gestión de incidentes ni soporte permanente."
+      ]
+    ],
+    [
+      [
+        "¿Qué informe pide tu comprador?",
+        "Si el comprador exige un pentest, primero aclararemos los criterios de aceptación y la acreditación que exige al evaluador. Una evaluación de vulnerabilidades no sustituye al pentest."
+      ],
+      [
+        "Ejemplo de presupuesto",
+        "Un pentest acotado con verificación de correcciones suma {small} € + IVA. Tras las dos semanas iniciales, tu equipo dispone del tiempo que necesite para corregir. Después reservamos otra semana para verificar los cambios. Con el pentest ampliado, el total es de {large} € + IVA."
+      ],
+      [
+        "¿Qué acordamos antes de empezar?",
+        "Dejaremos por escrito los permisos del titular y de terceros, el alcance, las condiciones de interrupción y el tratamiento de evidencias. Antes de contratar confirmaremos la capacidad técnica, la cobertura profesional y cualquier participación de especialistas externos."
+      ],
+      [
+        "¿Qué queda fuera?",
+        "Los precios excluyen redes corporativas completas, producción, maquinaria, interrupciones deliberadas del servicio, revisión integral de código, implantación de correcciones y certificación."
+      ]
+    ]
+  ],
+  "lead": "Te ayudo a concretar qué comprobar para responder a un cliente, revisar el plan de recuperación de una máquina o evaluar la seguridad de tu software.",
+  "about": "MKDL es una consultoría de ciberseguridad para pequeñas empresas industriales. Trabajo desde Elgoibar con los equipos de producción, mantenimiento e informática.",
+  "contact": "Escríbeme o llámame. Podemos hablar en tu taller, por teléfono o por videollamada. Evita enviar datos sensibles en el primer mensaje.",
+  "privacy": "Si necesitas un acuerdo de confidencialidad, indícalo en la primera consulta. Acordaremos un canal seguro antes de intercambiar documentos. Para utilizar tus datos con herramientas de inteligencia artificial te pediré autorización expresa previa.",
+  "zone": "Deba, Eibar, Elgoibar, Ermua, Mallabia, Mendaro, Mutriku y Soraluze. Consulta otros municipios al pedir presupuesto. La conversación inicial, la visita previa y el presupuesto son gratuitos. Solo se solicita el pago tras aceptar el presupuesto por escrito.",
+  "cases": [
+    [
+      "Varios proveedores acceden a los equipos",
+      "En este ejemplo, mantenimiento e informática tienen información parcial sobre los accesos, sin un registro común de quién autoriza cada intervención. OT Check contrasta documentos y entrevistas. Entrega una lista de accesos, dudas y responsables propuestos para decidir qué revisar. No modifica ni retira accesos."
+    ],
+    [
+      "Hay copias, pero falta comprobar qué se puede recuperar",
+      "El taller conserva programas y recuerda una prueba anterior sin registro. OT Check documenta la cobertura conocida, qué falta y quién puede aclararlo. Ayuda a decidir si conviene preparar otra prueba y en qué condiciones. No realiza la prueba ni verifica tiempos de recuperación."
+    ],
+    [
+      "Un comprador solicita información de seguridad",
+      "Distintas áreas conocen partes de la respuesta y algunas carecen de respaldo documental. OT Check vincula las preguntas acordadas con sus evidencias para saber qué responder y qué validar antes. No garantiza una homologación ni incluye por defecto un cuestionario completo."
+    ]
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "groups": [
+    [
+      "Dokumentuen berrikuspena",
+      "Bezeroak zibersegurtasunari buruzko frogak eskatu dizkizu. Zer erantzun dezakezu dituzun dokumentuekin?",
+      [
+        [
+          "Bezeroarentzako erantzuna",
+          "Epea adostu beharrekoa",
+          "Eskaera bat eta lantegi bat. Erantzun editagarria eta zuzendaritzarako txostena, egiaztatutakoa eta argitzeke dagoena bereizita."
+        ]
+      ]
+    ],
+    [
+      "OT Check",
+      "Lantegiko prozesu bat berrikusi nahi duzu, lehentasunak ezartzeko eta hornitzaileei zer eskatu zehazteko.",
+      [
+        [
+          "START",
+          "2 aste",
+          "Prozesu bat, gehienez 10 aktibo, 2 sare-segmentu, urruneko 2 sarbide eta 2 hornitzaile kritiko. Hasierako txostena eta emaitzak azaltzeko bilera."
+        ],
+        [
+          "INDUSTRIAL",
+          "2 aste + berrikuspen bat",
+          "Gehienez 2 prozesu, 30 aktibo, 4 sare-segmentu, urruneko 4 sarbide eta 3 hornitzaile kritiko. Urruneko berrikuspena, txostena entregatu eta 10 astera."
+        ],
+        [
+          "FOLLOW UP",
+          "2 aste + 3 berrikuspen",
+          "INDUSTRIAL aukeraren irismen bera. Urruneko hiru berrikuspen, txostena entregatu eta 13, 26 eta 39 astera."
+        ]
+      ]
+    ],
+    [
+      "Softwarearen segurtasun-probak",
+      "Bertsio berri bat prest duzu edo erosle batek segurtasun-txostena eskatu dizu. Zein proba behar duzu?",
+      [
+        [
+          "Ahultasunen ebaluazioa",
+          "Aste bat",
+          "Modulu sinple bat. Arriskuen zerrenda, lehentasunen arabera ordenatuta, eta zuzenketa-gomendioak. Sartze-proba ez dago barne."
+        ],
+        [
+          "Sartze-proba mugatua",
+          "2 aste",
+          "Konplexutasun ertaineko modulu bat. Zuzendaritzarako laburpena, txosten teknikoa eta zuzenketak egiaztatzeko irizpideak."
+        ],
+        [
+          "Sartze-proba zabaldua",
+          "3 aste",
+          "Elkarri lotutako bi modulu, bertsio eta ingurune berean. Emaitza bateratuak eta azalpen-bilera."
+        ],
+        [
+          "Zuzenketen egiaztapena",
+          "Aste bat gehiago",
+          "Aukerakoa. Jatorrizko txosteneko bost aurkikuntza berrikusiko ditugu gehienez, txanda bakarrean. Bertsio zuzendua prest dagoenean hasten da. Egoera berria eranskin batean jasotzen da."
+        ]
+      ]
+    ]
+  ],
+  "notes": [
+    "Galderak eta epea aztertu ondoren zehaztuko dugu prezioa. Debabarreneko zortzi udalerritan joan-etorria barne dago.",
+    "Prezioak zentro bakarrerako dira. Bi asteko epea bisita egin eta adostutako dokumentu guztiak jaso ondoren hasten da. Joan-etorriak aparte aurrekontatzen dira.",
+    "Bertsio jakin baterako probak, ingurune isolatu batean eta idatzizko baimenarekin. Produkzioko sistemak eta benetako makinak kanpo geratzen dira."
+  ],
+  "details": [
+    [
+      [
+        "Zer bidali lehen kontsultan?",
+        "Azaldu zer eskatu dizun bezeroak, noizko behar duzun erantzuna eta zein udalerritan dagoen lantegia. Dokumentuak trukatzeko bide segurua gero adostuko dugu."
+      ],
+      [
+        "Nola prestatuko dugu erantzuna?",
+        "Bisitan, zure taldearen azalpenak eta dokumentuak alderatuko ditugu. Galdera bakoitzean bereiziko ditugu egiaztatutakoa, adierazitakoa eta argitzeke dagoena. Argibideak emateko txanda bat sartzen da prezioan."
+      ],
+      [
+        "Zer jasoko duzu?",
+        "Bezeroari bidali aurretik zuk berrikusteko erantzun editagarria eta zuzendaritzarako txosten laburra. Erosleak erabakitzen du erantzuna onartzen duen. Zerbitzuak ez du homologazioa bermatzen."
+      ],
+      [
+        "Epeak eta berrikuspena",
+        "Aurretiko bisitan galderak eta dokumentuak adostu ondoren, gehienez hiru lanegunetan jasoko duzu doako aurrekontua. Berrikuspen-bisita egin eta dokumentu guztiak jasotakoan, gehienez hamar lanegunetan jasoko duzu lehen entrega. Ondorengo hamar lanegunetan oharrak txanda bakarrean bidal ditzakezu. Akatsak doan zuzenduko ditut."
+      ]
+    ],
+    [
+      [
+        "Zer sartzen da azterketan?",
+        "Prozesua ezagutzen duten pertsonekin hitz egingo dugu, eta dokumentuak eta adostutako behaketak alderatuko ditugu. Aktiboa bereizita kudeatzen den ekipo edo sistema bat da. Makina bakar batek hainbat aktibo izan ditzake."
+      ],
+      [
+        "Zer jasoko duzu?",
+        "Prozesuaren mapa, ebidentzien matrize editagarriak, gabezien erregistroa eta zuzendaritzarako txostena. Ekintza bakoitzari lehentasuna, arduradun bat eta lana amaitutzat emateko irizpidea proposatuko dizkiot. Emaitzak elkarrekin aztertuko ditugu."
+      ],
+      [
+        "Zer geratzen da kanpoan?",
+        "OT Check zerbitzuan ez dugu eskaneatzerik, sartze-probarik, aldaketarik edo leheneratzerik egiten. Ez ditu barne hartzen ziurtapena, gorabeheren kudeaketa edo etengabeko laguntza."
+      ]
+    ],
+    [
+      [
+        "Zein txosten eskatzen dizu erosleak?",
+        "Erosleak sartze-proba bat (pentest) eskatzen badu, lehenik argituko dugu zer onarpen-irizpide eta zer akreditazio eskatzen dituen. Ahultasunen ebaluazioak ez du sartze-proba ordezkatzen."
+      ],
+      [
+        "Aurrekontuaren adibidea",
+        "Sartze-proba mugatua eta zuzenketen egiaztapena batera kontratatuz gero, guztira {small} € + BEZa. Hasierako bi asteen ondoren, zure taldeak zuzenketak egiteko behar duen tartea utziko dugu. Ondoren, beste aste bat gordeko dugu egiaztapenerako. Proba zabalduarekin, guztira {large} € + BEZa."
+      ],
+      [
+        "Zer adostu behar dugu hasi aurretik?",
+        "Titularraren eta hirugarrenen baimenak, probaren mugak, lana eteteko baldintzak eta ebidentzien tratamendua idatziz zehaztuko ditugu. Kontratatu aurretik, beharrezko gaitasun teknikoa, aseguruaren estaldura eta kanpoko espezialisten parte-hartzea baieztatuko ditugu."
+      ],
+      [
+        "Zer geratzen da kanpoan?",
+        "Prezio horiek ez dituzte barne hartzen sare korporatibo osoa, produkzioko sistemak, makinak, zerbitzuaren nahita eragindako etenak, kode osoaren berrikuspena, zuzenketen ezarpena edo ziurtapena."
+      ]
+    ]
+  ],
+  "lead": "Bezero bati erantzuteko, makina bat berreskuratzeko plana aztertzeko edo softwarearen segurtasuna ebaluatzeko, zer egiaztatu behar duzun zehazten lagunduko dizut.",
+  "about": "MKDL industria-enpresa txikientzako zibersegurtasun-aholkularitza da. Elgoibartik lan egiten dut, produkzioko, mantentze-lanetako eta informatikako taldeekin.",
+  "contact": "Idatzi edo deitu. Lantegian, telefonoz edo bideodei bidez hitz egin dezakegu. Lehen mezuan ez bidali datu sentikorrik.",
+  "privacy": "Konfidentzialtasun-hitzarmena behar baduzu, jakinarazi lehen kontsultan. Dokumentuak trukatu aurretik kanal segurua adostuko dugu. Zure datuak adimen artifizialeko tresnekin erabiltzeko, aldez aurretik berariazko baimena eskatuko dizut.",
+  "zone": "Deba, Eibar, Elgoibar, Ermua, Mallabia, Mendaro, Mutriku eta Soraluze. Gainerako udalerrietarako, galdetu aurrekontua eskatzean. Hasierako elkarrizketa, aurretiko bisita eta aurrekontua doakoak dira. Ordainketa eskatu aurretik, aurrekontua idatziz onartu behar da.",
+  "cases": [
+    [
+      "Hainbat hornitzaile sartzen dira ekipamenduetara",
+      "Simulazio honetan, mantentze-lanetako eta informatikako arloek sarbideei buruzko informazioaren zati bana dute, baina ez dute esku-hartze bakoitza nork baimentzen duen jasotzen duen zerrenda partekaturik. OT Check zerbitzuak prozesuaren dokumentazioa eta elkarrizketak alderatzen ditu. Sarbideen zerrenda, argitu beharreko baieztapenak eta arduradun-proposamenak ematen ditu, zer berrikuspen eskatu erabakitzeko. Ez du sarbiderik kentzen edo aldatzen."
+    ],
+    [
+      "Kopiak daude, baina zer berreskura daitekeen egiaztatu gabe dago",
+      "Simulazio honetan programen kopiak daude eta aurretik proba bat egin zela adierazten da, baina ez da haren erregistrorik aurkitzen. OT Check zerbitzuak ezagutzen den estaldura, falta dena eta hori nork argitu dezakeen dokumentatzen du. Beste proba bat prestatzea komeni den eta zer baldintzatan erabakitzeko balio du. Azterketak ez du proba hori egiten, ezta berreskuratze-denborarik egiaztatzen ere."
+    ],
+    [
+      "Erosle batek segurtasunari buruzko informazioa eskatzen du",
+      "Simulazio honetan, prozesu bati buruzko erantzunak hainbat arloren esku daude eta batzuek ez dute dokumentu-euskarririk. OT Check zerbitzuak irismenean sartutako galderak eskuragarri dauden ebidentziekin eta erantzuteke dauden galderekin lotzen ditu. Zer erantzun daitekeen eta aurretik zer baliozkotu behar den erabakitzen laguntzen du. Ez du homologazioa bermatzen, eta ez du berez enpresa-galdetegi oso bat barne hartzen."
+    ]
+  ]
+}
