@@ -57,3 +57,8 @@ La ausencia de formularios, analítica o almacenamiento programado en las fuente
 El workflow valida los paquetes en cada pull request. GitHub Pages publica desde `main`. El paquete para Cloudflare se describe en [su guía](cloudflare/README.md).
 
 Usar exclusivamente información sintética en incidencias. Documentación y contenido visual conservan los términos de [LICENSE](LICENSE).
+
+
+## Catálogo bilingüe / Katalogo elebiduna
+
+La fuente común está en el repositorio mysthrala-kurogane-defense-labs.github.io, en scripts/catalog. Edita prices.json, es.json, eu.json y las plantillas. Desde ese repositorio, con ambos checkouts actualizados, ejecuta `python3 scripts/catalog/build.py . ../mkdl-eus` (Python 3.11+, WeasyPrint 70.0 y DejaVu Sans para generar los PDF). Revisa las dos salidas y publica ambos cambios juntos. Cada repositorio valida su manifiesto en el empaquetado. Las páginas estáticas se sirven sin dependencias.
