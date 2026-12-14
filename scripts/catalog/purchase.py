@@ -1,0 +1,86 @@
+"""Fictional quotes and contracts. Keep source paragraphs editable in Word."""
+import json
+from datetime import datetime
+from io import BytesIO
+from pathlib import Path
+from zipfile import ZipFile
+
+from docx import Document
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
+from docx.shared import Mm, Pt, RGBColor
+from resvg_py import svg_to_bytes
+
+from samples import archive
+
+
+def document(pages, terms, lang, logo):
+    doc = Document()
+    meta = doc.core_properties
+    meta.title = pages[0][0][1]
+    meta.subject = terms["stamp"]
+    meta.author = meta.last_modified_by = "MKDL"
+    meta.comments = ""
+    meta.language = lang
+    meta.created = meta.modified = datetime(2026, 11, 10)
+    section = doc.sections[0]
+    section.page_width, section.page_height = Mm(210), Mm(297)
+    section.left_margin = section.right_margin = Mm(19)
+    section.top_margin, section.bottom_margin = Mm(26), Mm(20)
+    section.header_distance = section.footer_distance = Mm(10)
+    doc.styles.element.find(".//" + qn("w:lang")).set(qn("w:val"), lang + "-ES")
+    for name, size, color in (("Normal", 11, "191A2D"), ("Title", 22, "191A2D"),
+                              ("Subtitle", 12, "47445B"), ("Heading 1", 14, "5030A4")):
+        style = doc.styles[name]
+        style.font.name = "Calibri"
+        style.font.size = Pt(size)
+        style.font.color.rgb = RGBColor.from_string(color)
+        style.paragraph_format.line_spacing = 1.06
+        style.paragraph_format.space_before = Pt(6 if name == "Heading 1" else 0)
+        style.paragraph_format.space_after = Pt(5)
+    head = section.header.paragraphs[0]
+    head.add_run().add_picture(BytesIO(logo), width=Mm(38))._inline.docPr.set("descr", "MKDL")
+    stamp = head.add_run("       " + terms["stamp"])
+    stamp.font.size, stamp.font.color.rgb = Pt(9.5), RGBColor.from_string("5030A4")
+    stamp.bold = True
+    foot = section.footer.paragraphs[0]
+    foot.add_run("MKDL    /    EJ-RD-001     ·     " + terms["page"] + "   ")
+    field = OxmlElement("w:fldSimple")
+    field.set(qn("w:instr"), "PAGE")
+    foot._p.append(field)
+    for number, page in enumerate(pages):
+        for index, (kind, content) in enumerate(page):
+            if kind != "table":
+                p = doc.add_paragraph(content, style=kind)
+                p.paragraph_format.page_break_before = bool(number and not index)
+                continue
+            table = doc.add_table(rows=0, cols=2)
+            table.style = "Light Shading Accent 1"
+            table.columns[0].width, table.columns[1].width = Mm(123), Mm(49)
+            for i, row in enumerate(content):
+                cells = table.add_row().cells
+                if not i:
+                    table.rows[0]._tr.get_or_add_trPr().append(OxmlElement("w:tblHeader"))
+                for j, item in enumerate(row):
+                    cells[j].text = item
+                    cells[j].paragraphs[0].runs[0].bold = i in (0, len(content) - 1)
+    buf = BytesIO()
+    doc.save(buf)
+    with ZipFile(buf) as src:
+        return archive({name: src.read(name) for name in src.namelist()})
+
+
+def build_terms(root, lang, t, save):
+    terms = json.loads(Path(__file__).with_name(f"purchase-{lang}.json").read_text("utf-8"))
+    # EJ-RD-001 records a fictional November quote, independent of today's tariffs.
+    amounts = ["1.950,00 €", "409,50 €", "2.359,50 €"]
+    tables = [v for page in terms["quote"] for k, v in page if k == "table"]
+    if len(tables) != 1 or [row[1] for row in tables[0][1:]] != amounts:
+        raise ValueError(f"{lang}: invalid EJ-RD-001 base, VAT or total")
+    contract = " ".join(v for page in terms["contract"] for _, v in page)
+    if not all(amount in contract for amount in (amounts[0], amounts[2], t("21 %", "% 21"))):
+        raise ValueError(f"{lang}: check EJ-RD-001 contract against its quote")
+    logo = svg_to_bytes(svg_string=(root / "assets/mkdl-logo.svg").read_text("utf-8"), width=900)
+    for key, name in (("quote", t("ejemplo-presupuesto", "adibidea-aurrekontua")),
+                      ("contract", t("ejemplo-contrato-servicios", "adibidea-kontratua"))):
+        save(f"assets/{name}.docx", document(terms[key], terms, lang, logo))

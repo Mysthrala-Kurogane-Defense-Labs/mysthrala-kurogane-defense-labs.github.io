@@ -12,6 +12,8 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from weasyprint import HTML
 
 from identity import render_identity
+from purchase import build_terms
+from samples import INPUTS as SAMPLE_INPUTS, build_samples, reviewed_samples, report as make_report
 
 SOURCE = Path(__file__).resolve().parent
 ENV = Environment(loader=FileSystemLoader(SOURCE), autoescape=True, undefined=StrictUndefined,
@@ -21,6 +23,8 @@ REVISION = "20261214"
 LEGAL = ("aviso-legal", "privacidad", "cookies", "accesibilidad", "security-policy")
 # List intentional inputs, so editor backups never become publication dependencies.
 CATALOG_INPUTS = {
+    *SAMPLE_INPUTS, "downloads.html", "purchase.py", "purchase-es.json", "purchase-eu.json", "annex.css",
+    "weekly-es.json", "weekly-eu.json",
     "build.py", "identity.py", "requirements.txt", "prices.json", "style.css", "print.css",
     "layout.html", "home.html", "case.html", "bio.html", "catalog.html", "questions.html",
     "contact.html", "info.html", "report.html", "ot-report.html", "software.html", "print.html",
@@ -98,11 +102,11 @@ def catalog_data(data, t):
 
 def report_fragment():
     report = read("ot-report.html").replace("<h1>", '<p class="report-title">').replace("</h1>", "</p>")
-    # The long annex is in Spanish in both editions. Keep the offline edition intact.
+    # The Basque report is rendered directly from the translated case.
     return report.replace("</section>", '<a class="return-link" href="#indice">Volver al índice ↑</a></section>')
 
 
-def build(root, lang):
+def build(root, lang, cases):
     def t(es, eu):
         return eu if lang == "eu" else es
 
@@ -131,9 +135,24 @@ def build(root, lang):
     for name, blob in render_identity(root / "assets", data["cards"], lang):
         save("assets/" + name, blob)
     save("assets/catalog.css", read("style.css"))
+    downloads = build_samples(root, ENV, lang, base, t, save, generated, cases)
+    weekly = "/assets/" + t("MKDL-Ofertas-v2.pdf", "MKDL-Eskaintzak.pdf")
+    values = json.loads(read("prices.json"))
+    build_terms(root, lang, t, save)
+    parts = {**values, "step": values["test"] - values["assessment"],
+             "extra": values["extended"] - values["test"],
+             "small": values["test"] + values["verify"], "large": values["extended"] + values["verify"]}
+    amounts = {key: money(value) for key, value in parts.items()}
+    for sku in PRODUCTS["ot"]:
+        euros, remainder = divmod(values[sku], 2)
+        amounts["half_" + sku] = grouped(euros) + (",50 €" if remainder else " €")
+    source = read(f"weekly-{lang}.json")
+    schedule = json.loads(re.sub(r"\{([a-z_]+)\}", lambda m: amounts[m[1]], source))
+    schedule["date"] = email
+    save(weekly[1:], make_report(root, ENV, lang, base, t("Ejemplos ficticios", "Fikziozko adibideak"), schedule))
     common = dict(lang=lang, t=t, other=t("eu", "es"), urls=urls, base=base, names=names,
                   data=data, services=services, prices=prices, pdf=pdf, address=email,
-                  legal=LEGAL, revision=REVISION, cases=list(zip(("proveedores", "copias", "comprador"),
+                  legal=LEGAL, revision=REVISION, weekly=weekly, cases=list(zip(("proveedores", "copias", "comprador"),
                                                                data["cases"], strict=True)))
     products = {s["key"]: s for s in services}
     for key, url in urls.items():
@@ -168,11 +187,12 @@ def build(root, lang):
         alternates = {l: d + URLS[l][key] for l, d in DOMAINS.items()}
         html = ENV.get_template("layout.html").render(
             **common, key=key, kind=kind, template=template, current=current, parent=parent,
+            sample=downloads.get(key),
             alternates=alternates, title=title, desc=desc, mailto=mailto,
             image=IMAGES.get(PARENTS.get(key, key), "social-preview"),
             show_contact=key not in (*LEGAL, "404", "contact"),
             listings=[current] if current else services, report_index=data["report_index"],
-            report=report_fragment() if key == "report" else "")
+            report=(downloads["report"]["full_html"] if lang == "eu" else report_fragment()) if key == "report" else "")
         # Preserve readable mail addresses with a strict no-script policy behind Cloudflare.
         html = re.sub(r'<a\b[^>]*href="mailto:[^"]*"[^>]*>.*?</a>',
                       r'<!--email_off-->\g<0><!--/email_off-->', html, flags=re.S)
@@ -185,9 +205,24 @@ def build(root, lang):
     for s in services:
         intro.extend(["## " + s["title"], s["lead"], "\n".join(
             f"- {r['name']} · {r['price']} · {r['duration']} · {r['text']}" for r in s["rows"]), s["terms"]])
+    intro.append(f"- [{t('Presupuestos por semanas', 'Aurrekontuak asteka')}]({base}{weekly})")
     markdown = "\n\n".join(intro)
     save("index.md", markdown)
-    save("llms.txt", markdown + "\n\n" + read("resources-" + lang + ".md"))
+    labels = {"response": t("Informe interno para gerencia", "Zuzendaritzarako barne-txostena"),
+              "report": t("OT Check · Resumen y plan", "OT Check · Laburpena eta plana"),
+              "example": names["example"]}
+    kits = {"response": t("Paquete completo con informe interno para el taller",
+                          "Tailerrerako barne-txostena duen pakete osoa"),
+            "report": t("OT Check con anexos", "OT Check eranskinekin"),
+            "example": t("Software con registro y adenda opcional",
+                         "Softwarea, erregistroa eta aukerako eranskina")}
+    samples = [f"- [{labels[k]} · PDF]({base}{v['pdf']}) · [{kits[k]} · ZIP]({base}{v['zip']})"
+               for k, v in downloads.items()]
+    draft = t("Borrador para el comprador pendiente de revisión de gerencia",
+              "Zuzendaritzak berrikusteko erantzun-zirriborroa")
+    samples.insert(1, f"- [{draft} · DOCX]({base}{downloads['response']['word']})")
+    save("llms.txt", "\n\n".join((markdown, t("## Casos ficticios", "## Fikziozko kasuak"),
+                                   "\n".join(samples), read("resources-" + lang + ".md"))))
     locations = "\n".join(f"  <url><loc>{base}{u}</loc></url>" for k, u in urls.items() if k != "404")
     save("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n'
          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + locations + "\n</urlset>")
@@ -196,10 +231,17 @@ def build(root, lang):
     pages = HTML(string=document, base_url=root.resolve().as_uri() + "/").render()
     if len(pages.pages) != 4:
         raise ValueError(f"{lang}: review overflow before publishing the four-page catalog")
-    save(pdf[1:], pages.write_pdf())
+    for i, sheet in enumerate(pages.pages, 1):
+        gap = sheet.anchors[f"foot-{i}"][1] - sheet.anchors[f"end-{i}"][1]
+        print(lang, "catalog", i, "clearance", round(gap * 25.4 / 96, 1))
+        if gap < 12:
+            raise ValueError(f"{lang} catalogue overlaps the footer on page {i}")
+    save(pdf[1:], pages.write_pdf(pdf_tags=True))
     if lang == "es":
+        generated.update(("scripts/ot_check_case.py", "scripts/render_complete_sample.py", "scripts/build-sample.py"))
         generated.update("scripts/catalog/" + name for name in CATALOG_INPUTS)
-    generated.update(("assets/mkdl-logo.svg", "assets/fonts/Barlow-Regular.ttf",
+    generated.update(("assets/fonts/OFL.txt", "assets/sample.css", "assets/site.css", "assets/mkdl-icon.svg",
+                      "assets/mkdl-logo.svg", "assets/fonts/Barlow-Regular.ttf",
                       "assets/fonts/Barlow-SemiBold.ttf", "assets/kalista-portrait.webp"))
     hashes = {name: hashlib.sha256((root / name).read_bytes()).hexdigest() for name in generated}
     save("scripts/catalog-manifest.json", json.dumps(hashes, indent=2, sort_keys=True))
@@ -216,5 +258,6 @@ if __name__ == "__main__":
     for language, checkout in roots.items():
         if (checkout / "CNAME").read_text().strip() != DOMAINS[language][8:]:
             sys.exit(f"Wrong checkout: {checkout}")
+    samples = reviewed_samples(roots)
     for language, checkout in roots.items():
-        build(checkout, language)
+        build(checkout, language, samples[language])

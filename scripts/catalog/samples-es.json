@@ -1,0 +1,192 @@
+{
+  "response": {
+    "service": "Revisión documental",
+    "ref": "EJ-RD-001",
+    "date": "26/11/2026",
+    "description": "El paquete incluye el informe interno de dos páginas, el borrador en Word y texto y el registro CSV de cinco ejecuciones de la misma tarea de copia. El informe se queda en el taller.",
+    "guide": "Lee primero el informe de gerencia. Revisa el borrador con el taller y comprueba el registro adjunto. El informe interno no se envía al comprador. El presupuesto y el contrato de ejemplo se consultan por separado en la web.",
+    "pages": [
+      {
+        "role": "Informe interno   /   Gerencia",
+        "title": "Qué podemos decir sobre las copias",
+        "lead": "Podemos documentar cinco ejecuciones. Aún no podemos decir si el taller recuperaría los datos ni cuánto tardaría en hacerlo.",
+        "blocks": [
+          ["La petición del comprador", "«Aporta evidencias de que puedes recuperar tus datos si se produce un fallo». El taller ha aportado un registro de la tarea Copia_documentos del equipo FICHEROS-01."],
+          [
+            "Qué respalda el registro",
+            [
+              ["Conclusión", "Fundamento y límite"],
+              ["Consta en el archivo", "Del 2 al 6 de noviembre de 2026 hay una fila por día. Las cinco llevan el estado «Correcto». El registro por sí solo no acredita la integridad de las copias."],
+              ["Falta evidencia", "No hay un acta de restauración con los datos recuperados, el resultado de su validación y el tiempo empleado."],
+              ["Fuera de alcance", "Otros equipos y periodos, configuración y protección de las copias. La revisión es documental. No hemos accedido al equipo ni efectuado pruebas."]
+            ]
+          ],
+          ["Documento revisado", "ejemplo-registro-copias.csv es la única fuente del caso. Las filas corresponden a ejecuciones de la misma tarea, no a cinco pruebas de recuperación."]
+        ],
+        "note": ["Decisión propuesta", "Aprobar el borrador y compartir solo el registro autorizado. Preguntar qué datos necesita el comprador y qué tiempo máximo admite antes de comprometer una prueba."]
+      },
+      {
+        "role": "Seguimiento   /   Uso interno",
+        "title": "Qué falta para responder del todo",
+        "lead": "La pregunta sigue abierta. Que falte una prueba documentada tampoco demuestra que la recuperación vaya a fallar.",
+        "blocks": [
+          ["Antes de contestar", "Gerencia confirma que la petición se refiere a FICHEROS-01 y revisa destinatario, periodo y permiso para compartir el registro. Si el comprador se refiere a otro equipo, hay que pedir su evidencia antes de contestar."],
+          [
+            "Quién puede resolver cada punto",
+            [
+              ["Responsable propuesto", "Acción y resultado que conviene conservar"],
+              ["Gerencia", "Aprobar la versión final del texto. Guardar la respuesta enviada y el adjunto exacto. El informe interno se queda en el taller."],
+              ["Comprador", "Precisar qué datos espera recuperar, el plazo máximo y cómo decidirá si la evidencia es suficiente."],
+              ["Informática o proveedor", "Valorar una prueba separada en un entorno autorizado y aislado. Acordar alcance y disponibilidad antes de fijar fecha."]
+            ]
+          ],
+          ["Qué pedir en el acta", "Identificar la copia de origen, los datos seleccionados, el entorno, la fecha y la persona responsable. Registrar inicio, fin, resultado y validación de los datos. Comparar el tiempo medido con el límite que haya aceptado el comprador."]
+        ],
+        "note": ["Cuándo actualizar la respuesta", "Si llega el acta, indicar solo lo que se recuperó y verificó en esa prueba. La aceptación de la respuesta corresponde al comprador."]
+      }
+    ],
+    "letter": {
+      "title": "Borrador para el comprador",
+      "warning": "Para revisión de gerencia. No enviar como evidencia real.",
+      "fields": [
+        ["Para", "Departamento de compras del cliente"],
+        ["De", "Gerencia del taller"],
+        ["Asunto", "Registro de copias de FICHEROS-01 y alcance de la recuperación"]
+      ],
+      "body": ["Buenos días,", "En relación con vuestra solicitud, adjuntamos el registro de la tarea Copia_documentos del equipo FICHEROS-01, del 2 al 6 de noviembre de 2026. Recoge cinco ejecuciones con estado «Correcto».", "En la documentación revisada no hay una prueba de restauración que permita acreditar la recuperación de los datos ni su duración. Esta respuesta se limita al equipo, la tarea y el periodo indicados.", "Para concretar qué prueba necesitáis, ¿podéis indicarnos qué datos deben recuperarse y qué tiempo máximo admitís? Esto permitiría valorar el alcance de la prueba antes de acordar su ejecución.", "Un saludo,\nGerencia del taller (supuesto ficticio)"],
+      "attachment": "Adjunto del ejemplo",
+      "columns": ["fecha", "equipo", "tarea", "estado", "tipo"]
+    }
+  },
+  "report": {
+    "service": "OT Check",
+    "ref": "M-01",
+    "date": "26/10/2026",
+    "description": "Resumen de dos páginas y plan editable de cuatro acciones. El ZIP incluye el informe de 15 páginas, matrices y pliegos para proveedores.",
+    "guide": "Empieza por el resumen y asigna los responsables en el plan breve. Las cuatro acciones conservan los códigos de la matriz completa. La carpeta Anexos-ES incluye el informe técnico y las tablas en castellano. Para A01, los dos archivos de Anexos-ES/A01 se pueden remitir juntos al proveedor, sin el informe interno ni el resto del paquete. Son el mismo pliego y catálogo que incluye el ZIP específico de A01. El ejemplo es ficticio y no autoriza el envío de datos reales. La revisión trimestral es una continuación ficticia, no el estado de la primera entrega ni una revisión incluida en START.",
+    "pages": [
+      {
+        "role": "Decisión de gerencia   /   Entrega inicial",
+        "title": "¿Qué copia necesita la máquina M-01?",
+        "lead": "Antes del próximo cambio, pedid al mantenedor la copia de parámetros que corresponde a la revisión 2. La disponible es anterior al cambio del 21 de octubre.",
+        "blocks": [
+          ["Qué necesita el taller para volver a producir", "Ingeniería prepara el programa. Operación lo transfiere al control de M-01. Para recuperar el proceso también cuentan los parámetros vigentes, las copias, el soporte autorizado y las comunicaciones de la célula."],
+          [
+            "Qué sabemos de M-01",
+            [
+              ["Referencia", "Conclusión y evidencia"],
+              ["C01 · Programa", "El programa P-204, revisión C, coincide con la copia comparada. El resultado vale para ese par de archivos. Fuentes E07 y E09."],
+              ["C03 · Parámetros", "La copia del 15/09 es de la revisión 1. El cambio del 21/10 figura como revisión 2. Hay archivos con la misma etiqueta y contenido distinto. Fuentes E07, E08, E12 y E14."],
+              ["C04 · Cuenta", "El procedimiento pide identidad personal. La exportación muestra una cuenta genérica habilitada, sin caducidad documentada. No se verificaron las sesiones ni la habilitación fuera de la ventana autorizada. Fuentes E10 y E11."],
+              ["C06 · Soporte", "El equipo describe el recorrido del soporte, pero no acredita el vínculo entre la identidad de la VPN y la cuenta local. Fuentes E06, E10, E11 y E13."],
+              ["C05 · Recuperación", "Las ocho horas propuestas para recuperar el servicio de preparación siguen sin aprobar ni medir. La recuperación del proceso completo no está demostrada. Fuentes E02, E03, E07, E12 y E15."]
+            ]
+          ]
+        ],
+        "note": ["Qué autorizar hoy", "Designar a una persona por acción y pedir las propuestas de los proveedores. Los cambios en planta y la prueba de recuperación requieren autorización y presupuesto aparte."]
+      },
+      {
+        "role": "Plan de trabajo   /   Responsables propuestos",
+        "title": "Cuatro encargos y cómo cerrarlos",
+        "lead": "Gerencia designa a los responsables. La matriz y los pliegos detallan todas las condiciones de cierre.",
+        "blocks": [
+          ["Revisión inmediata de Mantenimiento", "@immediate"],
+          ["Qué hace falta para cerrar cada tarea", "@actions"]
+        ],
+        "note": ["Alcance de A04", "Aprobar el pliego permite pedir presupuesto. No autoriza la prueba ni demuestra la recuperación."]
+      }
+    ],
+    "columns": ["Acción", "Responsable propuesto", "Condición de cierre"],
+    "actions": [
+      ["A03 · Respuesta", "Calidad", "Calidad coordina la respuesta para el 03/11, fecha propuesta. Gerencia aprueba el texto con sus fuentes y pendientes. Revisar confidencialidad y destinatarios antes de enviar. Registrar envío y aceptación del comprador solo cuando consten."],
+      ["A01 · Copias", "Mantenimiento", "Validar los 25 objetos antes del próximo cambio. OR02 · Ingeniería y fabricante deben resolver la discrepancia entre los extractos de revisión 2 antes de conservar los parámetros. Fechar la matriz con aplicabilidad, fuente, paquete, revisión y custodia. Sin prueba, dejar abierto."],
+      ["A02 · Soporte", "Mantenimiento", "OR24 · Tras A02.0 y antes de otra sesión, vincular al técnico con su identidad VPN, puesto de salto, acceso a Ingeniería, cuenta local, ticket, autorización y ventana. Si el fabricante impone límites, aprobar una excepción motivada con control compensatorio, responsable y revisión. Conservar el acuerdo del proveedor y el registro de aprobación, habilitación y cierre."],
+      ["A04 · Prueba", "Producción", "Tras A01, aprobar el pliego con objetivo, entorno, permisos, responsables, criterios de éxito y parada, y presupuesto por aprobar."]
+    ],
+    "pending": ["Borrador sin enviar", "Cobertura incompleta", "Revisión pendiente", "Especificación en borrador"],
+    "evidence": ["C01 C03 C04 C05", "C01 C03 C05", "C04 C06", "C03 C05"],
+    "immediate": "A02.0 · Del 26 al 30/10, sin esperar presupuesto, comprobar con Informática si la cuenta está habilitada fuera de la ventana autorizada. Si lo está, aplicar el procedimiento vigente con el mantenedor y una alternativa de soporte acordada. Informática reúne los registros de VPN, puesto de salto y cuenta local de todo el periodo disponible, como mínimo desde la última ventana autorizada. Contrastar cada sesión con su ticket y ventana. Documentar resultados y lagunas. Si hubo uso no autorizado, seguir el procedimiento de incidentes de la empresa.",
+    "reviewed_ot_sha256": "aaf28a53d9a51bc3965f1a60d4be61b732e60fbee9a99c92a370a77ec142c66e"
+  },
+  "example": {
+    "service": "Seguridad de software",
+    "ref": "EJ-SW-001",
+    "date": "01/12/2026",
+    "description": "Informe de dos páginas y registro editable de hallazgos. El ZIP separa la entrega inicial, la verificación opcional y un segundo ejemplo de dos módulos.",
+    "guide": "Lee la decisión y contrástala con los dos extractos de la segunda página. Usa el CSV para asignar la corrección. La carpeta 02 contiene un ejemplo posterior e independiente de verificación opcional. No sustituye la decisión inicial ni representa una prueba de intrusión. La carpeta 03 contiene un caso independiente de dos módulos (EJ-SW-002).",
+    "pages": [
+      {
+        "role": "Dirección   /   Entrega inicial",
+        "title": "¿Se pueden entregar estos informes?",
+        "lead": "Recomendamos retener los dos informes. Ninguno identifica la versión de origen y uno reproduce una nota que debía quedarse dentro del equipo.",
+        "blocks": [
+          ["Las dos condiciones de entrega", "El comprador exige que cada informe identifique la versión del módulo que lo generó. La empresa autoriza el resumen de lote, con su título y fecha, y el campo de versión. Las notas de revisión son internas. El equipo declara que utilizó la versión 2.4."],
+          [
+            "Qué conviene resolver primero",
+            [
+              ["Prioridad", "Riesgo para la entrega y recomendación"],
+              ["SW-02 · Antes del envío", "Una nota interna aparece en E-02. Si se comparte el archivo, el comprador recibirá información fuera del alcance acordado. Producto debe limitar la salida a los campos autorizados."],
+              ["SW-01 · Antes de aceptar", "El comprador podría asociar un resultado a la entrega equivocada. Producto debe incluir en cada informe la versión del módulo que lo generó."]
+            ]
+          ],
+          ["Decisión que corresponde a gerencia", "Encargar las dos correcciones a Producto. Pedir a Calidad que documente cada resultado por separado antes de autorizar el envío. No hay constancia de que se haya compartido ninguno de los archivos."]
+        ],
+        "note": ["Alcance de esta muestra", "Un módulo, datos inventados y un entorno aislado. Las prioridades reflejan las decisiones de envío y aceptación. No se atribuye una gravedad técnica ni se acredita una prueba de intrusión."]
+      },
+      {
+        "role": "Producto y calidad   /   Ficha técnica",
+        "title": "Cómo comprobar la corrección",
+        "lead": "Los dos extractos llevan el título «Resumen de lote» y la fecha 30/11/2026. E-01 y E-02 son referencias de revisión añadidas para poder distinguirlos.",
+        "blocks": [
+          [
+            "Extractos de la entrega inicial",
+            [
+              ["Documento", "Versión visible", "Nota interna visible"],
+              ["E-01", "Ausente", "Ninguna"],
+              ["E-02", "Ausente", "«Revisar margen» (texto ficticio)"]
+            ]
+          ],
+          ["Cómo se obtuvo el resultado", "Se cotejaron los campos visibles con las condiciones de entrega. La declaración del equipo no identifica por sí sola el origen de cada documento. Que E-01 no muestre la nota tampoco permite dar por bueno E-02."],
+          ["Criterio para SW-02 · Confidencialidad", "Calidad comprueba que cada documento incluya únicamente campos autorizados por la lista de entrega. Solo se admiten el resumen de lote (con título y fecha) y la versión. Una nota interna u otro campo ajeno impiden autorizar el envío. Se guardan los documentos y la lista."],
+          ["Criterio para SW-01 · Trazabilidad", "Producto entrega dos informes de versiones distintas e identificadas, junto con el registro de entregas. Calidad compara cada versión visible con su entrada y anota resultado, fecha y responsable. Si falta un dato o no coincide, el punto sigue abierto."]
+        ],
+        "note": ["Entrega inicial · Ambos puntos abiertos", "La verificación por MKDL se presupuesta aparte. Una ronda puede cubrir hasta cinco hallazgos del informe original. La decisión final corresponde al comprador."]
+      }
+    ],
+    "columns": ["Referencia", "Responsable propuesto", "Criterio"],
+    "actions": [
+      ["SW-01", "Producto y Calidad", "Dos informes de versiones distintas muestran cada uno la versión que figura en su entrada del registro de entregas. Registrar la comparación, la fecha y el responsable."],
+      ["SW-02", "Producto y Calidad", "Cotejar cada informe con la lista de campos permitidos. Solo se admiten el resumen de lote (con título y fecha) y la versión. No se admiten notas internas ni otros campos. Conservar cada copia y la lista."]
+    ],
+    "pending": ["Pendiente de verificación", "Envío retenido"],
+    "summary": ["Falta la versión de origen", "Nota interna en el documento para el comprador"],
+    "priority": ["Antes de aceptar", "Antes del envío"],
+    "evidence": ["E-01 / E-02", "E-02"],
+    "follow": {
+      "service": "Verificación opcional",
+      "ref": "EJ-SW-001 / V1",
+      "date": "11/12/2026",
+      "pages": [
+        {
+          "role": "Adenda   /   Continuación ficticia",
+          "title": "Qué cambia tras la corrección",
+          "lead": "Las dos muestras identifican su versión. Una todavía incluye la nota interna. Recomendamos mantener el envío en espera hasta que se corrija y se compruebe ese documento.",
+          "blocks": [
+            [
+              "Evidencias de esta ronda",
+              [
+                ["Documento", "Registro de entregas", "Versión visible", "Nota interna"],
+                ["E-03", "Lote L-31 · 2.4.1", "2.4.1", "Ausente"],
+                ["E-04", "Lote L-32 · 2.5", "2.5", "«Revisar margen»"]
+              ]
+            ],
+            ["SW-01 · Verificado en la muestra", "El 11/12/2026, la responsable de Calidad del caso ficticio comparó ambos informes con el registro del 10/12/2026. Ambas versiones impresas coinciden con sus entradas. Conservó los informes y el registro. El resultado no cubre la versión 2.4 original."],
+            ["SW-02 · Sigue abierto", "En la misma revisión, Calidad contrastó ambos documentos con la lista autorizada y guardó la lista y las copias. E-03 solo contiene el resumen de lote (con título y fecha) y la versión. E-04 incluye además la nota interna. Producto debe corregirlo y Calidad debe volver a cotejar todos los campos antes del envío."],
+            ["Qué se puede comunicar", "«Los informes de las versiones 2.4.1 y 2.5 identifican la versión de origen. La revisión de los campos autorizados sigue abierta y todavía no enviamos los archivos»."]
+          ],
+          "note": ["Una ronda independiente", "Ejemplo de una verificación contratada aparte. El resultado se limita al requisito y a los archivos indicados. No cubre otras funciones, otras versiones ni la seguridad global."]
+        }
+      ]
+    }
+  }
+}

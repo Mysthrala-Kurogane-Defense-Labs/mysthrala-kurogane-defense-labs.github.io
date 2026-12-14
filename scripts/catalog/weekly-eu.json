@@ -1,0 +1,465 @@
+{
+  "service": "Aurrekontuak asteka",
+  "ref": "2026.12",
+  "pages": [
+    {
+      "role": "BEZik gabeko prezioak",
+      "title": "Zer enkargu behar duzu?",
+      "lead": "Erabaki zer argitu nahi duzun. Eskaera zehatz bati erantzuteko, ikusi dokumentuen berrikuspena ere webgunean.",
+      "note": [
+        "Nola irakurri gida",
+        "2.–6. orriak, OT Check. 7.–9. orriak, softwarea. Proiektuko gutxi gorabeherako prezioak. Idatzizko eskaintzak irismena, taldea, egutegia eta kostua zehaztuko ditu, OTn aparte aurrekontatzen den joan-etorria barne."
+      ],
+      "blocks": [
+        [
+          "Hasierako lana",
+          [
+            [
+              "Modalitatea",
+              "Emaitza",
+              "Asteak",
+              "Prezioa"
+            ],
+            [
+              "START",
+              "Prozesu baten lehentasunak",
+              "2",
+              "{start}"
+            ],
+            [
+              "INDUSTRIAL",
+              "Gehienez bi prozesu eta berrikuspen bat",
+              "2",
+              "{industrial}"
+            ],
+            [
+              "FOLLOW UP",
+              "Gehienez bi prozesu eta hiru berrikuspen",
+              "2",
+              "{follow}"
+            ],
+            [
+              "Ebaluazioa",
+              "Arriskuak, lehentasunen arabera",
+              "1",
+              "{assessment}"
+            ],
+            [
+              "Proba mugatua",
+              "Modulu bat",
+              "2",
+              "{test}"
+            ],
+            [
+              "Proba zabaldua",
+              "Lotutako bi modulu",
+              "3",
+              "{extended}"
+            ],
+            [
+              "Egiaztapena",
+              "Aukerako eranskina",
+              "1",
+              "{verify}"
+            ]
+          ]
+        ],
+        [
+          "Zure bezeroak eskatuz gero",
+          "Argitu zer txosten onartzen duen, nork sinatu behar duen, independentziarik edo egiaztagiririk eskatzen duen eta gero zer puntu egiaztatu behar diren."
+        ]
+      ]
+    },
+    {
+      "role": "OT Check  /  Zentro bat",
+      "title": "Nola aukeratu modalitatea",
+      "lead": "Bisita egin eta adostutako agiri guztiak jaso ondoren, bi astetan egingo da lehen entrega.",
+      "note": [
+        "Beste erabaki bat",
+        "Eroslearentzako erantzun editagarria behar baduzu, ikusi dokumentuen berrikuspena. Bi zerbitzuetan leheneratze-proba kanpo geratzen da."
+      ],
+      "blocks": [
+        [
+          "Proiektuaren irismena",
+          [
+            [
+              "Modalitatea",
+              "Erabakia",
+              "BEZik gabe"
+            ],
+            [
+              "START",
+              "Zeri eman lehentasuna prozesu batean.",
+              "{start}"
+            ],
+            [
+              "INDUSTRIAL",
+              "Nola koordinatu gehienez bi prozesu eta behin berrikusi aurrerapenak.",
+              "{industrial}"
+            ],
+            [
+              "FOLLOW UP",
+              "Nola frogatu aldaketak hiru berrikuspenetan.",
+              "{follow}"
+            ]
+          ]
+        ],
+        [
+          "Hiru modalitateetan",
+          "Zuzendaritzarako txostena, prozesuaren mapa eta aktibo, mendekotasun, froga eta ekintzen matrize editagarriak. Entrega-bileran lehentasunak aztertu eta arduradunak proposatuko ditugu. Argibide-txanda bat barne."
+        ],
+        [
+          "Bisitaren aurretik",
+          "Lerroak martxan jarraitu behar badu, zehaztu produkzioarekin zer ikus daitekeen eta jaso eskaintzan. Eskatu guztizko prezioa joan-etorriarekin gastua onartu aurretik."
+        ]
+      ]
+    },
+    {
+      "role": "OT Check  /  Mugak",
+      "title": "Zer hartzen du eskaintza bakoitzak?",
+      "lead": "Makina batek hainbat aktibo izan ditzake. Berezko kudeaketa duen ekipo edo instantzia bakoitza aktibo bat da.",
+      "note": [
+        "Entregaren ondorengo urruneko berrikuspenak",
+        "INDUSTRIAL 10. astean. FOLLOW UP 13., 26. eta 39. asteetan. Ekintza bakoitza jasotako frogekin eguneratuko dugu. Zabalkuntzen prezioa eta epea idatziz adostu behar dira."
+      ],
+      "blocks": [
+        [
+          "Gehienekoak zentroko",
+          [
+            [
+              "Irismena",
+              "START",
+              "INDUSTRIAL",
+              "FOLLOW UP"
+            ],
+            [
+              "Prozesuak",
+              "1",
+              "2",
+              "2"
+            ],
+            [
+              "Aktiboak",
+              "10",
+              "30",
+              "30"
+            ],
+            [
+              "Segmentuak",
+              "2",
+              "4",
+              "4"
+            ],
+            [
+              "Urruneko bideak",
+              "2",
+              "4",
+              "4"
+            ],
+            [
+              "Hornitzaile kritikoak",
+              "2",
+              "3",
+              "3"
+            ],
+            [
+              "Berrikuspenak",
+              "0",
+              "1",
+              "3"
+            ]
+          ]
+        ],
+        [
+          "1. astea · Alderaketa",
+          "Arduradunak eta iturriak adostuko ditugu. Bisitan prozesua behatu eta esandakoa eskuragarri dauden agiriekin alderatuko dugu."
+        ],
+        [
+          "2. astea · Entrega",
+          "Txostena, matrizeak eta plana lehentasunaren arabera. Prezioak eskatu behar badira, agiri bereiziak prestatuko ditugu eskaintzak alderatzeko."
+        ]
+      ]
+    },
+    {
+      "role": "OT Check  /  Fikziozko adibideak",
+      "title": "Lantegirako hiru aurrekontu",
+      "lead": "BEZa eta joan-etorriak kanpo daude. Asteko zenbatekoak mugarriaren balioa adierazten du, ez kobratzeko data.",
+      "note": [
+        "FOLLOW UP · Bi prozesu eta 28 aktibo",
+        "Hasierako matrizea bi astetan. Berrikuspenak entregatik 13, 26 eta 39 astera. Guztira {follow}, {half_follow}-ko bi zatitan, hasierari eta lehen txostenari lotuta."
+      ],
+      "blocks": [
+        [
+          "START · Prozesu bat, zortzi aktibo eta mantentzaile bat",
+          [
+            [
+              "Astea",
+              "CNC zelula",
+              "Zenbatekoa"
+            ],
+            [
+              "1",
+              "Inbentarioa, arduradunak eta kopiak.",
+              "{half_start}"
+            ],
+            [
+              "2",
+              "Estaldura-matrizea eta mantentzaileari eskaera.",
+              "{half_start}"
+            ],
+            [
+              "Guztira",
+              "Hasierako entrega.",
+              "{start}"
+            ]
+          ]
+        ],
+        [
+          "INDUSTRIAL · Bi lerro, 24 aktibo eta hiru hornitzaile",
+          [
+            [
+              "Astea",
+              "Kanpoko laguntza",
+              "Zenbatekoa"
+            ],
+            [
+              "1",
+              "Bi lerroen arduren mapa.",
+              "{half_industrial}"
+            ],
+            [
+              "2",
+              "Txostena, ixteko irizpideak eta bilera.",
+              "{half_industrial}"
+            ],
+            [
+              "+10",
+              "Entregaren ondorengo berrikuspena.",
+              "Barne"
+            ],
+            [
+              "Guztira",
+              "Berrikuspen bat.",
+              "{industrial}"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "role": "OT Check  /  Fikziozko adibidea",
+      "title": "Zer falta da ekintza ixteko?",
+      "lead": "Parametroak aldatu ondoren makina leheneratu dezakeen jakin nahi du lantegiak. Dokumentatutako kopia bakarra aldaketaren aurrekoa da.",
+      "note": [
+        "Muga",
+        "Kopia dokumentatzeak ez du leheneratzea frogatzen. Akta onargarririk ez badago, eskatu beste proba baten aurrekontua A04 ereduarekin."
+      ],
+      "blocks": [
+        [
+          "Gordetakoa",
+          "Programa eta kopia bat datoz. Parametroen uneko berrikuspena identifikatu behar da eta aldaketaren ondorengo kopiarik dagoen egiaztatu."
+        ],
+        [
+          "Proposatutako lanak",
+          [
+            [
+              "Arduraduna",
+              "Beharrezko froga",
+              "Egoera"
+            ],
+            [
+              "Produkzioa",
+              "T-204 eta T-205 erregistroen arabera, P-204 programaren C berrikuspena hautatu zen, onartutakoa. Ez da egiaztatu makinan exekutatu zenik.",
+              "Frogatua"
+            ],
+            [
+              "Mantentze-taldea",
+              "Aldaketaren ondorengo parametroen kopia.",
+              "Egiteke"
+            ],
+            [
+              "Integratzailea",
+              "Adostutako baldintzetan egindako leheneratze-akta.",
+              "Egiteke"
+            ]
+          ]
+        ],
+        [
+          "Nola erabaki",
+          "Lantegiak egiaztatzen du bertsioak bat datozela, froga non gorde den eta hornitzailearen zer emaitza onartzen duen. Hori egin arte ekintzak irekita jarraitzen du."
+        ]
+      ]
+    },
+    {
+      "role": "OT Check  /  Kontratazioa",
+      "title": "Eskaera egin aurretik",
+      "lead": "Eskatu zentroko prezio osoa joan-etorriarekin eta jaso bisitaren baldintzak idatziz.",
+      "note": [
+        "OT Check zerbitzuaren mugak",
+        "Elkarrizketak, agiriak eta adostutako behaketa. Kanpo geratzen dira eskaneatzeak, sartze-probak, aldaketak, leheneratzea, ezarpena, gorabeherei erantzutea, etengabeko jarduna eta ziurtapena."
+      ],
+      "blocks": [
+        [
+          "1 · Azaldu erabakia",
+          "Adierazi helburua, txostena nork erabiliko duen, udalerria eta data. Ez bidali eranskinik, kredentzialik, konfiguraziorik edo hirugarrenen daturik."
+        ],
+        [
+          "2 · Berretsi mugak",
+          "Kalkulatu prozesu, aktibo, sare-segmentu, urruneko sarbide eta hornitzaile kritikoen kopuruak. Falta direnak modalitatea erabaki aurretik argituko ditugu."
+        ],
+        [
+          "3 · Adostu baldintzak",
+          "Berretsi irismena, taldea, erabilgarritasuna, estaldura profesionala, konfidentzialtasuna, baimenak, datuak, egutegia eta ordainketa. % 50 hasieran eta gainerakoa lehen txostenaren ondoren, hilabetea igarota, ordaintzea proposatzen dugu. Kontratuak finkatzen ditu baldintzak."
+        ],
+        [
+          "4 · Berrikusi entrega",
+          "Alderatu txostena eta matrizeak irismenarekin. Adostutakoarekiko akatsak doan zuzenduko ditugu. Beste edozein prozesu aldez aurretik adostu behar da."
+        ]
+      ]
+    },
+    {
+      "role": "Softwarea  /  Modulu bat",
+      "title": "Ahulezien ebaluazioa",
+      "lead": "Astebeteko lana aplikazio sinple edo modulu mugatu batean, bertsio bakarrarekin eta proba-ingurune isolatuan.",
+      "note": [
+        "Enkargutik kanpo",
+        "Sartze-probak, zuzenketak, beste bertsioak eta ziurtapena kanpo geratzen dira. Modulu gehigarriek beste proposamen bat behar dute."
+      ],
+      "blocks": [
+        [
+          "Noiz aukeratu",
+          "Zuzenketak lehenesteko balio du. Erosleak sartze-proba eskatzen badu, eskatu zuzenean dagokion modalitatea. Ez da aurretiazko ebaluaziorik behar."
+        ],
+        [
+          "Entrega",
+          "Zuzendaritzarako laburpena, oharren zerrenda, eragina, gomendioak eta salbuespenak. Zer egiaztatu den eta zer dagoen baieztatzeke adieraziko dugu."
+        ],
+        [
+          "Fikziozko aurrekontua",
+          [
+            [
+              "Astea",
+              "Emaitza",
+              "BEZik gabe"
+            ],
+            [
+              "1",
+              "Ebaluazioa, lehentasunen txostena eta produktu-taldearekin bilera.",
+              "{assessment}"
+            ],
+            [
+              "Guztira",
+              "Modulu baten bertsio bat.",
+              "{assessment}"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "role": "Softwarea  /  Fikziozko aurrekontuak",
+      "title": "Softwarearen sartze-probak",
+      "lead": "Zuzendaritzarako txostena eta txosten teknikoa jasoko dituzu. Bertsioa, modulu bakoitzaren estaldura, mugak, froga konfidentzialak, eragina, lehentasunak eta aurkikuntza bakoitza ixteko irizpidea jasoko dituzte.",
+      "note": [
+        "Aukerako prezioak",
+        "Konplexutasuna eta baimena zabaldu aurretik berresten ditugu. Mugarrien prezioak ez dira zerbitzu metagarriak. Ez da gutxieneko aurkikuntza kopururik edo ahuleziarik eza bermatzen."
+      ],
+      "blocks": [
+        [
+          "Mugatua · Konplexutasun ertaineko modulu bat",
+          [
+            [
+              "Astea",
+              "Mugarria",
+              "BEZik gabe"
+            ],
+            [
+              "1",
+              "Irismena, ebaluazioa eta gorabehera esanguratsuen abisua.",
+              "{assessment}"
+            ],
+            [
+              "2",
+              "Frogak, txostenak eta bilera.",
+              "{step}"
+            ],
+            [
+              "Guztira",
+              "Modulu bat.",
+              "{test}"
+            ]
+          ]
+        ],
+        [
+          "Zabaldua · Lotutako bi modulu",
+          [
+            [
+              "Astea",
+              "Bertsio eta ingurune isolatu bera",
+              "BEZik gabe"
+            ],
+            [
+              "1",
+              "Onartutako irismena eta lehen modulua.",
+              "{assessment}"
+            ],
+            [
+              "2",
+              "Bigarren modulua eta emaitza bateratuak.",
+              "{step}"
+            ],
+            [
+              "3",
+              "Itxiera, txosten bateratuak eta bilera.",
+              "{extra}"
+            ],
+            [
+              "Guztira",
+              "Bi modulu.",
+              "{extended}"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "role": "Softwarea  /  Jarraipena",
+      "title": "Egiaztapena eta baldintzak",
+      "lead": "Aukerako txanda bat, {verify} + BEZa, jatorrizko bost aurkikuntza egiaztatzeko gehienez, ingurune berean. Astea bertsio zuzendua identifikatuta eta eskuragarri dagoenean hasiko da.",
+      "note": [
+        "Salbuespenak",
+        "Kanpo daude produkzioa, makinak, besteren sistemak, nahitako etenak, zuzenketak, kode osoaren berrikuspena eta ziurtapena. Sare korporatiboa aparte. % 50 hasieran eta gainerakoa lehen txostenaren ondorengo hilabetea igarota ordaintzea proposatzen dugu. Egiaztapena aparte."
+      ],
+      "blocks": [
+        [
+          "Guztira txanda batekin, zuzentzeko denbora kanpo",
+          [
+            [
+              "Modalitatea",
+              "Lan-asteak",
+              "BEZik gabe"
+            ],
+            [
+              "Mugatua",
+              "2 + 1",
+              "{small}"
+            ],
+            [
+              "Zabaldua",
+              "3 + 1",
+              "{large}"
+            ]
+          ]
+        ],
+        [
+          "Puntu irekiak geratzen badira",
+          "Eroslearekin adostuko dugu zein bosti eman lehentasuna. Eranskinak egoera eta mugak jasoko ditu. Txandatik kanpokoak egiaztatzeke geratzen dira. Zuzenketa nahikoa izan ez bada, puntua berrikusita baina irekita geratzen da. Guztiak egiaztatu edo txanda errepikatu behar bada, eskatu prezioa eta epea sinatu aurretik."
+        ],
+        [
+          "Kontratatu aurretik",
+          "Berretsi eroslearekin irismena, arduradunak, sinadura eta egiaztagiriak. Idatziz adostu erabilgarritasuna, estaldura profesionala, titularraren eta hirugarrenen baimenak, isolamendua, geldialdia eta zaintza. Kanpoko espezialistak datuak partekatu aurretik identifikatu eta adostuko ditugu."
+        ]
+      ]
+    }
+  ]
+}

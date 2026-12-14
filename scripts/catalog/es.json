@@ -13,7 +13,7 @@
     ],
     [
       "OT Check",
-      "Revisamos un proceso de planta. Recibes un plan que indica qué pedir a cada proveedor, quién puede ocuparse y cómo dar cada medida por cerrada.",
+      "Revisamos uno o dos procesos según la modalidad. El plan indica qué pedir a cada proveedor, quién puede ocuparse y cómo dar cada medida por cerrada.",
       [
         [
           "START",
@@ -49,7 +49,7 @@
         [
           "Pentest ampliado",
           "3 semanas",
-          "Dos módulos relacionados de la misma versión en un entorno común. Resultados conjuntos y reunión de entrega."
+          "Dos módulos relacionados de la misma versión en un entorno común. Informes ejecutivo y técnico conjuntos con versión, cobertura por módulo, exclusiones y criterio de cierre por hallazgo. Reunión de entrega."
         ],
         [
           "Verificación de correcciones",
@@ -68,7 +68,7 @@
     [
       [
         "¿Qué incluyo en la primera consulta?",
-        "Cuéntame qué pide el cliente, para cuándo necesita la respuesta y dónde está el taller. Acordaremos después un canal seguro para intercambiar documentos."
+        "Dime qué te piden, el municipio y la fecha límite. ¿Te basta con la primera entrega o necesitas la versión revisada y tiempo para aprobarla? Acordaremos el canal antes de compartir documentos."
       ],
       [
         "¿Cómo prepararemos la respuesta?",
@@ -80,7 +80,7 @@
       ],
       [
         "Plazos y revisión",
-        "Tras acordar las preguntas y los documentos en la visita previa, recibirás el presupuesto gratuito en un máximo de tres días laborables. La primera entrega llega en un máximo de diez días laborables desde la visita de revisión y la recepción de todos los documentos. Puedes enviar una ronda de comentarios en los diez días laborables siguientes. Corregiré los errores sin coste."
+        "Tras la visita previa y una vez acordadas las preguntas y los documentos, recibirás el presupuesto gratuito en un máximo de tres días laborables. Fijaremos las fechas de la primera entrega y de la revisión. El plazo de diez días laborables para el borrador empieza cuando terminan la visita de revisión y la recepción de todos los documentos. Después de la entrega tienes diez días laborables para enviar una ronda de comentarios. Corregiré los errores sin coste."
       ]
     ],
     [
@@ -95,16 +95,20 @@
       [
         "¿Qué queda fuera?",
         "OT Check excluye escaneos, pruebas de intrusión, cambios técnicos y restauraciones. Tampoco incluye certificación, gestión de incidentes ni soporte permanente."
+      ],
+      [
+        "¿Puede seguir funcionando la línea?",
+        "Indica el municipio y cuántos procesos, activos, segmentos de red, vías de acceso remoto y proveedores críticos tienes. Bastan cifras aproximadas. Si la línea debe seguir en marcha, confirmaremos con producción qué se puede observar en esas condiciones antes de cerrar la visita y el total con desplazamiento."
       ]
     ],
     [
       [
         "¿Qué informe pide tu comprador?",
-        "Si el comprador exige un pentest, primero aclararemos los criterios de aceptación y la acreditación que exige al evaluador. Una evaluación de vulnerabilidades no sustituye al pentest."
+        "Pide al comprador que confirme por escrito el alcance y quién puede firmar. Antes del pedido, confirma con MKDL los nombres y funciones de quienes harán y firmarán el trabajo, las acreditaciones exigidas y la participación de terceros. Una evaluación de vulnerabilidades no sustituye al pentest."
       ],
       [
         "Ejemplo de presupuesto",
-        "Un pentest acotado con verificación de correcciones suma {small} € + IVA. Tras las dos semanas iniciales, tu equipo dispone del tiempo que necesite para corregir. Después reservamos otra semana para verificar los cambios. Con el pentest ampliado, el total es de {large} € + IVA."
+        "Pentest acotado y una verificación, {small} € + IVA. Ampliado y una verificación, {large} € + IVA. Cuenta dos o tres semanas iniciales, respectivamente, el tiempo que necesite tu equipo para corregir y una semana más para verificar."
       ],
       [
         "¿Qué acordamos antes de empezar?",
@@ -113,6 +117,10 @@
       [
         "¿Qué queda fuera?",
         "Los precios excluyen redes corporativas completas, producción, maquinaria, interrupciones deliberadas del servicio, revisión integral de código, implantación de correcciones y certificación."
+      ],
+      [
+        "¿Y si hay más de cinco hallazgos?",
+        "Acordamos con el comprador qué cinco priorizar. Los que queden fuera figuran como pendientes de verificación. En los revisados registramos el resultado y dejamos abierto cada punto cuya corrección sea insuficiente. Si necesitas cubrirlos todos o repetir la verificación, pide precio y plazo por escrito antes del pedido."
       ]
     ]
   ],
@@ -188,8 +196,8 @@
     },
     {
       "need": "Quiero saber qué pedir a mantenimiento",
-      "result": "Un proceso y hasta diez activos. Recibes un plan con prioridades y responsables propuestos. No incluye restauraciones.",
-      "note": "Desplazamiento aparte. Dos semanas desde la visita y la recepción de los documentos acordados."
+      "result": "START cubre un proceso y hasta diez activos. INDUSTRIAL y FOLLOW UP admiten hasta dos procesos. Recibes un plan para mantenimiento.",
+      "note": "Desplazamiento aparte. Dos semanas desde la visita y la recepción de los documentos. Sin restauraciones."
     },
     {
       "need": "Voy a entregar una versión de software",
@@ -202,12 +210,12 @@
     "example": "¿A qué versión corresponde el informe?"
   },
   "descriptions": {
+    "404": "Comprueba la dirección o elige uno de estos destinos.",
     "services": "Compara qué recibes, cuánto cuesta y qué queda fuera. Acordamos por escrito el alcance, el calendario y el precio cerrado.",
     "response": "Ejemplo ficticio de una respuesta a un comprador y un informe para dirección a partir de un registro de copias.",
     "terms": "Plazos, visitas, costes y condiciones de una revisión documental en Debabarrena.",
     "report": "La copia del programa P-204 coincide. Los parámetros guardados son anteriores al cambio de mantenimiento.",
-    "example": "Una empresa necesita demostrar qué versión del software generó cada informe. Este ejemplo enseña cómo documentar la decisión de aceptación.",
-    "404": "Comprueba la dirección o elige uno de estos destinos."
+    "example": "Una empresa necesita demostrar qué versión del software generó cada informe. Este ejemplo enseña cómo documentar la decisión de aceptación."
   },
   "report_index": [
     [
@@ -241,17 +249,22 @@
       "Fecha límite y municipio del taller"
     ],
     "documents": [
-      "Mi cliente me pide",
-      "Fecha límite y municipio del taller"
+      "Qué pide el comprador y qué evidencia acepta",
+      "Municipio y fecha límite del comprador",
+      "Fecha necesaria para la primera entrega, revisión y aprobación interna",
+      "Idioma de visita, reunión y documentos"
     ],
     "ot": [
-      "Proceso que quiero revisar",
-      "Fecha límite y municipio del taller"
+      "Municipio, fecha y número de procesos",
+      "Cifras aproximadas de activos, segmentos de red, vías de acceso remoto y proveedores críticos",
+      "¿Debe seguir en marcha la línea? ¿Necesitas seguimiento?",
+      "Presupuesto total con desplazamiento"
     ],
     "software": [
-      "Informe solicitado y versión",
-      "Fecha de entrega"
+      "Informe exigido, versión, módulos relacionados y entorno común",
+      "Fecha, criterios del comprador y requisitos de firma o acreditación",
+      "¿Cuántos puntos habrá que verificar? ¿Hay un límite de gasto?"
     ],
-    "warning": "Primer contacto sin adjuntos confidenciales."
+    "warning": "Primer contacto sin credenciales, configuraciones ni adjuntos confidenciales."
   }
 }

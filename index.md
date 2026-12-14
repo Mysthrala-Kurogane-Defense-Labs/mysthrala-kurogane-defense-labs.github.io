@@ -32,7 +32,7 @@ El precio final depende de las preguntas y del plazo. El desplazamiento está in
 
 ## OT Check
 
-Revisamos un proceso de planta. Recibes un plan que indica qué pedir a cada proveedor, quién puede ocuparse y cómo dar cada medida por cerrada.
+Revisamos uno o dos procesos según la modalidad. El plan indica qué pedir a cada proveedor, quién puede ocuparse y cómo dar cada medida por cerrada.
 
 - START · 1.950 € + IVA · 2 semanas · Un proceso, hasta 10 activos, 2 segmentos de red, 2 vías de acceso remoto y 2 proveedores críticos. Incluye informe inicial y reunión de entrega.
 - INDUSTRIAL · 3.450 € + IVA · 2 semanas + 1 revisión · Hasta 2 procesos, 30 activos, 4 segmentos de red, 4 vías de acceso remoto y 3 proveedores críticos. Revisión remota 10 semanas después de la entrega.
@@ -46,7 +46,9 @@ Antes de elegir una prueba, aclara qué informe exige el comprador para aceptar 
 
 - Evaluación de vulnerabilidades · 2.950 € + IVA · 1 semana · Un módulo sencillo. Lista de riesgos por prioridad y recomendaciones de corrección. No incluye una prueba de intrusión.
 - Pentest acotado · 5.450 € + IVA · 2 semanas · Un módulo de complejidad moderada. Resumen para dirección, informe técnico y criterios para verificar las correcciones.
-- Pentest ampliado · 7.950 € + IVA · 3 semanas · Dos módulos relacionados de la misma versión en un entorno común. Resultados conjuntos y reunión de entrega.
+- Pentest ampliado · 7.950 € + IVA · 3 semanas · Dos módulos relacionados de la misma versión en un entorno común. Informes ejecutivo y técnico conjuntos con versión, cobertura por módulo, exclusiones y criterio de cierre por hallazgo. Reunión de entrega.
 - Verificación de correcciones · 1.250 € + IVA · 1 semana adicional · Opcional. Una ronda para revisar hasta cinco hallazgos del informe original cuando esté lista la versión corregida. Recibes una adenda con el estado de cada punto.
 
 Pruebas sobre una versión concreta, en un entorno aislado y con autorización escrita. Se excluyen sistemas en producción y maquinaria real.
+
+- [Presupuestos por semanas](https://mkdl.jp/assets/MKDL-Ofertas-v2.pdf)

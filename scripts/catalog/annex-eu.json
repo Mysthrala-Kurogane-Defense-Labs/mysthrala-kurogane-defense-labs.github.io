@@ -1,0 +1,108 @@
+{
+  "coverage": {
+    "service": "Softwarearen estaldura",
+    "ref": "EJ-SW-002",
+    "date": "2026/12/09",
+    "pages": [
+      {
+        "role": "Txosten bateratuaren pasartea · 3.2 bertsioa",
+        "title": "Bi modulu, entrega-erabaki bat",
+        "lead": "Fabrikatzaile batek lote bat prestatu eta esportatu du ingurune isolatu berean. Bidalketa atzeratzea proposatzen da bi agiriek berrikuspena identifikatu eta baimendutako eremuak soilik erakutsi arte.",
+        "blocks": [
+          [
+            "Modulu bakoitzaren estaldura",
+            [
+              [
+                "Modulua",
+                "Fikziozko froga",
+                "Erabakia"
+              ],
+              [
+                "Prestaketa",
+                "L-17 · Onartutako fitxan 3.2 bertsioa eta lotearen R4 berrikuspena ageri dira.",
+                "C-01 · Aztertutako fitxa bat dator baldintzekin."
+              ],
+              [
+                "Esportazioa",
+                "X-17 · Lote bereko PDFan R4 falta da eta barne-ohar bat ageri da.",
+                "C-02 · Irekita. Nahasteko eta barne-informazioa zabaltzeko arriskua."
+              ]
+            ]
+          ],
+          [
+            "C-02 ixteko irizpidea",
+            "Produktu-taldeak esportazioa zuzenduko du. Kalitateak lote bereko fitxa eta PDFa baimendutako eremuen zerrendarekin alderatuko ditu. Biek berrikuspen bera erakutsi behar dute, oharrik gabe. Gorde agiriak, bertsioa, data, emaitza eta arduraduna."
+          ],
+          [
+            "Erabakiaren mugak",
+            "Beste lote eta bertsioak, produkzioa eta makinak kanpo geratzen dira. Fitxa zuzena izateak ez du esportazioa balioztatzen. Erosketa-taldeak argituko du nork egingo eta sinatuko duen lana eta zer egiaztagiri onartzen duen erosleak."
+          ]
+        ],
+        "note": [
+          "Aurkezpen-adibidea, benetako sartze-probarik gabe",
+          "EJ-SW-001 kasutik bereizita. Aukerako egiaztapena aparte adosten da. Txanda batek jatorrizko bost aurkikuntza hartzen ditu gehienez. Gainerakoak egiteke geratuko dira erregistroan."
+        ]
+      }
+    ]
+  },
+  "A01": {
+    "service": "OT Check · M-01",
+    "ref": "A01",
+    "date": "2026/10/26",
+    "pages": [
+      {
+        "role": "Fikziozko baldintza-agiria · A01",
+        "title": "Zer gorde behar da makina berriz prestatzeko?",
+        "lead": "Eskatu eskaintza hornitzaile bakoitzari bere arlorako. Bidali agiri hau eta MKDL-A01-EU.csv batera, barne-txostenik gabe.",
+        "blocks": [
+          [
+            "Arduradunak eta mugak",
+            "Lantegiko mantentze-taldeak koordinatuko du lana. CNCaren fabrikatzaileak edo mantentzaileak makinaren paketea aztertuko du. CAM hornitzaileak proiektua eta lizentziak aztertuko ditu, informatikakoak lanpostuak eta kopiak, eta sarekoak kommutadorea. Bakoitzak bere mugak, loturak eta mendekotasunak zehaztuko ditu."
+          ],
+          [
+            "M-01 · Zer dakigu?",
+            "P-204 programaren C berrikuspena eta kopia bat datoz. CNC parametroen kopia 1. berrikuspenekoa da, MNT-021 aldaketaren aurrekoa. 2. berrikuspenaren etiketa duten bi pasarte ez datoz bat. Argitu zein den baliozkoa ingeniaritzarekin eta fabrikatzailearekin, izenean edo datan soilik oinarritu gabe. Ez dago CNC pakete osoa, lanpostuen irudia, CAM proiektua, lizentziak, sareko konfigurazioa edo leheneratze-prozedura jaso izanaren frogarik."
+          ],
+          [
+            "Aurrekontuaren edukia",
+            "Egiaztatu objektu bakoitza aplikagarria den eta zer dagoen gordeta. Banakatu prezioa eta epea hornitzaile eta objektu bakoitzeko. Bereizi balioztatzea, materiala bilatzea eta falta dena esportatzea edo berreraikitzea. Erantsi estaldura-taula, paketea, bertsioa, bateragarritasuna, prozedura, zaintza, egoera, frogak, egitekoak eta interfaze bakoitzaren arduraduna jasota. Utzi irekita egiaztatu gabea. OR24 A02ri dagokio soilik. AS05en, A01ek VPNaren eta jauzi-postuaren konfigurazioa hartzen du. A02k identitatea, eskaera eta baimena lotzen ditu."
+          ]
+        ],
+        "note": [
+          "Baimena eskatu aurretik",
+          "Adostu solaskidea, baimenak eta lan-tartea. Ez aldatu CNCa eta ez gainidatzi kopiarik aurrekoa gorde eta prozedura baieztatu arte. Bezeroak baimendutako iturriak soilik emango ditu, adostutako kanaletik. Ez bidali kredentzialik. Eskaerak ez du esku hartzeko baimenik ematen, ezta leheneratzea egiaztatzen ere."
+        ]
+      }
+    ]
+  },
+  "A04": {
+    "service": "OT Check · M-01",
+    "ref": "A04",
+    "date": "2026/10/26",
+    "pages": [
+      {
+        "role": "Fikziozko baldintza-agiria · A04",
+        "title": "Leheneratze-probarako aurrekontu-eskaera",
+        "lead": "Eskatu bi prezio eta bi data, bata proba prestatzeko eta bestea, aukeran, egiteko. Eroslearekin adostu zer berreskuratu, zenbat denboran eta zer froga onartuko duen.",
+        "blocks": [
+          [
+            "M-01 · Abiapuntua",
+            "Sei aktibo daude. CNCa, eragiketa-postua, CAM ingeniaritza, kopien biltegia, laguntza-sarbidea eta kommutadorea. Hornitzaileekin balioztatu behar dira katalogoa eta paketeak. Produkzioak bi helburu proposatu ditu. Hurrengo lana prestatzeko zerbitzua zortzi ordutan leheneratzea eta gehienez txanda-aldaketa bateko lanaren galera onartzea. Biak onartzeke eta neurtzeke daude."
+          ],
+          [
+            "1 · Prestaketa",
+            "Produkzioak koordinatuko du lana. CNC, CAM, informatika eta sareetako hornitzaileek beren zatia, kostua, epea, baliabideak, lizentziak, mugak eta loturak zehaztuko dituzte. Adostu zerbitzua, paketea, urratsak, baimenak, proba-ingurune isolatua edo fabrikatzaileak onartua, aurretiko babeskopia eta lehengo egoerara itzultzeko modua."
+          ],
+          [
+            "2 · Proba eta akta",
+            "Zehaztu arrakasta- eta geldialdi-irizpideak eta frogak nola gorde. Aktan jaso ingurunea, arduradunak, urratsak, gorabeherak, emaitzak, neurtutako denborak eta irizpideekiko alderaketa. Jaso teknikarien eta produkzioaren balioztapena. Kalitateak berrikuspen onartua eta lehen pieza eskatzen ditu ekoizpena askatzeko."
+          ]
+        ],
+        "note": [
+          "Aurrekontu-eskaera soilik",
+          "Lantegiko solaskideak irismena eta hartzaileak berretsi behar ditu. Ez egin proba produkzioko CNCan. Prestaketa onartzeak ez du proba baimentzen. Huts egin duen probak ez du leheneratzea frogatzen."
+        ]
+      }
+    ]
+  }
+}

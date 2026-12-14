@@ -1,0 +1,36 @@
+@font-face { font-family: Barlow; src: url(assets/fonts/Barlow-Regular.ttf) }
+@font-face { font-family: Barlow; src: url(assets/fonts/Barlow-SemiBold.ttf); font-weight: bold }
+@page {
+  size: A4; margin: 24mm 16mm 18mm;
+  @top-left { content: element(brand); }
+  @top-right { content: "OT Check    /    M-01"; font: bold 10pt Barlow; color: #5030a4 }
+  @bottom-left { content: "MKDL    /    Ejemplo ficticio    /    26.10.2026"; font: 9pt Barlow; color: #47445b }
+  @bottom-right { content: counter(page) "  /  " counter(pages); font: bold 10pt Barlow; color: #5030a4 }
+}
+header { position: running(brand) }
+header img { width: 43mm }
+body { margin: 0; color: #191a2d; font: 10.6pt/1.26 Barlow, sans-serif }
+h1, h2, h3 { line-height: 1.12; margin: 0 0 3mm }
+h1 { font-size: 20pt }
+h2 { font-size: 16pt; margin-top: 4mm }
+h3 { font-size: 12.5pt; color: #5030a4; margin: 4mm 0 2mm }
+p, ul, dl { margin: 0 0 2.5mm }
+dt, strong { font-weight: bold; color: #28213f }
+dt { float: left; margin-right: 1.8mm }
+dd { margin: 0 0 .85mm }
+table { width: 100%; border-collapse: collapse; font-size: 10.1pt; line-height: 1.21; margin-bottom: 3mm }
+td, th { text-align: left; vertical-align: top; border-bottom: .25mm solid #d9d9e7; padding: 1.8mm 2mm }
+th { background: #28213f; color: white }
+tr:nth-child(even) { background: #f7f7fb }
+a { color: #5030a4 }
+.cell-label { display: none }
+.sample-source, .notice { color: #47445b; font-size: 9.7pt }
+#compromiso, #perimetro, #recuperacion, #inventario, #c04, #accion-a02, #respuesta,
+#seguimiento, #evidencias, #evidencia-e04, #evidencia-e07, #evidencia-e10,
+#evidencia-e13, #evidencia-e15, .new-page { break-before: page; margin-top: 0 }
+.brief p { margin-bottom: 3mm }
+.brief h2 { font-size: 12.5pt; color: #5030a4; margin: 3.8mm 0 1.2mm }
+/* Keep the longer Basque evidence blocks together at the same type size. */
+html:lang(eu) body { line-height: 1.21 }
+html:lang(eu) dd { margin-bottom: .55mm }
+html:lang(eu) dl, html:lang(eu) p { margin-bottom: 2mm }

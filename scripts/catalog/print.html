@@ -18,7 +18,7 @@
 <p>+34 690 840 360 · {{ t('Lunes a viernes','Astelehenetik ostiralera') }} · 8:00–17:00</p>
 {% endif %}
 {% set target = urls[s.key] if s else urls.contact %}
-<footer><span><a href="{{ base }}{{ target }}">{{ base[8:] }}{{ target }}</a></span><span><a href="mailto:{{ address }}">{{ address }}</a></span><span>0{{ loop.index }} / 04</span></footer>
+<div id="end-{{ loop.index }}"></div><footer id="foot-{{ loop.index }}"><span><a href="{{ base }}{{ target }}">{{ base[8:] }}{{ target }}</a></span><span><a href="mailto:{{ address }}">{{ address }}</a></span><span>0{{ loop.index }} / 04</span></footer>
 </section>
 {% endfor %}
 </body></html>
