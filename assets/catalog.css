@@ -366,8 +366,11 @@ summary + p, details[open] summary { margin-bottom: .8rem }
 .option p { margin: 0; font-size: 1.045rem; line-height: 1.43 }
 .option .rate { color: var(--violet); font-size: 1.27rem; font-variant-numeric: tabular-nums }
 .option .terms { color: var(--muted); padding-top: .8rem; border-top: 1px solid var(--line); font-size: 1rem; width: 100% }
+.option .recovery { grid-column: 1/-1; font-size: 1rem }
+.option .recovery a, .option .rate a { color: var(--violet); text-decoration: underline }
 .option .example-link {
   display: inline-flex;
+  margin-top: 0;
   justify-self: start;
   align-items: center;
   gap: .45rem;
@@ -382,7 +385,7 @@ summary + p, details[open] summary { margin-bottom: .8rem }
 .choice .muted { margin-top: 1rem; font-size: 1rem }
 @supports (grid-template-rows: subgrid) {
   @media (min-width: 861px) {
-    .option { display: grid; grid-row: span 7; grid-template-rows: subgrid; grid-template-columns: minmax(0,1fr) }
+    .option { display: grid; grid-row: span 8; grid-template-rows: subgrid; grid-template-columns: minmax(0,1fr) }
   }
 }
 

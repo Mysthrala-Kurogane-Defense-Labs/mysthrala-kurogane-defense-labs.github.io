@@ -9,7 +9,7 @@ import ot_check_case as case
 
 ROOT=Path(__file__).resolve().parents[1]
 ASSETS=ROOT/'assets'
-from catalog import ot_content
+from catalog import ot_content, purchase
 
 sections = ot_content.chapters(case)
 
@@ -130,7 +130,7 @@ write_csv('MKDL_Matriz_Sintetica.csv',['Escenario','Orden','ID','Actuación','Pr
 write_csv('MKDL_Inventario_Sintetico.csv',['ID','Activo','Función','Dependencias','Responsable del escenario','Límite'],case.assets)
 write_csv('MKDL_Catalogo_Recuperacion.csv',['Escenario','ID objeto','Activo','Objeto','Aplicabilidad','Ubicación','Custodia propuesta','Estado de cobertura','Fuentes','Siguiente comprobación','Proveedor a consultar','Pliego correspondiente','Paquete identificado','Revisión confirmada','Procedimiento validado','Estado de cierre','Evidencia de cierre','Fecha de cierre'],[['FICTICIO']+[r[k] for k in ['id','asset','object','applicability','location','custodian','state','evidence','next','supplier','brief','package','revision','procedure','close_state','close_evidence','close_date']] for r in case.recovery_objects])
 write_csv('MKDL_Catalogo_Proveedor.csv',['Escenario','ID objeto','Activo','Objeto','Aplicabilidad','Ubicación','Custodia propuesta','Estado de cobertura','Siguiente comprobación','Proveedor a consultar','Pliego correspondiente','Paquete identificado','Revisión confirmada','Procedimiento validado','Estado de cierre','Evidencia de cierre','Fecha de cierre'],[['FICTICIO']+[r[k] for k in ['id','asset','object','applicability','location','custodian','state','next','supplier','brief','package','revision','procedure','close_state','close_evidence','close_date']] for r in case.supplier_recovery])
-write_csv('MKDL_Revision_Trimestral.csv',['Escenario','Acción','Cambio del escenario','Evidencia recibida','Siguiente decisión','Rol responsable propuesto','Persona asignada','Fecha objetivo ficticia','Estado','Fecha de cierre'],[['FICTICIO',*r,next(a['owner'].split(',')[0] for a in case.actions if a['id']==r[0]),'Designada por gerencia en el escenario ficticio (nombre omitido)','05/02/2027','Abierto: pendiente de evidencia de cierre',''] for r in case.followup])
+write_csv('MKDL_Revision_Trimestral.csv',['Escenario','Acción','Cambio del escenario','Evidencia recibida','Siguiente decisión','Rol responsable propuesto','Persona asignada','Fecha objetivo ficticia','Estado','Fecha de cierre','Fecha de revisión acordada'],[['FICTICIO',*r,next(a['owner'].split(',')[0] for a in case.actions if a['id']==r[0]),'Designada por gerencia en el escenario ficticio (nombre omitido)','05/02/2027','Abierto: pendiente de evidencia de cierre','',''] for r in case.followup])
 write_csv('MKDL_Comprobaciones_Sinteticas.csv',['ID','Comprobación','Estado','Método','Resultado','Límite','Fuentes'],[[c[k] for k in ['id','title','state','method','result','limit']]+[' '.join(c['sources'])] for c in case.checks])
 write_csv('MKDL_Evidencias_Sinteticas.csv',['ID','Título','Procedencia','Fecha','Participante ficticio','Tipo','Contenido','Qué respalda','Límite'],[[e[k] for k in ['id','title','source','date','author','kind']]+[' | '.join(k+': '+v for k,v in e['fields']),e['supports'],e['limit']] for e in case.evidence])
 write_csv('MKDL_Encargos_Proveedor.csv',['Escenario','ID','Encargo','Destinatario o reparto','Trabajo solicitado','Punto de partida','Resultado solicitado','Autorizaciones y seguridad','Estado'],[['FICTICIO',a['id'],a['title'],supplier_fields[a['id']][0][1],supplier_fields[a['id']][1][1],supplier_fields[a['id']][2][1],supplier_fields[a['id']][3][1],a['change_safety'],'Solicitud de presupuesto; no autoriza intervención'] for a in case.actions if a['id'] in ['A01','A02','A04']])
@@ -145,7 +145,12 @@ offline=head+offline_header+re.sub(r'<p class="sample-downloads">.*?</p>','',mai
 with zipfile.ZipFile(ASSETS/'MKDL_Muestra_Sintetica.zip','w') as z:
  def add_file(name,data):
   info=zipfile.ZipInfo(name,date_time=(2026,10,26,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED;info.external_attr=0o644<<16;z.writestr(info,data)
- add_file('muestra-ot-check.html',offline)
+ terms,logo=purchase.materials(ROOT,'es')
+ word,plain=purchase.worksheet(terms,'trial','es',logo)
+ add_file('assets/MKDL-A04-ES.docx',word)
+ add_file('assets/MKDL-A04-ES.txt',plain)
+ forms='<p>A04 · Para pedir presupuesto al mantenedor, rellena el modelo en <a href="assets/MKDL-A04-ES.docx">Word (DOCX)</a> o <a href="assets/MKDL-A04-ES.txt">texto (TXT)</a>.</p>'
+ add_file('muestra-ot-check.html',offline.replace('</h1>','</h1>'+forms,1))
  add_file('LEEME.txt','MKDL OT Check: ejemplo ficticio\n\nAbre muestra-ot-check.html o assets/MKDL_Ejemplo_Informe_Gerencia.pdf. Incluyen decisiones, proceso, catálogo por activo, plan, seguimiento y quince fichas legibles. Las dos primeras páginas del PDF resumen la decisión y los recursos. No necesitan Internet.\n\nConserva assets junto al HTML. Las tablas CSV se importan con punto y coma y UTF-8. Para A01, comparte MKDL_Encargo_A01.zip: contiene MKDL_Pliego_A01.pdf junto con MKDL_Catalogo_Proveedor.csv. No envíes A01 como PDF suelto. A02 y A04 son pliegos autónomos. El catálogo interno conserva trazabilidad al informe; la copia de proveedor elimina referencias internas no necesarias para presupuestar.\n\nCaso inventado. No se ha realizado una visita, cambio, seguimiento o restauración real.\n')
  for name,data in ot_content.offline_styles(ASSETS):add_file('assets/'+name,data)
  for name in ['sample.css','mkdl-logo.svg','mkdl-icon.svg','MKDL_Ejemplo_Informe_Gerencia.pdf','MKDL_Decisiones_y_Plan.pdf',*brief_names.values(),*csv_labels,'MKDL_Encargo_A01.zip']:add_file('assets/'+name,(ASSETS/name).read_bytes())

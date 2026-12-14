@@ -109,7 +109,7 @@ def previews(data):
         yield f"muestra-decision-{width}.webp", buf.getvalue()
 
 
-def complete_report(root, env, attachments, archive, table):
+def complete_report(root, env, attachments, archive, table, trial):
     case, requests, local = translation()
     sections = chapters(case, local)
     for section in sections:
@@ -129,6 +129,8 @@ def complete_report(root, env, attachments, archive, table):
     attachments.update(previews(attachments["MKDL_Decisiones_y_Plan.pdf"]))
     attachments.update({old: attachments[new] for old, new in ALIASES.items()})
     standalone = {
+        "assets/MKDL-A04-EU.docx": trial[0],
+        "assets/MKDL-A04-EU.txt": trial[1],
         "muestra-ot-check.html": template.render(**parts, mode="offline").encode(),
         "IRAKURRI.txt": (SOURCE / "ot-offline-eu.txt").read_text("utf-8").encode(),
     }

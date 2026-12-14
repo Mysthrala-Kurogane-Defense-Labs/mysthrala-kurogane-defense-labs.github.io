@@ -16,13 +16,40 @@
       ["field", ["Copias permitidas", "número, responsable y ubicación autorizada"]],
       ["field", ["Intercambio", "canal cifrado, comprobación del destinatario y fecha"]],
       ["field", ["Incidentes", "a quién avisar sin demora y por qué canal"]],
-      ["Normal", "Este modelo excluye el uso de IA con las evidencias. La entrega al comprador requiere una aprobación aparte de la respuesta, el adjunto y el destinatario."],
-      ["field", ["Decisión del taller", "autoriza o deniega, responsable, fecha y referencia del acuerdo"]],
-      ["Heading 1", "3. Cierre y comprobación posterior"],
+      ["Normal", "Este modelo excluye el uso de IA con las evidencias."],
+      ["field", ["Acceso al extracto", "autoriza o deniega, responsable, fecha y referencia del acuerdo"]],
+      ["Heading 1", "3. Antes de enviar al comprador"],
+      ["field", ["Envío propuesto", "destinatario, versión de la respuesta, nombre y versión exacta del adjunto"]],
+      ["field", ["Decisión final de gerencia", "aprueba o rechaza el envío, responsable, fecha y referencia"]],
+      ["Heading 1", "4. Cierre y comprobación posterior"],
       ["Normal", "El modelo prevé borrar las copias de trabajo a los 90 días naturales del cierre. Aplica las instrucciones de devolución o supresión del encargo de tratamiento y las obligaciones legales."],
       ["field", ["Cierre", "fecha, responsable y fecha prevista de borrado o devolución"]],
       ["field", ["Confirmación escrita", "acción realizada, fecha, responsable y referencia del justificante"]],
       ["field", ["Excepciones", "qué se conserva aparte, motivo legal o reclamación y plazo"]]
+    ]
+  },
+  "trial": {
+    "stamp": "A04 · SOLICITUD DE PRESUPUESTO",
+    "rows": [
+      ["Title", "Prueba de recuperación"],
+      ["Normal", "Solicitamos dos precios y dos fechas. Esta petición no autoriza el acceso ni la intervención. Cada fase requiere una autorización escrita independiente."],
+      ["Heading 1", "1. Datos que completa el taller"],
+      ["field", ["Destinatario", "mantenedor o fabricante y persona de contacto"]],
+      ["field", ["Remitente", "taller, persona de contacto y referencia de la solicitud"]],
+      ["field", ["Máquina o servicio", "identificador y parte que debe presupuestar este proveedor"]],
+      ["field", ["Plazos", "fecha límite para recibir la oferta y fecha límite para disponer del acta"]],
+      ["field", ["Prueba anterior", "fecha, referencia del acta y qué queda por demostrar, si existe"]],
+      ["Heading 1", "2. Qué debe demostrar la prueba"],
+      ["field", ["Recuperación", "datos y funciones, versión de partida y pérdida máxima admisible"]],
+      ["field", ["Tiempo máximo", "duración admitida y puntos de inicio y fin de la medición"]],
+      ["field", ["Aceptación", "resultado exigido por el comprador, cómo validarlo y quién lo valida"]],
+      ["field", ["Condiciones", "entorno aislado o aprobado, límites de producción y criterios de parada"]],
+      ["Heading 1", "3. Oferta que pedimos al proveedor"],
+      ["Normal", "Indique los recursos, licencias y dependencias, cómo se volvería al estado inicial y qué queda fuera. Desglose el viaje y los impuestos sin duplicar gastos entre fases."],
+      ["field", ["Preparación", "precio total, fecha de entrega del plan y responsable"]],
+      ["field", ["Ejecución opcional", "precio total con acta, fecha de prueba y fecha de entrega del acta"]],
+      ["field", ["Gastos y exclusiones", "desglose, condiciones y vigencia de la oferta"]],
+      ["Normal", "El acta debe identificar la máquina, la versión, el entorno, la fecha y los participantes. Debe recoger lo recuperado, el tiempo medido, las comprobaciones, las incidencias, el resultado frente a cada criterio y la firma de quien valida."]
     ]
   },
   "quote": [
@@ -108,8 +135,11 @@
       ],
       [
         "Normal",
-        "Consulta el 2 de noviembre de 2026. Aceptación escrita el 11. Visita y documentación completa el 12. Primera entrega el 26 de noviembre, 24 días naturales desde la consulta. Una ronda de comentarios hasta el 10 de diciembre, diez días laborables después. Si los hay, revisión el 17 de diciembre, 45 días naturales desde la consulta. El taller reserva tiempo para aprobarla. Ejemplo de lunes a viernes sin descontar festivos."
+        "Consulta el 02/11/2026, aceptación escrita el 11/11 y visita con documentación completa el 12/11. El ejemplo cuenta de lunes a viernes sin descontar festivos."
       ],
+      ["Normal", "26/11/2026 · Primer borrador a los 24 días naturales de la consulta. Una ronda de comentarios hasta el 10/12, diez días laborables después."],
+      ["Normal", "17/12/2026 · Versión revisada si hay comentarios, a los 45 días naturales de la consulta."],
+      ["Normal", "18/12/2026 · Gerencia reserva el día para decidir si aprueba el envío. El plazo del comprador vence el 21/12/2026."],
       [
         "Heading 1",
         "Idioma y acceso pactados en este caso"

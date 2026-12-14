@@ -16,13 +16,40 @@
       ["field", ["Baimendutako kopiak", "kopurua, arduraduna eta baimendutako kokalekua"]],
       ["field", ["Trukea", "kanal zifratua, hartzailearen egiaztapena eta data"]],
       ["field", ["Gorabeherak", "nori jakinarazi behar zaion berehala eta zein kanaletatik"]],
-      ["Normal", "Eredu honetan ezin da adimen artifizialik erabili frogekin. Erosleari ezer bidali aurretik, erantzuna, eranskina eta hartzailea bereiz onartu behar dira."],
-      ["field", ["Lantegiaren erabakia", "baimena eman edo ukatu, arduraduna, data eta erabakiaren erreferentzia"]],
-      ["Heading 1", "3. Enkargua itxi eta gero egiaztatzea"],
+      ["Normal", "Eredu honetan ezin da adimen artifizialik erabili frogekin."],
+      ["field", ["Zatia ikusteko baimena", "eman edo ukatu, arduraduna, data eta erreferentzia"]],
+      ["Heading 1", "3. Erosleari bidali aurretik"],
+      ["field", ["Bidalketa", "hartzailea, erantzunaren bertsioa, eranskinaren izena eta bertsio zehatza"]],
+      ["field", ["Zuzendaritzaren azken erabakia", "bidalketa onartu edo baztertu, arduraduna, data eta erreferentzia"]],
+      ["Heading 1", "4. Enkargua itxi eta gero egiaztatzea"],
       ["Normal", "Ereduaren arabera, laneko kopiak itxieratik 90 egun naturalera ezabatuko dira. Bete datuak tratatzeko enkarguan itzultzeko edo ezabatzeko emandako jarraibideak eta legezko betebeharrak."],
       ["field", ["Itxiera", "data, arduraduna eta kopiak ezabatzeko edo itzultzeko aurreikusitako data"]],
       ["field", ["Idatzizko berrespena", "ekintza, data, arduraduna eta egiaztagiriaren erreferentzia"]],
       ["field", ["Salbuespenak", "zer gordeko den bereiz, lege-oinarria edo erreklamazioa eta epea"]]
+    ]
+  },
+  "trial": {
+    "stamp": "A04 · AURREKONTU-ESKAERA",
+    "rows": [
+      ["Title", "Leheneratze-proba"],
+      ["Normal", "Bi prezio eta bi data eskatzen ditugu. Eskaera honek ez du sarbiderik edo esku hartzeko baimenik ematen. Fase bakoitzerako idatzizko baimen bereizia behar da."],
+      ["Heading 1", "1. Lantegiak bete beharreko datuak"],
+      ["field", ["Hartzailea", "mantentzailea edo fabrikatzailea eta harremanetarako pertsona"]],
+      ["field", ["Igorlea", "lantegia, harremanetarako pertsona eta eskaeraren erreferentzia"]],
+      ["field", ["Makina edo zerbitzua", "identifikatzailea eta hornitzaile honi dagokion lana"]],
+      ["field", ["Epeak", "eskaintza jasotzeko eta akta eskuratzeko azken egunak"]],
+      ["field", ["Aurreko proba", "halakorik badago, data, aktaren erreferentzia eta frogatzeke dagoena"]],
+      ["Heading 1", "2. Probak zer frogatu behar duen"],
+      ["field", ["Leheneratzea", "datuak eta funtzioak, abiapuntuko bertsioa eta gehieneko galera onargarria"]],
+      ["field", ["Gehieneko denbora", "onartutako iraupena eta neurketaren hasiera eta amaiera"]],
+      ["field", ["Onarpena", "erosleak eskatutako emaitza eta nola eta nork egiaztatuko duen"]],
+      ["field", ["Baldintzak", "ingurune isolatua edo onartua, ekoizpenaren mugak eta proba eteteko irizpideak"]],
+      ["Heading 1", "3. Hornitzaileari eskatutako eskaintza"],
+      ["Normal", "Zehaztu baliabideak, lizentziak, mendekotasunak, hasierako egoerara itzultzeko modua eta bazterketak. Banakatu joan-etorriak eta zergak, gastuak bi faseetan errepikatu gabe."],
+      ["field", ["Prestaketa", "guztizko prezioa, plana entregatzeko data eta arduraduna"]],
+      ["field", ["Aukerako proba", "guztizko prezioa akta barne, probaren data eta akta entregatzeko data"]],
+      ["field", ["Gastuak eta bazterketak", "banakapena, baldintzak eta eskaintzaren indarraldia"]],
+      ["Normal", "Aktan zehaztu makina, bertsioa, ingurunea, data eta parte-hartzaileak. Jaso zer leheneratu den, neurtutako denbora, egiaztapenak, gorabeherak, irizpide bakoitzaren emaitza eta baliozkotzailearen sinadura."]
     ]
   },
   "quote": [
@@ -108,8 +135,11 @@
       ],
       [
         "Normal",
-        "Kontsulta 2026ko azaroaren 2an. Idatzizko onarpena 11n. Bisita eta agiri guztiak 12an. Lehen entrega azaroaren 26an, kontsultatik 24 egun naturalera. Oharrak txanda bakarrean, abenduaren 10era arte, hamar laneguneko epean. Oharrik badago, bertsio berrikusia abenduaren 17an, kontsultatik 45 egun naturalera. Lantegiak denbora gordeko du hura onartzeko. Astelehenetik ostiralera zenbatu da, jaiegunak kendu gabe."
+        "Kontsulta 2026ko azaroaren 2an, idatzizko onarpena 11n eta bisita agiri guztiekin 12an. Astelehenetik ostiralera zenbatu da, jaiegunak kendu gabe."
       ],
+      ["Normal", "2026/11/26 · Lehen zirriborroa, kontsultatik 24 egun naturalera. Oharrak txanda bakarrean, abenduaren 10era arte, hamar laneguneko epean."],
+      ["Normal", "2026/12/17 · Bertsio berrikusia, oharrik badago, kontsultatik 45 egun naturalera."],
+      ["Normal", "2026/12/18 · Zuzendaritzak egun hori gordeko du bidalketa onartu ala ez erabakitzeko. Eroslearen epea 2026/12/21ean amaituko da."],
       [
         "Heading 1",
         "Kasu honetan adostutako hizkuntza eta sarbidea"

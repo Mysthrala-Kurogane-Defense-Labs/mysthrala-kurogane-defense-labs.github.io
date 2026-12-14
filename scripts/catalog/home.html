@@ -42,20 +42,24 @@
 </svg>
 </div>
 <h3><a href="{{ urls[service.key] }}">{{ service.label }} <span aria-hidden="true">↗</span></a></h3>
-<p class="rate"><strong>{{ service.start }}</strong></p>
-<p class="outcome">{{ service.result }}</p>
+<p class="rate"><strong>{% if service.key == 'ot' %}<a href="{{ urls.ot }}#start">START · <span class="price-unit">{{ prices.start }}</span> {{ t('por centro','zentroko') }}</a>{% else %}{{ service.start }}{% endif %}</strong></p>
+<p class="outcome">{{ service.result }}{% if service.key == 'documents' %} {{ t('En el ejemplo ficticio pasan 24 días naturales desde la consulta hasta el borrador y 45 hasta la revisión.', 'Fikziozko adibidean, kontsultatik zirriborroa jaso arte 24 egun natural igarotzen dira, eta bertsio berrikusia jaso arte 45.') }}{% endif %}</p>
 <p class="terms">{{ service.note }}</p>
 {% if service.key == 'documents' %}
 <a class="example-link" href="{{ urls.response }}#ejemplo-contratacion">{{ t('Ver presupuesto y fechas de ejemplo','Ikusi aurrekontuaren eta epeen adibidea') }} <span aria-hidden="true">→</span></a>
+<p class="recovery">{{ t('¿Te exigen demostrar la recuperación? Busca primero el acta de esa máquina.', 'Leheneratzea frogatu behar duzu? Bilatu lehenik makina horren probaren akta.') }}
+<a href="{{ urls.report }}#a04">{{ t('Si falta, consulta el modelo A04', 'Aktarik ez baduzu, ikusi A04 eredua') }}</a></p>
 {% elif service.key == 'ot' %}
 <a class="example-link" href="{{ urls.ot }}#industrial"><span>INDUSTRIAL · <span class="price-unit">{{ prices.industrial }}</span> {{ t('por centro','zentroko') }}</span> <span aria-hidden="true">→</span></a>
+<a class="example-link" href="{{ urls.ot }}#follow-up"><span>FOLLOW UP · <span class="price-unit">{{ prices.follow }}</span> {{ t('por centro','zentroko') }}</span> <span aria-hidden="true">→</span></a>
 {% else %}
 <a class="example-link" href="{{ urls.software }}#ampliado"><span>{{ t('Dos módulos con verificación','Bi modulu, egiaztapenarekin') }} · <span class="price-unit">{{ extended_total }}</span></span> <span aria-hidden="true">→</span></a>
+<a class="example-link" href="{{ urls.example }}#cobertura">{{ t('Ver cobertura y adenda de dos módulos', 'Ikusi bi moduluren estaldura eta eranskina') }} <span aria-hidden="true">→</span></a>
 {% endif %}
 <a class="example-link" href="{{ urls[service.sample] }}">
 {% if service.key == 'documents' %}{{ t('Ver respuesta de ejemplo','Ikusi erantzunaren adibidea') }}
 {% elif service.key == 'ot' %}{{ t('Ver plan de ejemplo','Ikusi planaren adibidea') }}
-{% else %}{{ t('Ver informe de ejemplo','Ikusi txostenaren adibidea') }}
+{% else %}{{ t('Ver informe de un módulo','Ikusi modulu baten txostena') }}
 {% endif %}<span aria-hidden="true">→</span></a>
 </article>
 {% endfor %}

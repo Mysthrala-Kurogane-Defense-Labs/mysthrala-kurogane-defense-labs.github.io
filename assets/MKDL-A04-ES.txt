@@ -1,0 +1,21 @@
+A04 · SOLICITUD DE PRESUPUESTO
+
+Prueba de recuperación
+Solicitamos dos precios y dos fechas. Esta petición no autoriza el acceso ni la intervención. Cada fase requiere una autorización escrita independiente.
+1. Datos que completa el taller
+Destinatario  [mantenedor o fabricante y persona de contacto]
+Remitente  [taller, persona de contacto y referencia de la solicitud]
+Máquina o servicio  [identificador y parte que debe presupuestar este proveedor]
+Plazos  [fecha límite para recibir la oferta y fecha límite para disponer del acta]
+Prueba anterior  [fecha, referencia del acta y qué queda por demostrar, si existe]
+2. Qué debe demostrar la prueba
+Recuperación  [datos y funciones, versión de partida y pérdida máxima admisible]
+Tiempo máximo  [duración admitida y puntos de inicio y fin de la medición]
+Aceptación  [resultado exigido por el comprador, cómo validarlo y quién lo valida]
+Condiciones  [entorno aislado o aprobado, límites de producción y criterios de parada]
+3. Oferta que pedimos al proveedor
+Indique los recursos, licencias y dependencias, cómo se volvería al estado inicial y qué queda fuera. Desglose el viaje y los impuestos sin duplicar gastos entre fases.
+Preparación  [precio total, fecha de entrega del plan y responsable]
+Ejecución opcional  [precio total con acta, fecha de prueba y fecha de entrega del acta]
+Gastos y exclusiones  [desglose, condiciones y vigencia de la oferta]
+El acta debe identificar la máquina, la versión, el entorno, la fecha y los participantes. Debe recoger lo recuperado, el tiempo medido, las comprobaciones, las incidencias, el resultado frente a cada criterio y la firma de quien valida.

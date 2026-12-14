@@ -12,9 +12,12 @@ Contenido  [filas y campos permitidos, exclusiones y datos ocultos]
 Copias permitidas  [número, responsable y ubicación autorizada]
 Intercambio  [canal cifrado, comprobación del destinatario y fecha]
 Incidentes  [a quién avisar sin demora y por qué canal]
-Este modelo excluye el uso de IA con las evidencias. La entrega al comprador requiere una aprobación aparte de la respuesta, el adjunto y el destinatario.
-Decisión del taller  [autoriza o deniega, responsable, fecha y referencia del acuerdo]
-3. Cierre y comprobación posterior
+Este modelo excluye el uso de IA con las evidencias.
+Acceso al extracto  [autoriza o deniega, responsable, fecha y referencia del acuerdo]
+3. Antes de enviar al comprador
+Envío propuesto  [destinatario, versión de la respuesta, nombre y versión exacta del adjunto]
+Decisión final de gerencia  [aprueba o rechaza el envío, responsable, fecha y referencia]
+4. Cierre y comprobación posterior
 El modelo prevé borrar las copias de trabajo a los 90 días naturales del cierre. Aplica las instrucciones de devolución o supresión del encargo de tratamiento y las obligaciones legales.
 Cierre  [fecha, responsable y fecha prevista de borrado o devolución]
 Confirmación escrita  [acción realizada, fecha, responsable y referencia del justificante]

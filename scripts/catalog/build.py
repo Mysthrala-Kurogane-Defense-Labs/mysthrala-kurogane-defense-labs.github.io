@@ -92,7 +92,7 @@ def catalog_data(data, t):
                   for sku, (n, d, p) in zip(keys, rows, strict=True)]
         details = [(h, p.format(**totals)) for h, p in data["details"][i]]
         services.append(dict(key=key, title=title, lead=lead, details=details, rows=offers,
-                             label=[title, "OT Check START", offers[0]["name"]][i],
+                             label=[title, "OT Check", offers[0]["name"]][i],
                              slug=t(ROUTES[key][0], ROUTES[key][1]),
                              start=offers[0]["price"] + (t(" por centro", " zentroko") if i == 1 else ""),
                              terms=data["notes"][i], anchor=["documentacion", "ot", "software"][i],
@@ -136,8 +136,8 @@ def build(root, lang, cases):
         save("assets/" + name, blob)
     save("assets/catalog.css", read("style.css"))
     css_version = hashlib.sha256((root / "assets/catalog.css").read_bytes()).hexdigest()[:12]
-    sheet = build_terms(root, lang, t, save)
-    downloads = build_samples(root, ENV, lang, base, t, save, sheet, cases)
+    worksheets = build_terms(root, lang, t, save)
+    downloads = build_samples(root, ENV, lang, base, t, save, worksheets, cases)
     weekly = "/assets/" + t("MKDL-Ofertas-v2.pdf", "MKDL-Eskaintzak.pdf")
     values = json.loads(read("prices.json"))
     parts = {**values, "step": values["test"] - values["assessment"],
