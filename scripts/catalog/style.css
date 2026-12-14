@@ -393,6 +393,9 @@ summary + p, details[open] summary { margin-bottom: .8rem }
   color: var(--violet);
   text-decoration: underline;
 }
+.trial-downloads { display: flex; flex-wrap: wrap; column-gap: 1.25rem }
+.trial-downloads strong { width: 100% }
+.trial-downloads .example-link { min-height: 44px }
 .option .example-link:hover { text-decoration-thickness: 2px }
 .price-unit { white-space: nowrap }
 .option .example-link > span:first-child { text-wrap: balance }

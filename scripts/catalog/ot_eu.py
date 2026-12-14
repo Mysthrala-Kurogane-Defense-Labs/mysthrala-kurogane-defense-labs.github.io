@@ -117,7 +117,8 @@ def complete_report(root, env, attachments, archive, table, trial):
     parts = {"case": case, "sections": sections}
     template = env.get_template("ot-full-eu.html")
     attachments.update(spreadsheets(case, local, table))
-    columns = ["Ekintza", "Prozesua", "Hornitzailea", "Izendatutako pertsona", "Helburuko data", "Jasotako froga",
+    columns = ["Ekintza", "Prozesua", "Hornitzailea", "Izendatutako pertsona", "Helburuko data",
+               "Ixteko eskatutako froga", "Jasotako froga",
                "Hurrengo erabakia", "Egoera", "Itxiera-data", "Adostutako berrikuspen-data"]
     attachments["MKDL-Jarraipen-orria-EU.csv"] = table([columns] + [[""] * len(columns) for _ in case.actions])
     attachments["MKDL-A01-10S-EU.csv"] = table([columns, *industrial_followup("eu")])

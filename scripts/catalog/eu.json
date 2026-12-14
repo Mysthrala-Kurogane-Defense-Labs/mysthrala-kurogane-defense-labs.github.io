@@ -121,6 +121,10 @@
       [
         "Eta bost aurkikuntza baino gehiago badaude?",
         "Sinatutako aurrekontuan jasoko dugu erosleak aurkikuntza guztiak egiaztatzea eskatzen duen ala lehentasunen arabera aukeratutakoak egiaztatzea onartzen duen. Eroslearekin adostuko dugu zein berrikusi, gehienez bost txanda bakoitzean. Eranskinak jasoko du nork aurkeztu duen froga, nork egiaztatu duen MKDLren izenean eta nork sinatzen duen emaitza. Puntu bakoitzaren froga, ixteko irizpidea eta egoera ere jasoko ditu. Gainerakoak egiaztatzeke geratuko dira. Zuzenketa nahikoa ez bada, puntuak irekita jarraituko du. Bost baino gehiago egiaztatu edo txanda errepikatu behar baduzu, eskatu prezioa eta epea idatziz eskaera egin aurretik."
+      ],
+      [
+        "Zer jaso bi moduluren eskaeran",
+        "Zehaztu bertsioa eta bi moduluak. Eskatu bi moduluen baterako txostenak, zuzendaritzarena eta teknikoa, modulu bakoitzaren irismenarekin eta salbuespenekin. Adostu emaitzak aurkezteko bilera. Egiaztapena kontratatuz gero, eskatu eranskin sinatua. Bertan jasoko dira hautatutako aurkikuntza bakoitzaren froga, ixteko irizpidea eta egoera, baita egiaztatzeke dauden puntuak ere. Fabrikatzaileak soilik baimendu dezake bidalketa."
       ]
     ]
   ],
@@ -249,6 +253,7 @@
       "Epea eta lantegiaren udalerria"
     ],
     "documents": [
+      "Galdera bakoitzaren erreferentzia",
       "Erosleak zer eskatzen duen eta zer froga onartzen duen",
       "Udalerria eta eroslearen epemuga",
       "Lehen entregaren, berrikuspenaren eta barne-onarpenaren datak",

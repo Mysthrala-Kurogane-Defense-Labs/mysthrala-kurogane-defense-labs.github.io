@@ -6,6 +6,7 @@
 <a download href="{{ sample.zip }}" type="application/zip">{{ t('Descargar el paquete','Deskargatu paketea') }} (ZIP)</a>
 </div>
 {% if key == 'response' %}
+<p><strong>{{ t('Uso interno.', 'Barne-erabilerarako.') }}</strong> {{ t('Envía al comprador únicamente la respuesta y el extracto aprobados.', 'Bidali erosleari onartutako erantzuna eta erregistro-zatia soilik.') }}</p>
 <p>{{ t('El presupuesto de ejemplo incluye el informe y el borrador en dos idiomas. Este paquete contiene la versión en castellano.', 'Adibideko aurrekontuak txostena eta zirriborroa bi hizkuntzatan jasotzen ditu. Pakete honetan euskarazko bertsioa dago.') }}
 <a href="{{ sample.other_zip }}" hreflang="{{ other }}" type="application/zip">{{ t('Descargar el paquete en euskera (ZIP)', 'Deskargatu paketea gaztelaniaz (ZIP)') }}</a></p>
 {% elif key == 'example' %}
@@ -25,11 +26,11 @@
 <p>{{ t('Comparte el pliego A01 con su catálogo y conserva el informe interno en el taller.', 'Partekatu A01 baldintza-agiria katalogoarekin batera eta gorde barne-txostena lantegian.') }}</p>
 <div class="actions"><a download href="{{ sample.supplier }}">{{ t('A01 · Pliego y catálogo (ZIP)','A01 · Baldintza-agiria eta katalogoa (ZIP)') }}</a>
 <a href="/assets/MKDL_Pliego_A02.pdf">{{ t('A02 · Condiciones del acceso de soporte (PDF)','A02 · Laguntzarako sarbidearen baldintzak (PDF)') }}</a></div>
-<div class="actions"><a download href="{{ sample.tracking_sheet }}">{{ t('Plantilla de seguimiento en blanco (CSV)','Jarraipena egiteko txantiloi hutsa (CSV)') }}</a>
-<a download href="{{ sample.tracking }}">{{ t('Cómo registrar avances · ejemplo a tres meses (CSV)','Nola jaso aurrerapenak · hiru hilabeteko adibidea (CSV)') }}</a></div>
-<p>{{ t('En la plantilla, usa una fila por acción, proceso y proveedor. INDUSTRIAL incluye una sola revisión remota, diez semanas después de la entrega. Anota la fecha acordada en la última columna. START termina con la entrega inicial.', 'Txantiloian, erabili errenkada bana ekintza, prozesu eta hornitzaile konbinazio bakoitzeko. INDUSTRIAL aukerak urruneko berrikuspen bakarra dakar, entregatik hamar astera. Idatzi adostutako data azken zutabean. START hasierako entregarekin amaitzen da.') }}</p>
+<div class="actions"><a download href="{{ sample.tracking_sheet }}">{{ t('Plantilla de seguimiento en blanco (CSV)','Jarraipena egiteko txantiloi hutsa (CSV)') }}</a></div>
+<p>{{ t('En la plantilla, usa una fila por acción, proceso y proveedor. Distingue la evidencia exigida para cerrar cada fila de la que has recibido. INDUSTRIAL incluye una sola revisión remota, diez semanas después de la entrega. Anota la fecha acordada en la última columna. START termina con la entrega inicial.', 'Txantiloian, erabili errenkada bana ekintza, prozesu eta hornitzaile konbinazio bakoitzeko. Bereizi errenkada bakoitza ixteko eskatutako froga eta jasotakoa. INDUSTRIAL aukerak urruneko berrikuspen bakarra dakar, entregatik hamar astera. Idatzi adostutako data azken zutabean. START hasierako entregarekin amaitzen da.') }}</p>
 <p><a download href="{{ sample.industrial }}" type="text/csv">{{ t('INDUSTRIAL · Dos proveedores en la semana 10 (CSV)', 'INDUSTRIAL · Bi hornitzaile 10. astean (CSV)') }}</a>
 {{ t('En este otro ejemplo ficticio, Mantenimiento acepta la copia de mecanizado y deja pendiente la de montaje. La recuperación requiere una prueba aparte.', 'Beste fikziozko adibide honetan, mantentze-taldeak mekanizazioko kopia onartu du eta muntaketakoa egiaztatzeke utzi du. Leheneratzea egiaztatzeko beste proba bat behar da.') }}</p>
+<p><a download href="{{ sample.tracking }}">{{ t('Cómo registrar avances · ejemplo a tres meses (CSV)','Nola jaso aurrerapenak · hiru hilabeteko adibidea (CSV)') }}</a></p>
 {% elif key == 'example' %}
 <h3 id="cobertura">{{ t('Si el comprador pide dos módulos','Erosleak bi modulu eskatzen baditu') }}</h3>
 <p>{{ t('Otro caso ficticio muestra cómo separar el alcance, las evidencias y los puntos abiertos de dos módulos relacionados en una misma versión. Es un extracto de entrega, sin una prueba de intrusión real.', 'Beste fikziozko kasu batean, bertsio bereko bi modulu loturen irismena, frogak eta puntu irekiak bereizi ditugu. Entregaren pasarte bat da. Ez da benetako sartze-probarik egin.') }}</p>

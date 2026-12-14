@@ -150,7 +150,7 @@
       ],
       [
         "Normal",
-        "Visita y reunión en castellano. En este ejemplo, informe y borrador en castellano y euskera. El registro conserva las etiquetas de origen. En otro encargo se acuerda el idioma de cada parte antes de contratar."
+        "Visita y reunión en castellano. En este ejemplo, informe y borrador en castellano y euskera. En la versión en euskera se traducen los encabezados del CSV. Ambas versiones conservan el estado «Correcto» del registro original. En otro encargo se acuerda el idioma de cada parte antes de contratar."
       ],
       [
         "Normal",
