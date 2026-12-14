@@ -105,7 +105,7 @@
       {
         "role": "Fikziozko baldintza-agiria · A04",
         "title": "Leheneratze-probarako aurrekontu-eskaera",
-        "lead": "Eskatu bi prezio eta bi data, bata proba prestatzeko eta bestea, aukeran, egiteko. Eroslearekin adostu zer berreskuratu, zenbat denboran eta zer froga onartuko duen.",
+        "lead": "Eskatu bi prezio eta bi data, bata proba prestatzeko eta bestea egiteko. Aurretik, adostu eroslearekin zer leheneratu, zenbat denboran eta zer akta onartuko duen. Onartu irismena eskaintza eskatzeko.",
         "blocks": [
           [
             "M-01 · Abiapuntua",
@@ -122,7 +122,7 @@
         ],
         "note": [
           "Aurrekontu-eskaera soilik",
-          "Lantegiko solaskideak irismena eta hartzaileak berretsi behar ditu. Ez egin proba produkzioko CNCan. Prestaketa onartzeak ez du proba baimentzen. Huts egin duen probak ez du leheneratzea frogatzen."
+          "Lantegiko solaskideak irismena eta hartzaileak berretsi behar ditu. Eskaintza jasotakoan, eman baimen bana prestaketarako eta, hala badagokio, probarako. Ez egin proba produkzioko CNCan. Huts egin duen probak ez du leheneratzea frogatzen."
         ]
       }
     ]

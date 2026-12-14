@@ -3,8 +3,8 @@
     "service": "Revisión documental",
     "ref": "EJ-RD-001",
     "date": "26/11/2026",
-    "description": "El paquete incluye el informe interno de dos páginas, el borrador en Word y texto y el registro CSV de cinco ejecuciones de la misma tarea de copia. La carpeta 03 incluye una hoja de autorización y cierre en Word y texto. La hoja y el informe se quedan en el taller.",
-    "guide": "Lee primero el informe de gerencia. Revisa el borrador con el taller y comprueba el registro adjunto. La hoja de la carpeta 03 permite delimitar el extracto y registrar el cierre. Guarda el informe y la hoja en el taller. No envíes el ZIP al comprador. El presupuesto y el contrato de ejemplo se consultan por separado en la web.",
+    "description": "El paquete incluye el informe interno de dos páginas, el borrador en Word y texto y el registro CSV de cinco ejecuciones de la misma tarea de copia. La carpeta 03 reúne la hoja de autorización y cierre, el presupuesto y el contrato de ejemplo. Guarda esa carpeta y el informe en el taller.",
+    "guide": "Lee primero el informe de gerencia. Revisa el borrador con el taller y comprueba el registro adjunto. La hoja de la carpeta 03 permite delimitar el extracto y registrar el cierre. La misma carpeta incluye el presupuesto y el contrato de ejemplo para consultarlos sin conexión. Guarda el informe y la carpeta 03 en el taller. No envíes el ZIP al comprador.",
     "pages": [
       {
         "role": "Informe interno   /   Gerencia",
@@ -65,7 +65,7 @@
     "ref": "M-01",
     "date": "26/10/2026",
     "description": "Resumen de dos páginas y plan editable de cuatro acciones. El ZIP incluye el informe de 15 páginas, matrices y pliegos para proveedores. La carpeta A04 contiene la solicitud de presupuesto en Word y texto.",
-    "guide": "Empieza por el resumen y asigna los responsables en el plan breve. Las cuatro acciones conservan los códigos de la matriz completa. La carpeta Anexos-ES incluye el informe técnico y las tablas en castellano. Para A01, los dos archivos de Anexos-ES/A01 se pueden remitir juntos al proveedor, sin el informe interno ni el resto del paquete. Son el mismo pliego y catálogo que incluye el ZIP específico de A01. El ejemplo es ficticio y no autoriza el envío de datos reales. La revisión trimestral es una continuación ficticia, no el estado de la primera entrega ni una revisión incluida en START. INDUSTRIAL incluye una sola revisión remota a las diez semanas de la entrega. Si falta el acta anterior, rellena una solicitud de la carpeta A04 por proveedor y pide por separado el precio y la fecha de cada fase. Anota la fecha de revisión acordada en la última columna del seguimiento.",
+    "guide": "Empieza por el resumen y asigna los responsables en el plan breve. Las cuatro acciones conservan los códigos de la matriz completa. La carpeta Anexos-ES incluye el informe técnico y las tablas en castellano. Para A01, los dos archivos de Anexos-ES/A01 se pueden remitir juntos al proveedor, sin el informe interno ni el resto del paquete. Son el mismo pliego y catálogo que incluye el ZIP específico de A01. El ejemplo es ficticio y no autoriza el envío de datos reales. La revisión trimestral es una continuación ficticia, no el estado de la primera entrega ni una revisión incluida en START. INDUSTRIAL incluye una sola revisión remota a las diez semanas de la entrega. Si falta el acta anterior o no cubre lo que pide el comprador, rellena una solicitud de la carpeta A04 por proveedor y pide por separado el precio y la fecha de cada fase. En Anexos-ES/Seguimiento, abre MKDL-Seguimiento-ES.csv para empezar en blanco. Usa una fila por acción y anota la fecha de revisión acordada en la última columna.",
     "pages": [
       {
         "role": "Decisión de gerencia   /   Entrega inicial",
@@ -95,7 +95,7 @@
           ["Revisión inmediata de Mantenimiento", "@immediate"],
           ["Qué hace falta para cerrar cada tarea", "@actions"]
         ],
-        "note": ["Alcance de A04", "Aprobar el pliego permite pedir presupuesto. No autoriza la prueba ni demuestra la recuperación."]
+        "note": ["Alcance de A04", "Con la oferta, autoriza cada fase por separado. Solo el acta de una prueba satisfactoria acredita la recuperación."]
       }
     ],
     "columns": ["Acción", "Responsable propuesto", "Condición de cierre"],
@@ -103,12 +103,12 @@
       ["A03 · Respuesta", "Calidad", "Calidad coordina la respuesta para el 03/11, fecha propuesta. Gerencia aprueba el texto con sus fuentes y pendientes. Revisar confidencialidad y destinatarios antes de enviar. Registrar envío y aceptación del comprador solo cuando consten."],
       ["A01 · Copias", "Mantenimiento", "Validar los 25 objetos antes del próximo cambio. OR02 · Ingeniería y fabricante deben resolver la discrepancia entre los extractos de revisión 2 antes de conservar los parámetros. Fechar la matriz con aplicabilidad, fuente, paquete, revisión y custodia. Dejar abierto cada objeto sin evidencia de conservación. La recuperación exige una prueba aparte."],
       ["A02 · Soporte", "Mantenimiento", "OR24 · Tras A02.0 y antes de otra sesión, vincular al técnico con su identidad VPN, puesto de salto, acceso a Ingeniería, cuenta local, ticket, autorización y ventana. Si el fabricante impone límites, aprobar una excepción motivada con control compensatorio, responsable y revisión. Conservar el acuerdo del proveedor y el registro de aprobación, habilitación y cierre."],
-      ["A04 · Prueba", "Producción", "Tras A01, aprobar el pliego con objetivo, entorno, permisos, responsables, criterios de éxito y parada, y presupuesto por aprobar."]
+      ["A04 · Prueba", "Producción", "Tras A01, aprobar el pliego para pedir oferta. Fijar objetivo, entorno, permisos, responsables y criterios de éxito y parada."]
     ],
     "pending": ["Borrador sin enviar", "Cobertura incompleta", "Revisión pendiente", "Especificación en borrador"],
     "evidence": ["C01 C03 C04 C05", "C01 C03 C05", "C04 C06", "C03 C05"],
     "immediate": "A02.0 · Del 26 al 30/10, sin esperar presupuesto, comprobar con Informática si la cuenta está habilitada fuera de la ventana autorizada. Si lo está, aplicar el procedimiento vigente con el mantenedor y una alternativa de soporte acordada. Informática reúne los registros de VPN, puesto de salto y cuenta local de todo el periodo disponible, como mínimo desde la última ventana autorizada. Contrastar cada sesión con su ticket y ventana. Documentar resultados y lagunas. Si hubo uso no autorizado, seguir el procedimiento de incidentes de la empresa.",
-    "reviewed_ot_sha256": "48fe60c40f2106769064fbb27b3b46e742167aa2f17e05703a0912663e57501a"
+    "reviewed_ot_sha256": "8105e0cfd7c54d64baaa3846f0e09f4c0cb8af550ce86661a45ef292642aa9ee"
   },
   "example": {
     "service": "Seguridad de software",

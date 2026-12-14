@@ -29,7 +29,7 @@ OT_ANNEXES = (
     "MKDL_Encargos_Proveedor.csv", "MKDL_Pliego_A02.pdf", "MKDL_Pliego_A04.pdf",
     "MKDL_Pliego_A01.pdf", "MKDL_Catalogo_Proveedor.csv", "MKDL_Revision_Trimestral.csv",
 )
-OT_FILES = (*OT_ANNEXES, "muestra-decision.png", "muestra-decision-384.webp", "muestra-decision-1072.webp", "MKDL_Decisiones_y_Plan.pdf", "MKDL_Muestra_Sintetica.zip",
+OT_FILES = (*OT_ANNEXES, "MKDL-Seguimiento-ES.csv", "muestra-decision.png", "muestra-decision-384.webp", "muestra-decision-1072.webp", "MKDL_Decisiones_y_Plan.pdf", "MKDL_Muestra_Sintetica.zip",
              "MKDL_Encargo_A01.zip")
 OT_SOURCES = sorted(["scripts/ot_check_case.py", "scripts/catalog/ot-report.html",
                      *("assets/" + name for name in OT_ANNEXES if name.endswith(".csv"))])
@@ -262,6 +262,9 @@ def build_samples(root, env, lang, domain, t, save, worksheets, cases):
                     folder += "A01/"
                 if original == "MKDL_Revision_Trimestral.csv":
                     folder += t("Seguimiento/", "Jarraipena/")
+                    blank = t("MKDL-Seguimiento-ES.csv", "MKDL-Jarraipen-orria-EU.csv")
+                    links["tracking_sheet"] = "/assets/" + blank
+                    files[folder + blank] = attachments[blank]
                 files[folder + name] = attachments[name]
             for label, original in (("trial", "MKDL_Pliego_A04.pdf"), ("supplier", "MKDL_Encargo_A01.zip"),
                                     ("tracking", "MKDL_Revision_Trimestral.csv")):
@@ -276,6 +279,9 @@ def build_samples(root, env, lang, domain, t, save, worksheets, cases):
         resources = [domain]
         if key == "response":
             documents = commercial_files(t)
+            for stem in documents.values():
+                filename = stem + ".docx"
+                files[internal + filename] = (assets / filename).read_bytes()
             resources = [
                 t("Presupuesto y contrato del ejemplo", "Adibideko aurrekontua eta kontratua"),
                 domain + "/muestra-respuesta.html#ejemplo-contratacion",

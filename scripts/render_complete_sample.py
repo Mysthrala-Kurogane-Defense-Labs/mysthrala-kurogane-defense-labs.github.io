@@ -42,6 +42,7 @@ footer='''<footer><div class="footer-brand"><img src="assets/mkdl-logo.svg" alt=
 main='<main id="contenido" tabindex="-1" class="sample-report"><h1>'+esc(case.TITLE)+'</h1><p>'+esc(case.VERSION)+'</p><p class="sample-notice">'+esc(case.NOTICE)+'</p><p class="sample-downloads"><a href="assets/MKDL_Ejemplo_Informe_Gerencia.pdf" download>Descargar el informe completo en PDF</a><a href="assets/MKDL_Muestra_Sintetica.zip" download>Descargar la entrega para leer sin conexión</a></p>'
 for s in sections:main+='<section aria-labelledby="'+s['id']+'"><h2 id="'+s['id']+'">'+esc(s['title'])+'</h2>'+''.join(block_html(b) for b in s['blocks'])+'</section>'
 csv_labels={'MKDL_Matriz_Sintetica.csv':'Plan de actuaciones','MKDL_Inventario_Sintetico.csv':'Inventario y dependencias','MKDL_Comprobaciones_Sinteticas.csv':'Comprobaciones y límites','MKDL_Evidencias_Sinteticas.csv':'Registro de evidencias','MKDL_Encargos_Proveedor.csv':'Encargos a proveedores','MKDL_Catalogo_Recuperacion.csv':'Catálogo de recuperación','MKDL_Revision_Trimestral.csv':'Ejemplo de revisión trimestral','MKDL_Catalogo_Proveedor.csv':'Catálogo autónomo para proveedores'}
+csv_labels['MKDL-Seguimiento-ES.csv']='Plantilla de seguimiento en blanco'
 brief_names={a['id']:'MKDL_Pliego_'+a['id']+'.pdf' for a in case.actions if a['id'] in ['A01','A02','A04']}
 main+='<p>Para compartir A01, descargar el <a href="assets/MKDL_Encargo_A01.zip" download>encargo A01 completo (ZIP con pliego y catálogo para proveedor)</a>. Para consultar los PDF: '+', '.join('<a href="assets/'+name+'" download>Pliego '+aid+' (PDF)</a>' for aid,name in brief_names.items())+'. A01 se comparte siempre junto con MKDL_Catalogo_Proveedor.csv, no como PDF suelto. A02 y A04 contienen su contexto y condiciones. No es necesario remitir el informe interno.</p>'
 main+='<p><a href="assets/MKDL_Decisiones_y_Plan.pdf" download>Decisión y recursos para gerencia (dos páginas PDF)</a></p>'
@@ -92,8 +93,9 @@ for a in case.actions:
           '<h1>' + esc(a['title']) + '</h1>',
           '<p class="notice">Ejercicio ficticio M-01. Sin cliente, instalación ni autorización reales.</p>']
  if a['id'] == 'A04':
-  parts.append('<p><strong>Pide dos precios y dos fechas.</strong> Separa la preparación de la prueba de su '
-               'ejecución opcional. Acuerda con el comprador qué recuperar, en cuánto tiempo y qué acta aceptará.</p>')
+  parts.append('<p><strong>Pide dos precios y dos fechas.</strong> Antes, acuerda con el comprador qué recuperar, '
+               'en cuánto tiempo y qué acta aceptará. Aprueba el alcance para pedir oferta. Al recibirla, '
+               'autoriza por separado la preparación y, si procede, la prueba.</p>')
  for label, text in fields:
   parts.append(f'<h2>{esc(label)}</h2><p>{esc(text)}</p>')
  if a['id'] == 'A01':
@@ -134,6 +136,9 @@ write_csv('MKDL_Revision_Trimestral.csv',['Escenario','Acción','Cambio del esce
 write_csv('MKDL_Comprobaciones_Sinteticas.csv',['ID','Comprobación','Estado','Método','Resultado','Límite','Fuentes'],[[c[k] for k in ['id','title','state','method','result','limit']]+[' '.join(c['sources'])] for c in case.checks])
 write_csv('MKDL_Evidencias_Sinteticas.csv',['ID','Título','Procedencia','Fecha','Participante ficticio','Tipo','Contenido','Qué respalda','Límite'],[[e[k] for k in ['id','title','source','date','author','kind']]+[' | '.join(k+': '+v for k,v in e['fields']),e['supports'],e['limit']] for e in case.evidence])
 write_csv('MKDL_Encargos_Proveedor.csv',['Escenario','ID','Encargo','Destinatario o reparto','Trabajo solicitado','Punto de partida','Resultado solicitado','Autorizaciones y seguridad','Estado'],[['FICTICIO',a['id'],a['title'],supplier_fields[a['id']][0][1],supplier_fields[a['id']][1][1],supplier_fields[a['id']][2][1],supplier_fields[a['id']][3][1],a['change_safety'],'Solicitud de presupuesto; no autoriza intervención'] for a in case.actions if a['id'] in ['A01','A02','A04']])
+columns = ['Acción', 'Persona asignada', 'Fecha objetivo', 'Evidencia recibida',
+           'Siguiente decisión', 'Estado', 'Fecha de cierre', 'Fecha de revisión acordada']
+write_csv('MKDL-Seguimiento-ES.csv', columns, [[''] * len(columns) for _ in case.actions])
 with zipfile.ZipFile(ASSETS/'MKDL_Encargo_A01.zip','w') as bundle:
  for name in ['MKDL_Pliego_A01.pdf','MKDL_Catalogo_Proveedor.csv']:
   info=zipfile.ZipInfo(name,date_time=(2026,10,26,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED;bundle.writestr(info,(ASSETS/name).read_bytes())
