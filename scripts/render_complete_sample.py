@@ -43,6 +43,7 @@ main='<main id="contenido" tabindex="-1" class="sample-report"><h1>'+esc(case.TI
 for s in sections:main+='<section aria-labelledby="'+s['id']+'"><h2 id="'+s['id']+'">'+esc(s['title'])+'</h2>'+''.join(block_html(b) for b in s['blocks'])+'</section>'
 csv_labels={'MKDL_Matriz_Sintetica.csv':'Plan de actuaciones','MKDL_Inventario_Sintetico.csv':'Inventario y dependencias','MKDL_Comprobaciones_Sinteticas.csv':'Comprobaciones y límites','MKDL_Evidencias_Sinteticas.csv':'Registro de evidencias','MKDL_Encargos_Proveedor.csv':'Encargos a proveedores','MKDL_Catalogo_Recuperacion.csv':'Catálogo de recuperación','MKDL_Revision_Trimestral.csv':'Ejemplo de revisión trimestral','MKDL_Catalogo_Proveedor.csv':'Catálogo autónomo para proveedores'}
 csv_labels['MKDL-Seguimiento-ES.csv']='Plantilla de seguimiento en blanco'
+csv_labels['MKDL-A01-10S-ES.csv']='INDUSTRIAL · Otro ejemplo ficticio con dos proveedores en la semana 10'
 brief_names={a['id']:'MKDL_Pliego_'+a['id']+'.pdf' for a in case.actions if a['id'] in ['A01','A02','A04']}
 main+='<p>Para compartir A01, descargar el <a href="assets/MKDL_Encargo_A01.zip" download>encargo A01 completo (ZIP con pliego y catálogo para proveedor)</a>. Para consultar los PDF: '+', '.join('<a href="assets/'+name+'" download>Pliego '+aid+' (PDF)</a>' for aid,name in brief_names.items())+'. A01 se comparte siempre junto con MKDL_Catalogo_Proveedor.csv, no como PDF suelto. A02 y A04 contienen su contexto y condiciones. No es necesario remitir el informe interno.</p>'
 main+='<p><a href="assets/MKDL_Decisiones_y_Plan.pdf" download>Decisión y recursos para gerencia (dos páginas PDF)</a></p>'
@@ -93,7 +94,7 @@ for a in case.actions:
           '<h1>' + esc(a['title']) + '</h1>',
           '<p class="notice">Ejercicio ficticio M-01. Sin cliente, instalación ni autorización reales.</p>']
  if a['id'] == 'A04':
-  parts.append('<p><strong>Pide dos precios y dos fechas.</strong> Antes, acuerda con el comprador qué recuperar, '
+  parts.append('<p><strong>Pide el precio de cada fase y las fechas de entrega del plan, realización de la prueba y entrega del acta firmada.</strong> Antes, acuerda con el comprador qué recuperar, '
                'en cuánto tiempo y qué acta aceptará. Aprueba el alcance para pedir oferta. Al recibirla, '
                'autoriza por separado la preparación y, si procede, la prueba.</p>')
  for label, text in fields:
@@ -139,6 +140,7 @@ write_csv('MKDL_Encargos_Proveedor.csv',['Escenario','ID','Encargo','Destinatari
 columns = ['Acción', 'Proceso', 'Proveedor', 'Persona asignada', 'Fecha objetivo', 'Evidencia recibida',
            'Siguiente decisión', 'Estado', 'Fecha de cierre', 'Fecha de revisión acordada']
 write_csv('MKDL-Seguimiento-ES.csv', columns, [[''] * len(columns) for _ in case.actions])
+write_csv('MKDL-A01-10S-ES.csv', columns, ot_content.industrial_followup('es'))
 with zipfile.ZipFile(ASSETS/'MKDL_Encargo_A01.zip','w') as bundle:
  for name in ['MKDL_Pliego_A01.pdf','MKDL_Catalogo_Proveedor.csv']:
   info=zipfile.ZipInfo(name,date_time=(2026,10,26,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED;bundle.writestr(info,(ASSETS/name).read_bytes())
@@ -156,7 +158,7 @@ with zipfile.ZipFile(ASSETS/'MKDL_Muestra_Sintetica.zip','w') as z:
  add_file('assets/MKDL-A04-ES.txt',plain)
  forms='<p>A04 · Para pedir presupuesto al mantenedor, rellena el modelo en <a href="assets/MKDL-A04-ES.docx">Word (DOCX)</a> o <a href="assets/MKDL-A04-ES.txt">texto (TXT)</a>.</p>'
  add_file('muestra-ot-check.html',offline.replace('</h1>','</h1>'+forms,1))
- add_file('LEEME.txt','MKDL OT Check: ejemplo ficticio\n\nAbre muestra-ot-check.html o assets/MKDL_Ejemplo_Informe_Gerencia.pdf. Incluyen decisiones, proceso, catálogo por activo, plan, seguimiento y quince fichas legibles. Las dos primeras páginas del PDF resumen la decisión y los recursos. No necesitan Internet.\n\nConserva assets junto al HTML. Las tablas CSV se importan con punto y coma y UTF-8. Para A01, comparte MKDL_Encargo_A01.zip: contiene MKDL_Pliego_A01.pdf junto con MKDL_Catalogo_Proveedor.csv. No envíes A01 como PDF suelto. A02 y A04 son pliegos autónomos. El catálogo interno conserva trazabilidad al informe; la copia de proveedor elimina referencias internas no necesarias para presupuestar.\n\nCaso inventado. No se ha realizado una visita, cambio, seguimiento o restauración real.\n')
+ add_file('LEEME.txt','MKDL OT Check: ejemplo ficticio\n\nAbre muestra-ot-check.html o assets/MKDL_Ejemplo_Informe_Gerencia.pdf. Incluyen decisiones, proceso, catálogo por activo, plan, seguimiento y quince fichas legibles. Las dos primeras páginas del PDF resumen la decisión y los recursos. No necesitan Internet.\n\nConserva assets junto al HTML. Las tablas CSV se importan con punto y coma y UTF-8. Para A01, comparte MKDL_Encargo_A01.zip: contiene MKDL_Pliego_A01.pdf junto con MKDL_Catalogo_Proveedor.csv. No envíes A01 como PDF suelto. A02 y A04 son pliegos autónomos. El catálogo interno conserva trazabilidad al informe; la copia de proveedor elimina referencias internas no necesarias para presupuestar.\n\nEn MKDL-Seguimiento-ES.csv usa una fila por acción, proceso y proveedor. Anota la fecha acordada en la última columna. MKDL-A01-10S-ES.csv muestra otro caso ficticio en la semana 10 de INDUSTRIAL. Aceptar la copia de un proveedor deja pendiente la del otro.\n\nCaso inventado. No se ha realizado una visita, cambio, seguimiento o restauración real.\n')
  for name,data in ot_content.offline_styles(ASSETS):add_file('assets/'+name,data)
  for name in ['sample.css','mkdl-logo.svg','mkdl-icon.svg','MKDL_Ejemplo_Informe_Gerencia.pdf','MKDL_Decisiones_y_Plan.pdf',*brief_names.values(),*csv_labels,'MKDL_Encargo_A01.zip']:add_file('assets/'+name,(ASSETS/name).read_bytes())
 print('Generado el ejemplo ficticio: catálogo por activo, quince fichas, cinco comprobaciones y cuatro acciones ordenadas.')

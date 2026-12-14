@@ -34,7 +34,7 @@
     "stamp": "A04 · SOLICITUD DE PRESUPUESTO",
     "rows": [
       ["Title", "Prueba de recuperación"],
-      ["Normal", "Solicitamos dos precios y dos fechas. Esta petición no autoriza el acceso ni la intervención. Cada fase requiere una autorización escrita independiente."],
+      ["Normal", "Indique el precio de cada fase y cuándo entregará el plan, hará la prueba y entregará el acta firmada. Esta petición no autoriza el acceso ni la intervención. Cada fase requiere una autorización escrita independiente."],
       ["Heading 1", "1. Datos que completa el taller"],
       ["field", ["Destinatario", "mantenedor o fabricante y persona de contacto"]],
       ["field", ["Remitente", "taller, persona de contacto y referencia de la solicitud"]],
@@ -49,7 +49,7 @@
       ["Heading 1", "3. Oferta que pedimos al proveedor"],
       ["Normal", "Indique los recursos, licencias y dependencias, cómo se volvería al estado inicial y qué queda fuera. Desglose el viaje y los impuestos sin duplicar gastos entre fases."],
       ["field", ["Preparación", "precio total, fecha de entrega del plan y responsable"]],
-      ["field", ["Ejecución opcional", "precio total con acta, fecha de prueba y fecha de entrega del acta"]],
+      ["field", ["Ejecución opcional", "precio total con acta, fecha de prueba y fecha de entrega del acta firmada"]],
       ["field", ["Gastos y exclusiones", "desglose, condiciones y vigencia de la oferta"]],
       ["field", ["Límite del taller sin IVA (opcional)", "importe máximo conjunto para ambas fases y el viaje"]],
       ["Normal", "Si el taller indica un límite, confirme si el total de las dos fases, el acta y el desplazamiento cabe en ese importe."],

@@ -1,7 +1,7 @@
 A04 · SOLICITUD DE PRESUPUESTO
 
 Prueba de recuperación
-Solicitamos dos precios y dos fechas. Esta petición no autoriza el acceso ni la intervención. Cada fase requiere una autorización escrita independiente.
+Indique el precio de cada fase y cuándo entregará el plan, hará la prueba y entregará el acta firmada. Esta petición no autoriza el acceso ni la intervención. Cada fase requiere una autorización escrita independiente.
 1. Datos que completa el taller
 Destinatario  [mantenedor o fabricante y persona de contacto]
 Remitente  [taller, persona de contacto y referencia de la solicitud]
@@ -16,7 +16,7 @@ Condiciones  [entorno aislado o aprobado, límites de producción y criterios de
 3. Oferta que pedimos al proveedor
 Indique los recursos, licencias y dependencias, cómo se volvería al estado inicial y qué queda fuera. Desglose el viaje y los impuestos sin duplicar gastos entre fases.
 Preparación  [precio total, fecha de entrega del plan y responsable]
-Ejecución opcional  [precio total con acta, fecha de prueba y fecha de entrega del acta]
+Ejecución opcional  [precio total con acta, fecha de prueba y fecha de entrega del acta firmada]
 Gastos y exclusiones  [desglose, condiciones y vigencia de la oferta]
 Límite del taller sin IVA (opcional)  [importe máximo conjunto para ambas fases y el viaje]
 Si el taller indica un límite, confirme si el total de las dos fases, el acta y el desplazamiento cabe en ese importe.

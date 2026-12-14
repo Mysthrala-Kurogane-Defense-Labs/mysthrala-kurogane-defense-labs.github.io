@@ -3,6 +3,33 @@
 from html import escape as esc
 
 
+def industrial_followup(lang):
+    """Independent fictional review, ten weeks after delivery on 2026-11-02."""
+    if lang == "es":
+        return [
+            ["A01 · Copias (ficticio)", "Mecanizado", "Proveedor A", "Responsable de mecanizado", "11/01/2027",
+             "Acta firmada con versión, ubicación y custodio de la copia de parámetros.",
+             "Aceptar la conservación de esta copia. La recuperación requiere una prueba aparte.",
+             "Cerrada", "11/01/2027", "11/01/2027"],
+            ["A01 · Copias (ficticio)", "Montaje", "Proveedor B", "Responsable de montaje", "11/01/2027",
+             "Inventario de programas sin versión ni ubicación de la copia.",
+             "Pedir al proveedor B un acta con versión, ubicación y custodio. Mantener abierta esta fila.",
+             "Pendiente", "", "11/01/2027"],
+        ]
+    if lang == "eu":
+        return [
+            ["A01 · Kopiak (fikziozkoa)", "Mekanizazioa", "A hornitzailea", "Mekanizazioko arduraduna", "2027/01/11",
+             "Akta sinatua, parametroen kopiaren bertsioa, kokapena eta zaintzailea jasotzen dituena.",
+             "Onartu kopia gorde dela. Leheneratzea egiaztatzeko beste proba bat behar da.",
+             "Itxita", "2027/01/11", "2027/01/11"],
+            ["A01 · Kopiak (fikziozkoa)", "Muntaketa", "B hornitzailea", "Muntaketako arduraduna", "2027/01/11",
+             "Programen inbentarioa, kopiaren bertsiorik eta kokapenik gabe.",
+             "Eskatu B hornitzaileari bertsioa, kokapena eta zaintzailea jasotzen dituen akta. Utzi errenkada irekita.",
+             "Egiteke", "", "2027/01/11"],
+        ]
+    raise ValueError(lang)
+
+
 def p(t):
     return {"type": "p", "text": t}
 

@@ -49,8 +49,9 @@
 {% if service.key == 'documents' %}
 <a class="example-link" href="{{ urls.response }}#ejemplo-contratacion">{{ t('Ver presupuesto y fechas de ejemplo','Ikusi aurrekontuaren eta epeen adibidea') }} <span aria-hidden="true">→</span></a>
 <p class="recovery">{{ t('¿Te exigen demostrar la recuperación? Busca primero el acta de esa máquina.', 'Leheneratzea frogatu behar duzu? Bilatu lehenik makina horren probaren akta.') }}
-<a href="{{ urls.report }}#a04">{{ t('Si falta el acta o no cubre lo que pide el comprador, usa el modelo A04 para pedir precio y fecha al mantenedor', 'Aktarik ez baduzu edo erosleak eskatutakoa jasotzen ez badu, erabili A04 eredua mantentzaileari prezioa eta data eskatzeko') }}</a></p>
-<a class="example-link" href="{{ documents_mailto }}">{{ t('Pedir presupuesto de revisión documental por correo', 'Eskatu dokumentuak berrikusteko aurrekontua posta elektronikoz') }} <span aria-hidden="true">→</span></a>
+<a href="{{ urls.report }}#a04">{{ t('Si falta el acta o no cubre lo que pide el comprador, usa el modelo A04 para pedir precio y fecha al mantenedor', 'Aktarik ez baduzu edo erosleak eskatutakoa jasotzen ez badu, erabili A04 eredua mantentzaileari prezioa eta data eskatzeko') }}</a>.
+{{ t('Pide al mantenedor que confirme cuándo entregará el acta firmada.', 'Eskatu mantentzaileari akta sinatua noiz entregatuko duen baieztatzeko.') }}</p>
+<a class="example-link" href="{{ service_mailtos.documents }}">{{ t('Pedir presupuesto de revisión documental por correo', 'Eskatu dokumentuak berrikusteko aurrekontua posta elektronikoz') }} <span aria-hidden="true">→</span></a>
 {% elif service.key == 'ot' %}
 <a class="example-link" href="{{ urls.ot }}#industrial"><span>INDUSTRIAL · <span class="price-unit">{{ prices.industrial }}</span> {{ t('por centro','zentroko') }}</span> <span aria-hidden="true">→</span></a>
 <a class="example-link" href="{{ urls.ot }}#follow-up"><span>FOLLOW UP · <span class="price-unit">{{ prices.follow }}</span> {{ t('por centro','zentroko') }}</span> <span aria-hidden="true">→</span></a>

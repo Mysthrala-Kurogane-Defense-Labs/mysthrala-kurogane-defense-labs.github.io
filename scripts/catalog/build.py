@@ -140,7 +140,7 @@ def build(root, lang, cases):
     save("assets/catalog.css", read("style.css"))
     css_version = hashlib.sha256((root / "assets/catalog.css").read_bytes()).hexdigest()[:12]
     worksheets = build_terms(root, lang, t, save)
-    downloads = build_samples(root, ENV, lang, base, t, save, worksheets, cases)
+    downloads = build_samples(root, ENV, lang, DOMAINS, t, save, worksheets, cases)
     weekly = "/assets/" + t("MKDL-Ofertas-v2.pdf", "MKDL-Eskaintzak.pdf")
     values = json.loads(read("prices.json"))
     parts = {**values, "step": values["test"] - values["assessment"],
@@ -166,7 +166,7 @@ def build(root, lang, cases):
             "\r\n".join(body + [data["mail"]["warning"]]))
 
     products = {s["key"]: s for s in services}
-    common["documents_mailto"] = enquiry("documents")
+    common["service_mailtos"] = {key: enquiry(key) for key in products}
     for key, url in urls.items():
         template = "info.html"
         kind = "standard"
