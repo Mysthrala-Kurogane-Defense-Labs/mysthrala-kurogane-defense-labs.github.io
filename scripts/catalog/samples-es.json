@@ -3,8 +3,8 @@
     "service": "Revisión documental",
     "ref": "EJ-RD-001",
     "date": "26/11/2026",
-    "description": "El paquete incluye el informe interno de dos páginas, el borrador en Word y texto y el registro CSV de cinco ejecuciones de la misma tarea de copia. La carpeta 03 reúne la hoja de autorización y cierre, el presupuesto y el contrato de ejemplo. Guarda esa carpeta y el informe en el taller.",
-    "guide": "Lee primero el informe de gerencia. Revisa el borrador con el taller y comprueba el registro adjunto. La hoja de la carpeta 03 permite delimitar el extracto y registrar el cierre. La misma carpeta incluye el presupuesto y el contrato de ejemplo para consultarlos sin conexión. Guarda el informe y la carpeta 03 en el taller. No envíes el ZIP al comprador.",
+    "description": "El paquete incluye el informe interno de dos páginas, el borrador en Word y texto, el CSV de cinco ejecuciones de la misma tarea de copia y la solicitud A04 para el mantenedor. La carpeta 03 reúne la hoja de autorización y cierre, el presupuesto y el contrato de ejemplo. Guarda esa carpeta y el informe en el taller.",
+    "guide": "Lee primero el informe de gerencia. Revisa el borrador con el taller y comprueba el registro adjunto. La hoja de la carpeta 03 permite delimitar el extracto y registrar el cierre. La misma carpeta incluye el presupuesto y el contrato de ejemplo para consultarlos sin conexión. Guarda el informe y la carpeta 03 en el taller. No envíes el ZIP al comprador.\n\nSi falta un acta de recuperación válida, adapta la solicitud de la carpeta A04 para pedir precio y fecha al mantenedor. Envíale solo la solicitud cumplimentada. Cada fase requiere autorización aparte.",
     "pages": [
       {
         "role": "Informe interno   /   Gerencia",

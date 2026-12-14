@@ -96,7 +96,7 @@ def check_samples(folder, pages, domain):
                 else:
                     check(f"/assets/{file}" in page.links, f"{base}: missing direct link to {file}")
                     primary.append(file)
-            expected = {"RD": [".pdf", ".docx", ".txt", ".csv", ".docx", ".txt", ".docx", ".docx"],
+            expected = {"RD": [".pdf", ".docx", ".txt", ".csv", ".docx", ".txt", ".docx", ".docx", ".txt"],
                         "OT": [".pdf", ".csv", ".docx", ".txt"],
                         "SW": [".pdf", ".csv", ".pdf", ".pdf", ".pdf", ".csv"]}[service]
             check(Counter(Path(f).suffix for f in primary) == Counter(expected), base)
@@ -112,7 +112,12 @@ def check_samples(folder, pages, domain):
                 check(all(folder + base + suffix in names for suffix in ("-AC.docx", "-AC.txt")),
                       f"{base}: separate the internal worksheet from the buyer draft")
                 check("autorizacion" in page.ids, f"{base}: worksheet anchor")
-                check_sheet(assets, base + "-AC", "AC", 14)
+                check_sheet(assets, base + "-AC", "AC", 16)
+                terms = ("Huellas PGP", "Prueba de correo cifrado") if lang == "ES" else (
+                    "PGP hatz-markak", "Posta zifratuaren proba")
+                fields = (assets / f"{base}-AC.txt").read_text("utf-8").splitlines()
+                check(all(any(line.startswith(term + "  [") for line in fields) for term in terms),
+                      f"{base}: missing checks for PGP fingerprints or encrypted email")
                 check_draft(assets, lang)
                 docs = ("ejemplo-presupuesto", "ejemplo-contrato-servicios") if lang == "ES" else (
                     "adibidea-aurrekontua", "adibidea-kontratua")
@@ -120,6 +125,12 @@ def check_samples(folder, pages, domain):
                 check(all(folder + f + ".docx" in names for f in docs),
                       f"{base}: keep offline quote and contract in the internal folder")
                 check("/muestra-ot-check.html#a04" in page.links, f"{base}: missing route to the editable A04")
+                check(f"A04/MKDL-A04-{lang}.txt" in names and
+                      any("A04" in line and ("mantenedor" if lang == "ES" else "mantentzaile") in line
+                          for line in index), f"{base}: separate the maintenance request and explain it offline")
+                check("/detalle-servicio.html#ejemplo-accesos" in page.links
+                      and "ejemplo-accesos" in pages[f"https://{domain}/detalle-servicio.html"].ids,
+                      f"{base}: missing direct route to the access example")
                 check(f"https://{domain}/muestra-respuesta.html#ejemplo-contratacion" in index and
                       all(any(line.endswith(f"https://{domain}/assets/{f}.docx") for line in index) for f in docs),
                       f"{base}: link to the quote and contract from the package guide")
@@ -173,10 +184,12 @@ def check_samples(folder, pages, domain):
                       f"{base}: check the full report, provider briefs and tables")
                 blank = Path(template).name
                 title, entries = csv_rows(assets / blank)
-                check("/assets/" + blank in page.links and len(title) == 8 and len(entries) == count
+                check("/assets/" + blank in page.links and len(title) == 10 and len(entries) == count
                       and all(not any(row) for row in entries), f"{base}: expected one empty row per action")
+                check(title[1:3] == (["Proceso", "Proveedor"] if lang == "ES" else ["Prozesua", "Hornitzailea"]),
+                      f"{base}: distinguish the process and supplier for each action")
                 followup, _ = csv_rows(assets / "MKDL_Revision_Trimestral.csv")
-                check([title[i] for i in (0, 1, 3, 4, 5, 6, 7)] == [followup[i] for i in (1, 6, 3, 4, 8, 9, 10)],
+                check([title[i] for i in (0, 3, 5, 6, 7, 8, 9)] == [followup[i] for i in (1, 6, 3, 4, 8, 9, 10)],
                       f"{base}: check tracking fields against the example")
                 check("/assets/" + pair in page.links, f"Missing {pair}")
                 with ZipFile(assets / pair) as original:
@@ -365,6 +378,12 @@ def main(es, eu):
                     start = f'{prices["documents"]:,}'.replace(",", ".")
                     tax = " € + IVA" if domain == "mkdl.jp" else " € + BEZa"
                     check(start + tax in block, f"{url}: current tariff missing beside the historical quote")
+                if path.name in ("pruebas-software.html", "segurtasun-probak.html"):
+                    choices = (("todos los hallazgos", "selección priorizada", "límite de gasto")
+                               if domain == "mkdl.jp" else
+                               ("aurkikuntza guztiak", "lehentasunen arabera", "Gastu-muga"))
+                    check(any(all(term in unquote(link) for term in choices) for link in links),
+                          f"{url}: ask about verification requirements and spending limit")
                 if path.name in ("servicios.html", "zerbitzuak.html"):
                     amounts = Counter(re.findall(r"([\d.]+) €(?:-tik)? \+ (?:IVA|BEZa)", html))
                     check(amounts == expected, f"{url}: unexpected prices {amounts}")

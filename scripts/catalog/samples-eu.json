@@ -3,8 +3,8 @@
     "service": "Dokumentuen berrikuspena",
     "ref": "EJ-RD-001",
     "date": "2026/11/26",
-    "description": "Paketeak bi orrialdeko barne-txostena, zirriborroa Word formatuan eta testu arruntean eta CSV erregistroa dakartza. Erregistroak kopia egiteko ataza beraren bost exekuzio jasotzen ditu. 03 karpetan baimena eta itxiera jasotzeko orria eta adibideko aurrekontua eta kontratua daude. Gorde karpeta hori eta txostena lantegian.",
-    "guide": "Irakurri lehenik zuzendaritzaren txostena. Berrikusi zirriborroa tailerrarekin eta egiaztatu erantsitako erregistroa. Erabili 03 karpetako orria zer partekatu zehazteko eta itxiera jasotzeko. Karpeta berean daude adibideko aurrekontua eta kontratua, konexiorik gabe kontsultatzeko. Gorde txostena eta 03 karpeta lantegian. Ez bidali ZIP fitxategia erosleari.",
+    "description": "Paketeak bi orrialdeko barne-txostena, zirriborroa Word formatuan eta testu arruntean, CSV erregistroa eta mantentzailearentzako A04 eskaera dakartza. Erregistroak kopia egiteko ataza beraren bost exekuzio jasotzen ditu. 03 karpetan baimena eta itxiera jasotzeko orria eta adibideko aurrekontua eta kontratua daude. Gorde karpeta hori eta txostena lantegian.",
+    "guide": "Irakurri lehenik zuzendaritzaren txostena. Berrikusi zirriborroa lantegiarekin eta egiaztatu erantsitako erregistroa. Erabili 03 karpetako orria zer partekatu zehazteko eta itxiera jasotzeko. Karpeta berean daude adibideko aurrekontua eta kontratua, konexiorik gabe kontsultatzeko. Gorde txostena eta 03 karpeta lantegian. Ez bidali ZIP fitxategia erosleari.\n\nLeheneratze-probaren baliozko aktarik ez baduzu, egokitu A04 karpetako eskaera mantentzaileari prezioa eta data eskatzeko. Bidali betetako eskaera bakarrik. Fase bakoitzak bere baimena behar du.",
     "pages": [
       {
         "role": "Barne-txostena   /   Zuzendaritza",

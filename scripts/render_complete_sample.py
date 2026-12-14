@@ -136,7 +136,7 @@ write_csv('MKDL_Revision_Trimestral.csv',['Escenario','Acción','Cambio del esce
 write_csv('MKDL_Comprobaciones_Sinteticas.csv',['ID','Comprobación','Estado','Método','Resultado','Límite','Fuentes'],[[c[k] for k in ['id','title','state','method','result','limit']]+[' '.join(c['sources'])] for c in case.checks])
 write_csv('MKDL_Evidencias_Sinteticas.csv',['ID','Título','Procedencia','Fecha','Participante ficticio','Tipo','Contenido','Qué respalda','Límite'],[[e[k] for k in ['id','title','source','date','author','kind']]+[' | '.join(k+': '+v for k,v in e['fields']),e['supports'],e['limit']] for e in case.evidence])
 write_csv('MKDL_Encargos_Proveedor.csv',['Escenario','ID','Encargo','Destinatario o reparto','Trabajo solicitado','Punto de partida','Resultado solicitado','Autorizaciones y seguridad','Estado'],[['FICTICIO',a['id'],a['title'],supplier_fields[a['id']][0][1],supplier_fields[a['id']][1][1],supplier_fields[a['id']][2][1],supplier_fields[a['id']][3][1],a['change_safety'],'Solicitud de presupuesto; no autoriza intervención'] for a in case.actions if a['id'] in ['A01','A02','A04']])
-columns = ['Acción', 'Persona asignada', 'Fecha objetivo', 'Evidencia recibida',
+columns = ['Acción', 'Proceso', 'Proveedor', 'Persona asignada', 'Fecha objetivo', 'Evidencia recibida',
            'Siguiente decisión', 'Estado', 'Fecha de cierre', 'Fecha de revisión acordada']
 write_csv('MKDL-Seguimiento-ES.csv', columns, [[''] * len(columns) for _ in case.actions])
 with zipfile.ZipFile(ASSETS/'MKDL_Encargo_A01.zip','w') as bundle:
