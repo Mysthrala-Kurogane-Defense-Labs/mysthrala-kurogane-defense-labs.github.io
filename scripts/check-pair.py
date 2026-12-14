@@ -96,7 +96,7 @@ def check_samples(folder, pages, domain):
                 else:
                     check(f"/assets/{file}" in page.links, f"{base}: missing direct link to {file}")
                     primary.append(file)
-            expected = {"RD": [".pdf", ".docx", ".txt", ".csv", ".docx", ".txt"],
+            expected = {"RD": [".pdf", ".docx", ".txt", ".csv", ".docx", ".txt", ".docx", ".docx"],
                         "OT": [".pdf", ".csv", ".docx", ".txt"],
                         "SW": [".pdf", ".csv", ".pdf", ".pdf", ".pdf", ".csv"]}[service]
             check(Counter(Path(f).suffix for f in primary) == Counter(expected), base)
@@ -117,6 +117,8 @@ def check_samples(folder, pages, domain):
                 docs = ("ejemplo-presupuesto", "ejemplo-contrato-servicios") if lang == "ES" else (
                     "adibidea-aurrekontua", "adibidea-kontratua")
                 check(all(f"/assets/{f}.docx" in page.links for f in docs), f"{base}: contracting samples")
+                check(all(folder + f + ".docx" in names for f in docs),
+                      f"{base}: keep offline quote and contract in the internal folder")
                 check("/muestra-ot-check.html#a04" in page.links, f"{base}: missing route to the editable A04")
                 check(f"https://{domain}/muestra-respuesta.html#ejemplo-contratacion" in index and
                       all(any(line.endswith(f"https://{domain}/assets/{f}.docx") for line in index) for f in docs),
@@ -126,6 +128,11 @@ def check_samples(folder, pages, domain):
                 with ZipFile(assets / (docs[0] + ".docx")) as quote:
                     paragraphs = ElementTree.fromstring(quote.read("word/document.xml")).findall(".//{*}p")
                     schedule = ["".join(p.itertext()) for p in paragraphs]
+                    incidents = (("envío indebido", "pérdida del extracto", "sospecha de acceso no autorizado",
+                                  "avisar sin demora") if lang == "ES" else
+                                 ("oker bidali", "galdu", "baimenik gabe", "susmatuz gero", "jakinarazi berehala"))
+                    check(any(all(term in p for term in incidents) for p in schedule),
+                          f"{base}: missing incident notification conditions")
                     check(all(any(p.startswith(date) for p in schedule) for date in dates[:3])
                           and any(dates[3] in p for p in schedule), f"{base}: check the sample deadlines")
             register, = (f for f in primary if f.endswith(".csv") and not f.endswith("-002.csv"))
@@ -155,13 +162,22 @@ def check_samples(folder, pages, domain):
                 if lang == "EU":
                     pair = "MKDL-A01-EU.zip"
                     members = {"MKDL-A01-EU.pdf", "MKDL-A01-EU.csv"}
+                    template = "Jarraipena/MKDL-Jarraipen-orria-EU.csv"
                     others = {"MKDL-A04-EU.pdf", "Jarraipena/MKDL-Jarraipena-EU.csv"}
                 else:
                     pair = "MKDL_Encargo_A01.zip"
                     members = {"MKDL_Pliego_A01.pdf", "MKDL_Catalogo_Proveedor.csv"}
+                    template = "Seguimiento/MKDL-Seguimiento-ES.csv"
                     others = {"MKDL_Pliego_A04.pdf", "Seguimiento/MKDL_Revision_Trimestral.csv"}
-                check(annexes == common | others | {"A01/" + m for m in members},
+                check(annexes == common | others | {template} | {"A01/" + m for m in members},
                       f"{base}: check the full report, provider briefs and tables")
+                blank = Path(template).name
+                title, entries = csv_rows(assets / blank)
+                check("/assets/" + blank in page.links and len(title) == 8 and len(entries) == count
+                      and all(not any(row) for row in entries), f"{base}: expected one empty row per action")
+                followup, _ = csv_rows(assets / "MKDL_Revision_Trimestral.csv")
+                check([title[i] for i in (0, 1, 3, 4, 5, 6, 7)] == [followup[i] for i in (1, 6, 3, 4, 8, 9, 10)],
+                      f"{base}: check tracking fields against the example")
                 check("/assets/" + pair in page.links, f"Missing {pair}")
                 with ZipFile(assets / pair) as original:
                     expected = members if lang == "EU" else members | {"LEEME.txt"}
@@ -172,6 +188,14 @@ def check_samples(folder, pages, domain):
                 source = csv.DictReader(StringIO(matrix), delimiter=";")
                 for row, item in zip(rows[1:], source, strict=True):
                     check(row[1].split()[0] == item["ID"] and row[4] == item[rows[0][4]], row[1])
+                    if item["ID"] == "A04":
+                        due, resources, request, approval = (
+                            ("Plazo o condición", "Recursos estimados", "pedir oferta", "autorizar por separado")
+                            if lang == "ES" else
+                            ("Epea edo baldintza", "Aurreikusitako baliabideak", "eskaintza eskatzeko", "baimena bereizita")
+                        )
+                        check(request in item[due] and request in row[3] and approval in item[resources],
+                              f"{base}: request the A04 quote before authorising each phase")
                 actions = {r[1].split()[0]: r[3] for r in rows[1:]}
                 criteria = (("evidencia de conservación", "prueba aparte") if lang == "ES"
                             else ("gorde dela frogatu", "beste proba bat"))
@@ -345,6 +369,10 @@ def main(es, eu):
                     amounts = Counter(re.findall(r"([\d.]+) €(?:-tik)? \+ (?:IVA|BEZa)", html))
                     check(amounts == expected, f"{url}: unexpected prices {amounts}")
             check(public == listed and public, f"{domain}: sitemap differs from the packaged pages")
+            service = "documentacion" if domain == "mkdl.jp" else "dokumentazioa"
+            specific = {link for link in pages[f"https://{domain}/{service}.html"].links if link.startswith("mailto:")}
+            home_mail = {link for link in pages[f"https://{domain}/"].links if link.startswith("mailto:")}
+            check(specific and specific < home_mail, f"{domain}: keep both general and documentary enquiries")
             check_samples(folder, pages, domain)
 
         check_ot_pair(sites["mkdl.jp"] / "assets", sites["mkdl.eus"] / "assets", parser)

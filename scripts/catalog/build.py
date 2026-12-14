@@ -159,7 +159,14 @@ def build(root, lang, cases):
                   extended_total=amounts["large"] + t(" + IVA", " + BEZa"),
                   legal=LEGAL, revision=REVISION, weekly=weekly, cases=list(zip(("proveedores", "copias", "comprador"),
                                                                data["cases"], strict=True)))
+    def enquiry(page):
+        subject = "MKDL | " + names[page] + t(" | Consulta", " | Kontsulta")
+        body = data["mail"].get(PARENTS.get(page, page), data["mail"]["general"])
+        return "mailto:" + email + "?subject=" + quote(subject) + "&body=" + quote(
+            "\r\n".join(body + [data["mail"]["warning"]]))
+
     products = {s["key"]: s for s in services}
+    common["documents_mailto"] = enquiry("documents")
     for key, url in urls.items():
         template = "info.html"
         kind = "standard"
@@ -185,15 +192,11 @@ def build(root, lang, cases):
             desc = data[key]
         if key in LEGAL:
             parent = "home"
-        subject = "MKDL | " + names[key] + t(" | Consulta", " | Kontsulta")
-        body = data["mail"].get(PARENTS.get(key, key), data["mail"]["general"])
-        mailto = "mailto:" + email + "?subject=" + quote(subject) + "&body=" + quote(
-            "\r\n".join(body + [data["mail"]["warning"]]))
         alternates = {l: d + URLS[l][key] for l, d in DOMAINS.items()}
         html = ENV.get_template("layout.html").render(
             **common, key=key, kind=kind, template=template, current=current, parent=parent,
             sample=downloads.get(key),
-            alternates=alternates, title=title, desc=desc, mailto=mailto,
+            alternates=alternates, title=title, desc=desc, mailto=enquiry(key),
             image=IMAGES.get(PARENTS.get(key, key), "social-preview"),
             show_contact=key not in (*LEGAL, "404", "contact"),
             listings=[current] if current else services, report_index=data["report_index"],

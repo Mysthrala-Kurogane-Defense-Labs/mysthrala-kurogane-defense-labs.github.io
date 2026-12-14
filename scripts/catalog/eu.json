@@ -202,7 +202,7 @@
     {
       "need": "Softwarearen bertsio bat entregatuko dut",
       "result": "Hasierako prezioak modulu sinple baten ahultasunen ebaluazioa hartzen du barne, arriskuekin eta zuzenketa-gomendioekin. Sartze-probak aparteko aurrekontua du.",
-      "note": "Aste bat. Ingurune isolatu batean eta idatzizko baimenarekin."
+      "note": "Modulu sinple bat ebaluatzeko astebete behar da, ingurune isolatu batean eta idatzizko baimenarekin."
     }
   ],
   "examples": {

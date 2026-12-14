@@ -530,9 +530,9 @@ actions = [{'id': 'A03',
   'participants': 'Fabricante o mantenedor CNC, proveedor CAM, proveedor informático y proveedor de red diseñan y presupuestan sólo su parte; producción coordina y calidad define '
                   'verificación y liberación.',
   'rank': '4',
-  'due': 'Después de A01 y de aprobar objetivo, entorno y presupuesto',
-  'resources': 'Solicitar presupuesto de preparación y ensayo; no hay cifra técnica acreditada. '
-               'Participación interna a acordar con producción y calidad.',
+  'due': 'Tras A01, aprobar el alcance para pedir oferta',
+  'resources': 'Pedir precio y fecha para cada fase. Con la oferta, autorizar por separado la preparación '
+               'y, si procede, el ensayo. Acordar la participación de producción y calidad. Coste pendiente.',
   'target_date': '',
   'assigned_person': '',
   'close_date': '',

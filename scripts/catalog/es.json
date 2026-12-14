@@ -202,7 +202,7 @@
     {
       "need": "Voy a entregar una versión de software",
       "result": "El precio inicial cubre la evaluación de vulnerabilidades de un módulo sencillo, con riesgos y recomendaciones. La prueba de intrusión se presupuesta aparte.",
-      "note": "Una semana. En un entorno aislado y con autorización escrita."
+      "note": "Un módulo sencillo requiere una semana en un entorno aislado, con autorización escrita."
     }
   ],
   "examples": {
