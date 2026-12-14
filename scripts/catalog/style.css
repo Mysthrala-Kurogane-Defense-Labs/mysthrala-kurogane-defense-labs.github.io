@@ -11,14 +11,14 @@
 }
 
 :root {
-  --ink: #222129;
-  --plum: #392d47;
-  --rust: #994728;
-  --line: #d3cbbe;
-  --paper: #f9f6ef;
-  --muted: #564f59;
-  --soft: #ece5f1;
-  --accent: #dac2f4;
+  --ink: #191a2d;
+  --plum: #28213f;
+  --violet: #5b38ba;
+  --line: #d9d9e7;
+  --paper: #f9f9fc;
+  --muted: #505265;
+  --soft: #efecfc;
+  --accent: #dfceff;
   --gap: clamp(1.5rem, 3.8vw, 3.2rem);
 }
 * { box-sizing: border-box }
@@ -29,7 +29,7 @@ body {
   font: 1.125rem/1.53 Barlow, "Segoe UI", sans-serif;
   overflow-wrap: anywhere;
 }
-.mast, main, .site-footer { width: min(91%, 74rem); margin-inline: auto }
+.mast, main, .site-footer { width: min(90%, 77rem); margin-inline: auto }
 h1, h2, h3, p, dl, dd, figure, blockquote { margin: 0 }
 h1, h2, h3 { font-weight: 600; line-height: 1.1; letter-spacing: -.032em; text-wrap: balance }
 h1 { font-size: clamp(2.4rem, 4.65vw, 4.25rem); max-width: 24ch }
@@ -48,47 +48,52 @@ a:focus-visible, summary:focus-visible, [tabindex="0"]:focus-visible {
 [id] { scroll-margin-top: 1.3rem }
 .skip { position: absolute; top: -10rem; left: 1rem; padding: .8rem; background: white; z-index: 3 }
 .skip:focus { top: 1rem }
-.mast, .mast nav, .actions, .stamp, .site-footer, .jump-links, .section-title, .sample-links {
+.mast, .mast nav, .actions, .stamp, .site-footer, .jump-links, .section-title {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: .6rem 1.5rem;
 }
 .mast {
-  padding-block: 1.15rem;
+  padding-block: .96rem;
   border-bottom: 1px solid var(--line);
   font-size: 1.02rem;
   gap: .45rem clamp(1rem, 2.4vw, 2.1rem);
 }
 .mast .brand { margin-right: auto }
-.brand img { width: 8.6rem }
-.mast a, .actions a, .jump-links a, .sample-links a, .back {
+.brand img { width: 8rem }
+.mast a, .actions a, .jump-links a, .back {
   display: inline-flex; gap: .55rem; min-height: 44px; align-items: center;
 }
 .mast a { text-decoration: none }
 .mast a:hover, .mast a[aria-current], .mast .language { text-decoration: underline; text-underline-offset: .33em }
-.mast a[aria-current], .mast .phone { color: var(--rust) }
-.mast .phone { font-variant-numeric: tabular-nums }
+.mast a[aria-current] { color: var(--violet) }
+.mast .phone { font-variant-numeric: tabular-nums; color: var(--ink) }
+.mast .phone svg { color: var(--violet) }
+@media (min-width: 981px) {
+  .mast .phone { border: 1px solid #ccc9dc; padding-inline: 1rem; border-radius: .48rem }
+  .mast .phone:hover { border-color: var(--violet) }
+}
 .phone svg { fill: none; stroke: currentColor; stroke-width: 1.85; stroke-linejoin: round }
 .mast .language { color: var(--muted); font-size: .965rem }
 .actions { margin-top: 1.5rem; font-size: 1.06rem }
 .btn {
-  background: var(--rust);
+  background: var(--violet);
   color: white;
   padding: .79rem 1.26rem;
-  border-radius: .3rem;
+  border-radius: .48rem;
   text-decoration: none;
 }
-.btn:hover { background: #763619 }
+.btn:hover { background: #39247d }
 .btn:focus-visible { outline-color: var(--ink) }
 .btn span { font-size: 1.26em; line-height: 1 }
-.intro h1 { max-width: 20ch }
+
 .lead, .entrada, .reading-lead { font-size: clamp(1.17rem, 1.55vw, 1.37rem); line-height: 1.46; margin-top: 1.1rem; max-width: 52ch }
 .kicker, .stamp {
-  color: var(--rust); font-size: .84rem; letter-spacing: .12em;
+  color: var(--violet); font-size: .84rem; letter-spacing: .12em;
   font-weight: 600; text-transform: uppercase; margin-bottom: 1.1rem;
 }
-.opening, .cases, .bio {
+.cases, .bio {
   display: grid; align-items: center;
   grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr);
   gap: clamp(1.7rem, 4.5vw, 4.5rem);
@@ -97,7 +102,7 @@ a:focus-visible, summary:focus-visible, [tabindex="0"]:focus-visible {
 .case, .contact-box {
   background: var(--plum);
   color: white;
-  border-radius: .55rem;
+  border-radius: .85rem;
   padding: clamp(1.45rem, 2.9vw, 2.45rem);
 }
 .case .stamp { justify-content: space-between; color: var(--accent); gap: .4rem; font-size: .8rem }
@@ -109,21 +114,12 @@ a:focus-visible, summary:focus-visible, [tabindex="0"]:focus-visible {
 .case dd span { display: inline-block; color: #aedfcf; min-width: 1rem; text-align: center; margin-right: .18rem }
 .case dl div:last-child span { color: #ffc795 }
 .case a { margin-top: 1.1rem }
-.opening { reading-flow: grid-rows; margin-bottom: 0 }
-.opening .case { grid-area: 1 / 2 }
-.opening .choice { grid-row: 2; grid-column: 1 / -1 }
-@media (min-width: 981px) {
-  .opening { margin-top: clamp(1.9rem, 2.8vw, 3rem); row-gap: clamp(1.9rem, 2.8vw, 3rem) }
-  .opening .case { padding: clamp(1.65rem, 2.4vw, 2.3rem) }
-  .home .choice { padding-top: 2rem }
-}
-.choice, .examples, .listing, .bio, .status { padding-top: var(--gap); border-top: 1px solid var(--line) }
+.examples, .listing, .bio, .status { padding-top: var(--gap); border-top: 1px solid var(--line) }
 .section-title, .stamp { justify-content: space-between }
-.section-title a, .sample-links a, .listing .actions a, .answers h3 { color: var(--rust) }
+.section-title a, .listing .actions a, .answers h3 { color: var(--violet) }
 .muted, .status, .back, .more, .amount span, .format, .site-footer { color: var(--muted) }
 .muted { max-width: 80ch; margin-top: .7rem }
-.choice .muted { margin-top: .15rem; font-size: 1rem }
-.option, .row {
+.row {
   display: grid;
   grid-template-columns: minmax(0, 1.04fr) minmax(0, 1.29fr) minmax(0, .81fr);
   gap: 1rem clamp(1.4rem, 3.5vw, 3.4rem);
@@ -131,17 +127,14 @@ a:focus-visible, summary:focus-visible, [tabindex="0"]:focus-visible {
   padding: 1.6rem 0;
   border-top: 1px solid var(--line);
 }
-.option:first-child, .row:first-child { margin-top: 1.7rem; border-top: 2px solid var(--plum) }
-.option h3 { color: var(--plum) }
-.option h3 span { color: var(--rust); font-size: .88em }
-.option p, .row p { margin: 0 }
-.option p:last-child, .amount span { font-size: 1rem; color: var(--muted) }
-.option strong, .amount strong {
+.row:first-child { margin-top: 1.7rem; border-top: 2px solid var(--plum) }
+.row p { margin: 0 }
+.amount span { font-size: 1rem; color: var(--muted) }
+.amount strong {
   display: block; font-size: 1.23rem; margin-bottom: .28rem;
   font-variant-numeric: tabular-nums; color: var(--ink); line-height: 1.24;
 }
 .examples, .listing, .status { margin-block: var(--gap) }
-.sample-links { margin-top: 1rem }
 .bio { grid-template-columns: minmax(7rem, 11rem) 1fr; margin-top: 0 }
 .bio img, .nota-retrato { border-radius: 50%; width: 100% }
 .bio .kicker { margin-bottom: .65rem }
@@ -164,7 +157,7 @@ a:focus-visible, summary:focus-visible, [tabindex="0"]:focus-visible {
 .site-footer img { width: 12.5rem; margin-bottom: 1.25rem }
 .site-footer nav { display: grid; grid-template-columns: repeat(2, auto); gap: .55rem 1.45rem }
 .site-footer a { display: inline-block; min-height: 26px }
-.site-footer [aria-current] { color: var(--rust); text-decoration-thickness: 2px }
+.site-footer [aria-current] { color: var(--violet); text-decoration-thickness: 2px }
 
 /* Service, quote and contact pages */
 .page-head { margin: var(--gap) 0 }
@@ -173,7 +166,7 @@ a:focus-visible, summary:focus-visible, [tabindex="0"]:focus-visible {
 .jump-links { gap: .2rem 1.5rem; margin: 1.3rem 0; font-size: 1rem }
 .jump-links + .listing { margin-top: 1.3rem }
 .listing .scope, .reading .scope, .extract {
-  background: #eee8f2; border-left: .22rem solid #80619b;
+  background: var(--soft); border-left: .22rem solid var(--violet);
   max-width: 79ch; padding: 1.2rem 1.5rem;
 }
 .listing .actions { margin-top: 1rem }
@@ -197,7 +190,7 @@ summary + p, details[open] summary { margin-bottom: .8rem }
 .reading li + li { margin-top: .55rem }
 .reading :is(ul,ol) { padding-left: 1.4rem }
 .reading :is(.extract,figure,details,table,.scope,.page-price) { margin-block: 1.4rem }
-.reading figure { padding: 1.4rem; border-left: 3px solid var(--rust); background: #fffdf9 }
+.reading figure { padding: 1.4rem; border-left: 3px solid var(--violet); background: white }
 .reading :is(figcaption,dt,.for,.page-price,.report-title) { font-weight: 600; color: var(--plum) }
 .reading figcaption { margin-bottom: .6rem }
 .reading :is(dt, .sample-action, .sample-evidence) { margin-top: 1rem }
@@ -206,18 +199,18 @@ summary + p, details[open] summary { margin-bottom: .8rem }
 .step-when { font-size: 1.3rem; font-weight: 600 }
 .reading .process li { border-top: 1px solid var(--line); padding-block: .9rem }
 .reading .process li + li { margin-top: 0 }
-.reading :is(.key,.for) { color: var(--rust); font-size: 1.03rem; font-weight: 600 }
+.reading :is(.key,.for) { color: var(--violet); font-size: 1.03rem; font-weight: 600 }
 .reading :is(.key,.for) + h3 { margin-top: .25rem }
 .reading .scope section:first-child h2 { margin-top: 0 }
 .questions { margin: 1.6rem 0 0 }
 .questions details:last-child { border-bottom: 1px solid var(--line) }
 .sample-report .return-link { display: inline-block; font-size: 1rem; margin-top: 1.25rem }
 .nota-retrato { width: 5.5rem }
-.supuesto { color: var(--rust); font-weight: 600; margin-bottom: .75rem }
+.supuesto { color: var(--violet); font-weight: 600; margin-bottom: .75rem }
 .print-origin, .print-answer { display: none }
 .reading .sample-report { padding-top: 1.5rem; border-top: 1px solid var(--line) }
 .report-title { font-size: 1.4rem; line-height: 1.28 }
-.sample-report .sample-notice { padding-left: 1rem; border-left: 3px solid var(--rust) }
+.sample-report .sample-notice { padding-left: 1rem; border-left: 3px solid var(--violet) }
 .sample-downloads { display: flex; flex-wrap: wrap; gap: .55rem 1.4rem }
 .sample-source { font-size: 1rem }
 .sample-report dl { display: grid; grid-template-columns: 1fr 2.7fr; align-items: baseline; gap: .5rem 1.5rem; margin: 1rem 0 }
@@ -225,27 +218,19 @@ summary + p, details[open] summary { margin-bottom: .8rem }
 .reading .sample-table, .record-wrap { max-width: 100%; overflow-x: auto }
 .reading table { width: 100%; text-align: left; border-collapse: collapse }
 .reading th, .reading td { padding: .7rem; vertical-align: top; border-bottom: 1px solid var(--line) }
-.reading th { background: #eee8f2 }
+.reading th { background: var(--soft) }
+.reading h2:not(.contact-box h2), .page-head h1, .listing h2 { color: var(--plum) }
 .reading caption { text-align: left; margin-bottom: .65rem; font-weight: 600 }
 .cell-label { display: none }
 
 @media (max-width: 980px) {
   .mast, .mast nav { column-gap: 1.15rem }
   .mast .brand img { width: 7rem }
-  .opening, .cases { grid-template-columns: minmax(0, 1fr) }
-  .opening { margin: 0; row-gap: 0 }
-  .intro { margin: 2.25rem 0 }
-  .opening .case { grid-area: 2 / 1; margin-bottom: 1.5rem }
-  .opening .choice { grid-row: 3 }
-  /* Only reorder these two sections when keyboard focus follows the grid. */
-  @supports (reading-flow: grid-rows) {
-    .opening .case { grid-row: 3; margin: 1.5rem 0 0 }
-    .opening .choice { grid-row: 2 }
-  }
+  .cases { grid-template-columns: minmax(0, 1fr) }
   .home .contact-box { width: 100%; margin: 0 }
-  .row, .option { grid-template-columns: 1fr 1.3fr; gap: .65rem 1.5rem }
-  .amount, .option p:last-child { grid-column: 2 }
-  .option h3, .row h3 { grid-row: span 2 }
+  .row { grid-template-columns: 1fr 1.3fr; gap: .65rem 1.5rem }
+  .amount { grid-column: 2 }
+  .row h3 { grid-row: span 2 }
 }
 @media (max-width: 850px) {
   .mast { display: grid; grid-template-columns: auto auto; justify-content: space-between; padding-block: .68rem; gap: .2rem .4rem }
@@ -257,19 +242,17 @@ summary + p, details[open] summary { margin-bottom: .8rem }
   body { font-size: 1.055rem }
   h1 { font-size: clamp(2.12rem, 9.5vw, 2.86rem) }
   .lead, .entrada, .reading-lead { font-size: 1.16rem; margin-top: .93rem }
-  .intro { margin: 1.8rem 0 2rem }
   .kicker { margin-bottom: .8rem; letter-spacing: .09em }
   .mast { font-size: 1rem }
   .actions { margin-top: 1.2rem; font-size: 1rem; gap: .5rem 1rem }
   .btn { padding: .7rem 1rem }
   .section-title { gap: .4rem }
   .section-title a { min-height: 30px }
-  .option, .row { grid-template-columns: minmax(0, 1fr); gap: .46rem; padding-block: 1.18rem }
-  .option:first-child, .row:first-child { margin-top: 1.1rem }
-  .option h3, .row h3 { grid-row: 1; margin-bottom: .24rem; max-width: 25ch }
-  .option p:last-child, .amount { grid-column: 1 }
-  .option strong { font-size: 1.14rem; margin: 0 }
-  .option p:last-child span { font-size: 1rem }
+  .row { grid-template-columns: minmax(0, 1fr); gap: .46rem; padding-block: 1.18rem }
+  .row:first-child { margin-top: 1.1rem }
+  .row h3 { grid-row: 1; margin-bottom: .24rem; max-width: 25ch }
+  .amount { grid-column: 1 }
+  .amount strong { font-size: 1.14rem; margin: 0 }
   .bio { grid-template-columns: 1fr; gap: 1.1rem }
   .bio img { width: 7.25rem }
   .contact-box .actions { font-size: 1.12rem }
@@ -289,10 +272,190 @@ summary + p, details[open] summary { margin-bottom: .8rem }
 }
 @media (max-width: 22rem) {
   h1, .reading h1 { font-size: 1.88rem }
-  .intro { margin-block: 1.35rem }
   .actions { gap: .45rem .7rem }
 }
+/* Home page */
+.cover {
+  display: grid;
+  grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 2%;
+  isolation: isolate;
+  position: relative;
+  padding-block: .6rem;
+}
+.cover::before {
+  content: "";
+  position: absolute;
+  inset: 0 -4% 0 34%;
+  z-index: -1;
+  background: radial-gradient(ellipse at 60% 51%, #e8e4fa 0%, transparent 68%);
+}
+.intro { padding: clamp(1.7rem,2.7vw,2.5rem) 0 }
+.intro .kicker { display: flex; gap: .45rem; align-items: center; margin-bottom: .95rem }
+.intro h1 {
+  font-size: clamp(2.2rem,5vw,4.35rem);
+  letter-spacing: -.047em;
+  line-height: 1.04;
+  text-wrap: initial;
+}
+.intro em { font-style: normal; color: var(--violet); display: block }
+.intro .lead { max-width: 53ch; color: var(--muted); text-wrap: pretty; margin-top: 1rem; line-height: 1.43 }
+.intro .actions { margin-top: 1.4rem; gap: .55rem 1.25rem }
+.intro .sample { color: var(--plum); text-underline-offset: .26em }
+.technical {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 560/390;
+  color: #887bb5;
+}
+.technical::before {
+  position: absolute;
+  inset: 0 -3%;
+  content: "";
+  background: linear-gradient(#6758a72b 1px, transparent 1px),
+              linear-gradient(90deg, #6758a72b 1px, transparent 1px);
+  background-size: 1.7rem 1.7rem;
+  mask-image: radial-gradient(ellipse 66% 63%, black 47%, transparent 85%);
+}
+.technical::after {
+  content: "";
+  position: absolute;
+  left: 13%; bottom: 4%; width: 66%; height: 12%;
+  background: radial-gradient(ellipse, #3e315530 10%, transparent 68%);
+  transform: rotate(-6deg);
+  z-index: -1;
+}
+.technical img { position: absolute; width: 72%; top: 7%; left: 15% }
+.technical svg { position: absolute; inset: 0; width: 100%; height: 100% }
+.technical span {
+  position: absolute;
+  right: 7%; bottom: 86%;
+  font: 600 .78rem/1.2 Consolas, monospace;
+  letter-spacing: .07em;
+  color: var(--violet);
+}
+.choice { padding-top: 1.65rem; border-top: 1px solid var(--line) }
+.section-title h2 { font-size: clamp(1.7rem, 2.45vw, 2.2rem) }
+.section-title a { display: inline-flex; gap: .45rem; min-height: 44px; align-items: center }
+#home-delivery-title {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .78rem;
+  background: white;
+  padding: clamp(1.1rem,1.8vw,1.55rem);
+  border: 1px solid var(--line);
+  border-radius: .95rem;
+  box-shadow: 0 4px 12px #24204805;
+}
+.option:focus-within, .option:has(a:hover) { border-color: var(--violet) }
+.service-icon { display: flex; color: var(--violet) }
+.option h3 { font-size: clamp(1.32rem,1.83vw,1.58rem); letter-spacing: -.026em; line-height: 1.16 }
+.option a { text-decoration: none }
+.option a:is(:hover, :focus-visible) { text-decoration: underline }
+.option h3 span { color: var(--violet); position: absolute; top: 1.15rem; right: 1.42rem; font-size: 1.55rem }
+.option p { margin: 0; font-size: 1.045rem; line-height: 1.43 }
+.option .rate { color: var(--violet); font-size: 1.27rem; font-variant-numeric: tabular-nums }
+.option .terms { color: var(--muted); padding-top: .8rem; border-top: 1px solid var(--line); font-size: 1rem; width: 100% }
+.option .example-link {
+  display: inline-flex;
+  justify-self: start;
+  align-items: center;
+  gap: .45rem;
+  min-height: 36px;
+  font-size: 1.03rem;
+  color: var(--violet);
+  text-decoration: underline;
+}
+.option .example-link:hover { text-decoration-thickness: 2px }
+.choice .muted { margin-top: 1rem; font-size: 1rem }
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 861px) {
+    .option { display: grid; grid-row: span 6; grid-template-rows: subgrid; grid-template-columns: minmax(0,1fr) }
+  }
+}
+
+/* The report and its two checks stay together in reading order. */
+.home .case {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,.92fr);
+  align-items: start;
+  gap: 1rem 6%;
+  margin-top: var(--gap);
+  background: linear-gradient(115deg,#231f39,#30284b);
+}
+.home .case .stamp { grid-column: 1/-1; margin: 0 }
+.home .case dl { grid-column: 2; grid-row: 2 / span 3; align-self: center; margin: 0 }
+.home .case p, .home .case a { margin: 0 }
+.home .case a { justify-self: start }
+.home .bio { grid-template-columns: minmax(6rem,9rem) 1fr; gap: 2.1rem }
+.home .bio img { border-radius: 50% 50% .55rem .55rem }
+.home .bio h2 { font-family: Georgia,serif; font-weight: normal; font-size: 2rem }
+.home .bio a { color: var(--violet) }
+@media (max-width: 980px) {
+  .intro .actions { font-size: 1rem; gap: .5rem 1rem }
+  .intro .btn { padding-inline: .95rem }
+  .intro .lead { font-size: 1.1rem }
+  .technical span { font-size: .68rem }
+}
+@media (max-width: 860px) {
+  #home-delivery-title { grid-template-columns: minmax(0,1fr) }
+  .option { display: grid; grid-template-columns: auto minmax(0,1fr); gap: .6rem .85rem }
+  .option h3 { align-self: center; padding-right: 1.8rem }
+  .option .rate { grid-column: 2 }
+  .option .outcome, .option .terms, .option .example-link { grid-column: 1/-1 }
+  .option h3 span { top: 1rem; right: 1.1rem }
+  .home .case { display: block }
+  .home .case .stamp { margin-bottom: 1rem }
+  .home .case dl { margin: 1.25rem 0 }
+  .home .case a { margin-top: 1.1rem }
+}
+@media (max-width: 760px) {
+  .cover { display: block; padding-block: 0 .45rem }
+  .cover::before { inset: 38% -4% 0 -4% }
+  .intro { padding: 1.55rem 0 0 }
+  .intro h1 { font-size: clamp(1.9rem,9.7vw,3.35rem) }
+  .intro .kicker { margin-bottom: .7rem; font-size: .76rem }
+  .intro .lead { margin-top: .82rem }
+  .intro .actions { gap: .45rem .95rem; margin-top: 1rem }
+  .technical { max-width: 19rem; margin: .45rem auto 0 }
+  .technical span { font-size: .63rem }
+  .choice { padding-top: 1.25rem }
+  .section-title h2 { font-size: 1.56rem }
+  .section-title a { font-size: 1rem }
+  #home-delivery-title { margin-top: .65rem }
+  .home .bio { grid-template-columns: minmax(0,1fr); gap: 1rem }
+}
+@media (max-width: 440px) {
+  .intro .actions { font-size: .96rem; gap: .35rem .75rem }
+  .intro .actions a { gap: .35rem }
+  .intro .btn { padding-inline: .8rem }
+  .technical { max-width: 16.5rem }
+  .option { gap: .5rem .65rem }
+  .option .rate { font-size: 1.16rem }
+}
+
 @media print {
+  .technical, .service-icon { display: none }
+  .cover { display: block }
+  .cover::before { content: none }
+  .intro { padding: .5rem 0 }
+  .intro h1 { font-size: 23pt }
+  .intro em { display: inline }
+  #home-delivery-title, .choice .option, .home .case { display: block }
+  .choice .option { box-shadow: none; padding: 1rem; margin-block: 1rem }
+  .choice .option p { margin-top: .45rem }
+  .home .case { background: white; margin-top: 1rem }
+  .home .case dl, .home .case p { margin-block: .6rem }
   body { font-size: 10.5pt; background: white }
   .mast nav, .mast .language, .skip, .jump-links, .back, .site-footer nav,
   .sample-downloads, .sample-report .return-link, .actions, .screen-only { display: none }
@@ -308,7 +471,7 @@ summary + p, details[open] summary { margin-bottom: .8rem }
   .reading h1 { font-size: 23pt }
   .reading h2 { font-size: 17pt }
   .reading h3 { font-size: 12pt }
-  .opening, .cases, .bio { display: block }
+  .cases, .bio { display: block }
   .case, .choice { margin-top: 1.5rem }
   .bio img { width: 6rem }
   .case, .contact-box { border: 1px solid var(--line) }

@@ -1,29 +1,63 @@
-<div class="opening" id="inicio">
-<section class="intro">
-<p class="kicker">Elgoibar · Gipuzkoa</p>
-<h1 id="inicio-titulo">{{ t('Ciberseguridad para talleres industriales','Zibersegurtasuna zure lantegirako') }}</h1>
+<div class="cover" id="inicio">
+<div class="intro">
+<p class="kicker"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>Elgoibar · Gipuzkoa</p>
+<h1 id="inicio-titulo">{{ t('Ciberseguridad para','Zibersegurtasuna') }} <em>{{ t('talleres industriales','zure lantegirako') }}</em></h1>
 <p class="lead">{{ data.lead }}</p>
-<div class="actions" id="precio"><a class="btn" href="#servicio">{{ t('Comparar servicios','Alderatu zerbitzuak') }} <span aria-hidden="true">↓</span></a><a href="#contacto">{{ names.contact }}</a></div>
-</section>
-{% include 'case.html' %}
+<div class="actions" id="precio">
+<a class="btn" href="#contacto">{{ t('Pedir presupuesto','Eskatu aurrekontua') }} <span aria-hidden="true">→</span></a>
+<a class="sample" href="#ejemplo">{{ t('Ver un ejemplo','Ikusi adibidea') }} <span aria-hidden="true">↓</span></a>
+</div>
+</div>
+<figure class="technical" aria-hidden="true">
+<svg viewBox="0 0 560 390" fill="none" stroke="currentColor" stroke-width="1">
+<g stroke-dasharray="6 5" opacity=".58">
+<path d="M18 281 542 168M92 344 492 258M190 252V57M444 65V333"/>
+<ellipse cx="187" cy="226" rx="98" ry="134" transform="rotate(-12 187 226)"/>
+</g>
+<path d="M55 71h18m-9-9v18m438 221h18m-9-9v18M64 244v-94m6 5-6-5-6 5m12 84-6 5-6-5M98 246H50M122 146H50M318 359l172-37m-7-4 7 4-5 7m-160 34-7-4 5-7"/>
+<g stroke="#6846bf" stroke-width="1.5"><path d="M380 128 449 59h72M216 279l-59 59H84"/><circle cx="380" cy="128" r="4" fill="currentColor"/><circle cx="216" cy="279" r="4" fill="currentColor"/></g>
+</svg>
+<img src="/assets/motor-m01.webp" alt="" width="1553" height="1271" fetchpriority="high">
+<span>M–01</span>
+</figure>
+</div>
 <section class="choice" id="servicio">
-<div class="section-title" id="servicio-titulo"><h2 id="ruta-titulo">{{ t('¿Qué necesitas resolver?','Zer behar duzu?') }}</h2>
-<a href="{{ urls.services }}">{{ t('Todas las tarifas','Prezio guztiak') }} →</a></div>
+<div class="section-title" id="servicio-titulo">
+<h2 id="ruta-titulo">{{ t('¿Qué necesitas?','Zer behar duzu?') }}</h2>
+<a href="{{ urls.services }}">{{ t('Todas las tarifas','Prezio guztiak') }} <span aria-hidden="true">→</span></a>
+</div>
 <div id="home-delivery-title">
-{% for service in services %}<article class="option">
-<h3><a href="{{ urls[service.key] }}">{{ service.need }} <span aria-hidden="true">↗</span></a></h3>
-<p><strong>{{ service.label }}</strong><span>{{ service.result }}</span></p>
-<p><strong>{{ service.start }}</strong><span>{{ service.note }}</span></p>
+{% for service in services %}
+<article class="option">
+<div class="service-icon" aria-hidden="true">
+<svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+{% if service.key == 'documents' %}
+<path d="M6 3h13l6 6v18H6zM18 3v7h7M11 14h8m-8 5h4"/>
+<path fill="var(--soft)" d="M28 22a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0Z"/><path d="m19 22 2 2 3.5-4"/>
+{% elif service.key == 'ot' %}
+<path d="M3 27V14l9-5v6l8-5v6l5-3 1-9h3v23H3Z"/><path d="M8 21h2m5 0h2m5 0h2"/>
+{% else %}
+<rect x="2.5" y="5" width="27" height="22" rx="2"/><path d="M3 11h26M7 8h.2M11 8h.2m0 8-3 3 3 3m10-6 3 3-3 3m-4-7-2 8"/>
+{% endif %}
+</svg>
+</div>
+<h3><a href="{{ urls[service.key] }}">{{ service.label }} <span aria-hidden="true">↗</span></a></h3>
+<p class="rate"><strong>{{ service.start }}</strong></p>
+<p class="outcome">{{ service.result }}</p>
+<p class="terms">{{ service.note }}</p>
+<a class="example-link" href="{{ urls[service.sample] }}">
+{% if service.key == 'documents' %}{{ t('Ver respuesta de ejemplo','Ikusi erantzunaren adibidea') }}
+{% elif service.key == 'ot' %}{{ t('Ver plan de ejemplo','Ikusi planaren adibidea') }}
+{% else %}{{ t('Ver informe de ejemplo','Ikusi txostenaren adibidea') }}
+{% endif %}<span aria-hidden="true">→</span></a>
 </article>
-{% endfor %}</div>
+{% endfor %}
+</div>
 <p class="muted">{{ t('Precios orientativos. Antes de empezar acordamos por escrito el alcance, el plazo y el precio cerrado.','Prezioak orientagarriak dira. Hasi aurretik, irismena, epea eta azken prezioa idatziz adostuko ditugu.') }}</p>
 </section>
-</div>
+{% include 'case.html' %}
 <section class="examples">
-<h2>{{ t('Así es una entrega','Hona zer jasoko duzun') }}</h2>
-<p>{{ t('Tres ejemplos ficticios para que puedas valorar el trabajo antes de pedir presupuesto.','Hiru adibide asmatu, aurrekontua eskatu aurretik lana baloratu ahal izateko.') }}</p>
-<div class="sample-links">
-{% for service in services %}<a href="{{ urls[service.sample] }}">{{ names[service.sample] }} →</a>{% endfor %}
-</div>
+<h2>{{ t('OT Check en el taller','OT Check lantegian') }}</h2>
+<p>{{ t('En estos tres casos ficticios puedes ver qué reviso y qué queda fuera del encargo.','Asmatutako hiru kasu hauetan ikus dezakezu zer aztertzen dudan eta zer geratzen den enkargutik kanpo.') }}</p>
 <div class="questions">{% include 'questions.html' %}</div></section>
 {% include 'bio.html' %}

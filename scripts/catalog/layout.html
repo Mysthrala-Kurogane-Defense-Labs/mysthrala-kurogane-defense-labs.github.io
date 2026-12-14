@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self' data:; script-src 'none'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
 <title>{{ title }} | MKDL</title>
 <meta name="description" content="{{ desc }}">
-<meta name="theme-color" content="#f9f6ef">
+<meta name="theme-color" content="#f9f9fc">
 {% if key == '404' %}<meta name="robots" content="noindex">
 {% else %}<link rel="canonical" href="{{ base }}{{ urls[key] }}">
 {% for code, target in alternates.items() %}<link rel="alternate" hreflang="{{ code }}" href="{{ target }}">
@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 {% endif %}<link rel="icon" href="/assets/mkdl-icon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/Barlow-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="/assets/catalog.css?v={{ revision }}">
+<link rel="stylesheet" href="/assets/catalog.css?v={{ revision }}-fusion">
 <link rel="sitemap" href="/sitemap.xml" type="application/xml">
 {% if key == 'home' %}<link rel="alternate" type="text/markdown" href="/index.md">
 {% endif %}<link rel="describedby" type="text/plain" href="/llms.txt">

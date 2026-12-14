@@ -120,6 +120,14 @@ def build(root, lang):
             value = (value.strip() + "\n").encode()
         (root / name).write_bytes(value)
 
+    # Resolve the original from this generator even when writing to two fresh checkouts.
+    motor = "assets/motor-m01.webp"
+    original = SOURCE.parents[1] / motor
+    image = original.read_bytes()
+    if (root / motor).resolve() == original:
+        generated.add(motor)
+    else:
+        save(motor, image)
     for name, blob in render_identity(root / "assets", data["cards"], lang):
         save("assets/" + name, blob)
     save("assets/catalog.css", read("style.css"))
