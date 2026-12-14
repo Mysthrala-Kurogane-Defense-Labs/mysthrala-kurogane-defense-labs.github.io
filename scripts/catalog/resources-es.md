@@ -1,4 +1,5 @@
 [A01 · Pliego y catálogo (ZIP)](https://mkdl.jp/assets/MKDL_Encargo_A01.zip)
+[A02 · Condiciones del acceso de soporte](https://mkdl.jp/assets/MKDL_Pliego_A02.pdf)
 [A04 · Solicitud de presupuesto para una prueba de recuperación](https://mkdl.jp/assets/MKDL_Pliego_A04.pdf)
 [Presupuesto de ejemplo](https://mkdl.jp/assets/ejemplo-presupuesto.docx)
 [Contrato de ejemplo](https://mkdl.jp/assets/ejemplo-contrato-servicios.docx)

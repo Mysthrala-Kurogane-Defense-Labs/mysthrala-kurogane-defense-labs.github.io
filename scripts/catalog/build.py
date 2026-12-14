@@ -102,7 +102,7 @@ def catalog_data(data, t):
 
 def report_fragment():
     report = read("ot-report.html").replace("<h1>", '<p class="report-title">').replace("</h1>", "</p>")
-    # The long annex is in Spanish in both editions. Keep the offline edition intact.
+    # The Basque report is rendered directly from the translated case.
     return report.replace("</section>", '<a class="return-link" href="#indice">Volver al índice ↑</a></section>')
 
 
@@ -192,7 +192,7 @@ def build(root, lang, cases):
             image=IMAGES.get(PARENTS.get(key, key), "social-preview"),
             show_contact=key not in (*LEGAL, "404", "contact"),
             listings=[current] if current else services, report_index=data["report_index"],
-            report=report_fragment() if key == "report" else "")
+            report=(downloads["report"]["full_html"] if lang == "eu" else report_fragment()) if key == "report" else "")
         # Preserve readable mail addresses with a strict no-script policy behind Cloudflare.
         html = re.sub(r'<a\b[^>]*href="mailto:[^"]*"[^>]*>.*?</a>',
                       r'<!--email_off-->\g<0><!--/email_off-->', html, flags=re.S)
@@ -240,7 +240,8 @@ def build(root, lang, cases):
     if lang == "es":
         generated.update(("scripts/ot_check_case.py", "scripts/render_complete_sample.py", "scripts/build-sample.py"))
         generated.update("scripts/catalog/" + name for name in CATALOG_INPUTS)
-    generated.update(("assets/mkdl-logo.svg", "assets/fonts/Barlow-Regular.ttf",
+    generated.update(("assets/fonts/OFL.txt", "assets/sample.css", "assets/site.css", "assets/mkdl-icon.svg",
+                      "assets/mkdl-logo.svg", "assets/fonts/Barlow-Regular.ttf",
                       "assets/fonts/Barlow-SemiBold.ttf", "assets/kalista-portrait.webp"))
     hashes = {name: hashlib.sha256((root / name).read_bytes()).hexdigest() for name in generated}
     save("scripts/catalog-manifest.json", json.dumps(hashes, indent=2, sort_keys=True))

@@ -6,10 +6,10 @@
 <p>{{ t('Para cerrar esta tarea hay que identificar la versión y dejar constancia de la comparación. La prueba de restauración requeriría un encargo aparte.','Lan hau amaitutzat emateko, bertsioa identifikatu eta alderaketaren emaitza jaso behar da. Leheneratze-proba egiteko beste enkargu bat beharko litzateke.') }}</p>
 <a class="screen-only" href="{{ urls.ot }}">{{ t('Volver a OT Check y ver precios','Itzuli OT Check zerbitzura eta ikusi prezioak') }} →</a></section>
 {% include 'downloads.html' %}
-<p class="screen-only"><a href="#informe">{{ t('Leer el informe completo en esta página','Irakurri txosten osoa hemen (gaztelaniaz)') }} ↓</a> · <a href="/assets/MKDL_Decisiones_y_Plan.pdf" hreflang="es">{{ t('Decisiones y recursos (PDF)','Erabakiak eta baliabideak (PDF gaztelaniaz)') }}</a></p>
+<p class="screen-only"><a href="#informe">{{ t('Leer el informe completo en esta página','Irakurri txosten osoa hemen') }} ↓</a> · <a href="/assets/MKDL_Decisiones_y_Plan.pdf" hreflang="{{ lang }}">{{ t('Decisiones y recursos (PDF)','Erabakiak eta baliabideak (PDF)') }}</a></p>
 <nav id="indice" class="jump-links" aria-label="{{ t('Secciones del informe','Txostenaren atalak') }}">
 {% for target, label in report_index %}<a href="#{{ target }}">{{ label }}</a>{% endfor %}</nav>
-<div class="sample-report" lang="es" id="informe">
+<div class="sample-report" lang="{{ lang }}" id="informe">
 {{ report|safe }}
 </div>
 <a class="back" href="{{ urls.ot }}">← {{ t('Volver a OT Check','Itzuli OT Check zerbitzura') }}</a>

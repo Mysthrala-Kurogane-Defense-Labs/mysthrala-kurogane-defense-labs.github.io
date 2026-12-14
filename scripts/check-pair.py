@@ -29,10 +29,7 @@ def check_samples(folder, pages, domain):
             check(kit.testzip() is None and len(set(names)) == len(names), base)
             guide = "LEEME.txt" if lang == "ES" else "IRAKURRI.txt"
             index = kit.read(guide).decode().splitlines()
-            translated = {"Eranskinak-EU/A01/MKDL-A01-EU.pdf", "Eranskinak-EU/A01/MKDL-A01-EU.csv",
-                          "Eranskinak-EU/MKDL-A04-EU.pdf", "Eranskinak-EU/MKDL-Jarraipena-EU.csv"}
-            expected_eu = translated if lang == "EU" and service == "OT" else set()
-            check({n for n in names if n.startswith("Eranskinak-EU/")} == expected_eu, base)
+            annex = "Eranskinak-EU/" if lang == "EU" else "Anexos-ES/"
             primary = []
             for name in names:
                 if name == guide:
@@ -40,10 +37,12 @@ def check_samples(folder, pages, domain):
                 file = Path(name).name
                 check(name in index and kit.read(name) == (assets / file).read_bytes(),
                       f"{base}: missing or outdated {name}")
-                if name in expected_eu:
-                    if "/A01/" not in name:
-                        check(f"/assets/{file}" in page.links, f"Missing translated attachment {file}")
-                elif not name.startswith("Anexos-ES/"):
+                if name.startswith(annex):
+                    check(service == "OT", f"Unexpected attachment {name}")
+                    if lang == "EU" and "/A01/" not in name:
+                        check(any(urlsplit(link).path.lstrip("/") == "assets/" + file for link in page.links),
+                              f"Missing translated attachment {file}")
+                else:
                     check(f"/assets/{file}" in page.links, f"{base}: missing direct link to {file}")
                     primary.append(file)
             expected = {"RD": [".pdf", ".docx", ".txt", ".csv"], "OT": [".pdf", ".csv"],
@@ -64,30 +63,40 @@ def check_samples(folder, pages, domain):
                 check(rows[0][4] == ("Comprobaciones" if lang == "ES" else "Egiaztapenak"), register)
                 check(all(row[6] == f"https://{domain}/assets/MKDL_Matriz_Sintetica.csv"
                           for row in rows[1:]), f"{register}: missing full matrix reference")
-                check(all(row[7] == "Anexos-ES/MKDL_Matriz_Sintetica.csv" and row[7] in names
+                check(all(row[7] == annex + "MKDL_Matriz_Sintetica.csv" and row[7] in names
                           for row in rows[1:]), f"{register}: missing offline matrix")
-                annexes = {n.removeprefix("Anexos-ES/") for n in names if n.startswith("Anexos-ES/")}
-                check(annexes == {
+                annexes = {n.removeprefix(annex) for n in names if n.startswith(annex)}
+                common = {
                     "MKDL_Ejemplo_Informe_Gerencia.pdf", "MKDL_Matriz_Sintetica.csv",
                     "MKDL_Inventario_Sintetico.csv", "MKDL_Comprobaciones_Sinteticas.csv",
                     "MKDL_Evidencias_Sinteticas.csv", "MKDL_Catalogo_Recuperacion.csv",
-                    "MKDL_Encargos_Proveedor.csv", "MKDL_Pliego_A02.pdf", "MKDL_Pliego_A04.pdf",
-                    "A01/MKDL_Pliego_A01.pdf", "A01/MKDL_Catalogo_Proveedor.csv",
-                    "Seguimiento/MKDL_Revision_Trimestral.csv",
-                }, f"{base}: check the full report, provider briefs and tables")
-                with ZipFile(assets / "MKDL_Encargo_A01.zip") as original:
-                    for member in ("MKDL_Pliego_A01.pdf", "MKDL_Catalogo_Proveedor.csv"):
-                        check(kit.read("Anexos-ES/A01/" + member) == original.read(member), member)
+                    "MKDL_Encargos_Proveedor.csv", "MKDL_Pliego_A02.pdf",
+                }
+                check("/assets/MKDL_Pliego_A02.pdf" in page.links, f"Missing A02 in {base}")
+                if lang == "EU":
+                    pair = "MKDL-A01-EU.zip"
+                    members = {"MKDL-A01-EU.pdf", "MKDL-A01-EU.csv"}
+                    others = {"MKDL-A04-EU.pdf", "Jarraipena/MKDL-Jarraipena-EU.csv"}
+                else:
+                    pair = "MKDL_Encargo_A01.zip"
+                    members = {"MKDL_Pliego_A01.pdf", "MKDL_Catalogo_Proveedor.csv"}
+                    others = {"MKDL_Pliego_A04.pdf", "Seguimiento/MKDL_Revision_Trimestral.csv"}
+                check(annexes == common | others | {"A01/" + m for m in members},
+                      f"{base}: check the full report, provider briefs and tables")
+                check("/assets/" + pair in page.links, f"Missing {pair}")
+                with ZipFile(assets / pair) as original:
+                    expected = members if lang == "EU" else members | {"LEEME.txt"}
+                    check(sorted(original.namelist()) == sorted(expected), f"Unexpected provider files in {pair}")
+                    for member in members:
+                        check(kit.read(annex + "A01/" + member) == original.read(member), member)
                 matrix = (assets / "MKDL_Matriz_Sintetica.csv").read_text(encoding="utf-8-sig")
                 source = csv.DictReader(StringIO(matrix), delimiter=";")
                 for row, item in zip(rows[1:], source, strict=True):
-                    check(row[1].split()[0] == item["ID"] and row[4] == item["Comprobaciones"], row[1])
+                    check(row[1].split()[0] == item["ID"] and row[4] == item[rows[0][4]], row[1])
                 actions = {r[1].split()[0]: r[3] for r in rows[1:]}
-                owners = assignments(assets / "MKDL_Catalogo_Recuperacion.csv")
-                check(owners == assignments(assets / "MKDL_Catalogo_Proveedor.csv"),
+                owners = assignments(assets / "MKDL_Catalogo_Recuperacion.csv", lang)
+                check(owners == assignments(assets / "MKDL_Catalogo_Proveedor.csv", lang),
                       "Provider and recovery catalogues disagree")
-                if lang == "EU":
-                    check_eu_briefs(assets, page, kit)
                 counts = Counter(owners.values())
                 check(counts.keys() <= actions.keys(), "Missing action for a catalogue item")
                 amount = re.search(r"\b(\d+) (?:objetos|elementu\w*)\b", actions["A01"])
@@ -111,36 +120,91 @@ APPLICABILITY_EU = {
 }
 
 
-def check_eu_briefs(assets, page, kit):
-    check("/assets/MKDL-A01-EU.zip" in page.links, "Missing A01 (EU)")
-    with ZipFile(assets / "MKDL-A01-EU.zip") as pair:
-        check(sorted(pair.namelist()) == ["MKDL-A01-EU.csv", "MKDL-A01-EU.pdf"], "A01 provider files")
-        for file in pair.namelist():
-            check(pair.read(file) == kit.read("Eranskinak-EU/A01/" + file), f"Outdated {file}")
-    for original, localized, ids in (
-        ("MKDL_Catalogo_Proveedor.csv", "MKDL-A01-EU.csv", (1, 2, 10)),
-        ("MKDL_Revision_Trimestral.csv", "MKDL-Jarraipena-EU.csv", (1, 7, 9)),
-    ):
-        def identifiers(filename):
-            with (assets / filename).open(encoding="utf-8-sig", newline="") as src:
-                title, *items = csv.reader(src, delimiter=";")
-            check(len(set(title)) == len(title) and all(title), f"Invalid headers in {filename}")
-            check(items and all(len(row) == len(title) for row in items), f"Invalid rows in {filename}")
-            pairs = [tuple(row[i] for i in ids) for row in items]
-            if original == "MKDL_Catalogo_Proveedor.csv":
-                for i, row in enumerate(items):
-                    status = row[4] if filename == localized else APPLICABILITY_EU.get(row[4])
-                    check(status, f"{filename}: unknown applicability for {row[1]}")
-                    pairs[i] += (status,)
-            return len(title), pairs
-        check(identifiers(original) == identifiers(localized), f"Outdated references in {localized}")
+def csv_rows(file):
+    with file.open(encoding="utf-8-sig", newline="") as src:
+        title, *items = csv.reader(src, delimiter=";")
+    check(len(set(title)) == len(title) and all(title), f"Invalid headers in {file.name}")
+    check(items and all(len(row) == len(title) for row in items), f"Invalid rows in {file.name}")
+    return title, items
 
 
-def assignments(path):
-    rows = list(csv.DictReader(StringIO(path.read_text(encoding="utf-8-sig")), delimiter=";"))
-    owners = {r["ID objeto"]: r["Pliego correspondiente"] for r in rows}
+def assignments(path, lang):
+    title, rows = csv_rows(path)
+    id_key, brief_key = ("ID objeto", "Pliego correspondiente") if lang == "ES" else (
+        "Objektuaren IDa", "Baldintza-agiria")
+    owners = {r[title.index(id_key)]: r[title.index(brief_key)] for r in rows}
     check(len(owners) == len(rows) and owners, f"{path}: missing or duplicate objects")
     return owners
+
+
+def check_ot_pair(es, eu, parser):
+    # Compare invariant fields across translations, including descriptions of scope
+    # (confirmed applicability vs uncertainty) in both versions of the catalogue.
+    fields = {
+        "Matriz_Sintetica": (1, 2, 18, 19, 20, 21, 22, 23),
+        "Inventario_Sintetico": (0,),
+        "Comprobaciones_Sinteticas": (0, 6),
+        "Evidencias_Sinteticas": (0, 3),
+        "Encargos_Proveedor": (1,),
+        "Catalogo_Recuperacion": (1, 2, 8, 11, 12, 13, 14, 16, 17),
+        "Catalogo_Proveedor": (1, 2, 10, 11, 12, 13, 15, 16),
+        "Revision_Trimestral": (1, 7, 9),
+    }
+    for stem, indexes in fields.items():
+        name = f"MKDL_{stem}.csv"
+        es_title, original = csv_rows(es / name)
+        eu_title, translated = csv_rows(eu / name)
+        check(len(es_title) == len(eu_title) and es_title != eu_title, f"Translate {name}")
+        for src, dst in zip(original, translated, strict=True):
+            check(all(src[i] == dst[i] for i in indexes), f"Outdated references in {name}")
+            if stem == "Matriz_Sintetica":
+                check(src[24] == "Pendiente de asignar tras aprobación" and dst[24] == "Onartu ondoren esleitzeke",
+                      f"Wrong next review for {src[2]}")
+            if stem.startswith("Catalogo_"):
+                check(APPLICABILITY_EU.get(src[4]) == dst[4], f"Wrong applicability in {name}: {src[1]}")
+    # The supplier copy omits the evidence column and redacts two locations and one internal action.
+    for assets in (es, eu):
+        _, internal = csv_rows(assets / "MKDL_Catalogo_Recuperacion.csv")
+        _, external = csv_rows(assets / "MKDL_Catalogo_Proveedor.csv")
+        for full, public in zip(internal, external, strict=True):
+            for i, value in enumerate(full[:8] + full[9:]):
+                if (i == 5 and full[1] in ("OR01", "OR02")) or (i == 8 and full[1] == "OR24"):
+                    continue
+                check(value == public[i], f"{full[1]}: inconsistent provider field {i}")
+            check(not re.search(r"\bE\d\d\b|A0\d\.\d", " ".join(public)), f"{full[1]}: internal reference")
+    for old, new in (("MKDL_Catalogo_Proveedor.csv", "MKDL-A01-EU.csv"),
+                     ("MKDL_Pliego_A01.pdf", "MKDL-A01-EU.pdf"),
+                     ("MKDL_Pliego_A04.pdf", "MKDL-A04-EU.pdf"),
+                     ("MKDL_Encargo_A01.zip", "MKDL-A01-EU.zip"),
+                     ("MKDL_Revision_Trimestral.csv", "MKDL-Jarraipena-EU.csv")):
+        check((eu / old).read_bytes() == (eu / new).read_bytes(), f"Outdated references in {new}")
+    for original in es.glob("MKDL_*"):
+        check(original.read_bytes() != (eu / original.name).read_bytes(), f"Untranslated {original.name}")
+    for assets, lang in ((es, "es"), (eu, "eu")):
+        with ZipFile(assets / "MKDL_Muestra_Sintetica.zip") as offline:
+            page = parser()
+            page.feed(offline.read("muestra-ot-check.html").decode())
+            page.close()
+            check(page.lang == lang and page.headings == 1, f"Offline report language {lang}")
+            check(offline.testzip() is None and len(set(offline.namelist())) == len(offline.namelist()),
+                  f"Invalid offline ZIP {lang}")
+            for link in page.links:
+                target = urlsplit(link)
+                if target.fragment:
+                    check(target.fragment in page.ids, f"Offline fragment {link}")
+                if target.path and not target.netloc:
+                    check(target.path in offline.namelist(), f"Offline file missing: {link}")
+            required = {"MKDL_Ejemplo_Informe_Gerencia.pdf", "MKDL_Decisiones_y_Plan.pdf", "MKDL_Pliego_A02.pdf"}
+            check(all("assets/" + name in offline.namelist() for name in required), f"Offline report {lang}")
+            css = (es / "site.css").read_bytes().replace(b"/assets/fonts/", b"fonts/")
+            check(offline.read("assets/site.css") == css, f"Stale offline CSS {lang}")
+            for font in ("Barlow-Regular.ttf", "Barlow-SemiBold.ttf", "OFL.txt"):
+                check(offline.read("assets/fonts/" + font) == (assets / "fonts" / font).read_bytes(), font)
+                if font.endswith(".ttf"):
+                    check(f"url('fonts/{font}')".encode() in css, f"Offline font reference {font}")
+            for name in offline.namelist():
+                if name.startswith("assets/") and name != "assets/site.css":
+                    check(offline.read(name) == (assets / name.removeprefix("assets/")).read_bytes(), f"Stale {name}")
 
 
 def main(es, eu):
@@ -174,9 +238,7 @@ def main(es, eu):
             check(public == listed and public, f"{domain}: sitemap differs from the packaged pages")
             check_samples(folder, pages, domain)
 
-        for original in (sites["mkdl.jp"] / "assets").glob("MKDL_*"):
-            twin = sites["mkdl.eus"] / "assets" / original.name
-            check(original.read_bytes() == twin.read_bytes(), f"OT versions differ: {original.name}")
+        check_ot_pair(sites["mkdl.jp"] / "assets", sites["mkdl.eus"] / "assets", parser)
         for url, page in pages.items():
             check(page.switch in pages and pages[page.switch].switch == url, f"{url}: broken language pair")
             if page.social:

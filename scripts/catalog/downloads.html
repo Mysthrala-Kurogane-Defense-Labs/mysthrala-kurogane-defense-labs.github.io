@@ -10,7 +10,7 @@
 <a href="{{ sample.follow }}" type="application/pdf">{{ t('Adenda de verificación opcional','Aukerako egiaztapenaren eranskina') }} (PDF)</a></div>
 {% elif key == 'report' %}
 <div class="actions"><a download href="{{ sample.csv }}" type="text/csv">{{ t('Plan de cuatro acciones','Lau ekintzako plana') }} (CSV)</a>
-<a href="/assets/MKDL_Ejemplo_Informe_Gerencia.pdf" hreflang="es" type="application/pdf">{{ t('Informe completo (PDF)','Txosten osoa (PDF gaztelaniaz)') }}</a></div>
+<a href="/assets/MKDL_Ejemplo_Informe_Gerencia.pdf" hreflang="{{ lang }}" type="application/pdf">{{ t('Informe completo (PDF)','Txosten osoa (PDF)') }}</a></div>
 {% endif %}
 {% if key == 'report' %}
 <h3 id="a04">{{ t('¿Te piden demostrar que puedes recuperar los datos?', 'Datuak leheneratu ditzakezula frogatu behar duzu?') }}</h3>
@@ -19,6 +19,7 @@
 <h3>{{ t('Para mantenimiento','Mantentze-taldearentzat') }}</h3>
 <p>{{ t('Comparte el pliego A01 con su catálogo, sin el informe interno. El seguimiento trimestral es una continuación ficticia. START termina con la entrega inicial.', 'Partekatu A01 baldintza-agiria katalogoarekin batera, barne-txostenik gabe. Hiru hilabeteko jarraipena fikziozko adibidea da. START hasierako entregarekin amaitzen da.') }}</p>
 <div class="actions"><a download href="{{ sample.supplier }}">{{ t('A01 · Pliego y catálogo (ZIP)','A01 · Baldintza-agiria eta katalogoa (ZIP)') }}</a>
+<a href="/assets/MKDL_Pliego_A02.pdf">{{ t('A02 · Condiciones del acceso de soporte (PDF)','A02 · Laguntzarako sarbidearen baldintzak (PDF)') }}</a>
 <a download href="{{ sample.tracking }}">{{ t('Seguimiento trimestral (CSV)','Hiru hilabeteko jarraipena (CSV)') }}</a></div>
 {% elif key == 'example' %}
 <h3 id="cobertura">{{ t('Si el comprador pide dos módulos','Erosleak bi modulu eskatzen baditu') }}</h3>

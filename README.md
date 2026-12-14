@@ -14,7 +14,7 @@ py -3 -m venv ../mkdl-author
 ../mkdl-author/Scripts/python.exe scripts/catalog/build.py . ../mkdl-eus
 ```
 
-El generador produce 17 páginas por idioma, incluido el 404, el CSS compartido, 6 imágenes sociales por idioma, un catálogo PDF de 4 páginas por idioma, el sitemap, Markdown y los manifiestos SHA-256. Los PDF y las tarjetas usan Barlow local. El logotipo provisional de cabecera reutiliza el símbolo y los contornos de las cuatro letras de `assets/mkdl-logo.svg`. Para sustituirlo por el oficial, actualiza `identity.py` y la proporción de la imagen en `layout.html`. Conserva la marca completa en el pie. Las muestras de revisión documental y de software se generan en castellano y euskera, al igual que el resumen y el plan de OT Check. El informe extenso y los anexos originales de OT Check se conservan en castellano. El pliego A04, el conjunto A01, la hoja de seguimiento y los ejemplos de presupuesto y contrato tienen también edición en euskera.
+El generador produce 17 páginas por idioma, incluido el 404, el CSS compartido, 6 imágenes sociales por idioma, un catálogo PDF de 4 páginas por idioma, el sitemap, Markdown y los manifiestos SHA-256. Los PDF y las tarjetas usan Barlow local. El logotipo provisional de cabecera reutiliza el símbolo y los contornos de las cuatro letras de `assets/mkdl-logo.svg`. Para sustituirlo por el oficial, actualiza `identity.py` y la proporción de la imagen en `layout.html`. Conserva la marca completa en el pie. Todas las muestras, el informe completo de OT Check y sus anexos se generan en castellano y euskera. Las URL históricas de mkdl.eus entregan la edición en euskera.
 
 ## Comprobar cada repositorio
 
@@ -49,7 +49,7 @@ La prueba recorre los enlaces entre ambos dominios, el cambio de idioma en ambos
 Cada edición ofrece tres paquetes locales en `assets/MKDL-{RD,OT,SW}-{ES,EU}.zip`. Las fichas enlazan con `#descargas` en la página de cada caso. El generador de mkdl.jp usa `scripts/catalog/samples.py`, las dos fuentes `samples-es.json` y `samples-eu.json` y las plantillas de informe y descarga. Las fuentes y sus salidas se validan con el manifiesto. Regenera con el mismo comando del catálogo.
 
 - RD incluye el informe interno, el borrador para el comprador en Word y texto y su registro CSV. El presupuesto y el contrato ficticios se descargan por separado en cada idioma. Los genera `purchase.py` desde `purchase-es.json` y `purchase-eu.json`. Compara las ocho cláusulas, fechas, permisos e importes en ambas versiones.
-- OT incluye un resumen y un plan de cuatro acciones en el idioma de la web. La carpeta `Anexos-ES` conserva el informe largo, las matrices y los pliegos originales. A01 agrupa el pliego con su catálogo y la revisión trimestral se identifica como un escenario posterior. En euskera, `Eranskinak-EU` incluye A01 con catálogo, A04 y la hoja de seguimiento. Para A01 entrega juntos el PDF y el CSV del mismo idioma.
+- OT incluye un resumen y un plan de cuatro acciones. Las carpetas `Anexos-ES` en castellano y `Eranskinak-EU` en euskera contienen el informe largo, las matrices, las fichas y los tres pliegos. El escenario trimestral va en `Seguimiento` o `Jarraipena`. Envía juntos los dos archivos de la subcarpeta A01, sin el informe interno.
 - SW incluye el informe inicial y un registro de dos hallazgos. La adenda V1 ilustra una verificación opcional posterior. Los estados de esa ronda no sustituyen a los de la entrega inicial. La carpeta 03 contiene un caso independiente de cobertura de dos módulos (EJ-SW-002).
 
 El desglose semanal se genera desde `weekly-es.json` y `weekly-eu.json`, con precios del catálogo. `annex-es.json` y `annex-eu.json` contienen los ejemplos adicionales. Coteja `supplier-eu.csv` y `tracking-eu.csv` al cambiar los originales de OT. La validación comprueba los códigos y fechas, no la equivalencia lingüística.
@@ -58,18 +58,19 @@ Al regenerar, revisa todas las páginas de los PDF, abre los borradores, presupu
 
 ## Informe extenso de OT Check
 
-El repositorio de mkdl.jp es la fuente común del informe extenso y de los adjuntos técnicos en castellano. Si cambian sus datos, trabaja en la raíz de mkdl.jp. No regeneres adjuntos por separado en mkdl.eus. Los resúmenes en castellano y euskera son textos editados y requieren revisión cuando se actualiza el caso.
+El repositorio de mkdl.jp es la fuente común del informe extenso y de los adjuntos técnicos en ambos idiomas. Si cambian sus datos, trabaja en la raíz de mkdl.jp. No regeneres adjuntos por separado en mkdl.eus. Los resúmenes en castellano y euskera son textos editados y requieren revisión cuando se actualiza el caso.
 
 [`muestra-respuesta.html`](muestra-respuesta.html) presenta la muestra breve de la portada, con versiones descargables y ejemplos editables de presupuesto y contrato. El informe OT Check anterior y sus descargas conservan sus URL.
 
 `scripts/ot_check_case.py` contiene los datos de un ejercicio enteramente ficticio: seis activos, catálogo de recuperación por activo y 26 objetos trazables, quince fichas, cinco comprobaciones y cuatro acciones ordenadas. No acredita visita, cliente, seguimiento ni recuperación real. No es un procedimiento de intervención en un control CNC.
 
-`scripts/render_complete_sample.py`, invocado mediante `scripts/build-sample.py`, genera el contenido de la muestra sin conexión, informe PDF, resumen de dos páginas para gerencia, tres pliegos separados, ocho CSV editables y ZIP sin conexión. A01 se comparte mediante assets/MKDL_Encargo_A01.zip, que reúne el PDF y MKDL_Catalogo_Proveedor.csv sin referencias internas del informe. No remitir el PDF suelto. MKDL_Catalogo_Recuperacion.csv conserva la trazabilidad interna y campos vacíos para paquete, revisión y procedimiento confirmados. La asignación única por objeto gobierna el reparto entre A01, A02 y A04. Los archivos de texto de las muestras son no ejecutables. Las cinco fuentes antiguas se conservan en Git como antecedente sintético, excluidas de los dos exports públicos. El CSV de catálogo tiene una fila por objeto, estado de cobertura, proveedor competente y campos de cierre; no se marca cerrado por incluirlo en la lista. Los pliegos son solicitudes autónomas para los proveedores de cada parte del proceso. En el paquete de muestra de OT, la carpeta `Anexos-ES/A01` contiene el mismo pliego y catálogo del ZIP específico. Se pueden remitir juntos, sin volver a comprimir, con exclusión del resto de documentos internos.
+`scripts/render_complete_sample.py` genera el original en castellano. `scripts/catalog/ot_content.py` define las secciones y los encargos para ambas ediciones. `ot_eu.py` aplica las traducciones de `ot-eu.json` y construye el informe en HTML y PDF, el resumen, las ocho tablas, los pliegos, las vistas previas y el paquete sin conexión. Si cambia un texto del caso, comprueba los datos, traduce la nueva clave y retira la anterior. Las cinco fuentes antiguas quedan fuera del sitio público.
+
+Para pedir presupuesto comparte `MKDL_Encargo_A01.zip` en castellano o `MKDL-A01-EU.zip` en euskera. El catálogo del proveedor omite las referencias internas. El catálogo de recuperación mantiene la trazabilidad y los campos de cierre por objeto. OR24 corresponde a A02. El A04 separa la preparación de la prueba de su ejecución.
 
 La generación del informe extenso requiere Python 3.11 o posterior y `WeasyPrint`, `pypdfium2` y `Pillow` en el mismo entorno que las dependencias del catálogo. No son dependencias de ejecución del sitio ni del empaquetado para publicar. Usar un entorno de autoría que ya las tenga o uno aislado aprobado:
 
 ```powershell
-../mkdl-author/Scripts/python.exe -m pip install pypdfium2==5.15.2
 ../mkdl-author/Scripts/python.exe scripts/build-sample.py
 ```
 
@@ -79,7 +80,7 @@ Antes de regenerar ambos sitios, coteja el apartado `report` de `scripts/catalog
 ../mkdl-author/Scripts/python.exe scripts/catalog/build.py . ../mkdl-eus
 ```
 
-Al modificar `scripts/catalog/annex.css` o `scripts/render_complete_sample.py` ejecuta también ambos pasos. El primer paso genera el fragmento `scripts/catalog/ot-report.html`. El segundo lo integra en ambas webs. No editar los derivados como una segunda fuente. El PNG de vista previa se obtiene automáticamente de la primera página del PDF vigente. Los CSV usan UTF-8 con BOM y punto y coma. `assets/mkdl-logo-print.png` deriva del SVG original.
+Al modificar `scripts/catalog/annex.css` o `scripts/render_complete_sample.py` ejecuta también ambos pasos. El primer paso genera el fragmento `scripts/catalog/ot-report.html`. El segundo lo integra en mkdl.jp y genera el equivalente en euskera para mkdl.eus. No editar los derivados como una segunda fuente. El PNG de vista previa se obtiene automáticamente de la primera página del PDF vigente. Los CSV usan UTF-8 con BOM y punto y coma. `assets/mkdl-logo-print.png` deriva del SVG original.
 
 ## Archivos y límites
 

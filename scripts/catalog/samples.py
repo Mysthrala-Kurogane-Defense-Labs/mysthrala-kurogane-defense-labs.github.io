@@ -13,8 +13,11 @@ from docx.shared import Mm, Pt, RGBColor
 from resvg_py import svg_to_bytes
 from weasyprint import HTML
 
+from ot_eu import ALIASES, complete_report
+
 SOURCE = Path(__file__).parent
-INPUTS = {"annex-es.json", "annex-eu.json", "supplier-eu.csv", "tracking-eu.csv",
+INPUTS = {"ot_content.py", "ot_eu.py", "ot-eu.json", "ot-full-eu.html", "ot-a02-eu.html", "ot-offline-eu.txt",
+          "annex-es.json", "annex-eu.json", "supplier-eu.csv", "tracking-eu.csv",
           "samples.py", "samples.html", "samples.css", "samples-es.json", "samples-eu.json"}
 # Keep the provider's A01 brief with its own catalogue. Exclude the separate
 # quarterly scenario from the initial evidence set.
@@ -25,7 +28,7 @@ OT_ANNEXES = (
     "MKDL_Encargos_Proveedor.csv", "MKDL_Pliego_A02.pdf", "MKDL_Pliego_A04.pdf",
     "MKDL_Pliego_A01.pdf", "MKDL_Catalogo_Proveedor.csv", "MKDL_Revision_Trimestral.csv",
 )
-OT_SHARED = (*OT_ANNEXES, "muestra-decision.png", "muestra-decision-384.webp", "muestra-decision-1072.webp", "MKDL_Decisiones_y_Plan.pdf", "MKDL_Muestra_Sintetica.zip",
+OT_FILES = (*OT_ANNEXES, "muestra-decision.png", "muestra-decision-384.webp", "muestra-decision-1072.webp", "MKDL_Decisiones_y_Plan.pdf", "MKDL_Muestra_Sintetica.zip",
              "MKDL_Encargo_A01.zip")
 OT_SOURCES = sorted(["scripts/ot_check_case.py", "scripts/catalog/ot-report.html",
                      *("assets/" + name for name in OT_ANNEXES if name.endswith(".csv"))])
@@ -81,7 +84,7 @@ def register(case, t, fiction, domain):
     else:
         columns[3] = t("Plan abreviado · Condición de cierre", "Plan laburtua · Amaitzeko irizpidea")
         columns.insert(6, t("Condiciones completas · Matriz en castellano",
-                            "Baldintza guztiak · Matrizea gaztelaniaz"))
+                            "Baldintza guztiak · Matrizea euskaraz"))
         columns.insert(7, t("Ruta de la matriz en el ZIP", "Matrizearen bidea ZIP fitxategian"))
     rows = [columns]
     for i, (action, evidence, status) in enumerate(zip(
@@ -91,7 +94,7 @@ def register(case, t, fiction, domain):
             row[2:2] = [case["summary"][i], case["priority"][i]]
         else:
             row.insert(6, domain + "/assets/MKDL_Matriz_Sintetica.csv")
-            row.insert(7, "Anexos-ES/MKDL_Matriz_Sintetica.csv")
+            row.insert(7, t("Anexos-ES/", "Eranskinak-EU/") + "MKDL_Matriz_Sintetica.csv")
             if action[0].split()[0] == "A02":
                 row[3] = case["immediate"] + " " + row[3]
         rows.append(row)
@@ -172,14 +175,6 @@ def report(root, env, lang, domain, fiction, case):
 
 def build_samples(root, env, lang, domain, t, save, generated, cases):
     assets = root / "assets"
-    # The long Spanish report and the original, publicly linked downloads
-    # must come from the same revision even when the EU checkout is older.
-    originals = SOURCE.parents[1] / "assets"
-    for name in OT_SHARED:
-        if (assets / name).resolve() == originals / name:
-            generated.add("assets/" + name)
-        else:
-            save("assets/" + name, (originals / name).read_bytes())
     fiction = t("Ejemplo ficticio", "Fikziozko adibidea")
     extra = json.loads((SOURCE / f"annex-{lang}.json").read_text("utf-8"))
     downloads = {}
@@ -210,31 +205,36 @@ def build_samples(root, env, lang, domain, t, save, generated, cases):
             emit("csv", prefix + ".csv", register(case, t, fiction, domain))
         emit("pdf", pdf_name, report(root, env, lang, domain, fiction, case))
         if key == "report":
-            for name in OT_ANNEXES:
-                folder = "Anexos-ES/"
-                if name in ("MKDL_Pliego_A01.pdf", "MKDL_Catalogo_Proveedor.csv"):
-                    folder += "A01/"
-                if name == "MKDL_Revision_Trimestral.csv":
-                    folder += "Seguimiento/"
-                files[folder + name] = (assets / name).read_bytes()
-            links.update(trial="/assets/MKDL_Pliego_A04.pdf", supplier="/assets/MKDL_Encargo_A01.zip",
-                         tracking="/assets/MKDL_Revision_Trimestral.csv")
+            attachments = {}
             if lang == "eu":
-                def localized_csv(name):
-                    source = (SOURCE / name).read_text("utf-8")
-                    return table(list(csv.reader(StringIO(source), delimiter=";")))
-
-                folder = "Eranskinak-EU/"
-                brief = report(root, env, lang, domain, fiction, extra["A01"])
-                catalog = localized_csv("supplier-eu.csv")
-                pair = {"MKDL-A01-EU.pdf": brief, "MKDL-A01-EU.csv": catalog}
-                for name, blob in pair.items():
-                    save("assets/" + name, blob)
-                    files[folder + "A01/" + name] = blob
-                save("assets/MKDL-A01-EU.zip", archive(pair))
-                links["supplier"] = "/assets/MKDL-A01-EU.zip"
-                emit("trial", "MKDL-A04-EU.pdf", report(root, env, lang, domain, fiction, extra["A04"]), folder)
-                emit("tracking", "MKDL-Jarraipena-EU.csv", localized_csv("tracking-eu.csv"), folder)
+                for code in ("A01", "A04"):
+                    attachments[f"MKDL-{code}-EU.pdf"] = report(root, env, lang, domain, fiction, extra[code])
+                for source, name in (("supplier-eu.csv", "MKDL-A01-EU.csv"),
+                                     ("tracking-eu.csv", "MKDL-Jarraipena-EU.csv")):
+                    with (SOURCE / source).open(encoding="utf-8-sig", newline="") as src:
+                        attachments[name] = table(list(csv.reader(src, delimiter=";")))
+                attachments["MKDL-A01-EU.zip"] = archive({
+                    name: attachments[name] for name in ("MKDL-A01-EU.pdf", "MKDL-A01-EU.csv")
+                })
+                links["full_html"] = complete_report(root, env, attachments, archive, table)
+                names = ALIASES
+            else:
+                originals = SOURCE.parents[1] / "assets"
+                attachments = {name: (originals / name).read_bytes() for name in OT_FILES}
+                names = {}
+            for name, blob in attachments.items():
+                save("assets/" + name, blob)
+            for original in OT_ANNEXES:
+                name = names.get(original, original)
+                folder = t("Anexos-ES/", "Eranskinak-EU/")
+                if original in ("MKDL_Pliego_A01.pdf", "MKDL_Catalogo_Proveedor.csv"):
+                    folder += "A01/"
+                if original == "MKDL_Revision_Trimestral.csv":
+                    folder += t("Seguimiento/", "Jarraipena/")
+                files[folder + name] = attachments[name]
+            for label, original in (("trial", "MKDL_Pliego_A04.pdf"), ("supplier", "MKDL_Encargo_A01.zip"),
+                                    ("tracking", "MKDL_Revision_Trimestral.csv")):
+                links[label] = "/assets/" + names.get(original, original)
         if key == "example":
             emit("coverage", prefix + "-002.pdf", report(root, env, lang, domain, fiction, extra["coverage"]),
                  t("03-Dos-modulos/", "03-Bi-modulu/"))

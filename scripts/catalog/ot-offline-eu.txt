@@ -1,0 +1,7 @@
+MKDL OT Check · M-01 fikziozko adibidea
+
+Atera ZIP fitxategiaren eduki osoa karpeta batera. Utzi assets karpeta HTML fitxategiaren ondoan. Ireki muestra-ot-check.html edo assets/MKDL_Ejemplo_Informe_Gerencia.pdf. Internetik gabe irakur daitezke. PDFaren lehen bi orrialdeek erabakia eta baliabideak laburbiltzen dituzte. Txostenak prozesua, aktiboen katalogoa, plana, jarraipena eta hamabost froga-fitxak jasotzen ditu.
+
+Inportatu CSV fitxategiak UTF-8 kodetzea eta puntu eta koma bereizlea erabiliz. A01erako, partekatu assets/MKDL-A01-EU.zip fitxategia. Baldintza-agiria eta hornitzailearen katalogoa batera bidali behar dira. A02 eta A04 agiriak banaka erabil daitezke. Barne-katalogoak txosteneko iturriak aipatzen ditu. Hornitzailearen bertsioak aurrekontua prestatzeko behar ez diren barne-erreferentziak kentzen ditu.
+
+Kasu osoa asmatua da. Ez da benetako bisitarik, aldaketarik, jarraipenik edo leheneratzerik egin.

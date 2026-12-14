@@ -1,0 +1,10 @@
+<main class="brief">
+<p>Aurrekontu-eskaera · A02</p>
+<h1>{{ action.title }}</h1>
+<p class="notice">M-01 fikziozko kasua. Ez dago benetako bezerorik, instalaziorik edo baimenik.</p>
+<h2>Bezeroaren solaskidea</h2><p>[Bezeroak izendatutako pertsona]</p>
+{% for label, text in fields %}<h2>{{ label }}</h2><p>{{ text }}</p>{% endfor %}
+<h2>Esku hartu aurreko baldintzak</h2><p>{{ action.change_safety }}</p>
+<h2>Hurrengo urratsa</h2>
+<p>Zehaztu irismena, kostua, data, epea, interfazeak, baimenak eta salbuespenak. Agiri honek aurrekontua eskatzen du. Ez du esku hartzeko baimenik ematen. Erabili aurretik, solaskideak irismena eta hartzaileak baieztatu behar ditu.</p>
+</main>

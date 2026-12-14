@@ -46,6 +46,6 @@
 {% elif key == 'ot' %}
 <section class="cases">{% include 'case.html' %}
 <div>{% include 'questions.html' %}
-<p><a href="/assets/MKDL_Decisiones_y_Plan.pdf" hreflang="es">{{ t('Decisiones y plan (PDF)','Erabakiak eta plana (PDF gaztelaniaz)') }}</a></p></div></section>
+<p><a href="/assets/MKDL_Decisiones_y_Plan.pdf" hreflang="{{ lang }}">{{ t('Decisiones y plan (PDF)','Erabakiak eta plana (PDF)') }}</a></p></div></section>
 {% endif %}
 <p class="status">{{ data.status }}</p>

@@ -1,0 +1,44 @@
+{% if mode == 'offline' %}
+<!doctype html>
+<html lang="eu"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self' data:; script-src 'none'; connect-src 'none'; base-uri 'self'; form-action 'none'">
+<title>OT Check · M-01 txostena | MKDL</title>
+<link rel="icon" href="assets/mkdl-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/sample.css">
+</head><body><a class="skip-link" href="#contenido">Joan edukira</a>
+<header class="site-header"><img src="assets/mkdl-logo.svg" alt="MKDL" width="190" height="42"></header>
+<main id="contenido" tabindex="-1" class="sample-report">
+{% endif %}
+{% if mode == 'web' %}<p class="report-title">{{ case.TITLE }}</p>
+{% else %}<h1>{{ case.TITLE }}</h1>{% endif %}
+<p class="notice">{{ case.VERSION }}</p><p class="sample-notice">{{ case.NOTICE }}</p>
+{% if mode == 'web' %}
+<p class="sample-downloads"><a href="assets/MKDL_Ejemplo_Informe_Gerencia.pdf" download>Deskargatu txosten osoa (PDF)</a>
+<a href="assets/MKDL_Muestra_Sintetica.zip" download>Deskargatu txostena eta eranskinak konexiorik gabe irakurtzeko (ZIP)</a></p>
+{% elif mode == 'offline' %}
+<nav id="indice" aria-label="Txostenaren atalak"><ul>{% for s in sections %}<li><a href="#{{ s.id }}">{{ s.title }}</a></li>{% endfor %}</ul></nav>
+{% endif %}
+{% for s in sections %}
+{% if mode != 'print' %}<section aria-labelledby="{{ s.id }}">{% endif %}
+<h2 id="{{ s.id }}">{{ s.title }}</h2>{{ s.html|safe }}
+{% if mode != 'print' %}<a class="return-link" href="#indice">Itzuli aurkibidera ↑</a></section>{% endif %}
+{% endfor %}
+{% if mode != 'print' %}
+<h2>Hornitzaileentzako agiriak</h2>
+<p>Bidali <a href="assets/MKDL-A01-EU.zip" download>A01 enkargu osoa (ZIP)</a> hornitzaileari.
+<a href="assets/MKDL-A01-EU.pdf">A01 baldintza-agiria (PDF)</a> eta <a href="assets/MKDL-A01-EU.csv" download>hornitzailearen katalogoa (CSV)</a> batera erabili behar dira.
+<a href="assets/MKDL_Pliego_A02.pdf">A02 agiriak (PDF)</a> eta <a href="assets/MKDL-A04-EU.pdf">A04 agiriak (PDF)</a> beharrezko azalpenak eta baldintzak dakartzate. Ez da barne-txostena bidali behar.</p>
+<h2>Zuzendaritzarako eta barne-erabilerarako agiriak</h2>
+<p><a href="assets/MKDL_Decisiones_y_Plan.pdf">Erabakia eta baliabideak (bi orrialdeko PDFa)</a></p>
+<ul>
+<li><a href="assets/MKDL_Matriz_Sintetica.csv" download>Ekintza-matrize osoa (CSV)</a></li>
+<li><a href="assets/MKDL_Inventario_Sintetico.csv" download>Inbentarioa eta mendekotasunak (CSV)</a></li>
+<li><a href="assets/MKDL_Comprobaciones_Sinteticas.csv" download>Egiaztapenak eta mugak (CSV)</a></li>
+<li><a href="assets/MKDL_Evidencias_Sinteticas.csv" download>Frogen erregistroa (CSV)</a></li>
+<li><a href="assets/MKDL_Encargos_Proveedor.csv" download>Hornitzaileentzako enkarguak (CSV)</a></li>
+<li><a href="assets/MKDL_Catalogo_Recuperacion.csv" download>Leheneratze-katalogoa (CSV)</a></li>
+<li><a href="assets/MKDL-Jarraipena-EU.csv" download>Hiru hilean behingo berrikuspenaren adibidea (CSV)</a></li>
+</ul>
+{% endif %}
+{% if mode == 'offline' %}</main><footer><p>MKDL · Fikziozko kasua. Txostena eta frogak barne.</p></footer></body></html>{% endif %}

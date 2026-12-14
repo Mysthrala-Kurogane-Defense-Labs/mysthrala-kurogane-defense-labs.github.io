@@ -62,8 +62,8 @@
     "service": "OT Check",
     "ref": "M-01",
     "date": "2026/10/26",
-    "description": "Bi orrialdeko laburpena eta lau ekintzako plan editagarria euskaraz. A01 eskaera eta katalogoa, A04 agiria eta jarraipen-orria ere euskaraz daude. ZIP fitxategiak jatorrizko eranskinak eta 15 orrialdeko txostena dakartza gaztelaniaz.",
-    "guide": "Hasi laburpenetik eta esleitu arduradunak plan laburrean. Lau ekintzek matrize osoko kodeak dituzte. Anexos-ES karpetan txosten teknikoa eta taulak daude, gaztelaniaz. A01erako, Eranskinak-EU/A01 karpetako bi fitxategiak batera bidal dakizkioke hornitzaileari, barne-txostenik eta gainerako agiririk gabe. MKDL-A01-EU.zip fitxategiko agiri eta katalogo berak dira. A04 eskaera eta jarraipena ere Eranskinak-EU karpetan daude. Fikziozko adibideak ez du benetako datuak bidaltzeko baimenik ematen. Hiru hilabeteren buruko berrikuspena fikziozko jarraipena da. Ez da hasierako egoera, eta START aukerak ez du berrikuspen hori barne hartzen.",
+    "description": "Bi orrialdeko laburpena, lau ekintzako plan editagarria eta 15 orrialdeko txostena euskaraz daude. Paketeak hiru baldintza-agiriak, matrizeak, froga-fitxak eta jarraipenaren adibidea ere badakartza.",
+    "guide": "Hasi laburpenetik eta esleitu arduradunak plan laburrean. Lau ekintzek matrize osoko kodeak dituzte. Eranskinak-EU karpetan txosten teknikoa, taulak eta baldintza-agiriak daude. A01erako, bidali Eranskinak-EU/A01 karpetako bi fitxategiak batera hornitzaileari, barne-txostenik eta gainerako agiririk gabe. MKDL-A01-EU.zip fitxategiko agiri eta katalogo berak dira. A02 eta A04 agiriak banaka erabil daitezke. Fikziozko adibideak ez du benetako datuak bidaltzeko baimenik ematen. Eranskinak-EU/Jarraipena karpetako hiru hilabeteko berrikuspena fikziozko jarraipena da. Ez da hasierako egoera, eta START aukerak ez du berrikuspen hori barne hartzen.",
     "pages": [
       {
         "role": "Zuzendaritzaren erabakia   /   Lehen entrega",

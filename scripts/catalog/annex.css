@@ -30,3 +30,7 @@ a { color: #5030a4 }
 #evidencia-e13, #evidencia-e15, .new-page { break-before: page; margin-top: 0 }
 .brief p { margin-bottom: 3mm }
 .brief h2 { font-size: 12.5pt; color: #5030a4; margin: 3.8mm 0 1.2mm }
+/* Keep the longer Basque evidence blocks together at the same type size. */
+html:lang(eu) body { line-height: 1.21 }
+html:lang(eu) dd { margin-bottom: .55mm }
+html:lang(eu) dl, html:lang(eu) p { margin-bottom: 2mm }
