@@ -15,7 +15,8 @@
 <h2 id="{{ s.anchor + '-titulo' if key == 'services' else 'ot-check-titulo' }}">{{ s.title if key == 'services' else t('Precios y plazos','Prezioak eta epeak') }}</h2>
 {% if key == 'services' %}<p>{{ s.need }}</p>{% endif %}
 <div class="prices"{% if key != 'services' or s.anchor != s.slug %} id="{{ s.slug }}"{% endif %}>
-{% for row in s.rows %}<article class="row"{% if row.id == 'verify' %} id="verificacion"{% elif row.id == 'industrial' %} id="industrial"{% elif row.id == 'extended' %} id="ampliado"{% endif %}>
+{% set anchors = {'start':'start', 'industrial':'industrial', 'follow':'follow-up', 'extended':'ampliado', 'verify':'verificacion'} %}
+{% for row in s.rows %}<article class="row"{% if row.id in anchors %} id="{{ anchors[row.id] }}"{% endif %}>
 <h3>{{ row.name }}</h3>
 <p>{{ row.text }}{% if row.id == 'extended' and current %} <strong>{{ t('Con una ronda de verificación','Egiaztapen-txanda batekin') }} · <span class="price-unit">{{ extended_total }}</span></strong> {{ t('(hasta cinco hallazgos originales).','(gehienez bost jatorrizko aurkikuntza).') }}{% endif %}</p>
 <div class="amount"><strong>{{ row.price }}</strong><span>{{ row.duration }}</span></div>
@@ -24,10 +25,10 @@
 {% if s.key == 'documents' %}
 <p>{{ t('Los diez días laborables corresponden al primer borrador. En el ejemplo ficticio pasan 24 días naturales desde la consulta hasta el borrador y 45 hasta la versión revisada. Reserva tiempo para que gerencia la apruebe.', 'Hamar laneguneko epea lehen zirriborroari dagokio. Fikziozko adibidean, kontsultatik 24 egun natural igarotzen dira zirriborroa jaso arte eta 45 bertsio berrikusia jaso arte. Utzi tartea zuzendaritzak onar dezan.') }}
 <a href="{{ urls.response }}#ejemplo-contratacion">{{ t('Ver el calendario del ejemplo','Ikusi adibidearen egutegia') }} →</a></p>
-<p>{{ t('¿El comprador exige una prueba de recuperación? Antes de contratar, confirma qué datos, plazo y acta aceptará. La revisión documental y OT Check no ejecutan esa prueba.', 'Erosleak leheneratze-proba eskatzen du? Kontratatu aurretik, zehaztu zer datu, epe eta akta onartuko dituen. Ez dokumentuen berrikuspenak ez OT Check zerbitzuak ez dute proba hori egiten.') }}
+<p>{{ t('¿El comprador exige una prueba de recuperación? Busca primero el acta de esa máquina y confirma qué datos, plazo y acta aceptará. La revisión documental y OT Check no ejecutan esa prueba.', 'Erosleak leheneratze-proba eskatzen du? Bilatu lehenik makina horren probaren akta eta zehaztu zer datu, epe eta akta onartuko dituen. Ez dokumentuen berrikuspenak ez OT Check zerbitzuak ez dute proba hori egiten.') }}
 <a href="{{ urls.report }}#a04">{{ t('Cómo pedir un presupuesto al mantenedor','Nola eskatu aurrekontua mantentze-zerbitzuari') }} →</a></p>
 {% elif s.key == 'software' and current %}
-<p><a href="{{ urls.example }}#cobertura">{{ t('Ver la cobertura de dos módulos','Ikusi bi moduluren estaldura') }}</a> · <a href="{{ weekly }}#page=8">{{ t('Desglose por semanas (PDF, pp. 8–9)','Astez asteko banaketa (PDF, 8.–9. or.)') }}</a></p>
+<p><a href="{{ urls.example }}#cobertura">{{ t('Ver cobertura y adenda de dos módulos','Ikusi bi moduluren estaldura eta eranskina') }}</a> · <a href="{{ weekly }}#page=8">{{ t('Desglose por semanas (PDF, pp. 8–9)','Astez asteko banaketa (PDF, 8.–9. or.)') }}</a></p>
 {% endif %}
 {% if key == 'services' %}<div class="actions"><a href="{{ urls[s.key] }}">{{ names[s.key] }} · {{ t('Ver alcance','Ikusi irismena') }} →</a><a href="{{ urls[s.sample] }}#descargas">{{ t('Ver muestra','Ikusi adibidea') }} · {{ names[s.sample] }}</a></div>
 {% else %}<div class="answers">

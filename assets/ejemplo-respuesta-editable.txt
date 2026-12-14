@@ -1,10 +1,10 @@
 Ejemplo ficticio   /   EJ-RD-001   /   26/11/2026
 Borrador para el comprador
-Para revisión de gerencia. No enviar como evidencia real.
+Para revisión de gerencia. No enviar como evidencia real. Usa una referencia neutra en el asunto, sin datos del equipo ni de la tarea.
 
 Para  Departamento de compras del cliente
 De  Gerencia del taller
-Asunto  Registro de copias de FICHEROS-01 y alcance de la recuperación
+Asunto  Respuesta a la solicitud [referencia]
 
 Buenos días,
 

@@ -5,7 +5,7 @@ import json
 from datetime import datetime
 from io import BytesIO, StringIO
 from pathlib import Path
-from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+from zipfile import ZipFile
 
 from docx import Document
 from docx.oxml.ns import qn
@@ -14,6 +14,7 @@ from resvg_py import svg_to_bytes
 from weasyprint import HTML
 
 from ot_eu import ALIASES, complete_report
+from purchase import archive
 
 SOURCE = Path(__file__).parent
 INPUTS = {"ot_content.py", "ot_eu.py", "ot-eu.json", "ot-full-eu.html", "ot-a02-eu.html", "ot-offline-eu.txt",
@@ -48,18 +49,6 @@ def reviewed_samples(languages):
                              f"and their closure criteria against the sources, then record "
                              f"reviewed_ot_sha256 in each translation. Current inputs: {revision.hexdigest()}")
     return cases
-
-
-def archive(files):
-    """Fixed ZIP metadata for the kits and OOXML, independent of the build clock."""
-    stream = BytesIO()
-    with ZipFile(stream, "w") as out:
-        for name, blob in sorted(files.items()):
-            info = ZipInfo(name, (2026, 12, 14, 0, 0, 0))
-            info.create_system = 3
-            info.external_attr = 0o100644 << 16
-            out.writestr(info, blob, compress_type=ZIP_DEFLATED)
-    return stream.getvalue()
 
 
 def table(rows):
@@ -98,6 +87,37 @@ def register(case, t, fiction, domain):
             if action[0].split()[0] == "A02":
                 row[3] = case["immediate"] + " " + row[3]
         rows.append(row)
+    return table(rows)
+
+
+def coverage_register(extra, t, fiction):
+    """Keep both observations and the subsequent decision tied to the same lot."""
+    first, follow = extra["coverage"], extra["coverage_follow"]
+    initial = first["pages"][0]["blocks"]
+    reviewed = follow["pages"][0]["blocks"]
+    if first["ref"] != follow["ref"]:
+        raise ValueError("Mismatched case references in the two-module sample")
+    rows = [[t("Caso", "Kasua"), t("Código", "Kodea"), t("Módulo", "Modulua"),
+             t("Fecha inicial", "Hasierako data"), t("Evidencia inicial", "Hasierako froga"),
+             t("Decisión inicial", "Hasierako erabakia"), t("Criterio", "Irizpidea"),
+             t("Fecha de comprobación", "Egiaztapen-data"), t("Nueva evidencia", "Froga berria"),
+             t("Resultado", "Emaitza"), t("Estado tras la revisión", "Berrikuspenaren ondoko egoera"),
+             t("Decisión de envío", "Bidaltzeko erabakia"), t("Responsable", "Arduraduna"),
+             t("Fecha de decisión", "Erabakiaren data")]]
+    for before, after in zip(initial[0][1][1:], reviewed[0][1][1:], strict=True):
+        code, decision = before[2].split(" · ", 1)
+        if before[0] != after[0]:
+            raise ValueError(f"{code}: the verification refers to a different module")
+        if code == "C-01":
+            criterion = t("La ficha del lote identifica R4.", "Lotearen fitxan R4 ageri da.")
+            status = t("Ficha conforme. No autoriza el envío.", "Fitxa zuzena da. Ez du bidalketa baimentzen.")
+        elif code == "C-02":
+            criterion = initial[1][1]
+            status = reviewed[1][0] + ". " + reviewed[2][1]
+        else:
+            raise ValueError(f"Unknown control {code}")
+        rows.append([fiction + " · " + first["ref"], code, before[0], first["date"], before[1],
+                     decision, criterion, follow["date"], after[1], after[2], status, "", "", ""])
     return table(rows)
 
 
@@ -173,7 +193,7 @@ def report(root, env, lang, domain, fiction, case):
     return doc.write_pdf(pdf_tags=True)
 
 
-def build_samples(root, env, lang, domain, t, save, sheet, cases):
+def build_samples(root, env, lang, domain, t, save, worksheets, cases):
     assets = root / "assets"
     fiction = t("Ejemplo ficticio", "Fikziozko adibidea")
     extra = json.loads((SOURCE / f"annex-{lang}.json").read_text("utf-8"))
@@ -200,6 +220,7 @@ def build_samples(root, env, lang, domain, t, save, sheet, cases):
             emit("text", stem + ".txt", plain, folder)
             links["questions"] = case["letter"]["questions"]
             internal = t("03-Uso-interno/", "03-Barne-erabilera/")
+            sheet = worksheets["sheet"]
             emit("sheet", prefix + "-AC.docx", sheet[0], internal)
             emit("sheet_text", prefix + "-AC.txt", sheet[1], internal)
             emit("csv", evidence, table([case["letter"]["columns"]] + [
@@ -209,6 +230,10 @@ def build_samples(root, env, lang, domain, t, save, sheet, cases):
             emit("csv", prefix + ".csv", register(case, t, fiction, domain))
         emit("pdf", pdf_name, report(root, env, lang, domain, fiction, case))
         if key == "report":
+            trial = worksheets["trial"]
+            stem = "MKDL-A04-" + lang.upper()
+            emit("trial_word", stem + ".docx", trial[0], "A04/")
+            emit("trial_text", stem + ".txt", trial[1], "A04/")
             attachments = {}
             if lang == "eu":
                 for code in ("A01", "A04"):
@@ -220,7 +245,7 @@ def build_samples(root, env, lang, domain, t, save, sheet, cases):
                 attachments["MKDL-A01-EU.zip"] = archive({
                     name: attachments[name] for name in ("MKDL-A01-EU.pdf", "MKDL-A01-EU.csv")
                 })
-                links["full_html"] = complete_report(root, env, attachments, archive, table)
+                links["full_html"] = complete_report(root, env, attachments, archive, table, trial)
                 names = ALIASES
             else:
                 originals = SOURCE.parents[1] / "assets"
@@ -241,6 +266,7 @@ def build_samples(root, env, lang, domain, t, save, sheet, cases):
                 links[label] = "/assets/" + names.get(original, original)
         if key == "example":
             folder = t("03-Dos-modulos/", "03-Bi-modulu/")
+            emit("coverage_csv", prefix + "-002.csv", coverage_register(extra, t, fiction), folder)
             for label, suffix in (("coverage", "-002.pdf"), ("coverage_follow", "-002-V1.pdf")):
                 emit(label, prefix + suffix, report(root, env, lang, domain, fiction, extra[label]), folder)
             emit("follow", prefix + "-V1.pdf", report(root, env, lang, domain, fiction, case["follow"]),

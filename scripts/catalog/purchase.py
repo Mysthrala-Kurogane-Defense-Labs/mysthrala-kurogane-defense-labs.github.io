@@ -1,9 +1,9 @@
-"""Fictional quotes, contracts and the internal authorization worksheet."""
+"""Fictional quotes, contracts and editable workshop templates."""
 import json
 from datetime import datetime
 from io import BytesIO
 from pathlib import Path
-from zipfile import ZipFile
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from docx import Document
 from docx.oxml import OxmlElement
@@ -11,15 +11,25 @@ from docx.oxml.ns import qn
 from docx.shared import Mm, Pt, RGBColor
 from resvg_py import svg_to_bytes
 
-from samples import archive
+
+def archive(files):
+    """Fixed ZIP metadata for the kits and OOXML, independent of the build clock."""
+    stream = BytesIO()
+    with ZipFile(stream, "w") as out:
+        for name, blob in sorted(files.items()):
+            info = ZipInfo(name, (2026, 12, 14, 0, 0, 0))
+            info.create_system = 3
+            info.external_attr = 0o100644 << 16
+            out.writestr(info, blob, compress_type=ZIP_DEFLATED)
+    return stream.getvalue()
 
 
-def add_field(paragraph, label, prompt, number):
+def add_field(paragraph, label, prompt, number, prefix):
     """Keep the prompt readable as text even in readers without Word controls."""
     paragraph.add_run(label + "  ").bold = True
     control = OxmlElement("w:sdt")
     props = OxmlElement("w:sdtPr")
-    for key, value in (("alias", label), ("tag", f"AC-{number:02}"), ("id", str(number))):
+    for key, value in (("alias", label), ("tag", f"{prefix}-{number:02}"), ("id", str(number))):
         element = OxmlElement("w:" + key)
         element.set(qn("w:val"), value)
         props.append(element)
@@ -70,7 +80,7 @@ def document(pages, terms, lang, logo, reference="EJ-RD-001"):
         for index, (kind, content) in enumerate(page):
             if kind == "field":
                 field_number += 1
-                add_field(doc.add_paragraph(), *content, field_number)
+                add_field(doc.add_paragraph(), *content, field_number, reference.split("-")[-1])
                 continue
             if kind != "table":
                 p = doc.add_paragraph(content, style=kind)
@@ -92,8 +102,14 @@ def document(pages, terms, lang, logo, reference="EJ-RD-001"):
         return archive({name: src.read(name) for name in src.namelist()})
 
 
-def build_terms(root, lang, t, save):
+def materials(root, lang):
     terms = json.loads(Path(__file__).with_name(f"purchase-{lang}.json").read_text("utf-8"))
+    logo = svg_to_bytes(svg_string=(root / "assets/mkdl-logo.svg").read_text("utf-8"), width=900)
+    return terms, logo
+
+
+def build_terms(root, lang, t, save):
+    terms, logo = materials(root, lang)
     # EJ-RD-001 records a fictional November quote, independent of today's tariffs.
     amounts = ["1.950,00 €", "409,50 €", "2.359,50 €"]
     tables = [v for page in terms["quote"] for k, v in page if k == "table"]
@@ -102,13 +118,17 @@ def build_terms(root, lang, t, save):
     contract = " ".join(v for page in terms["contract"] for _, v in page)
     if not all(amount in contract for amount in (amounts[0], amounts[2], t("21 %", "% 21"))):
         raise ValueError(f"{lang}: check EJ-RD-001 contract against its quote")
-    logo = svg_to_bytes(svg_string=(root / "assets/mkdl-logo.svg").read_text("utf-8"), width=900)
     for key, name in (("quote", t("ejemplo-presupuesto", "adibidea-aurrekontua")),
                       ("contract", t("ejemplo-contrato-servicios", "adibidea-kontratua"))):
         save(f"assets/{name}.docx", document(terms[key], terms, lang, logo))
-    sheet = terms["sheet"]
+    return {key: worksheet(terms, key, lang, logo) for key in ("sheet", "trial")}
+
+
+def worksheet(terms, key, lang, logo):
+    sheet = terms[key]
     rows = sheet["rows"]
-    word = document([rows], {**sheet, "page": terms["page"]}, lang, logo, "RD-AC")
+    ref = "RD-AC" if key == "sheet" else "A04"
+    word = document([rows], {**sheet, "page": terms["page"]}, lang, logo, ref)
     plain = [sheet["stamp"], ""]
     for kind, value in rows:
         plain.append(f"{value[0]}  [{value[1]}]" if kind == "field" else value)

@@ -17,17 +17,17 @@ def check(ok, context):
         raise ValueError(context)
 
 
-def check_sheet(assets, base):
+def check_sheet(assets, base, prefix, count):
     """Word controls must be editable, labelled and backed by the plain-text sheet."""
     namespace = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
-    with ZipFile(assets / f"{base}-AC.docx") as word:
+    with ZipFile(assets / f"{base}.docx") as word:
         body = ElementTree.fromstring(word.read("word/document.xml"))
     controls = body.findall(f".//{namespace}sdt")
-    check(len(controls) == 12, f"{base}: incomplete authorization worksheet")
-    text = (assets / f"{base}-AC.txt").read_text(encoding="utf-8").splitlines()
+    check(len(controls) == count, f"{base}: incomplete worksheet")
+    text = (assets / f"{base}.txt").read_text(encoding="utf-8").splitlines()
     for i, control in enumerate(controls, 1):
         props = control.find(namespace + "sdtPr")
-        name = f"AC-{i:02}"
+        name = f"{prefix}-{i:02}"
         check(props is not None and props.find(namespace + "text") is not None
               and props.find(namespace + "lock") is None, f"{base}: not an editable field {name}")
         tag = props.find(namespace + "tag")
@@ -36,6 +36,36 @@ def check_sheet(assets, base):
         prompt = "".join(control.itertext())
         check(label is not None and prompt and f'{label.get(namespace + "val")}  {prompt}' in text,
               f"{base}: check the plain-text equivalent of {name}")
+
+
+def check_draft(assets, lang):
+    stem, subject = (("ejemplo-respuesta-editable", "Asunto  Respuesta a la solicitud [referencia]")
+                     if lang == "ES" else ("adibidea-erantzuna", "Gaia  [Erreferentzia] eskaerari erantzuna"))
+    with ZipFile(assets / f"{stem}.docx") as word:
+        body = ElementTree.fromstring(word.read("word/document.xml"))
+        paragraphs = ["".join(p.itertext()) for p in body.findall(".//{*}p")]
+    for lines in (paragraphs, (assets / f"{stem}.txt").read_text(encoding="utf-8").splitlines()):
+        check([line for line in lines if line.startswith(subject.split()[0])] == [subject],
+              f"{stem}: use a neutral subject in both copies")
+        before = lines[:lines.index(subject)]
+        after = lines[lines.index(subject) + 1:]
+        for item in ("FICHEROS-01", "Copia_documentos"):
+            check(item not in " ".join(before) and item in " ".join(after), f"{stem}: keep {item} in the body")
+
+
+def check_coverage(path, lang):
+    title, rows = csv_rows(path)
+    dates = ("09/12/2026", "14/12/2026") if lang == "ES" else ("2026/12/09", "2026/12/14")
+    decision = (["Decisión de envío", "Responsable", "Fecha de decisión"] if lang == "ES"
+                else ["Bidaltzeko erabakia", "Arduraduna", "Erabakiaren data"])
+    check(len(title) == 14 and title[-3:] == decision, f"{path}: missing release decision fields")
+    check([r[1] for r in rows] == ["C-01", "C-02"], f"{path}: unexpected control IDs")
+    for row, evidence in zip(rows, ("L-17", "X-17"), strict=True):
+        check(row[0].endswith(" · EJ-SW-002") and (row[3], row[7]) == dates
+              and row[4].startswith(evidence + " · ") and row[8].startswith(evidence + "-V1 · ")
+              and "3.2.1" in row[8] and "R4" in row[9] and all(row[:-3]) and not any(row[-3:]),
+              f"{path}: incorrect evidence, date or approval for {row[1]}")
+    check("X-17-V1" in rows[1][10] and "X-17 " in rows[1][10], f"{path}: distinguish the two exports")
 
 
 def check_samples(folder, pages, domain):
@@ -66,30 +96,43 @@ def check_samples(folder, pages, domain):
                 else:
                     check(f"/assets/{file}" in page.links, f"{base}: missing direct link to {file}")
                     primary.append(file)
-            expected = {"RD": [".pdf", ".docx", ".txt", ".csv", ".docx", ".txt"], "OT": [".pdf", ".csv"],
-                        "SW": [".pdf", ".csv", ".pdf", ".pdf", ".pdf"]}[service]
+            expected = {"RD": [".pdf", ".docx", ".txt", ".csv", ".docx", ".txt"],
+                        "OT": [".pdf", ".csv", ".docx", ".txt"],
+                        "SW": [".pdf", ".csv", ".pdf", ".pdf", ".pdf", ".csv"]}[service]
             check(Counter(Path(f).suffix for f in primary) == Counter(expected), base)
             if service == "SW":
                 check(set(primary) == {base + suffix for suffix in
-                                       (".pdf", ".csv", "-V1.pdf", "-002.pdf", "-002-V1.pdf")}, base)
+                                       (".pdf", ".csv", "-V1.pdf", "-002.pdf", "-002-V1.pdf", "-002.csv")}, base)
                 folder = "03-Dos-modulos/" if lang == "ES" else "03-Bi-modulu/"
-                check(all(folder + base + suffix in names for suffix in ("-002.pdf", "-002-V1.pdf")),
+                check(all(folder + base + suffix in names for suffix in ("-002.pdf", "-002-V1.pdf", "-002.csv")),
                       f"{base}: keep EJ-SW-002 and its verification together")
+                check_coverage(assets / (base + "-002.csv"), lang)
             if service == "RD":
                 folder = "03-Uso-interno/" if lang == "ES" else "03-Barne-erabilera/"
                 check(all(folder + base + suffix in names for suffix in ("-AC.docx", "-AC.txt")),
                       f"{base}: separate the internal worksheet from the buyer draft")
                 check("autorizacion" in page.ids, f"{base}: worksheet anchor")
-                check_sheet(assets, base)
+                check_sheet(assets, base + "-AC", "AC", 14)
+                check_draft(assets, lang)
                 docs = ("ejemplo-presupuesto", "ejemplo-contrato-servicios") if lang == "ES" else (
                     "adibidea-aurrekontua", "adibidea-kontratua")
                 check(all(f"/assets/{f}.docx" in page.links for f in docs), f"{base}: contracting samples")
-            register = next(f for f in primary if f.endswith(".csv"))
+                dates = (("26/11/2026", "17/12/2026", "18/12/2026", "21/12/2026") if lang == "ES"
+                         else ("2026/11/26", "2026/12/17", "2026/12/18", "2026/12/21"))
+                with ZipFile(assets / (docs[0] + ".docx")) as quote:
+                    paragraphs = ElementTree.fromstring(quote.read("word/document.xml")).findall(".//{*}p")
+                    schedule = ["".join(p.itertext()) for p in paragraphs]
+                    check(all(any(p.startswith(date) for p in schedule) for date in dates[:3])
+                          and any(dates[3] in p for p in schedule), f"{base}: check the sample deadlines")
+            register, = (f for f in primary if f.endswith(".csv") and not f.endswith("-002.csv"))
             content = (assets / register).read_text(encoding="utf-8-sig")
             rows = list(csv.reader(StringIO(content), delimiter=";"))
             check(len(rows) == count + 1 and all(len(r) == len(rows[0]) for r in rows), register)
             check(len(set(rows[0])) == len(rows[0]) and all(rows[0]), f"{register}: invalid headers")
             if service == "OT":
+                trial = f"MKDL-A04-{lang}"
+                check(all(f"A04/{trial}.{ext}" in names for ext in ("docx", "txt")), f"{base}: missing A04")
+                check_sheet(assets, trial, "A04", 12)
                 check(rows[0][4] == ("Comprobaciones" if lang == "ES" else "Egiaztapenak"), register)
                 check(all(row[6] == f"https://{domain}/assets/MKDL_Matriz_Sintetica.csv"
                           for row in rows[1:]), f"{register}: missing full matrix reference")
@@ -178,13 +221,17 @@ def check_ot_pair(es, eu, parser):
         "Encargos_Proveedor": (1,),
         "Catalogo_Recuperacion": (1, 2, 8, 11, 12, 13, 14, 16, 17),
         "Catalogo_Proveedor": (1, 2, 10, 11, 12, 13, 15, 16),
-        "Revision_Trimestral": (1, 7, 9),
+        "Revision_Trimestral": (1, 7, 9, 10),
     }
     for stem, indexes in fields.items():
         name = f"MKDL_{stem}.csv"
         es_title, original = csv_rows(es / name)
         eu_title, translated = csv_rows(eu / name)
         check(len(es_title) == len(eu_title) and es_title != eu_title, f"Translate {name}")
+        if stem == "Revision_Trimestral":
+            check(len(es_title) == 11 and es_title[10] == "Fecha de revisión acordada"
+                  and eu_title[10] == "Adostutako berrikuspen-data" and len(original) == 4
+                  and all(not row[10] for row in original), f"Check the blank review dates in {name}")
         for src, dst in zip(original, translated, strict=True):
             check(all(src[i] == dst[i] for i in indexes), f"Outdated references in {name}")
             if stem == "Matriz_Sintetica":
@@ -225,6 +272,8 @@ def check_ot_pair(es, eu, parser):
                 if target.path and not target.netloc:
                     check(target.path in offline.namelist(), f"Offline file missing: {link}")
             required = {"MKDL_Ejemplo_Informe_Gerencia.pdf", "MKDL_Decisiones_y_Plan.pdf", "MKDL_Pliego_A02.pdf"}
+            check(all(f"assets/MKDL-A04-{lang.upper()}.{ext}" in page.links for ext in ("docx", "txt")),
+                  f"Offline A04 worksheets {lang}")
             check(all("assets/" + name in offline.namelist() for name in required), f"Offline report {lang}")
             css = (es / "site.css").read_bytes().replace(b"/assets/fonts/", b"fonts/")
             check(offline.read("assets/site.css") == css, f"Stale offline CSS {lang}")
@@ -264,11 +313,23 @@ def main(es, eu):
                     check(links and all(urlsplit(s).path == "mysthrala@" + domain for s in links), url)
                 if path.name == "index.html":
                     software = "pruebas-software" if domain == "mkdl.jp" else "segurtasun-probak"
-                    for href, value in (("/ot-check.html#industrial", prices["industrial"]),
+                    check('href="/ot-check.html">OT Check <span' in html and
+                          ("24 días naturales" if domain == "mkdl.jp" else "24 egun natural") in html,
+                          f"{url}: check OT family name and example lead time")
+                    check("/muestra-software.html#cobertura" in page.links
+                          and "/muestra-ot-check.html#a04" in page.links, f"{url}: missing example links")
+                    for href, value in (("/ot-check.html#start", prices["start"]),
+                                        ("/ot-check.html#industrial", prices["industrial"]),
+                                        ("/ot-check.html#follow-up", prices["follow"]),
                                         (f"/{software}.html#ampliado", prices["extended"] + prices["verify"])):
                         amount = f"{value:,}".replace(",", ".") + (" € + IVA" if domain == "mkdl.jp" else " € + BEZa")
                         link = re.search(r'<a [^>]*href="' + re.escape(href) + r'"[^>]*>(.*?)</a>', html, re.S)
                         check(link and amount in link[1], f"{url}: check {href} and {amount}")
+                if path.name == "muestra-respuesta.html":
+                    block = html.partition('id="ejemplo-contratacion"')[2].partition('id="autorizacion"')[0]
+                    start = f'{prices["documents"]:,}'.replace(",", ".")
+                    tax = " € + IVA" if domain == "mkdl.jp" else " € + BEZa"
+                    check(start + tax in block, f"{url}: current tariff missing beside the historical quote")
                 if path.name in ("servicios.html", "zerbitzuak.html"):
                     amounts = Counter(re.findall(r"([\d.]+) €(?:-tik)? \+ (?:IVA|BEZa)", html))
                     check(amounts == expected, f"{url}: unexpected prices {amounts}")
