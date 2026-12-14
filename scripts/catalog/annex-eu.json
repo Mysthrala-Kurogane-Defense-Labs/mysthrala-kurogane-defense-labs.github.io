@@ -1,4 +1,62 @@
 {
+  "questionnaire": [
+    ["Kasua", "Erreferentzia", "Bezeroaren galdera", "Froga", "Arduraduna", "Egoera", "Behin-behineko erantzuna", "Ixteko falta dena"],
+    ["Fikziozkoa · EJ-AC-001", "P-01", "Noiz berrikusi ziren karpeta partekatuaren baimenak?", "Azaroaren 2ko akta, karpeta, baimenak eta sinadura jasotzen dituena.", "Karpetaren arduraduna", "Dokumentatuta", "Azaroaren 2ko aktan jaso da berrikuspena.", "Zuzendaritzak erantzuna eta akta onartu behar ditu bidali aurretik."],
+    ["Fikziozkoa · EJ-AC-001", "P-02", "Bajaren ondoren sarbidea kendu al zen? Noiz?", "Azaroaren 3ko baja-akta. Hilaren 5eko zerrendan kontua aktibo ageri da oraindik.", "Informatikako arduraduna", "Egiaztatzeke", "Kontuari sarbidea kendu zitzaion ala ez egiaztatzen ari gara. Hala bada, data ere egiaztatuko dugu.", "Egiaztatu egoera eta dokumentatu sarbidea kendu dela. Adierazi data erregistroan ageri bada soilik."]
+  ],
+  "executive": {
+    "service": "Zuzendaritzarako txostena",
+    "pages": [{
+      "role": "Hasierako entrega · 3.2 bertsioa · Fabrikatzailearen barne-erabilerarako",
+      "title": "Ez bidali 17. lotearen esportazioa",
+      "lead": "Erosleak lotearen berrikuspena identifikatu behar du, barneko daturik jaso gabe. Prestaketa-fitxak irizpidea betetzen du. Bidaltzeko prestatu den PDFak ez du betetzen.",
+      "blocks": [
+        ["Erabakia moduluka", [
+          ["Modulua", "Emaitza", "Ondorioa"],
+          ["Prestaketa", "C-01 · L-17 fitxan R4 ageri da.", "Gorde fitxa erreferentzia gisa. Beste loterik ez da aztertu."],
+          ["Esportazioa", "C-02 · X-17n R4 falta da eta barne-ohar bat ageri da.", "Erosleak berrikuspena nahas dezake eta barneko informazioa irakurri. Ez bidali X-17. Beste formatuak kanpo geratzen dira."]
+        ]],
+        ["Lehentasuna eta arduradunak", "Ebatzi C-02 fitxategia bidali aurretik. Produktu-taldeak beste esportazio bat prestatuko du. Kalitate-taldeak fitxarekin eta baimendutako eremuekin alderatuko du. Fabrikatzaileak erabakiko du fitxategi zuzendua bidali ala ez. Erosleak erabakiko du onartu ala ez."],
+        ["Entrega-bilera", "Aztertu txosten teknikoa eta adostu arduraduna, helburu-data eta ixteko froga. Jaso erregistroan. Egiaztapena kontratatuz gero, MKDLk eranskinean jasoko du emaitza. Hasierako erabakiak X-17ri lotuta jarraituko du."]
+      ],
+      "note": ["Adibidearen mugak", "Fikziozko alderaketa ingurune isolatu berean. Produkzioa, makinak eta beste bertsioak kanpo daude. Ereduak ez du benetako sartze-probarik egiaztatzen, ezta produktua ziurtatzen ere."]
+    }]
+  },
+  "technical": {
+    "service": "Txosten teknikoa",
+    "pages": [{
+      "role": "Hasierako entrega · 3.2 bertsioa · Fabrikatzailearen barne-erabilerarako",
+      "title": "Zer egiaztatu da 17. lotean?",
+      "lead": "Onartutako fitxa lote bereko esportazioarekin eta baimendutako eremuen zerrendarekin alderatu da. Bi moduluak 3.2 bertsiokoak dira, fikziozko ingurune isolatu berean.",
+      "blocks": [
+        ["Produktu-taldeak aurkeztutako frogak", [
+          ["Eremua", "Prestaketa · L-17", "Esportazioa · X-17"],
+          ["Lotea", "17", "17"],
+          ["Bertsioa", "3.2", "3.2"],
+          ["Eskatutako berrikuspena", "R4", "Falta da"],
+          ["Barne-oharra", "Ez dago", "Badago. Eremua ezin da entregatu."]
+        ]],
+        ["C-01 · Prestaketa · Baldintzak beteta", "Fitxak eskatutako berrikuspena identifikatzen du eta ez du oharrik. L-17 erreferentzia gisa gordeko da. Fitxa bakarra alderatu da. Ez dira aztertu beste berrikuspenen onarpena eta moduluaren baimenak."],
+        ["C-02 · Esportazioa · Irekita", "PDFan berrikuspena falta da eta oharra ageri da. X-17 ezin da bidali, okerreko berrikuspena erabiltzeko eta barne-informazioa zabaltzeko arriskua dagoelako. PDF hau soilik egiaztatu da. Beste formatuak eta hartzaileak kanpo daude."]
+      ],
+      "note": ["Metodoa eta mugak", "Asmatutako datuen alderaketa dokumentala. Ez da sartze-probarik egin. Produkzioa, makinak eta kode osoaren berrikuspena kanpo daude."]
+    }, {
+      "role": "C-02ren jarraipena · Hasierako entrega · 3.2 bertsioa",
+      "title": "Zuzenketa berrikusteko irizpideak",
+      "lead": "Fitxak baldintzak betetzeak ez du esportazioa bidaltzea baimentzen. Jaso zer fitxategi egiaztatu den eta gorde jatorrizkoa bereizita.",
+      "blocks": [
+        ["Arduradunak eta ixteko frogak", [
+          ["Arduraduna", "Egiteke dagoen lana", "Gorde beharrekoa"],
+          ["Produktu-taldea", "Zuzendu esportazioa eta aurkeztu lote bereko fitxa eta PDF berria.", "Bi fitxategien identifikatzaileak eta bertsio zuzendua."],
+          ["Kalitate-taldea", "Alderatu bi agiriak onartutako zerrendarekin.", "R4 bietan, baimendutako eremuak soilik eta barne-oharrik ez. Data eta arduraduna."],
+          ["MKDL", "Txanda kontratatuz gero, egiaztatu hautatutako puntua.", "Eranskina, frogak, emaitza, egiteke dagoena eta izendatutako pertsonaren sinadura jasota."]
+        ]],
+        ["Noiz utzi C-02 irekita", "Fitxategi bat falta bada, lotea aldatu bada, berrikuspenak bat ez badatoz edo baimendu gabeko eremurik badago, jaso desadostasuna. Zuzenketa nahikoa ez bada, puntuak irekita jarraituko du."],
+        ["Fabrikatzailearen erabakia", "Bileran, zehaztu jarraipenaren arduraduna eta data. Bidaltzeko baimenak fitxategi zehatza identifikatu behar du. Ez du balio X-17rako, beste loteetarako edo bertsio berrietarako."]
+      ],
+      "note": ["Txostenaren eguneko egoera", "C-01ek baldintzak betetzen ditu eta C-02 irekita dago. Ondorengo egiaztapenak eranskin batean jasoko dira, bertsio zuzendua eta aztertutako fitxategia zehaztuta."]
+    }]
+  },
   "coverage_follow": {
     "service": "Softwarearen egiaztapena",
     "ref": "EJ-SW-002",

@@ -1,4 +1,62 @@
 {
+  "questionnaire": [
+    ["Caso", "Referencia", "Pregunta del cliente", "Evidencia", "Responsable", "Estado", "Respuesta provisional", "Qué falta para cerrar"],
+    ["Ficticio · EJ-AC-001", "P-01", "¿Cuándo se revisaron los permisos de la carpeta compartida?", "Acta del 2 de noviembre con carpeta, permisos y firma.", "Responsable de la carpeta", "Documentado", "La revisión consta en el acta del 2 de noviembre.", "Gerencia debe autorizar la respuesta y el acta antes de enviarlas."],
+    ["Ficticio · EJ-AC-001", "P-02", "¿Se retiró el acceso tras la baja y en qué fecha?", "Acta de baja del 3 de noviembre. El listado del día 5 aún muestra la cuenta activa.", "Responsable de informática", "Pendiente de comprobación", "Estamos comprobando si se retiró el acceso y en qué fecha.", "Confirmar el estado y documentar la retirada. Indicar la fecha solo si consta en el registro."]
+  ],
+  "executive": {
+    "service": "Informe ejecutivo",
+    "pages": [{
+      "role": "Entrega inicial · Versión 3.2 · Uso interno del fabricante",
+      "title": "Retener la exportación del lote 17",
+      "lead": "El comprador necesita identificar la revisión del lote sin recibir datos internos. La ficha de preparación cumple el criterio. El PDF que se propone enviar no lo cumple.",
+      "blocks": [
+        ["Decisión por módulo", [
+          ["Módulo", "Resultado", "Consecuencia"],
+          ["Preparación", "C-01 · La ficha L-17 identifica R4.", "Conservar la ficha como referencia. No se revisaron otros lotes."],
+          ["Exportación", "C-02 · X-17 omite R4 y mantiene una nota interna.", "El comprador puede confundir la revisión y leer información interna. Retener X-17. Quedan fuera otros formatos."]
+        ]],
+        ["Prioridad y responsables", "Resolver C-02 antes de enviar el archivo. Producto preparará una nueva exportación. Calidad la cotejará con la ficha y los campos autorizados. El fabricante decidirá sobre el archivo corregido. El comprador decidirá si lo acepta."],
+        ["Reunión de entrega", "Revisar el informe técnico y acordar responsable, fecha objetivo y evidencia de cierre en el registro. Si se encarga la verificación, MKDL documentará el resultado en una adenda. La decisión inicial seguirá vinculada a X-17."]
+      ],
+      "note": ["Límites de la muestra", "Comparación ficticia en un entorno aislado común. Se excluyen producción, maquinaria y otras versiones. Este modelo no acredita un pentest real ni certifica el producto."]
+    }]
+  },
+  "technical": {
+    "service": "Informe técnico",
+    "pages": [{
+      "role": "Entrega inicial · Versión 3.2 · Uso interno del fabricante",
+      "title": "Qué se comprobó en el lote 17",
+      "lead": "Se compara la ficha aprobada con la exportación del mismo lote y con la lista de campos permitidos. Ambos módulos corresponden a la versión 3.2 en el mismo entorno aislado ficticio.",
+      "blocks": [
+        ["Evidencia aportada por Producto", [
+          ["Campo", "Preparación · L-17", "Exportación · X-17"],
+          ["Lote", "17", "17"],
+          ["Versión", "3.2", "3.2"],
+          ["Revisión exigida", "R4", "Ausente"],
+          ["Nota interna", "Ausente", "Presente. Campo excluido de la entrega."]
+        ]],
+        ["C-01 · Preparación · Conforme", "La ficha identifica la revisión solicitada y no contiene la nota. Se conserva L-17 como referencia. La comparación cubre una ficha. No evalúa cómo se aprueban otras revisiones ni los permisos del módulo."],
+        ["C-02 · Exportación · Abierto", "El PDF pierde la revisión y conserva la nota. Se retiene X-17 por el riesgo de usar la revisión equivocada y exponer información interna. La comprobación se limita a este PDF. No abarca otros formatos ni otros destinos."]
+      ],
+      "note": ["Método y límites", "Cotejo documental de datos inventados. No se ha realizado una prueba de intrusión. Quedan fuera producción, maquinaria y la revisión integral del código."]
+    }, {
+      "role": "Tratamiento de C-02 · Entrega inicial · Versión 3.2",
+      "title": "Criterios para revisar la corrección",
+      "lead": "Una ficha conforme no permite liberar la exportación. Hay que registrar qué archivo se ha comprobado y mantener separado el original.",
+      "blocks": [
+        ["Responsables y evidencia de cierre", [
+          ["Responsable", "Trabajo pendiente", "Registro que se conserva"],
+          ["Producto", "Corregir la exportación y aportar la ficha y el nuevo PDF del mismo lote.", "Identificadores de ambos archivos y versión corregida."],
+          ["Calidad", "Comparar los dos documentos con la lista aprobada.", "Revisión R4 en ambos, solo campos autorizados y ninguna nota interna. Fecha y responsable."],
+          ["MKDL", "Si se contrata la ronda, verificar el punto seleccionado.", "Adenda con evidencia, resultado, pendientes y firma de la persona designada."]
+        ]],
+        ["Cuándo mantener abierto C-02", "Si falta un archivo, cambia el lote, no coincide la revisión o queda un campo no autorizado, registrar la discrepancia. Una corrección insuficiente sigue abierta."],
+        ["Decisión del fabricante", "En la reunión, asignar responsable y fecha al seguimiento. La autorización de envío debe identificar el archivo exacto. No se extiende a X-17, a otros lotes ni a nuevas versiones."]
+      ],
+      "note": ["Estado a la fecha del informe", "C-01 conforme y C-02 abierto. Cualquier verificación posterior se documentará en una adenda que identifique la versión corregida y el archivo revisado."]
+    }]
+  },
   "coverage_follow": {
     "service": "Verificación de software",
     "ref": "EJ-SW-002",

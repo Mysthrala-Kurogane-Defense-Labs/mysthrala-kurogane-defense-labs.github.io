@@ -1,15 +1,37 @@
 {
   "stamp": "FIKZIOZKO ADIBIDEA · KONTRATU-BALIORIK GABE",
   "page": "Orrialdea",
+  "decision": {
+    "stamp": "BARNE-ERABAKIA · BAZKIDEENTZAT",
+    "rows": [
+      ["Title", "Leheneratze-proba egin behar al da?"],
+      ["Normal", "Erabili fitxa bana makina bakoitzeko. Lehendik dagoen aktak eskaera betetzen badu eta erosleak onartzen badu, zuzendaritzak frogak bidaltzea onar dezake beste probarik kontratatu gabe."],
+      ["Heading 1", "1. Zer onartzen du erosleak?"],
+      ["field", ["Eskaera", "erreferentzia, makina eta leheneratu beharreko datuak eta funtzioak"]],
+      ["field", ["Irizpidea", "gehieneko denbora, baliozkotzea eta aktan jaso beharrekoa"]],
+      ["field", ["Dagoen froga", "aktaren erreferentzia, data, irismena eta gabeziak"]],
+      ["Heading 1", "2. Frogarik falta bada, eskatu eskaintza mantentzaileari A04 bidez"],
+      ["Normal", "Dokumentuen berrikuspenak eta OT Check zerbitzuak ez dute leheneratzea barne hartzen. Idatzi zenbatekoak BEZik gabe. Preziorik falta bada, utzi zehazteke."],
+      ["field", ["Mantentzailea", "prestaketa, proba, joan-etorria eta akta sinatua"]],
+      ["field", ["Beste zerbitzuak", "MKDL eta gainerako gastuak, kontzeptuak errepikatu gabe"]],
+      ["field", ["Kostua guztira", "eskaintzen batura eta gehieneko aurrekontua"]],
+      ["field", ["Hitzartutako datak", "plana, proba eta akta sinatuaren entrega"]],
+      ["field", ["Epeak", "barne-onarpena eta erosleari erantzuteko azken eguna"]],
+      ["Heading 1", "3. Bazkideentzako proposamena"],
+      ["field", ["Erabakia", "akta erabili, argibideak eskatu edo gastua proposatu, arrazoia, arduraduna eta data"]],
+      ["Normal", "Fitxak ez du lanik baimentzen. Prestaketa eta proba bereizita baimendu behar dira. Huts egindako probak ez du leheneratzea frogatzen."]
+    ]
+  },
   "sheet": {
     "stamp": "TXANTILOIA · LANTEGIAN ERABILTZEKO",
     "rows": [
-      ["Title", "Erregistroaren zatia partekatzeko baimena"],
-      ["Normal", "Bete orri bana partekatuko den zati bakoitzeko. Ordeztu kortxete artekoa edo idatzi «Ez dagokio». Gorde orria lantegian, daturik edo gakorik erantsi gabe. Kontratuak eta eranskinek indarrean jarraitzen dute."],
+      ["Title", "Baimenak eta itxiera"],
+      ["Normal", "Erabili orri bana jatorrizko agiri eta aurreikusitako zati bakoitzeko. Bete atal bakoitza dagokionean edo idatzi «Ez dagokio». Gorde orria lantegian daturik edo gakorik erantsi gabe. Kontratuak eta eranskinek indarrean jarraitzen dute."],
       ["Heading 1", "1. Jatorrizko agiriak erakutsi aurretik"],
-      ["field", ["Enkargua eta helburua", "erreferentzia eta erantzun beharreko galdera"]],
+      ["field", ["Enkargua eta helburua", "jatorrizkoaren erreferentzia, ekipoa, aldia, ikusgai dauden eremuak eta galdera"]],
       ["field", ["Baimendutako pertsonak", "nork ikusiko duen jatorrizkoa, nork jasoko duen zatia eta zertarako"]],
       ["field", ["Aurretiko akordioak", "konfidentzialtasuna eta, hala badagokio, datuak tratatzeko eranskina"]],
+      ["field", ["Jatorrizkoa ikusteko baimena", "eman edo ukatu, arduraduna, data eta erabakiaren erreferentzia"]],
       ["Heading 1", "2. Zer atera daitekeen lantegitik"],
       ["field", ["Jatorria", "ekipoa, ataza, erregistroa eta aldi zehatza"]],
       ["field", ["Edukia", "baimendutako lerroak eta eremuak, baztertutakoak eta ezkutatutako datuak"]],

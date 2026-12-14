@@ -1,15 +1,37 @@
 {
   "stamp": "EJEMPLO FICTICIO · SIN EFECTOS CONTRACTUALES",
   "page": "Página",
+  "decision": {
+    "stamp": "DECISIÓN INTERNA · PARA SOCIOS",
+    "rows": [
+      ["Title", "¿Hace falta una prueba de recuperación?"],
+      ["Normal", "Usa una ficha por máquina. Si el acta existente cubre la petición y el comprador la acepta, gerencia puede aprobar el envío de la evidencia sin contratar otra prueba."],
+      ["Heading 1", "1. Qué acepta el comprador"],
+      ["field", ["Petición", "referencia, máquina, datos y funciones que se deben recuperar"]],
+      ["field", ["Criterio", "tiempo máximo, validación y contenido exigido al acta"]],
+      ["field", ["Evidencia existente", "referencia y fecha del acta, alcance y carencias"]],
+      ["Heading 1", "2. Si falta evidencia, pide oferta al mantenedor con A04"],
+      ["Normal", "La revisión documental y OT Check no ejecutan la restauración. Anota importes antes de IVA. Si falta un precio, márcalo como pendiente."],
+      ["field", ["Mantenedor", "preparación, ejecución, desplazamiento y acta firmada"]],
+      ["field", ["Otros servicios", "MKDL y otros costes necesarios, sin duplicar partidas"]],
+      ["field", ["Coste conjunto", "total de las ofertas y presupuesto máximo disponible"]],
+      ["field", ["Fechas comprometidas", "plan, prueba y entrega del acta firmada"]],
+      ["field", ["Fechas límite", "aprobación interna y respuesta al comprador"]],
+      ["Heading 1", "3. Propuesta a los socios"],
+      ["field", ["Decisión", "usar el acta, pedir aclaraciones o proponer gasto, motivo, responsable y fecha"]],
+      ["Normal", "Esta ficha no autoriza trabajos. Preparación y prueba requieren autorizaciones por separado. Una prueba fallida no demuestra la recuperación."]
+    ]
+  },
   "sheet": {
     "stamp": "PLANTILLA · USO INTERNO DEL TALLER",
     "rows": [
-      ["Title", "Autorización del extracto y cierre"],
-      ["Normal", "Completa una hoja por extracto. Sustituye los corchetes o indica «No procede». Guarda la hoja en el taller, sin adjuntar los datos ni las claves. El contrato y sus anexos siguen vigentes."],
+      ["Title", "Autorizaciones y cierre"],
+      ["Normal", "Abre una hoja por original y extracto previsto. Rellena cada apartado cuando corresponda. Si no se aplica, indica «No procede». Guárdala en el taller sin datos adjuntos ni claves. Rigen el contrato y sus anexos."],
       ["Heading 1", "1. Antes de mostrar los originales"],
-      ["field", ["Encargo y finalidad", "referencia y pregunta que se debe responder"]],
+      ["field", ["Encargo y finalidad", "referencia del original, equipo, periodo, campos visibles y pregunta"]],
       ["field", ["Personas autorizadas", "quién consulta el original, quién recibe el extracto y para qué"]],
       ["field", ["Acuerdos previos", "confidencialidad y anexo de tratamiento, si procede"]],
+      ["field", ["Consulta del original", "autoriza o deniega, responsable, fecha y referencia del acuerdo"]],
       ["Heading 1", "2. Qué puede salir del taller"],
       ["field", ["Origen", "equipo, tarea, registro y periodo exacto"]],
       ["field", ["Contenido", "filas y campos permitidos, exclusiones y datos ocultos"]],

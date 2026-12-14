@@ -1,11 +1,12 @@
 PLANTILLA · USO INTERNO DEL TALLER
 
-Autorización del extracto y cierre
-Completa una hoja por extracto. Sustituye los corchetes o indica «No procede». Guarda la hoja en el taller, sin adjuntar los datos ni las claves. El contrato y sus anexos siguen vigentes.
+Autorizaciones y cierre
+Abre una hoja por original y extracto previsto. Rellena cada apartado cuando corresponda. Si no se aplica, indica «No procede». Guárdala en el taller sin datos adjuntos ni claves. Rigen el contrato y sus anexos.
 1. Antes de mostrar los originales
-Encargo y finalidad  [referencia y pregunta que se debe responder]
+Encargo y finalidad  [referencia del original, equipo, periodo, campos visibles y pregunta]
 Personas autorizadas  [quién consulta el original, quién recibe el extracto y para qué]
 Acuerdos previos  [confidencialidad y anexo de tratamiento, si procede]
+Consulta del original  [autoriza o deniega, responsable, fecha y referencia del acuerdo]
 2. Qué puede salir del taller
 Origen  [equipo, tarea, registro y periodo exacto]
 Contenido  [filas y campos permitidos, exclusiones y datos ocultos]

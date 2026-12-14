@@ -217,6 +217,17 @@ def build_samples(root, env, lang, domains, t, save, worksheets, cases):
             files[folder + name] = content
 
         pdf_name = prefix + ".pdf"
+        if key in ("response", "report"):
+            # Keep the workshop's decision separate from the request sent to the maintainer.
+            decision = "MKDL-DEC-" + lang.upper()
+            internal = t("03-Uso-interno/", "03-Barne-erabilera/")
+            for label, ext, blob in zip(("decision", "decision_text"), ("docx", "txt"),
+                                        worksheets["decision"], strict=True):
+                name = f"{decision}.{ext}"
+                if key == "response":
+                    save("assets/" + name, blob)
+                links[label] = "/assets/" + name
+                files[internal + name] = blob
         if key == "response":
             pdf_name = t("ejemplo-informe-respaldo.pdf", "adibidea-barne-txostena.pdf")
             evidence = t("ejemplo-registro-copias.csv", "adibidea-kopien-erregistroa.csv")
@@ -226,7 +237,7 @@ def build_samples(root, env, lang, domains, t, save, worksheets, cases):
             emit("word", stem + ".docx", word, folder)
             emit("text", stem + ".txt", plain, folder)
             links["questions"] = case["letter"]["questions"]
-            internal = t("03-Uso-interno/", "03-Barne-erabilera/")
+            emit("questionnaire", prefix + "-AC-001.csv", table(extra["questionnaire"]), internal)
             sheet = worksheets["sheet"]
             emit("sheet", prefix + "-AC.docx", sheet[0], internal)
             emit("sheet_text", prefix + "-AC.txt", sheet[1], internal)
@@ -281,6 +292,9 @@ def build_samples(root, env, lang, domains, t, save, worksheets, cases):
         if key == "example":
             folder = t("03-Dos-modulos/", "03-Bi-modulu/")
             emit("coverage_csv", prefix + "-002.csv", coverage_register(extra, t, fiction), folder)
+            for label, suffix in (("executive", "DIR"), ("technical", "TEC")):
+                delivery = {**extra[label], "ref": extra["coverage"]["ref"], "date": extra["coverage"]["date"]}
+                emit(label, f"{prefix}-002-{suffix}.pdf", report(root, env, lang, domain, fiction, delivery), folder)
             for label, suffix in (("coverage", "-002.pdf"), ("coverage_follow", "-002-V1.pdf")):
                 emit(label, prefix + suffix, report(root, env, lang, domain, fiction, extra[label]), folder)
             emit("follow", prefix + "-V1.pdf", report(root, env, lang, domain, fiction, case["follow"]),

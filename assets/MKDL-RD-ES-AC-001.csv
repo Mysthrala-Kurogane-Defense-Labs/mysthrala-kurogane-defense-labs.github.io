@@ -1,0 +1,3 @@
+﻿Caso;Referencia;Pregunta del cliente;Evidencia;Responsable;Estado;Respuesta provisional;Qué falta para cerrar
+Ficticio · EJ-AC-001;P-01;¿Cuándo se revisaron los permisos de la carpeta compartida?;Acta del 2 de noviembre con carpeta, permisos y firma.;Responsable de la carpeta;Documentado;La revisión consta en el acta del 2 de noviembre.;Gerencia debe autorizar la respuesta y el acta antes de enviarlas.
+Ficticio · EJ-AC-001;P-02;¿Se retiró el acceso tras la baja y en qué fecha?;Acta de baja del 3 de noviembre. El listado del día 5 aún muestra la cuenta activa.;Responsable de informática;Pendiente de comprobación;Estamos comprobando si se retiró el acceso y en qué fecha.;Confirmar el estado y documentar la retirada. Indicar la fecha solo si consta en el registro.

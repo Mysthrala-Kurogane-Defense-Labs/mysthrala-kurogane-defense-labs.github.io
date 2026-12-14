@@ -9,12 +9,13 @@
 {% for row in s.rows %}<article><b>{{ row.price }}</b><strong>{{ row.name }}</strong><small>{{ row.duration }}</small>
 {% if s.key == 'documents' %}<p>{{ t('En el ejemplo ficticio EJ-RD-001, desde la consulta pasan 24 días naturales hasta el borrador y 45 hasta la versión revisada.', 'EJ-RD-001 fikziozko adibidean, kontsultatik 24 egun natural igarotzen dira zirriborroa jaso arte eta 45 bertsio berrikusia jaso arte.') }}</p>{% endif %}
 {{ row.text }}</article>{% endfor %}
-{% for h,p in s.details[:3 if s.key != 'software' else 1] %}<h2>{{ h }}</h2><p>{{ p }}</p>{% endfor %}
+{% for h,p in s.details[:3 if s.key != 'software' else 2] %}<h2>{{ h }}</h2><p>{{ p }}</p>{% endfor %}
+{% if s.key in ['documents', 'ot'] %}<p>{{ t('Si hace falta una prueba de recuperación, pide primero oferta al mantenedor.', 'Leheneratze-proba behar bada, eskatu lehenik eskaintza mantentzaileari.') }} <a href="{{ base }}{{ urls.report }}#a04">A04</a></p>{% endif %}
 {% if s.key == 'documents' %}<p>{{ data.zone }}</p>{% endif %}
 <p class="sample"><a href="{{ base }}{{ urls[s.sample] }}">{{ names[s.sample] }} · {{ t('Ejemplo ficticio','Fikziozko adibidea') }}</a></p>
 {% else %}
 <h1>{{ t('Condiciones de las pruebas','Software-proben baldintzak') }}</h1>
-{% for h,p in services[2].details[1:] %}<h2>{{ h }}</h2><p>{{ p }}</p>{% endfor %}
+{% for h,p in services[2].details[2:] %}<h2>{{ h }}</h2><p>{{ p }}</p>{% endfor %}
 <aside>{{ data.status }} {{ t('El precio final, los plazos y el pago se acuerdan antes de empezar.','Lana hasi aurretik adostuko ditugu azken prezioa, epeak eta ordainketa.') }}</aside>
 <h2>{{ names.contact }}</h2><p>{{ data.contact }}</p>
 <p>+34 690 840 360 · {{ t('Lunes a viernes','Astelehenetik ostiralera') }} · 8:00–17:00</p>

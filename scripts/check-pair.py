@@ -50,6 +50,9 @@ def check_draft(assets, lang):
               f"{stem}: use a neutral subject in both copies")
         before = lines[:lines.index(subject)]
         after = lines[lines.index(subject) + 1:]
+        if lang == "EU":
+            check(any("Zer datu berreskuratu behar ditugu" in line for line in after),
+                  f"{stem}: the workshop is responsible for recovery")
         for item in ("FICHEROS-01", "Copia_documentos"):
             check(item not in " ".join(before) and item in " ".join(after), f"{stem}: keep {item} in the body")
 
@@ -102,15 +105,21 @@ def check_samples(folder, pages, domain):
                 else:
                     check(f"/assets/{file}" in page.links, f"{base}: missing direct link to {file}")
                     primary.append(file)
-            expected = {"RD": [".pdf", ".docx", ".txt", ".csv", ".docx", ".txt", ".docx", ".docx", ".txt"],
-                        "OT": [".pdf", ".csv", ".docx", ".txt"],
-                        "SW": [".pdf", ".csv", ".pdf", ".pdf", ".pdf", ".csv"]}[service]
+            expected = {"RD": [".pdf"] + [".docx"] * 5 + [".txt"] * 4 + [".csv"] * 2,
+                        "OT": [".pdf", ".csv", ".docx", ".txt", ".docx", ".txt"],
+                        "SW": [".pdf"] * 6 + [".csv"] * 2}[service]
             check(Counter(Path(f).suffix for f in primary) == Counter(expected), base)
+            internal = "03-Uso-interno/" if lang == "ES" else "03-Barne-erabilera/"
+            if service in ("RD", "OT"):
+                decision = f"MKDL-DEC-{lang}"
+                check(all(internal + decision + ext in names for ext in (".docx", ".txt")),
+                      f"{base}: keep the decision sheet internal")
+                check_sheet(assets, decision, "DEC", 9)
             if service == "SW":
-                check(set(primary) == {base + suffix for suffix in
-                                       (".pdf", ".csv", "-V1.pdf", "-002.pdf", "-002-V1.pdf", "-002.csv")}, base)
-                folder = "03-Dos-modulos/" if lang == "ES" else "03-Bi-modulu/"
-                check(all(folder + base + suffix in names for suffix in ("-002.pdf", "-002-V1.pdf", "-002.csv")),
+                joint = ("-002.pdf", "-002-V1.pdf", "-002.csv", "-002-DIR.pdf", "-002-TEC.pdf")
+                check(set(primary) == {base + suffix for suffix in (".pdf", ".csv", "-V1.pdf", *joint)}, base)
+                joint_folder = "03-Dos-modulos/" if lang == "ES" else "03-Bi-modulu/"
+                check(all(joint_folder + base + suffix in names for suffix in joint),
                       f"{base}: keep EJ-SW-002 and its verification together")
                 check_coverage(assets / (base + "-002.csv"), lang)
             if service == "RD":
@@ -118,21 +127,32 @@ def check_samples(folder, pages, domain):
                          else "https://mkdl.jp/assets/MKDL-RD-ES.zip")
                 check(other in page.links and any(line.endswith(other) for line in index),
                       f"{base}: missing alternative language download")
-                folder = "03-Uso-interno/" if lang == "ES" else "03-Barne-erabilera/"
-                check(all(folder + base + suffix in names for suffix in ("-AC.docx", "-AC.txt")),
+                check(all(internal + base + suffix in names for suffix in ("-AC.docx", "-AC.txt", "-AC-001.csv")),
                       f"{base}: separate the internal worksheet from the buyer draft")
+                grid = (assets / f"{base}-AC-001.csv").read_text(encoding="utf-8-sig")
+                header, permissions, withdrawal = csv.reader(StringIO(grid), delimiter=";")
+                check(len(set(header)) == 8 and all(len(row) == 8 and all(row) for row in (header, permissions, withdrawal))
+                      and all("EJ-AC-001" in row[0] for row in (permissions, withdrawal))
+                      and permissions[1] == "P-01" and withdrawal[1] == "P-02"
+                      and permissions[4] != withdrawal[4] and permissions[5] != withdrawal[5]
+                      and "3" in withdrawal[3] and "5" in withdrawal[3],
+                      f"{base}: preserve responsibility and conflicting dates in the access questionnaire")
                 check("autorizacion" in page.ids, f"{base}: worksheet anchor")
-                check_sheet(assets, base + "-AC", "AC", 16)
+                check_sheet(assets, base + "-AC", "AC", 17)
                 terms = ("Huellas PGP", "Prueba de correo cifrado") if lang == "ES" else (
                     "PGP hatz-markak", "Posta zifratuaren proba")
                 fields = (assets / f"{base}-AC.txt").read_text("utf-8").splitlines()
+                original = "Consulta del original" if lang == "ES" else "Jatorrizkoa ikusteko baimena"
+                section = next((i for i, line in enumerate(fields) if line.startswith("2. ")), 0)
+                check(any(line.startswith(original + "  [") for line in fields[:section]),
+                      f"{base}: decide on access to originals before authorising an extract")
                 check(all(any(line.startswith(term + "  [") for line in fields) for term in terms),
                       f"{base}: missing checks for PGP fingerprints or encrypted email")
                 check_draft(assets, lang)
                 docs = ("ejemplo-presupuesto", "ejemplo-contrato-servicios") if lang == "ES" else (
                     "adibidea-aurrekontua", "adibidea-kontratua")
                 check(all(f"/assets/{f}.docx" in page.links for f in docs), f"{base}: contracting samples")
-                check(all(folder + f + ".docx" in names for f in docs),
+                check(all(internal + f + ".docx" in names for f in docs),
                       f"{base}: keep offline quote and contract in the internal folder")
                 check("/muestra-ot-check.html#a04" in page.links, f"{base}: missing route to the editable A04")
                 check(f"A04/MKDL-A04-{lang}.txt" in names and
@@ -166,7 +186,7 @@ def check_samples(folder, pages, domain):
                           f"{base}: missing incident notification conditions")
                     check(all(any(p.startswith(date) for p in schedule) for date in dates[:3])
                           and any(dates[3] in p for p in schedule), f"{base}: check the sample deadlines")
-            register, = (f for f in primary if f.endswith(".csv") and not f.endswith("-002.csv"))
+            register, = (f for f in primary if f.endswith(".csv") and not f.endswith(("-002.csv", "-AC-001.csv")))
             content = (assets / register).read_text(encoding="utf-8-sig")
             rows = list(csv.reader(StringIO(content), delimiter=";"))
             check(len(rows) == count + 1 and all(len(r) == len(rows[0]) for r in rows), register)
@@ -227,6 +247,8 @@ def check_samples(folder, pages, domain):
                       f"{base}: missing two-supplier example")
                 closed, pending = partial
                 states = ("Cerrada", "Pendiente") if lang == "ES" else ("Itxita", "Egiteke")
+                check("ACT-MEC-017" in closed[6] and "ACT-MEC-017" not in pending[6],
+                      f"{base}: identify the signed record for the accepted supplier only")
                 check(closed[0] == pending[0] and closed[0].startswith("A01 ") and all(closed[:-1]) and not closed[-1]
                       and (closed[8], pending[8]) == states
                       and all(pending[:9]) and closed[9] == closed[10] == pending[10] and not pending[9]
@@ -436,6 +458,9 @@ def main(es, eu):
                         link = re.search(r'<a [^>]*href="' + re.escape(href) + r'"[^>]*>(.*?)</a>', html, re.S)
                         check(link and amount in link[1], f"{url}: check {href} and {amount}")
                 if path.name == "muestra-respuesta.html":
+                    if domain == "mkdl.eus":
+                        check("Zer datu berreskuratu behar ditugu" in html,
+                              f"{url}: check who recovers the data in the buyer draft")
                     block = html.partition('id="ejemplo-contratacion"')[2].partition('id="autorizacion"')[0]
                     note = "la respuesta y el extracto aprobados" if domain == "mkdl.jp" else (
                         "onartutako erantzuna eta erregistro-zatia")
@@ -445,6 +470,8 @@ def main(es, eu):
                     tax = " € + IVA" if domain == "mkdl.jp" else " € + BEZa"
                     check(start + tax in block, f"{url}: current tariff missing beside the historical quote")
                 if path.name in ("pruebas-software.html", "segurtasun-probak.html"):
+                    no_findings = "si no hay hallazgos" if domain == "mkdl.jp" else "aurkikuntzarik ez badago"
+                    check(no_findings in html.lower(), f"{url}: explain delivery without findings")
                     acceptance = (("reunión de entrega", "adenda firmada", "estado de cada hallazgo")
                                   if domain == "mkdl.jp" else
                                   ("aurkezteko bilera", "eranskin sinatua", "ixteko irizpidea"))
@@ -466,6 +493,14 @@ def main(es, eu):
             home_mail = {link for link in pages[f"https://{domain}/"].links if link.startswith("mailto:")}
             check(specific and specific < home_mail, f"{domain}: keep both general and documentary enquiries")
             contact, catalog = ("contacto", "servicios") if domain == "mkdl.jp" else ("kontaktua", "zerbitzuak")
+            language = "ES" if domain == "mkdl.jp" else "EU"
+            for name in (service, catalog, "muestra-respuesta"):
+                check(f"/assets/MKDL-HOM-{language}.pdf" in pages[f"https://{domain}/{name}.html"].links,
+                      f"{domain}/{name}: missing supplier sheet")
+            for name in ("ot-check", catalog):
+                industrial = (folder / f"{name}.html").read_text("utf-8").partition('id="industrial"')[2]
+                check(f'/assets/MKDL-A01-10S-{language}.csv' in industrial.partition("</article>")[0],
+                      f"{domain}/{name}: link the two-provider example from INDUSTRIAL")
             guided = {s for name in (service, "ot-check", software)
                       for s in pages[f"https://{domain}/{name}.html"].links if s.startswith("mailto:")}
             check(len(guided) == 3, f"{domain}: expected three distinct service enquiries")
@@ -475,12 +510,14 @@ def main(es, eu):
                 block = html.partition('id="contacto"')[2].partition("</section>")[0]
                 section.feed(block)
                 section.close()
-                language = "ES" if domain == "mkdl.jp" else "EU"
                 check(all(f"/assets/MKDL-A04-{language}.{ext}" in section.links for ext in ("docx", "txt")),
                       f"{domain}/{slug}: add both editable A04 files to contact")
                 check("/muestra-respuesta.html#autorizacion" in section.links
                       and ("sin adjuntos" if language == "ES" else "eranskinik gabe") in block,
                       f"{domain}/{slug}: explain when to authorise access to originals")
+                check(("apartado 1" if language == "ES" else "1. atala") in block
+                      and ("otra autorización por escrito" if language == "ES" else "beste idatzizko baimen") in block,
+                      f"{domain}/{slug}: separate the initial documentary permission from software testing")
                 mail = {s for s in section.links if s.startswith("mailto:")}
                 check(guided < mail, f"{domain}/{slug}: expected guided and general enquiries in contact")
             check_samples(folder, pages, domain)
