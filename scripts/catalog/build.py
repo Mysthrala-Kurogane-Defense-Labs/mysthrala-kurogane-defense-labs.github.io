@@ -20,6 +20,12 @@ ENV = Environment(loader=FileSystemLoader(SOURCE), autoescape=True, undefined=St
                   trim_blocks=True, lstrip_blocks=True)
 DOMAINS = {"es": "https://mkdl.jp", "eu": "https://mkdl.eus"}
 REVISION = "20261214"
+# The legal notice and the supplier sheet must identify the same professional.
+PROVIDER = {
+    "name": "Unai Kalista Urzainqui Perez",
+    "tax_id": "44344097M",
+    "address": "C/ Santa Ana Kalea 18, 5 iz, 20870 Elgoibar, Gipuzkoa, España",
+}
 LEGAL = ("aviso-legal", "privacidad", "cookies", "accesibilidad", "security-policy")
 # List intentional inputs, so editor backups never become publication dependencies.
 CATALOG_INPUTS = {
@@ -141,6 +147,13 @@ def build(root, lang, cases):
     css_version = hashlib.sha256((root / "assets/catalog.css").read_bytes()).hexdigest()[:12]
     worksheets = build_terms(root, lang, t, save)
     downloads = build_samples(root, ENV, lang, DOMAINS, t, save, worksheets, cases)
+    supplier = f"/assets/MKDL-HOM-{lang.upper()}.pdf"
+    card = data["supplier"]
+    card["pages"][0]["lead"] = (
+        f'{PROVIDER["name"]} · {t("NIF", "IFZ")} {PROVIDER["tax_id"]}. '
+        f'{PROVIDER["address"]}. {email}'
+    )
+    save(supplier[1:], make_report(root, ENV, lang, base, t("Datos de MKDL", "MKDLren datuak"), card))
     weekly = "/assets/" + t("MKDL-Ofertas-v2.pdf", "MKDL-Eskaintzak.pdf")
     values = json.loads(read("prices.json"))
     parts = {**values, "step": values["test"] - values["assessment"],
@@ -195,7 +208,8 @@ def build(root, lang, cases):
         alternates = {l: d + URLS[l][key] for l, d in DOMAINS.items()}
         html = ENV.get_template("layout.html").render(
             **common, key=key, kind=kind, template=template, current=current, parent=parent,
-            sample=downloads.get(key), trial=downloads["report"],
+            sample=downloads.get(key), trial=downloads["report"], documents=downloads["response"],
+            provider=PROVIDER, supplier=supplier,
             alternates=alternates, title=title, desc=desc, mailto=enquiry(key),
             image=IMAGES.get(PARENTS.get(key, key), "social-preview"),
             show_contact=key not in (*LEGAL, "404", "contact"),

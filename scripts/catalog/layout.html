@@ -42,8 +42,9 @@
 <main id="contenido" tabindex="-1" class="{{ kind }}">
 {% if parent %}<a class="back" href="{{ urls[parent] }}">← {{ names[parent] }}</a>{% endif %}
 {% macro access_reminder() -%}
-<p class="access-reminder">{{ t('Puedes pedir presupuesto sin adjuntos. Antes de mostrar el primer original, completa la', 'Aurrekontua eranskinik gabe eska dezakezu. Jatorrizko lehen agiria erakutsi aurretik, bete') }}
-<a href="{{ urls.response }}#autorizacion">{{ t('hoja de autorización','baimen-orria') }}</a>.</p>
+<p class="access-reminder">{{ t('Puedes pedir presupuesto sin adjuntos. Para la revisión documental, antes de mostrar el primer original, completa el', 'Aurrekontua eranskinik gabe eska dezakezu. Dokumentuak berrikusteko, jatorrizko lehen agiria erakutsi aurretik, bete') }}
+<a href="{{ urls.response }}#autorizacion">{{ t('apartado 1 de la hoja de autorización','baimen-orriaren 1. atala') }}</a>.
+{{ t('Registra las demás decisiones y el cierre cuando correspondan.', 'Jaso gainerako erabakiak eta itxiera dagokien unean.') }}</p>
 {%- endmacro %}
 {% include template %}
 {% if show_contact %}{% include 'contact.html' %}{% endif %}

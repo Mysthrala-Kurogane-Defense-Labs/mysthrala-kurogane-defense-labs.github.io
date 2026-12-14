@@ -1,0 +1,18 @@
+DECISIÓN INTERNA · PARA SOCIOS
+
+¿Hace falta una prueba de recuperación?
+Usa una ficha por máquina. Si el acta existente cubre la petición y el comprador la acepta, gerencia puede aprobar el envío de la evidencia sin contratar otra prueba.
+1. Qué acepta el comprador
+Petición  [referencia, máquina, datos y funciones que se deben recuperar]
+Criterio  [tiempo máximo, validación y contenido exigido al acta]
+Evidencia existente  [referencia y fecha del acta, alcance y carencias]
+2. Si falta evidencia, pide oferta al mantenedor con A04
+La revisión documental y OT Check no ejecutan la restauración. Anota importes antes de IVA. Si falta un precio, márcalo como pendiente.
+Mantenedor  [preparación, ejecución, desplazamiento y acta firmada]
+Otros servicios  [MKDL y otros costes necesarios, sin duplicar partidas]
+Coste conjunto  [total de las ofertas y presupuesto máximo disponible]
+Fechas comprometidas  [plan, prueba y entrega del acta firmada]
+Fechas límite  [aprobación interna y respuesta al comprador]
+3. Propuesta a los socios
+Decisión  [usar el acta, pedir aclaraciones o proponer gasto, motivo, responsable y fecha]
+Esta ficha no autoriza trabajos. Preparación y prueba requieren autorizaciones por separado. Una prueba fallida no demuestra la recuperación.

@@ -1,4 +1,24 @@
 {
+  "supplier": {
+    "service": "Hornitzaileen homologazioa",
+    "ref": "MKDL · HOM",
+    "date": "2026/12/14",
+    "pages": [{
+      "role": "Erosketa eta Kalitate sailetarako datuak",
+      "title": "Mysthrala Kurogane Defense Labs",
+      "blocks": [
+        ["Zerbitzuen irismena", [
+          ["Zerbitzua", "Entregagaiak", "Mugak"],
+          ["Dokumentuen berrikuspena", "Bezeroarentzako zirriborroa eta frogen barne-txostena.", "Lantegiak baimentzen du bidalketa. Bezeroak erabakitzen du erantzuna onartu ala ez."],
+          ["OT Check", "Lehentasunen araberako plana eta hornitzaileentzako enkarguak.", "Esku-hartzeak eta leheneratze-probak aparte kontratatzen dira."],
+          ["Software-probak", "Adostutako bertsioaren eta moduluen txostenak.", "Ingurune isolatua eta idatzizko baimena. Produkzioa eta ziurtapena kanpo geratzen dira."]
+        ]],
+        ["Eskaera egin aurretik zer eska dezakezu?", "Eskatu aurrekontu itxia, irismena, zenbatekoa, joan-etorria, datak eta hizkuntzak adierazita. Eskatu kontratua, konfidentzialtasun-hitzarmena eta, hala badagokio, datuak tratatzeko eranskina."],
+        ["Enkargu bakoitzean berretsi beharrekoa", "Adierazi zer egiaztagiri eskatzen dituen bezeroak. Berretsi erabilgarritasuna, aseguruaren estaldura, lana egin eta sinatuko dutenen eginkizunak, hirugarrenen parte-hartzea eta aurkez daitezkeen egiaztagiriak."]
+      ],
+      "note": ["Iturria eta indarraldia", "Egiaztatu datuak https://mkdl.eus/aviso-legal.html helbidean. Fitxak ez du asegururik, ziurtapenik edo eskaera onartu denik egiaztatzen."]
+    }]
+  },
   "groups": [
     [
       "Dokumentuen berrikuspena",
@@ -105,6 +125,10 @@
       [
         "Zein txosten eskatzen dizu erosleak?",
         "Eskatu erosleari idatziz berresteko irismena eta nork sina dezakeen. Eskaera egin aurretik, zehaztu MKDLrekin nork egingo eta sinatuko duen lana, bakoitzaren eginkizunak, eskatutako egiaztagiriak eta hirugarrenen parte-hartzea. Ahulezien ebaluazioak ez du sartze-proba ordezten."
+      ],
+      [
+        "Zer jasoko dut aurkikuntzarik ez badago?",
+        "Bi moduluren proban, zuzendaritzaren txostenak eta txosten teknikoak bertsioa, aztertutakoa, frogak eta modulu bakoitzaren mugak jasoko dituzte. Irismen horretan aurkikuntzarik ez dela izan adieraziko dute. Sinatu aurretik, adostu erosleak beste agiririk behar duen eta zer egingo den txandaren zenbatekoarekin egiaztatu beharreko zuzenketarik ez badago. Emaitzak ez du produktua ziurtatzen."
       ],
       [
         "Aurrekontuaren adibidea",
@@ -270,6 +294,7 @@
       "Eskatutako txostena, bertsioa, lotutako moduluak eta ingurune komuna",
       "Data, eroslearen onarpen-irizpideak, sinadura-baldintzak eta eskatutako egiaztagiriak",
       "Erosleak aurkikuntza guztiak egiaztatzea eskatzen du ala lehentasunen arabera aukeratutakoak egiaztatzea onartzen du?",
+      "Aurkikuntzarik ez badago, zer agiri eskatzen du eta nola jasoko da txanda aurrekontuan?",
       "Gastu-mugarik badago?"
     ],
     "warning": "Ez bidali kredentzialik, konfiguraziorik edo eranskin konfidentzialik lehen mezuan."

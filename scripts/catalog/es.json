@@ -1,4 +1,24 @@
 {
+  "supplier": {
+    "service": "Homologación de proveedores",
+    "ref": "MKDL · HOM",
+    "date": "14/12/2026",
+    "pages": [{
+      "role": "Datos para Compras y Calidad",
+      "title": "Mysthrala Kurogane Defense Labs",
+      "blocks": [
+        ["Alcance profesional", [
+          ["Servicio", "Qué se entrega", "Límites"],
+          ["Revisión documental", "Borrador para el cliente e informe interno de evidencias.", "El taller autoriza el envío. El cliente decide si acepta la respuesta."],
+          ["OT Check", "Plan priorizado y encargos para proveedores.", "Las intervenciones y las pruebas de recuperación se contratan aparte."],
+          ["Pruebas de software", "Informes de la versión y los módulos acordados.", "Entorno aislado con autorización escrita. Se excluyen producción y certificación."]
+        ]],
+        ["Qué puedes solicitar antes del pedido", "Presupuesto cerrado con alcance, importe, desplazamiento, fechas e idiomas. Pide el contrato, el acuerdo de confidencialidad y, cuando proceda, el anexo de tratamiento de datos."],
+        ["Qué se confirma para cada encargo", "Indica los justificantes que exige tu cliente. Confirma la disponibilidad, la cobertura profesional aplicable, las funciones de quienes ejecutan y firman, la intervención de terceros y las acreditaciones que se pueden aportar."]
+      ],
+      "note": ["Fuente y vigencia", "Contrasta los datos en https://mkdl.jp/aviso-legal.html. Esta ficha informativa no acredita un seguro, una certificación ni la aceptación del pedido."]
+    }]
+  },
   "groups": [
     [
       "Revisión documental",
@@ -105,6 +125,10 @@
       [
         "¿Qué informe pide tu comprador?",
         "Pide al comprador que confirme por escrito el alcance y quién puede firmar. Antes del pedido, confirma con MKDL los nombres y funciones de quienes harán y firmarán el trabajo, las acreditaciones exigidas y la participación de terceros. Una evaluación de vulnerabilidades no sustituye al pentest."
+      ],
+      [
+        "¿Qué recibo si no hay hallazgos?",
+        "En la prueba de dos módulos, los informes ejecutivo y técnico recogen la versión, lo revisado, las evidencias y los límites por módulo. Indican que no se observaron hallazgos en ese alcance. Antes de firmar, acuerda si el comprador pide una constancia adicional y cómo se tratará el importe de la ronda si no hay correcciones que verificar. El resultado no certifica el producto."
       ],
       [
         "Ejemplo de presupuesto",
@@ -270,6 +294,7 @@
       "Informe exigido, versión, módulos relacionados y entorno común",
       "Fecha, criterios del comprador y requisitos de firma o acreditación",
       "¿Exige tu comprador verificar todos los hallazgos o admite una selección priorizada?",
+      "Si no hay hallazgos, ¿qué documento exige y cómo se presupuesta la ronda?",
       "¿Hay un límite de gasto?"
     ],
     "warning": "Primer contacto sin credenciales, configuraciones ni adjuntos confidenciales."

@@ -3,10 +3,10 @@
 
 <h2>Titularra eta harremanetarako datuak</h2>
 <ul>
-  <li>Titularra: Unai Kalista Urzainqui Perez.</li>
+  <li>Titularra: {{ provider.name }}.</li>
   <li>Jarduera profesionalean erabiltzen duen izena: Kalista.</li>
-  <li>Identifikazio fiskaleko zenbakia (IFZ): 44344097M.</li>
-  <li>Helbide profesionala: C/ Santa Ana Kalea 18, 5 iz, 20870 Elgoibar, Gipuzkoa, España.</li>
+  <li>Identifikazio fiskaleko zenbakia (IFZ): {{ provider.tax_id }}.</li>
+  <li>Helbide profesionala: {{ provider.address }}.</li>
   <li>Merkataritza-izena: Mysthrala Kurogane Defense Labs (MKDL).</li>
   <li>Jardueraren kokalekua: Euskadi.</li>
   <li>Posta elektronikoa: <a href="mailto:{{ address }}">{{ address }}</a>.</li>
