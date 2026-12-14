@@ -1,4 +1,26 @@
 {
+  "coverage_follow": {
+    "service": "Softwarearen egiaztapena",
+    "ref": "EJ-SW-002",
+    "date": "2026/12/14",
+    "pages": [
+      {
+        "role": "V1 eranskina · Egiaztapen-txanda bat · C-02",
+        "title": "Esportazio berrian R4 ageri da",
+        "lead": "Abenduaren 9an bidalketa eten zen. X-17 PDFan lotearen R4 berrikuspena falta zen eta barne-ohar bat ageri zen. Produktu-taldeak 3.2 bertsioa zuzendu eta lotea berriro esportatu zuen.",
+        "blocks": [
+          ["Lote beraren alderaketa ingurune isolatuan", [
+            ["Modulua", "Froga", "Emaitza"],
+            ["Prestaketa", "L-17-V1 · Lote beraren fitxa, 3.2.1 bertsioan.", "R4 ageri da, 3.2 bertsioko L-17 fitxan bezala. C-01ek baldintzak betetzen ditu."],
+            ["Esportazioa", "X-17-V1 · Lote beraren PDF berria, 3.2.1 bertsioarekin sortua.", "R4 ageri da, baimendutako eremuak soilik daude eta barne-oharra kendu da."]
+          ]],
+          ["C-02 · Ixteko proposamena", "Abenduaren 14an, kalitate-taldeak L-17-V1 eta X-17-V1 baimendutako eremuen zerrendarekin alderatu zituen. Bietan R4 ageri da, barne-oharrik gabe. Bi fitxak, bi PDFak eta alderaketaren erregistroa gorde dira, data eta arduraduna jasota."],
+          ["Bidalketari buruzko erabakia", "Entregaren arduradunak X-17-V1 onar dezake lote honetarako. X-17 ezin da bidali. Fitxategia, berrikuspena edo eremuen zerrenda aldatuz gero, berriro egiaztatu behar dira."]
+        ],
+        "note": ["Aukerako egiaztapenaren mugak", "C-02 egiaztatzeko txanda baten fikziozko adibidea. Beste lote eta bertsioak, produkzioa eta makinak kanpo geratzen dira. Eranskinak ez du produktua ziurtatzen, ezta bidalketa baimentzen ere."]
+      }
+    ]
+  },
   "coverage": {
     "service": "Softwarearen estaldura",
     "ref": "EJ-SW-002",

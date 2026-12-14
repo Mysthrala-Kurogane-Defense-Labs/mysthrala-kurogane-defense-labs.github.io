@@ -91,6 +91,9 @@ for a in case.actions:
  parts = ['<main class="brief"><p>Petición de presupuesto · ' + a['id'] + '</p>',
           '<h1>' + esc(a['title']) + '</h1>',
           '<p class="notice">Ejercicio ficticio M-01. Sin cliente, instalación ni autorización reales.</p>']
+ if a['id'] == 'A04':
+  parts.append('<p><strong>Pide dos precios y dos fechas.</strong> Separa la preparación de la prueba de su '
+               'ejecución opcional. Acuerda con el comprador qué recuperar, en cuánto tiempo y qué acta aceptará.</p>')
  for label, text in fields:
   parts.append(f'<h2>{esc(label)}</h2><p>{esc(text)}</p>')
  if a['id'] == 'A01':

@@ -1,6 +1,30 @@
 {
   "stamp": "EJEMPLO FICTICIO · SIN EFECTOS CONTRACTUALES",
   "page": "Página",
+  "sheet": {
+    "stamp": "PLANTILLA · USO INTERNO DEL TALLER",
+    "rows": [
+      ["Title", "Autorización del extracto y cierre"],
+      ["Normal", "Completa una hoja por extracto. Sustituye los corchetes o indica «No procede». Guarda la hoja en el taller, sin adjuntar los datos ni las claves. El contrato y sus anexos siguen vigentes."],
+      ["Heading 1", "1. Antes de mostrar los originales"],
+      ["field", ["Encargo y finalidad", "referencia y pregunta que se debe responder"]],
+      ["field", ["Personas autorizadas", "quién consulta el original, quién recibe el extracto y para qué"]],
+      ["field", ["Acuerdos previos", "confidencialidad y anexo de tratamiento, si procede"]],
+      ["Heading 1", "2. Qué puede salir del taller"],
+      ["field", ["Origen", "equipo, tarea, registro y periodo exacto"]],
+      ["field", ["Contenido", "filas y campos permitidos, exclusiones y datos ocultos"]],
+      ["field", ["Copias permitidas", "número, responsable y ubicación autorizada"]],
+      ["field", ["Intercambio", "canal cifrado, comprobación del destinatario y fecha"]],
+      ["field", ["Incidentes", "a quién avisar sin demora y por qué canal"]],
+      ["Normal", "Este modelo excluye el uso de IA con las evidencias. La entrega al comprador requiere una aprobación aparte de la respuesta, el adjunto y el destinatario."],
+      ["field", ["Decisión del taller", "autoriza o deniega, responsable, fecha y referencia del acuerdo"]],
+      ["Heading 1", "3. Cierre y comprobación posterior"],
+      ["Normal", "El modelo prevé borrar las copias de trabajo a los 90 días naturales del cierre. Aplica las instrucciones de devolución o supresión del encargo de tratamiento y las obligaciones legales."],
+      ["field", ["Cierre", "fecha, responsable y fecha prevista de borrado o devolución"]],
+      ["field", ["Confirmación escrita", "acción realizada, fecha, responsable y referencia del justificante"]],
+      ["field", ["Excepciones", "qué se conserva aparte, motivo legal o reclamación y plazo"]]
+    ]
+  },
   "quote": [
     [
       [

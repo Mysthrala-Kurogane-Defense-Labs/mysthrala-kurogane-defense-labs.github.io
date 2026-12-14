@@ -139,7 +139,7 @@ def letter(case, lang, fiction, attachment, assets):
         paragraph.add_run(label + "  ").bold = True
         paragraph.add_run(item)
         lines.append(label + "  " + item)
-    for i, text in enumerate(data["body"]):
+    for i, text in enumerate([*data["body"], data["questions"], data["closing"]]):
         paragraph = doc.add_paragraph(text)
         if i == 0:
             paragraph.paragraph_format.space_before = Pt(14)
@@ -173,7 +173,7 @@ def report(root, env, lang, domain, fiction, case):
     return doc.write_pdf(pdf_tags=True)
 
 
-def build_samples(root, env, lang, domain, t, save, generated, cases):
+def build_samples(root, env, lang, domain, t, save, sheet, cases):
     assets = root / "assets"
     fiction = t("Ejemplo ficticio", "Fikziozko adibidea")
     extra = json.loads((SOURCE / f"annex-{lang}.json").read_text("utf-8"))
@@ -198,6 +198,10 @@ def build_samples(root, env, lang, domain, t, save, generated, cases):
             folder = t("02-Borrador/", "02-Zirriborroa/")
             emit("word", stem + ".docx", word, folder)
             emit("text", stem + ".txt", plain, folder)
+            links["questions"] = case["letter"]["questions"]
+            internal = t("03-Uso-interno/", "03-Barne-erabilera/")
+            emit("sheet", prefix + "-AC.docx", sheet[0], internal)
+            emit("sheet_text", prefix + "-AC.txt", sheet[1], internal)
             emit("csv", evidence, table([case["letter"]["columns"]] + [
                 [f"2026-11-{n:02}", "FICHEROS-01", "Copia_documentos", "Correcto", fiction.upper()]
                 for n in range(2, 7)]), folder)
@@ -236,8 +240,9 @@ def build_samples(root, env, lang, domain, t, save, generated, cases):
                                     ("tracking", "MKDL_Revision_Trimestral.csv")):
                 links[label] = "/assets/" + names.get(original, original)
         if key == "example":
-            emit("coverage", prefix + "-002.pdf", report(root, env, lang, domain, fiction, extra["coverage"]),
-                 t("03-Dos-modulos/", "03-Bi-modulu/"))
+            folder = t("03-Dos-modulos/", "03-Bi-modulu/")
+            for label, suffix in (("coverage", "-002.pdf"), ("coverage_follow", "-002-V1.pdf")):
+                emit(label, prefix + suffix, report(root, env, lang, domain, fiction, extra[label]), folder)
             emit("follow", prefix + "-V1.pdf", report(root, env, lang, domain, fiction, case["follow"]),
                  t("02-Verificacion-opcional/", "02-Aukerako-egiaztapena/"))
         guide = [f"MKDL · {case['service']} · {case['ref']}", fiction, "", case["guide"],

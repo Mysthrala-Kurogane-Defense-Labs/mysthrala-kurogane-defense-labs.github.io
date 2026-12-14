@@ -1,4 +1,26 @@
 {
+  "coverage_follow": {
+    "service": "Verificación de software",
+    "ref": "EJ-SW-002",
+    "date": "14/12/2026",
+    "pages": [
+      {
+        "role": "Adenda V1 · Una ronda de verificación · C-02",
+        "title": "La nueva exportación identifica R4",
+        "lead": "El 9 de diciembre se retuvo el envío. El PDF X-17 omitía la revisión R4 del lote y contenía una nota interna. Producto volvió a exportar el lote con la versión corregida.",
+        "blocks": [
+          ["Comparación del mismo lote en el entorno aislado", [
+            ["Módulo", "Evidencia", "Resultado"],
+            ["Preparación", "L-17-V1 · Ficha del mismo lote en la versión 3.2.1.", "Mantiene R4, como la ficha original L-17 de la versión 3.2. C-01 sigue conforme."],
+            ["Exportación", "X-17-V1 · Nuevo PDF de la versión 3.2.1 para el mismo lote.", "Identifica R4. Solo incluye los campos permitidos y ya no contiene la nota."]
+          ]],
+          ["C-02 · Cierre propuesto", "El 14 de diciembre, Calidad cotejó L-17-V1 y X-17-V1 con la lista de campos permitidos. Ambos indican R4 y excluyen las notas internas. Se conservan las dos fichas, los dos PDF y el registro de la comparación con fecha y responsable."],
+          ["Decisión de envío", "El responsable de la entrega puede aprobar X-17-V1 para este lote. X-17 sigue retenido. Si cambia el archivo, la revisión o la lista de campos, hay que comprobarlos de nuevo."]
+        ],
+        "note": ["Límite de la verificación opcional", "Ejemplo ficticio de una ronda sobre C-02. Quedan fuera otros lotes, versiones, producción y maquinaria. La adenda no certifica el producto ni autoriza el envío."]
+      }
+    ]
+  },
   "coverage": {
     "service": "Cobertura de software",
     "ref": "EJ-SW-002",

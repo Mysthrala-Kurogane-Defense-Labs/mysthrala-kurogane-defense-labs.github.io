@@ -135,10 +135,11 @@ def build(root, lang, cases):
     for name, blob in render_identity(root / "assets", data["cards"], lang):
         save("assets/" + name, blob)
     save("assets/catalog.css", read("style.css"))
-    downloads = build_samples(root, ENV, lang, base, t, save, generated, cases)
+    css_version = hashlib.sha256((root / "assets/catalog.css").read_bytes()).hexdigest()[:12]
+    sheet = build_terms(root, lang, t, save)
+    downloads = build_samples(root, ENV, lang, base, t, save, sheet, cases)
     weekly = "/assets/" + t("MKDL-Ofertas-v2.pdf", "MKDL-Eskaintzak.pdf")
     values = json.loads(read("prices.json"))
-    build_terms(root, lang, t, save)
     parts = {**values, "step": values["test"] - values["assessment"],
              "extra": values["extended"] - values["test"],
              "small": values["test"] + values["verify"], "large": values["extended"] + values["verify"]}
@@ -151,7 +152,8 @@ def build(root, lang, cases):
     schedule["date"] = email
     save(weekly[1:], make_report(root, ENV, lang, base, t("Ejemplos ficticios", "Fikziozko adibideak"), schedule))
     common = dict(lang=lang, t=t, other=t("eu", "es"), urls=urls, base=base, names=names,
-                  data=data, services=services, prices=prices, pdf=pdf, address=email,
+                  data=data, services=services, prices=prices, pdf=pdf, address=email, css_version=css_version,
+                  extended_total=amounts["large"] + t(" + IVA", " + BEZa"),
                   legal=LEGAL, revision=REVISION, weekly=weekly, cases=list(zip(("proveedores", "copias", "comprador"),
                                                                data["cases"], strict=True)))
     products = {s["key"]: s for s in services}

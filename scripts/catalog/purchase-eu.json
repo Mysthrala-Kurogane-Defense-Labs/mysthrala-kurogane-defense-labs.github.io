@@ -1,6 +1,30 @@
 {
   "stamp": "FIKZIOZKO ADIBIDEA · KONTRATU-BALIORIK GABE",
   "page": "Orrialdea",
+  "sheet": {
+    "stamp": "TXANTILOIA · LANTEGIAN ERABILTZEKO",
+    "rows": [
+      ["Title", "Erregistroaren zatia partekatzeko baimena"],
+      ["Normal", "Bete orri bana partekatuko den zati bakoitzeko. Ordeztu kortxete artekoa edo idatzi «Ez dagokio». Gorde orria lantegian, daturik edo gakorik erantsi gabe. Kontratuak eta eranskinek indarrean jarraitzen dute."],
+      ["Heading 1", "1. Jatorrizko agiriak erakutsi aurretik"],
+      ["field", ["Enkargua eta helburua", "erreferentzia eta erantzun beharreko galdera"]],
+      ["field", ["Baimendutako pertsonak", "nork ikusiko duen jatorrizkoa, nork jasoko duen zatia eta zertarako"]],
+      ["field", ["Aurretiko akordioak", "konfidentzialtasuna eta, hala badagokio, datuak tratatzeko eranskina"]],
+      ["Heading 1", "2. Zer atera daitekeen lantegitik"],
+      ["field", ["Jatorria", "ekipoa, ataza, erregistroa eta aldi zehatza"]],
+      ["field", ["Edukia", "baimendutako lerroak eta eremuak, baztertutakoak eta ezkutatutako datuak"]],
+      ["field", ["Baimendutako kopiak", "kopurua, arduraduna eta baimendutako kokalekua"]],
+      ["field", ["Trukea", "kanal zifratua, hartzailearen egiaztapena eta data"]],
+      ["field", ["Gorabeherak", "nori jakinarazi behar zaion berehala eta zein kanaletatik"]],
+      ["Normal", "Eredu honetan ezin da adimen artifizialik erabili frogekin. Erosleari ezer bidali aurretik, erantzuna, eranskina eta hartzailea bereiz onartu behar dira."],
+      ["field", ["Lantegiaren erabakia", "baimena eman edo ukatu, arduraduna, data eta erabakiaren erreferentzia"]],
+      ["Heading 1", "3. Enkargua itxi eta gero egiaztatzea"],
+      ["Normal", "Ereduaren arabera, laneko kopiak itxieratik 90 egun naturalera ezabatuko dira. Bete datuak tratatzeko enkarguan itzultzeko edo ezabatzeko emandako jarraibideak eta legezko betebeharrak."],
+      ["field", ["Itxiera", "data, arduraduna eta kopiak ezabatzeko edo itzultzeko aurreikusitako data"]],
+      ["field", ["Idatzizko berrespena", "ekintza, data, arduraduna eta egiaztagiriaren erreferentzia"]],
+      ["field", ["Salbuespenak", "zer gordeko den bereiz, lege-oinarria edo erreklamazioa eta epea"]]
+    ]
+  },
   "quote": [
     [
       [

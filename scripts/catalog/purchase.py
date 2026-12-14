@@ -1,4 +1,4 @@
-"""Fictional quotes and contracts. Keep source paragraphs editable in Word."""
+"""Fictional quotes, contracts and the internal authorization worksheet."""
 import json
 from datetime import datetime
 from io import BytesIO
@@ -14,7 +14,24 @@ from resvg_py import svg_to_bytes
 from samples import archive
 
 
-def document(pages, terms, lang, logo):
+def add_field(paragraph, label, prompt, number):
+    """Keep the prompt readable as text even in readers without Word controls."""
+    paragraph.add_run(label + "  ").bold = True
+    control = OxmlElement("w:sdt")
+    props = OxmlElement("w:sdtPr")
+    for key, value in (("alias", label), ("tag", f"AC-{number:02}"), ("id", str(number))):
+        element = OxmlElement("w:" + key)
+        element.set(qn("w:val"), value)
+        props.append(element)
+    props.append(OxmlElement("w:text"))
+    control.append(props)
+    content = OxmlElement("w:sdtContent")
+    content.append(paragraph.add_run(f"[{prompt}]")._r)
+    control.append(content)
+    paragraph._p.append(control)
+
+
+def document(pages, terms, lang, logo, reference="EJ-RD-001"):
     doc = Document()
     meta = doc.core_properties
     meta.title = pages[0][0][1]
@@ -44,12 +61,17 @@ def document(pages, terms, lang, logo):
     stamp.font.size, stamp.font.color.rgb = Pt(9.5), RGBColor.from_string("5030A4")
     stamp.bold = True
     foot = section.footer.paragraphs[0]
-    foot.add_run("MKDL    /    EJ-RD-001     ·     " + terms["page"] + "   ")
+    foot.add_run(f"MKDL    /    {reference}     ·     " + terms["page"] + "   ")
     field = OxmlElement("w:fldSimple")
     field.set(qn("w:instr"), "PAGE")
     foot._p.append(field)
+    field_number = 0
     for number, page in enumerate(pages):
         for index, (kind, content) in enumerate(page):
+            if kind == "field":
+                field_number += 1
+                add_field(doc.add_paragraph(), *content, field_number)
+                continue
             if kind != "table":
                 p = doc.add_paragraph(content, style=kind)
                 p.paragraph_format.page_break_before = bool(number and not index)
@@ -84,3 +106,10 @@ def build_terms(root, lang, t, save):
     for key, name in (("quote", t("ejemplo-presupuesto", "adibidea-aurrekontua")),
                       ("contract", t("ejemplo-contrato-servicios", "adibidea-kontratua"))):
         save(f"assets/{name}.docx", document(terms[key], terms, lang, logo))
+    sheet = terms["sheet"]
+    rows = sheet["rows"]
+    word = document([rows], {**sheet, "page": terms["page"]}, lang, logo, "RD-AC")
+    plain = [sheet["stamp"], ""]
+    for kind, value in rows:
+        plain.append(f"{value[0]}  [{value[1]}]" if kind == "field" else value)
+    return word, ("\n".join(plain) + "\n").encode()
