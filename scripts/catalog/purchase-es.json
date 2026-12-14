@@ -49,6 +49,8 @@
       ["field", ["Preparación", "precio total, fecha de entrega del plan y responsable"]],
       ["field", ["Ejecución opcional", "precio total con acta, fecha de prueba y fecha de entrega del acta"]],
       ["field", ["Gastos y exclusiones", "desglose, condiciones y vigencia de la oferta"]],
+      ["field", ["Límite del taller sin IVA (opcional)", "importe máximo conjunto para ambas fases y el viaje"]],
+      ["Normal", "Si el taller indica un límite, confirme si el total de las dos fases, el acta y el desplazamiento cabe en ese importe."],
       ["Normal", "El acta debe identificar la máquina, la versión, el entorno, la fecha y los participantes. Debe recoger lo recuperado, el tiempo medido, las comprobaciones, las incidencias, el resultado frente a cada criterio y la firma de quien valida."]
     ]
   },

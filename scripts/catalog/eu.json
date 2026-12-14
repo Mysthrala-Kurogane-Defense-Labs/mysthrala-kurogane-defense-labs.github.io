@@ -201,7 +201,7 @@
     },
     {
       "need": "Softwarearen bertsio bat entregatuko dut",
-      "result": "Modulu sinple baten arriskuak eta zuzenketa-gomendioak. Sartze-proba eskatuz gero, irismena eta aurrekontua aldatu egingo dira.",
+      "result": "Hasierako prezioak modulu sinple baten ahultasunen ebaluazioa hartzen du barne, arriskuekin eta zuzenketa-gomendioekin. Sartze-probak aparteko aurrekontua du.",
       "note": "Aste bat. Ingurune isolatu batean eta idatzizko baimenarekin."
     }
   ],
@@ -252,7 +252,8 @@
       "Erosleak zer eskatzen duen eta zer froga onartzen duen",
       "Udalerria eta eroslearen epemuga",
       "Lehen entregaren, berrikuspenaren eta barne-onarpenaren datak",
-      "Bisitaren, bileraren eta agirien hizkuntza"
+      "Bisitaren, bileraren eta agirien hizkuntza",
+      "Gehieneko aurrekontua, BEZik gabe (aukerakoa)"
     ],
     "ot": [
       "Udalerria, data eta prozesu kopurua",

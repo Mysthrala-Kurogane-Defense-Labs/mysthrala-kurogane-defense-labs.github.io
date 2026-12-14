@@ -101,7 +101,7 @@
     "columns": ["Acción", "Responsable propuesto", "Condición de cierre"],
     "actions": [
       ["A03 · Respuesta", "Calidad", "Calidad coordina la respuesta para el 03/11, fecha propuesta. Gerencia aprueba el texto con sus fuentes y pendientes. Revisar confidencialidad y destinatarios antes de enviar. Registrar envío y aceptación del comprador solo cuando consten."],
-      ["A01 · Copias", "Mantenimiento", "Validar los 25 objetos antes del próximo cambio. OR02 · Ingeniería y fabricante deben resolver la discrepancia entre los extractos de revisión 2 antes de conservar los parámetros. Fechar la matriz con aplicabilidad, fuente, paquete, revisión y custodia. Sin prueba, dejar abierto."],
+      ["A01 · Copias", "Mantenimiento", "Validar los 25 objetos antes del próximo cambio. OR02 · Ingeniería y fabricante deben resolver la discrepancia entre los extractos de revisión 2 antes de conservar los parámetros. Fechar la matriz con aplicabilidad, fuente, paquete, revisión y custodia. Dejar abierto cada objeto sin evidencia de conservación. La recuperación exige una prueba aparte."],
       ["A02 · Soporte", "Mantenimiento", "OR24 · Tras A02.0 y antes de otra sesión, vincular al técnico con su identidad VPN, puesto de salto, acceso a Ingeniería, cuenta local, ticket, autorización y ventana. Si el fabricante impone límites, aprobar una excepción motivada con control compensatorio, responsable y revisión. Conservar el acuerdo del proveedor y el registro de aprobación, habilitación y cierre."],
       ["A04 · Prueba", "Producción", "Tras A01, aprobar el pliego con objetivo, entorno, permisos, responsables, criterios de éxito y parada, y presupuesto por aprobar."]
     ],

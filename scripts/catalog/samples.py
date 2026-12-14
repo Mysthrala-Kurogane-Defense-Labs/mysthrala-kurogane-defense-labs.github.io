@@ -14,7 +14,7 @@ from resvg_py import svg_to_bytes
 from weasyprint import HTML
 
 from ot_eu import ALIASES, complete_report
-from purchase import archive
+from purchase import archive, commercial_files
 
 SOURCE = Path(__file__).parent
 INPUTS = {"ot_content.py", "ot_eu.py", "ot-eu.json", "ot-full-eu.html", "ot-a02-eu.html", "ot-offline-eu.txt",
@@ -102,7 +102,8 @@ def coverage_register(extra, t, fiction):
              t("Decisión inicial", "Hasierako erabakia"), t("Criterio", "Irizpidea"),
              t("Fecha de comprobación", "Egiaztapen-data"), t("Nueva evidencia", "Froga berria"),
              t("Resultado", "Emaitza"), t("Estado tras la revisión", "Berrikuspenaren ondoko egoera"),
-             t("Decisión de envío", "Bidaltzeko erabakia"), t("Responsable", "Arduraduna"),
+             t("Verificado por", "Egiaztatu duena"), t("Decisión de envío", "Bidaltzeko erabakia"),
+             t("Responsable del envío", "Bidalketaren arduraduna"),
              t("Fecha de decisión", "Erabakiaren data")]]
     for before, after in zip(initial[0][1][1:], reviewed[0][1][1:], strict=True):
         code, decision = before[2].split(" · ", 1)
@@ -117,7 +118,8 @@ def coverage_register(extra, t, fiction):
         else:
             raise ValueError(f"Unknown control {code}")
         rows.append([fiction + " · " + first["ref"], code, before[0], first["date"], before[1],
-                     decision, criterion, follow["date"], after[1], after[2], status, "", "", ""])
+                     decision, criterion, follow["date"], after[1], after[2], status,
+                     t("Calidad (caso ficticio)", "Kalitate-taldea (fikziozko kasua)"), "", "", ""])
     return table(rows)
 
 
@@ -271,8 +273,17 @@ def build_samples(root, env, lang, domain, t, save, worksheets, cases):
                 emit(label, prefix + suffix, report(root, env, lang, domain, fiction, extra[label]), folder)
             emit("follow", prefix + "-V1.pdf", report(root, env, lang, domain, fiction, case["follow"]),
                  t("02-Verificacion-opcional/", "02-Aukerako-egiaztapena/"))
+        resources = [domain]
+        if key == "response":
+            documents = commercial_files(t)
+            resources = [
+                t("Presupuesto y contrato del ejemplo", "Adibideko aurrekontua eta kontratua"),
+                domain + "/muestra-respuesta.html#ejemplo-contratacion",
+                t("Presupuesto", "Aurrekontua") + f" (DOCX)  {domain}/assets/{documents['quote']}.docx",
+                t("Contrato", "Kontratua") + f" (DOCX)  {domain}/assets/{documents['contract']}.docx",
+            ]
         guide = [f"MKDL · {case['service']} · {case['ref']}", fiction, "", case["guide"],
-                 "", *sorted(files), "", domain, ""]
+                 "", *sorted(files), "", *resources, ""]
         files[t("LEEME.txt", "IRAKURRI.txt")] = "\n".join(guide).encode()
         name = prefix + ".zip"
         save("assets/" + name, archive(files))

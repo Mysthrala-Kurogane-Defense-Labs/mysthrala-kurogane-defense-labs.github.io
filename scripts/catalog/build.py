@@ -91,10 +91,13 @@ def catalog_data(data, t):
                        t("Desde " + amounts[sku], money(prices[sku]) + "-tik + BEZa"))
                   for sku, (n, d, p) in zip(keys, rows, strict=True)]
         details = [(h, p.format(**totals)) for h, p in data["details"][i]]
+        start = offers[0]["price"]
+        if key == "software":
+            start = t("Desde " + start, money(prices["assessment"]) + "-tik + BEZa")
         services.append(dict(key=key, title=title, lead=lead, details=details, rows=offers,
-                             label=[title, "OT Check", offers[0]["name"]][i],
+                             label="OT Check" if key == "ot" else title,
                              slug=t(ROUTES[key][0], ROUTES[key][1]),
-                             start=offers[0]["price"] + (t(" por centro", " zentroko") if i == 1 else ""),
+                             start=start,
                              terms=data["notes"][i], anchor=["documentacion", "ot", "software"][i],
                              sample=["response", "report", "example"][i], **data["choices"][i]))
     return amounts, services

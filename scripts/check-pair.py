@@ -56,9 +56,9 @@ def check_draft(assets, lang):
 def check_coverage(path, lang):
     title, rows = csv_rows(path)
     dates = ("09/12/2026", "14/12/2026") if lang == "ES" else ("2026/12/09", "2026/12/14")
-    decision = (["Decisión de envío", "Responsable", "Fecha de decisión"] if lang == "ES"
-                else ["Bidaltzeko erabakia", "Arduraduna", "Erabakiaren data"])
-    check(len(title) == 14 and title[-3:] == decision, f"{path}: missing release decision fields")
+    decision = (["Verificado por", "Decisión de envío", "Responsable del envío", "Fecha de decisión"] if lang == "ES"
+                else ["Egiaztatu duena", "Bidaltzeko erabakia", "Bidalketaren arduraduna", "Erabakiaren data"])
+    check(len(title) == 15 and title[-4:] == decision, f"{path}: separate verification and release decisions")
     check([r[1] for r in rows] == ["C-01", "C-02"], f"{path}: unexpected control IDs")
     for row, evidence in zip(rows, ("L-17", "X-17"), strict=True):
         check(row[0].endswith(" · EJ-SW-002") and (row[3], row[7]) == dates
@@ -117,6 +117,10 @@ def check_samples(folder, pages, domain):
                 docs = ("ejemplo-presupuesto", "ejemplo-contrato-servicios") if lang == "ES" else (
                     "adibidea-aurrekontua", "adibidea-kontratua")
                 check(all(f"/assets/{f}.docx" in page.links for f in docs), f"{base}: contracting samples")
+                check("/muestra-ot-check.html#a04" in page.links, f"{base}: missing route to the editable A04")
+                check(f"https://{domain}/muestra-respuesta.html#ejemplo-contratacion" in index and
+                      all(any(line.endswith(f"https://{domain}/assets/{f}.docx") for line in index) for f in docs),
+                      f"{base}: link to the quote and contract from the package guide")
                 dates = (("26/11/2026", "17/12/2026", "18/12/2026", "21/12/2026") if lang == "ES"
                          else ("2026/11/26", "2026/12/17", "2026/12/18", "2026/12/21"))
                 with ZipFile(assets / (docs[0] + ".docx")) as quote:
@@ -132,7 +136,9 @@ def check_samples(folder, pages, domain):
             if service == "OT":
                 trial = f"MKDL-A04-{lang}"
                 check(all(f"A04/{trial}.{ext}" in names for ext in ("docx", "txt")), f"{base}: missing A04")
-                check_sheet(assets, trial, "A04", 12)
+                check_sheet(assets, trial, "A04", 13)
+                limit = "Límite del taller sin IVA (opcional)" if lang == "ES" else "Lantegiaren muga, BEZik gabe (aukerakoa)"
+                check(limit in (assets / f"{trial}.txt").read_text("utf-8"), f"{base}: A04 cost ceiling")
                 check(rows[0][4] == ("Comprobaciones" if lang == "ES" else "Egiaztapenak"), register)
                 check(all(row[6] == f"https://{domain}/assets/MKDL_Matriz_Sintetica.csv"
                           for row in rows[1:]), f"{register}: missing full matrix reference")
@@ -167,6 +173,9 @@ def check_samples(folder, pages, domain):
                 for row, item in zip(rows[1:], source, strict=True):
                     check(row[1].split()[0] == item["ID"] and row[4] == item[rows[0][4]], row[1])
                 actions = {r[1].split()[0]: r[3] for r in rows[1:]}
+                criteria = (("evidencia de conservación", "prueba aparte") if lang == "ES"
+                            else ("gorde dela frogatu", "beste proba bat"))
+                check(all(s in actions["A01"] for s in criteria), f"{base}: distinguish retention from recovery")
                 owners = assignments(assets / "MKDL_Catalogo_Recuperacion.csv", lang)
                 check(owners == assignments(assets / "MKDL_Catalogo_Proveedor.csv", lang),
                       "Provider and recovery catalogues disagree")
@@ -313,6 +322,8 @@ def main(es, eu):
                     check(links and all(urlsplit(s).path == "mysthrala@" + domain for s in links), url)
                 if path.name == "index.html":
                     software = "pruebas-software" if domain == "mkdl.jp" else "segurtasun-probak"
+                    family = "Pruebas de seguridad de software" if domain == "mkdl.jp" else "Softwarearen segurtasun-probak"
+                    check(f'href="/{software}.html">{family} <span' in html, f"{url}: check software family name")
                     check('href="/ot-check.html">OT Check <span' in html and
                           ("24 días naturales" if domain == "mkdl.jp" else "24 egun natural") in html,
                           f"{url}: check OT family name and example lead time")
