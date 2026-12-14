@@ -108,6 +108,11 @@ def materials(root, lang):
     return terms, logo
 
 
+def commercial_files(t):
+    return {"quote": t("ejemplo-presupuesto", "adibidea-aurrekontua"),
+            "contract": t("ejemplo-contrato-servicios", "adibidea-kontratua")}
+
+
 def build_terms(root, lang, t, save):
     terms, logo = materials(root, lang)
     # EJ-RD-001 records a fictional November quote, independent of today's tariffs.
@@ -118,8 +123,7 @@ def build_terms(root, lang, t, save):
     contract = " ".join(v for page in terms["contract"] for _, v in page)
     if not all(amount in contract for amount in (amounts[0], amounts[2], t("21 %", "% 21"))):
         raise ValueError(f"{lang}: check EJ-RD-001 contract against its quote")
-    for key, name in (("quote", t("ejemplo-presupuesto", "adibidea-aurrekontua")),
-                      ("contract", t("ejemplo-contrato-servicios", "adibidea-kontratua"))):
+    for key, name in commercial_files(t).items():
         save(f"assets/{name}.docx", document(terms[key], terms, lang, logo))
     return {key: worksheet(terms, key, lang, logo) for key in ("sheet", "trial")}
 

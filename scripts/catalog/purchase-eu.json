@@ -49,6 +49,8 @@
       ["field", ["Prestaketa", "guztizko prezioa, plana entregatzeko data eta arduraduna"]],
       ["field", ["Aukerako proba", "guztizko prezioa akta barne, probaren data eta akta entregatzeko data"]],
       ["field", ["Gastuak eta bazterketak", "banakapena, baldintzak eta eskaintzaren indarraldia"]],
+      ["field", ["Lantegiaren muga, BEZik gabe (aukerakoa)", "bi faseen eta joan-etorriaren gehieneko zenbateko osoa"]],
+      ["Normal", "Lantegiak muga bat adierazi badu, baieztatu bi faseen, aktaren eta joan-etorriaren guztizko prezioa muga horren barruan dagoen."],
       ["Normal", "Aktan zehaztu makina, bertsioa, ingurunea, data eta parte-hartzaileak. Jaso zer leheneratu den, neurtutako denbora, egiaztapenak, gorabeherak, irizpide bakoitzaren emaitza eta baliozkotzailearen sinadura."]
     ]
   },

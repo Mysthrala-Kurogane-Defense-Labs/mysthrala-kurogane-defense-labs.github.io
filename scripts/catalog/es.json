@@ -201,7 +201,7 @@
     },
     {
       "need": "Voy a entregar una versión de software",
-      "result": "Riesgos y recomendaciones para un módulo sencillo. Si te piden una prueba de intrusión, el alcance y el presupuesto cambian.",
+      "result": "El precio inicial cubre la evaluación de vulnerabilidades de un módulo sencillo, con riesgos y recomendaciones. La prueba de intrusión se presupuesta aparte.",
       "note": "Una semana. En un entorno aislado y con autorización escrita."
     }
   ],
@@ -252,7 +252,8 @@
       "Qué pide el comprador y qué evidencia acepta",
       "Municipio y fecha límite del comprador",
       "Fecha necesaria para la primera entrega, revisión y aprobación interna",
-      "Idioma de visita, reunión y documentos"
+      "Idioma de visita, reunión y documentos",
+      "Presupuesto máximo antes de IVA (opcional)"
     ],
     "ot": [
       "Municipio, fecha y número de procesos",
