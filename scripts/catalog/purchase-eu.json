@@ -34,7 +34,7 @@
     "stamp": "A04 · AURREKONTU-ESKAERA",
     "rows": [
       ["Title", "Leheneratze-proba"],
-      ["Normal", "Bi prezio eta bi data eskatzen ditugu. Eskaera honek ez du sarbiderik edo esku hartzeko baimenik ematen. Fase bakoitzerako idatzizko baimen bereizia behar da."],
+      ["Normal", "Zehaztu fase bakoitzaren prezioa eta noiz entregatuko duzun plana, noiz egingo duzun proba eta noiz entregatuko duzun akta sinatua. Eskaera honek ez du sarbiderik edo esku hartzeko baimenik ematen. Fase bakoitzerako idatzizko baimen bereizia behar da."],
       ["Heading 1", "1. Lantegiak bete beharreko datuak"],
       ["field", ["Hartzailea", "mantentzailea edo fabrikatzailea eta harremanetarako pertsona"]],
       ["field", ["Igorlea", "lantegia, harremanetarako pertsona eta eskaeraren erreferentzia"]],
@@ -49,7 +49,7 @@
       ["Heading 1", "3. Hornitzaileari eskatutako eskaintza"],
       ["Normal", "Zehaztu baliabideak, lizentziak, mendekotasunak, hasierako egoerara itzultzeko modua eta bazterketak. Banakatu joan-etorriak eta zergak, gastuak bi faseetan errepikatu gabe."],
       ["field", ["Prestaketa", "guztizko prezioa, plana entregatzeko data eta arduraduna"]],
-      ["field", ["Aukerako proba", "guztizko prezioa akta barne, probaren data eta akta entregatzeko data"]],
+      ["field", ["Aukerako proba", "guztizko prezioa akta barne, probaren data eta akta sinatua entregatzeko data"]],
       ["field", ["Gastuak eta bazterketak", "banakapena, baldintzak eta eskaintzaren indarraldia"]],
       ["field", ["Lantegiaren muga, BEZik gabe (aukerakoa)", "bi faseen eta joan-etorriaren gehieneko zenbateko osoa"]],
       ["Normal", "Lantegiak muga bat adierazi badu, baieztatu bi faseen, aktaren eta joan-etorriaren guztizko prezioa muga horren barruan dagoen."],

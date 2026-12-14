@@ -14,10 +14,10 @@
             ["Prestaketa", "L-17-V1 · Lote beraren fitxa, 3.2.1 bertsioan.", "R4 ageri da, 3.2 bertsioko L-17 fitxan bezala. C-01ek baldintzak betetzen ditu."],
             ["Esportazioa", "X-17-V1 · Lote beraren PDF berria, 3.2.1 bertsioarekin sortua.", "R4 ageri da, baimendutako eremuak soilik daude eta barne-oharra kendu da."]
           ]],
-          ["C-02 · Ixteko proposamena", "Abenduaren 14an, kalitate-taldeak L-17-V1 eta X-17-V1 baimendutako eremuen zerrendarekin alderatu zituen. Bietan R4 ageri da, barne-oharrik gabe. Bi fitxak, bi PDFak eta alderaketaren erregistroa gorde dira, data eta arduraduna jasota."],
-          ["Bidalketari buruzko erabakia", "Entregaren arduradunak X-17-V1 onar dezake lote honetarako. X-17 ezin da bidali. Fitxategia, berrikuspena edo eremuen zerrenda aldatuz gero, berriro egiaztatu behar dira."]
+          ["C-02 · Ixteko proposamena", "Produktu-taldeak L-17-V1 eta X-17-V1 aurkeztu zituen. Abenduaren 14an, fabrikatzailearen kalitate-taldeak biak baimendutako eremuen zerrendarekin alderatu zituen. MKDLk egiaztatu zuen bietan R4 ageri zela, barne-oharrik gabe. Jatorrizko bi agiriak, bi bertsio zuzenduak eta erregistroa gorde dira, data eta arduraduna jasota."],
+          ["Bidalketari buruzko erabakia", "Fabrikatzailearen arduradunak X-17-V1 onar dezake lote honetarako. X-17 ezin da bidali. Fitxategia, berrikuspena edo eremuen zerrenda aldatuz gero, berriro egiaztatu behar dira."]
         ],
-        "note": ["Aukerako egiaztapenaren mugak", "C-02 egiaztatzeko txanda baten fikziozko adibidea. Beste lote eta bertsioak, produkzioa eta makinak kanpo geratzen dira. Eranskinak ez du produktua ziurtatzen, ezta bidalketa baimentzen ere."]
+        "note": ["Aukerako egiaztapenaren mugak", "C-02ren fikziozko adibide honetan, MKDLk izendatutako pertsonak sinatzen du eranskina. Beste lote eta bertsioak, produkzioa eta makinak kanpo geratzen dira. Eranskinak ez du produktua ziurtatzen, ezta bidalketa baimentzen ere."]
       }
     ]
   },
@@ -105,7 +105,7 @@
       {
         "role": "Fikziozko baldintza-agiria · A04",
         "title": "Leheneratze-probarako aurrekontu-eskaera",
-        "lead": "Eskatu bi prezio eta bi data, bata proba prestatzeko eta bestea egiteko. Aurretik, adostu eroslearekin zer leheneratu, zenbat denboran eta zer akta onartuko duen. Onartu irismena eskaintza eskatzeko.",
+        "lead": "Eskatu fase bakoitzaren prezioa eta hiru data, plana noiz entregatuko duten, proba noiz egingo duten eta akta sinatua noiz entregatuko duten jakiteko. Aurretik, adostu eroslearekin zer leheneratu, zenbat denboran eta zer akta onartuko duen. Onartu irismena eskaintza eskatzeko.",
         "blocks": [
           [
             "M-01 · Abiapuntua",

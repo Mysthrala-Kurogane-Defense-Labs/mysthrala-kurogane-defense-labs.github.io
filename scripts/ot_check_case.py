@@ -531,7 +531,7 @@ actions = [{'id': 'A03',
                   'verificación y liberación.',
   'rank': '4',
   'due': 'Tras A01, aprobar el alcance para pedir oferta',
-  'resources': 'Pedir precio y fecha para cada fase. Con la oferta, autorizar por separado la preparación '
+  'resources': 'Pedir el precio por fase y las fechas del plan, la prueba y el acta firmada. Con la oferta, autorizar por separado la preparación '
                'y, si procede, el ensayo. Acordar la participación de producción y calidad. Coste pendiente.',
   'target_date': '',
   'assigned_person': '',

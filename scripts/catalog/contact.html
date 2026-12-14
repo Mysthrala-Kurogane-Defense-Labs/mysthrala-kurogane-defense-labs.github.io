@@ -1,6 +1,15 @@
 <section id="contacto" class="contact-box" aria-labelledby="contacto-titulo">
 {% if key == 'contact' %}<h1 id="contacto-titulo">{{ t('Habla con Kalista','Hitz egin nirekin') }}</h1>{% else %}
 <h2 id="contacto-titulo">{{ t('Cuéntame qué necesitas','Azaldu zer behar duzun') }}</h2>{% endif %}
+{% if key in ['home', 'contact', 'services'] %}
+<p>{{ t('Elige el servicio para abrir un correo con las preguntas de presupuesto.', 'Aukeratu zerbitzua aurrekontua eskatzeko galderekin mezu bat irekitzeko.') }}</p>
+<ul class="service-enquiries">
+{% for service, link in service_mailtos.items() %}
+<li><a href="{{ link }}">{{ names[service] }}</a></li>
+{% endfor %}
+</ul>
+<p>{{ t('Para otras consultas, escríbeme o llámame.', 'Beste kontsulta bat egiteko, idatzi edo deitu.') }}</p>
+{% endif %}
 <div class="actions">
 <a class="btn" href="{{ mailto }}">{{ address }}</a>
 <a href="tel:+34690840360">+34 690 840 360</a>

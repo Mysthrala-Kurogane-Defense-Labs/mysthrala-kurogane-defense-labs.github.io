@@ -10,7 +10,7 @@ from runpy import run_path
 from types import SimpleNamespace
 
 import pypdfium2 as pdfium
-from ot_content import block_html, chapters, offline_styles, supplier_requests
+from ot_content import block_html, chapters, industrial_followup, offline_styles, supplier_requests
 from PIL import Image
 from weasyprint import HTML
 
@@ -120,6 +120,7 @@ def complete_report(root, env, attachments, archive, table, trial):
     columns = ["Ekintza", "Prozesua", "Hornitzailea", "Izendatutako pertsona", "Helburuko data", "Jasotako froga",
                "Hurrengo erabakia", "Egoera", "Itxiera-data", "Adostutako berrikuspen-data"]
     attachments["MKDL-Jarraipen-orria-EU.csv"] = table([columns] + [[""] * len(columns) for _ in case.actions])
+    attachments["MKDL-A01-10S-EU.csv"] = table([columns, *industrial_followup("eu")])
     a02 = next(a for a in case.actions if a["id"] == "A02")
     brief = env.get_template("ot-a02-eu.html").render(action=a02, fields=requests["A02"])
     attachments["MKDL_Pliego_A02.pdf"] = print_pdf(root, "OT Check · A02 baldintza-agiria", brief, 1)

@@ -29,7 +29,7 @@ OT_ANNEXES = (
     "MKDL_Encargos_Proveedor.csv", "MKDL_Pliego_A02.pdf", "MKDL_Pliego_A04.pdf",
     "MKDL_Pliego_A01.pdf", "MKDL_Catalogo_Proveedor.csv", "MKDL_Revision_Trimestral.csv",
 )
-OT_FILES = (*OT_ANNEXES, "MKDL-Seguimiento-ES.csv", "muestra-decision.png", "muestra-decision-384.webp", "muestra-decision-1072.webp", "MKDL_Decisiones_y_Plan.pdf", "MKDL_Muestra_Sintetica.zip",
+OT_FILES = (*OT_ANNEXES, "MKDL-A01-10S-ES.csv", "MKDL-Seguimiento-ES.csv", "muestra-decision.png", "muestra-decision-384.webp", "muestra-decision-1072.webp", "MKDL_Decisiones_y_Plan.pdf", "MKDL_Muestra_Sintetica.zip",
              "MKDL_Encargo_A01.zip")
 OT_SOURCES = sorted(["scripts/ot_check_case.py", "scripts/catalog/ot-report.html",
                      *("assets/" + name for name in OT_ANNEXES if name.endswith(".csv"))])
@@ -102,7 +102,9 @@ def coverage_register(extra, t, fiction):
              t("Decisión inicial", "Hasierako erabakia"), t("Criterio", "Irizpidea"),
              t("Fecha de comprobación", "Egiaztapen-data"), t("Nueva evidencia", "Froga berria"),
              t("Resultado", "Emaitza"), t("Estado tras la revisión", "Berrikuspenaren ondoko egoera"),
-             t("Verificado por", "Egiaztatu duena"), t("Decisión de envío", "Bidaltzeko erabakia"),
+             t("Cotejo interno", "Barne-alderaketa"), t("Evidencia aportada por", "Froga aurkeztu duena"),
+             t("Verificado por", "Egiaztatu duena"), t("Firma de la adenda", "Eranskinaren sinatzailea"),
+             t("Decisión de envío", "Bidaltzeko erabakia"),
              t("Responsable del envío", "Bidalketaren arduraduna"),
              t("Fecha de decisión", "Erabakiaren data")]]
     for before, after in zip(initial[0][1][1:], reviewed[0][1][1:], strict=True):
@@ -119,7 +121,9 @@ def coverage_register(extra, t, fiction):
             raise ValueError(f"Unknown control {code}")
         rows.append([fiction + " · " + first["ref"], code, before[0], first["date"], before[1],
                      decision, criterion, follow["date"], after[1], after[2], status,
-                     t("Calidad (caso ficticio)", "Kalitate-taldea (fikziozko kasua)"), "", "", ""])
+                     t("Calidad del fabricante", "Kalitate-taldea (fabrikatzailea)"),
+                     t("Producto", "Produktu-taldea"), t("Equipo de MKDL", "MKDLko taldea"),
+                     t("Persona designada por MKDL", "MKDLk izendatutako pertsona"), "", "", ""])
     return table(rows)
 
 
@@ -195,7 +199,8 @@ def report(root, env, lang, domain, fiction, case):
     return doc.write_pdf(pdf_tags=True)
 
 
-def build_samples(root, env, lang, domain, t, save, worksheets, cases):
+def build_samples(root, env, lang, domains, t, save, worksheets, cases):
+    domain = domains[lang]
     assets = root / "assets"
     fiction = t("Ejemplo ficticio", "Fikziozko adibidea")
     extra = json.loads((SOURCE / f"annex-{lang}.json").read_text("utf-8"))
@@ -266,8 +271,9 @@ def build_samples(root, env, lang, domain, t, save, worksheets, cases):
                 if original == "MKDL_Revision_Trimestral.csv":
                     folder += t("Seguimiento/", "Jarraipena/")
                     blank = t("MKDL-Seguimiento-ES.csv", "MKDL-Jarraipen-orria-EU.csv")
-                    links["tracking_sheet"] = "/assets/" + blank
-                    files[folder + blank] = attachments[blank]
+                    for label, sheet in (("tracking_sheet", blank), ("industrial", f"MKDL-A01-10S-{lang.upper()}.csv")):
+                        links[label] = "/assets/" + sheet
+                        files[folder + sheet] = attachments[sheet]
                 files[folder + name] = attachments[name]
             for label, original in (("trial", "MKDL_Pliego_A04.pdf"), ("supplier", "MKDL_Encargo_A01.zip"),
                                     ("tracking", "MKDL_Revision_Trimestral.csv")):
@@ -285,11 +291,14 @@ def build_samples(root, env, lang, domain, t, save, worksheets, cases):
             for stem in documents.values():
                 filename = stem + ".docx"
                 files[internal + filename] = (assets / filename).read_bytes()
+            other = t("eu", "es")
+            links["other_zip"] = f"{domains[other]}/assets/MKDL-RD-{other.upper()}.zip"
             resources = [
                 t("Presupuesto y contrato del ejemplo", "Adibideko aurrekontua eta kontratua"),
                 domain + "/muestra-respuesta.html#ejemplo-contratacion",
                 t("Presupuesto", "Aurrekontua") + f" (DOCX)  {domain}/assets/{documents['quote']}.docx",
                 t("Contrato", "Kontratua") + f" (DOCX)  {domain}/assets/{documents['contract']}.docx",
+                t("Paquete en euskera", "Paketea gaztelaniaz") + " (ZIP)  " + links["other_zip"],
             ]
         guide = [f"MKDL · {case['service']} · {case['ref']}", fiction, "", case["guide"],
                  "", *sorted(files), "", *resources, ""]

@@ -56,11 +56,16 @@ def check_draft(assets, lang):
 def check_coverage(path, lang):
     title, rows = csv_rows(path)
     dates = ("09/12/2026", "14/12/2026") if lang == "ES" else ("2026/12/09", "2026/12/14")
-    decision = (["Verificado por", "Decisión de envío", "Responsable del envío", "Fecha de decisión"] if lang == "ES"
-                else ["Egiaztatu duena", "Bidaltzeko erabakia", "Bidalketaren arduraduna", "Erabakiaren data"])
-    check(len(title) == 15 and title[-4:] == decision, f"{path}: separate verification and release decisions")
+    decision = (["Cotejo interno", "Evidencia aportada por", "Verificado por", "Firma de la adenda",
+                 "Decisión de envío", "Responsable del envío", "Fecha de decisión"] if lang == "ES"
+                else ["Barne-alderaketa", "Froga aurkeztu duena", "Egiaztatu duena", "Eranskinaren sinatzailea",
+                      "Bidaltzeko erabakia", "Bidalketaren arduraduna", "Erabakiaren data"])
+    check(len(title) == 18 and title[11:] == decision, f"{path}: separate verification and release decisions")
     check([r[1] for r in rows] == ["C-01", "C-02"], f"{path}: unexpected control IDs")
     for row, evidence in zip(rows, ("L-17", "X-17"), strict=True):
+        check(row[11].startswith("Calidad" if lang == "ES" else "Kalitate-taldea")
+              and row[12] == ("Producto" if lang == "ES" else "Produktu-taldea")
+              and all("MKDL" in item for item in row[13:15]), f"{path}: check roles for {row[1]}")
         check(row[0].endswith(" · EJ-SW-002") and (row[3], row[7]) == dates
               and row[4].startswith(evidence + " · ") and row[8].startswith(evidence + "-V1 · ")
               and "3.2.1" in row[8] and "R4" in row[9] and all(row[:-3]) and not any(row[-3:]),
@@ -108,6 +113,10 @@ def check_samples(folder, pages, domain):
                       f"{base}: keep EJ-SW-002 and its verification together")
                 check_coverage(assets / (base + "-002.csv"), lang)
             if service == "RD":
+                other = ("https://mkdl.eus/assets/MKDL-RD-EU.zip" if lang == "ES"
+                         else "https://mkdl.jp/assets/MKDL-RD-ES.zip")
+                check(other in page.links and any(line.endswith(other) for line in index),
+                      f"{base}: missing alternative language download")
                 folder = "03-Uso-interno/" if lang == "ES" else "03-Barne-erabilera/"
                 check(all(folder + base + suffix in names for suffix in ("-AC.docx", "-AC.txt")),
                       f"{base}: separate the internal worksheet from the buyer draft")
@@ -156,7 +165,13 @@ def check_samples(folder, pages, domain):
                 check(all(f"A04/{trial}.{ext}" in names for ext in ("docx", "txt")), f"{base}: missing A04")
                 check_sheet(assets, trial, "A04", 13)
                 limit = "Límite del taller sin IVA (opcional)" if lang == "ES" else "Lantegiaren muga, BEZik gabe (aukerakoa)"
-                check(limit in (assets / f"{trial}.txt").read_text("utf-8"), f"{base}: A04 cost ceiling")
+                request = (assets / f"{trial}.txt").read_text("utf-8")
+                check(limit in request, f"{base}: A04 cost ceiling")
+                milestones = (("fecha de entrega del plan", "fecha de prueba", "fecha de entrega del acta firmada")
+                              if lang == "ES" else ("plana entregatzeko data", "probaren data", "akta sinatua entregatzeko data"))
+                check(all(s in request for s in milestones)
+                      and ("dos fechas" if lang == "ES" else "bi data") not in request.lower(),
+                      f"{base}: distinguish the dates of the plan, test and signed report")
                 check(rows[0][4] == ("Comprobaciones" if lang == "ES" else "Egiaztapenak"), register)
                 check(all(row[6] == f"https://{domain}/assets/MKDL_Matriz_Sintetica.csv"
                           for row in rows[1:]), f"{register}: missing full matrix reference")
@@ -180,7 +195,9 @@ def check_samples(folder, pages, domain):
                     members = {"MKDL_Pliego_A01.pdf", "MKDL_Catalogo_Proveedor.csv"}
                     template = "Seguimiento/MKDL-Seguimiento-ES.csv"
                     others = {"MKDL_Pliego_A04.pdf", "Seguimiento/MKDL_Revision_Trimestral.csv"}
-                check(annexes == common | others | {template} | {"A01/" + m for m in members},
+                example = f"MKDL-A01-10S-{lang}.csv"
+                example_path = Path(template).with_name(example).as_posix()
+                check(annexes == common | others | {template, example_path} | {"A01/" + m for m in members},
                       f"{base}: check the full report, provider briefs and tables")
                 blank = Path(template).name
                 title, entries = csv_rows(assets / blank)
@@ -188,6 +205,19 @@ def check_samples(folder, pages, domain):
                       and all(not any(row) for row in entries), f"{base}: expected one empty row per action")
                 check(title[1:3] == (["Proceso", "Proveedor"] if lang == "ES" else ["Prozesua", "Hornitzailea"]),
                       f"{base}: distinguish the process and supplier for each action")
+                rule = ("una fila por acción, proceso y proveedor" if lang == "ES" else
+                        "errenkada bana ekintza, prozesu eta hornitzaile konbinazio bakoitzeko")
+                check(any(rule in line.lower() for line in index), f"{base}: explain how to track partial deliveries")
+                headers, partial = csv_rows(assets / example)
+                check("/assets/" + example in page.links and headers == title and len(partial) == 2,
+                      f"{base}: missing two-supplier example")
+                closed, pending = partial
+                states = ("Cerrada", "Pendiente") if lang == "ES" else ("Itxita", "Egiteke")
+                check(closed[0] == pending[0] and closed[0].startswith("A01 ") and all(closed)
+                      and (closed[7], pending[7]) == states
+                      and all(pending[:8]) and closed[9] == pending[9] and not pending[8]
+                      and all(closed[i] != pending[i] for i in (1, 2, 5, 6, 7)),
+                      f"{base}: the second A01 supplier must stay open")
                 followup, _ = csv_rows(assets / "MKDL_Revision_Trimestral.csv")
                 check([title[i] for i in (0, 3, 5, 6, 7, 8, 9)] == [followup[i] for i in (1, 6, 3, 4, 8, 9, 10)],
                       f"{base}: check tracking fields against the example")
@@ -318,6 +348,7 @@ def check_ot_pair(es, eu, parser):
                 if target.path and not target.netloc:
                     check(target.path in offline.namelist(), f"Offline file missing: {link}")
             required = {"MKDL_Ejemplo_Informe_Gerencia.pdf", "MKDL_Decisiones_y_Plan.pdf", "MKDL_Pliego_A02.pdf"}
+            check(f"assets/MKDL-A01-10S-{lang.upper()}.csv" in page.links, f"Offline follow-up {lang}")
             check(all(f"assets/MKDL-A04-{lang.upper()}.{ext}" in page.links for ext in ("docx", "txt")),
                   f"Offline A04 worksheets {lang}")
             check(all("assets/" + name in offline.namelist() for name in required), f"Offline report {lang}")
@@ -341,6 +372,7 @@ def main(es, eu):
         sites = {domain: root / target for domain, root in roots.items()}
         pages = {}
         for domain, folder in sites.items():
+            software = "pruebas-software" if domain == "mkdl.jp" else "segurtasun-probak"
             sitemap = ElementTree.parse(folder / "sitemap.xml")
             listed = {n.text for n in sitemap.findall(".//{*}loc")}
             public = set()
@@ -358,7 +390,6 @@ def main(es, eu):
                     links = [s for s in page.links if s.startswith("mailto:")]
                     check(links and all(urlsplit(s).path == "mysthrala@" + domain for s in links), url)
                 if path.name == "index.html":
-                    software = "pruebas-software" if domain == "mkdl.jp" else "segurtasun-probak"
                     family = "Pruebas de seguridad de software" if domain == "mkdl.jp" else "Softwarearen segurtasun-probak"
                     check(f'href="/{software}.html">{family} <span' in html, f"{url}: check software family name")
                     check('href="/ot-check.html">OT Check <span' in html and
@@ -392,6 +423,17 @@ def main(es, eu):
             specific = {link for link in pages[f"https://{domain}/{service}.html"].links if link.startswith("mailto:")}
             home_mail = {link for link in pages[f"https://{domain}/"].links if link.startswith("mailto:")}
             check(specific and specific < home_mail, f"{domain}: keep both general and documentary enquiries")
+            contact, catalog = ("contacto", "servicios") if domain == "mkdl.jp" else ("kontaktua", "zerbitzuak")
+            guided = {s for name in (service, "ot-check", software)
+                      for s in pages[f"https://{domain}/{name}.html"].links if s.startswith("mailto:")}
+            check(len(guided) == 3, f"{domain}: expected three distinct service enquiries")
+            for slug in ("index", contact, catalog):
+                html = (folder / f"{slug}.html").read_text(encoding="utf-8")
+                section = parser()
+                section.feed(html.partition('id="contacto"')[2].partition("</section>")[0])
+                section.close()
+                mail = {s for s in section.links if s.startswith("mailto:")}
+                check(guided < mail, f"{domain}/{slug}: expected guided and general enquiries in contact")
             check_samples(folder, pages, domain)
 
         check_ot_pair(sites["mkdl.jp"] / "assets", sites["mkdl.eus"] / "assets", parser)

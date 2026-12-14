@@ -14,10 +14,10 @@
             ["Preparación", "L-17-V1 · Ficha del mismo lote en la versión 3.2.1.", "Mantiene R4, como la ficha original L-17 de la versión 3.2. C-01 sigue conforme."],
             ["Exportación", "X-17-V1 · Nuevo PDF de la versión 3.2.1 para el mismo lote.", "Identifica R4. Solo incluye los campos permitidos y ya no contiene la nota."]
           ]],
-          ["C-02 · Cierre propuesto", "El 14 de diciembre, Calidad cotejó L-17-V1 y X-17-V1 con la lista de campos permitidos. Ambos indican R4 y excluyen las notas internas. Se conservan las dos fichas, los dos PDF y el registro de la comparación con fecha y responsable."],
-          ["Decisión de envío", "El responsable de la entrega puede aprobar X-17-V1 para este lote. X-17 sigue retenido. Si cambia el archivo, la revisión o la lista de campos, hay que comprobarlos de nuevo."]
+          ["C-02 · Cierre propuesto", "Producto aportó L-17-V1 y X-17-V1. El 14 de diciembre, Calidad del fabricante los cotejó con la lista de campos permitidos. MKDL verificó que ambos indican R4 y excluyen las notas internas. Se conservan los originales, las dos versiones corregidas y el registro con fecha y responsable."],
+          ["Decisión de envío", "El responsable del fabricante puede aprobar X-17-V1 para este lote. X-17 sigue retenido. Si cambia el archivo, la revisión o la lista de campos, hay que comprobarlos de nuevo."]
         ],
-        "note": ["Límite de la verificación opcional", "Ejemplo ficticio de una ronda sobre C-02. Quedan fuera otros lotes, versiones, producción y maquinaria. La adenda no certifica el producto ni autoriza el envío."]
+        "note": ["Límite de la verificación opcional", "En este ejemplo ficticio de C-02, la persona designada por MKDL firma la adenda. Quedan fuera otros lotes, versiones, producción y maquinaria. La adenda no certifica el producto ni autoriza el envío."]
       }
     ]
   },
