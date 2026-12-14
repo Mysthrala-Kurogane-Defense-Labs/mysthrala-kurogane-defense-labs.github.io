@@ -17,6 +17,27 @@ def check(ok, context):
         raise ValueError(context)
 
 
+def check_sheet(assets, base):
+    """Word controls must be editable, labelled and backed by the plain-text sheet."""
+    namespace = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+    with ZipFile(assets / f"{base}-AC.docx") as word:
+        body = ElementTree.fromstring(word.read("word/document.xml"))
+    controls = body.findall(f".//{namespace}sdt")
+    check(len(controls) == 12, f"{base}: incomplete authorization worksheet")
+    text = (assets / f"{base}-AC.txt").read_text(encoding="utf-8").splitlines()
+    for i, control in enumerate(controls, 1):
+        props = control.find(namespace + "sdtPr")
+        name = f"AC-{i:02}"
+        check(props is not None and props.find(namespace + "text") is not None
+              and props.find(namespace + "lock") is None, f"{base}: not an editable field {name}")
+        tag = props.find(namespace + "tag")
+        label = props.find(namespace + "alias")
+        check(tag is not None and tag.get(namespace + "val") == name, f"{base}: wrong field {name}")
+        prompt = "".join(control.itertext())
+        check(label is not None and prompt and f'{label.get(namespace + "val")}  {prompt}' in text,
+              f"{base}: check the plain-text equivalent of {name}")
+
+
 def check_samples(folder, pages, domain):
     lang = "ES" if domain == "mkdl.jp" else "EU"
     assets = folder / "assets"
@@ -45,12 +66,21 @@ def check_samples(folder, pages, domain):
                 else:
                     check(f"/assets/{file}" in page.links, f"{base}: missing direct link to {file}")
                     primary.append(file)
-            expected = {"RD": [".pdf", ".docx", ".txt", ".csv"], "OT": [".pdf", ".csv"],
-                        "SW": [".pdf", ".csv", ".pdf", ".pdf"]}[service]
+            expected = {"RD": [".pdf", ".docx", ".txt", ".csv", ".docx", ".txt"], "OT": [".pdf", ".csv"],
+                        "SW": [".pdf", ".csv", ".pdf", ".pdf", ".pdf"]}[service]
             check(Counter(Path(f).suffix for f in primary) == Counter(expected), base)
             if service == "SW":
-                check(set(primary) == {base + suffix for suffix in (".pdf", ".csv", "-V1.pdf", "-002.pdf")}, base)
+                check(set(primary) == {base + suffix for suffix in
+                                       (".pdf", ".csv", "-V1.pdf", "-002.pdf", "-002-V1.pdf")}, base)
+                folder = "03-Dos-modulos/" if lang == "ES" else "03-Bi-modulu/"
+                check(all(folder + base + suffix in names for suffix in ("-002.pdf", "-002-V1.pdf")),
+                      f"{base}: keep EJ-SW-002 and its verification together")
             if service == "RD":
+                folder = "03-Uso-interno/" if lang == "ES" else "03-Barne-erabilera/"
+                check(all(folder + base + suffix in names for suffix in ("-AC.docx", "-AC.txt")),
+                      f"{base}: separate the internal worksheet from the buyer draft")
+                check("autorizacion" in page.ids, f"{base}: worksheet anchor")
+                check_sheet(assets, base)
                 docs = ("ejemplo-presupuesto", "ejemplo-contrato-servicios") if lang == "ES" else (
                     "adibidea-aurrekontua", "adibidea-kontratua")
                 check(all(f"/assets/{f}.docx" in page.links for f in docs), f"{base}: contracting samples")
@@ -232,6 +262,13 @@ def main(es, eu):
                     public.add(url)
                     links = [s for s in page.links if s.startswith("mailto:")]
                     check(links and all(urlsplit(s).path == "mysthrala@" + domain for s in links), url)
+                if path.name == "index.html":
+                    software = "pruebas-software" if domain == "mkdl.jp" else "segurtasun-probak"
+                    for href, value in (("/ot-check.html#industrial", prices["industrial"]),
+                                        (f"/{software}.html#ampliado", prices["extended"] + prices["verify"])):
+                        amount = f"{value:,}".replace(",", ".") + (" € + IVA" if domain == "mkdl.jp" else " € + BEZa")
+                        link = re.search(r'<a [^>]*href="' + re.escape(href) + r'"[^>]*>(.*?)</a>', html, re.S)
+                        check(link and amount in link[1], f"{url}: check {href} and {amount}")
                 if path.name in ("servicios.html", "zerbitzuak.html"):
                     amounts = Counter(re.findall(r"([\d.]+) €(?:-tik)? \+ (?:IVA|BEZa)", html))
                     check(amounts == expected, f"{url}: unexpected prices {amounts}")

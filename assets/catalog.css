@@ -377,10 +377,12 @@ summary + p, details[open] summary { margin-bottom: .8rem }
   text-decoration: underline;
 }
 .option .example-link:hover { text-decoration-thickness: 2px }
+.price-unit { white-space: nowrap }
+.option .example-link > span:first-child { text-wrap: balance }
 .choice .muted { margin-top: 1rem; font-size: 1rem }
 @supports (grid-template-rows: subgrid) {
   @media (min-width: 861px) {
-    .option { display: grid; grid-row: span 6; grid-template-rows: subgrid; grid-template-columns: minmax(0,1fr) }
+    .option { display: grid; grid-row: span 7; grid-template-rows: subgrid; grid-template-columns: minmax(0,1fr) }
   }
 }
 

@@ -7,23 +7,26 @@
 </div>
 {% if key == 'example' %}
 <div class="actions"><a download href="{{ sample.csv }}" type="text/csv">{{ t('Registro de hallazgos','Aurkikuntzen erregistroa') }} (CSV)</a>
-<a href="{{ sample.follow }}" type="application/pdf">{{ t('Adenda de verificación opcional','Aukerako egiaztapenaren eranskina') }} (PDF)</a></div>
+<a href="{{ sample.follow }}" type="application/pdf">{{ t('EJ-SW-001 · Verificación de un módulo','EJ-SW-001 · Modulu baten egiaztapena') }} (PDF)</a></div>
 {% elif key == 'report' %}
 <div class="actions"><a download href="{{ sample.csv }}" type="text/csv">{{ t('Plan de cuatro acciones','Lau ekintzako plana') }} (CSV)</a>
 <a href="/assets/MKDL_Ejemplo_Informe_Gerencia.pdf" hreflang="{{ lang }}" type="application/pdf">{{ t('Informe completo (PDF)','Txosten osoa (PDF)') }}</a></div>
 {% endif %}
 {% if key == 'report' %}
 <h3 id="a04">{{ t('¿Te piden demostrar que puedes recuperar los datos?', 'Datuak leheneratu ditzakezula frogatu behar duzu?') }}</h3>
-<p>{{ t('Busca primero el acta de una prueba anterior. Si falta, pide al mantenedor alcance, precio y fecha por separado para preparar y ejecutar el ensayo. Este modelo solo solicita presupuesto.', 'Bilatu aurreko proba baten akta. Halakorik ez badago, eskatu mantentze-zerbitzuari prestaketaren eta probaren irismena, prezioa eta data bereizita. Eredu honekin aurrekontua baino ez da eskatzen.') }}</p>
-<p><a href="{{ sample.trial }}">{{ t('A04 · Pedir presupuesto para una prueba de recuperación (PDF)','A04 · Leheneratze-probaren aurrekontua eskatu (PDF)') }}</a></p>
+<p>{{ t('Busca primero el acta de una prueba anterior. Si falta, adapta este modelo y envíaselo al mantenedor. Pide precio y fecha por separado para la preparación y para la ejecución opcional de la prueba. Abrir el PDF no envía ninguna solicitud.', 'Bilatu aurreko proba baten akta. Halakorik ez badago, egokitu eredu hau eta bidali mantentzaileari. Eskatu bi prezio eta bi data, bata proba prestatzeko eta bestea, baimena emanez gero, egiteko. PDFa irekitzean ez da eskaerarik bidaltzen.') }}</p>
+<p><a href="{{ sample.trial }}">{{ t('A04 · Modelo de solicitud de presupuesto para la prueba (PDF)','A04 · Probarako aurrekontua eskatzeko eredua (PDF)') }}</a></p>
 <h3>{{ t('Para mantenimiento','Mantentze-taldearentzat') }}</h3>
-<p>{{ t('Comparte el pliego A01 con su catálogo, sin el informe interno. El seguimiento trimestral es una continuación ficticia. START termina con la entrega inicial.', 'Partekatu A01 baldintza-agiria katalogoarekin batera, barne-txostenik gabe. Hiru hilabeteko jarraipena fikziozko adibidea da. START hasierako entregarekin amaitzen da.') }}</p>
+<p>{{ t('Comparte el pliego A01 con su catálogo y conserva el informe interno en el taller.', 'Partekatu A01 baldintza-agiria katalogoarekin batera eta gorde barne-txostena lantegian.') }}</p>
 <div class="actions"><a download href="{{ sample.supplier }}">{{ t('A01 · Pliego y catálogo (ZIP)','A01 · Baldintza-agiria eta katalogoa (ZIP)') }}</a>
-<a href="/assets/MKDL_Pliego_A02.pdf">{{ t('A02 · Condiciones del acceso de soporte (PDF)','A02 · Laguntzarako sarbidearen baldintzak (PDF)') }}</a>
-<a download href="{{ sample.tracking }}">{{ t('Seguimiento trimestral (CSV)','Hiru hilabeteko jarraipena (CSV)') }}</a></div>
+<a href="/assets/MKDL_Pliego_A02.pdf">{{ t('A02 · Condiciones del acceso de soporte (PDF)','A02 · Laguntzarako sarbidearen baldintzak (PDF)') }}</a></div>
+<p><a download href="{{ sample.tracking }}">{{ t('Ejemplo de actualización a los tres meses (CSV)','Hiru hilabete igarotakoan egindako eguneratzearen adibidea (CSV)') }}</a>.
+{{ t('INDUSTRIAL incluye una sola revisión remota, diez semanas después de la entrega. START termina con la entrega inicial.', 'INDUSTRIAL aukerak urruneko berrikuspen bakarra dakar, entregatik hamar astera. START hasierako entregarekin amaitzen da.') }}</p>
 {% elif key == 'example' %}
 <h3 id="cobertura">{{ t('Si el comprador pide dos módulos','Erosleak bi modulu eskatzen baditu') }}</h3>
 <p>{{ t('Otro caso ficticio muestra cómo separar el alcance, las evidencias y los puntos abiertos de dos módulos relacionados en una misma versión. Es un extracto de entrega, sin una prueba de intrusión real.', 'Beste fikziozko kasu batean, bertsio bereko bi modulu loturen irismena, frogak eta puntu irekiak bereizi ditugu. Entregaren pasarte bat da. Ez da benetako sartze-probarik egin.') }}</p>
-<p><a href="{{ sample.coverage }}">{{ t('EJ-SW-002 · Cobertura conjunta (PDF)','EJ-SW-002 · Estaldura bateratua (PDF)') }}</a></p>
+<p>{{ t('En el lote de ejemplo, la exportación omite la revisión R4 y conserva una nota interna. La adenda muestra qué comprobó Calidad antes de proponer el cierre de C-02.', 'Adibideko lotearen esportazioan R4 berrikuspena falta da eta barne-ohar bat ageri da. Eranskinak erakusten du zer egiaztatu zuen kalitate-taldeak C-02 ixtea proposatu aurretik.') }}</p>
+<div class="actions"><a href="{{ sample.coverage }}">{{ t('EJ-SW-002 · Cobertura conjunta (PDF)','EJ-SW-002 · Estaldura bateratua (PDF)') }}</a>
+<a href="{{ sample.coverage_follow }}">{{ t('EJ-SW-002 · Adenda de C-02 (PDF)','EJ-SW-002 · C-02ren eranskina (PDF)') }}</a></div>
 {% endif %}
 </section>

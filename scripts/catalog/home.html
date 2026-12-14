@@ -45,6 +45,13 @@
 <p class="rate"><strong>{{ service.start }}</strong></p>
 <p class="outcome">{{ service.result }}</p>
 <p class="terms">{{ service.note }}</p>
+{% if service.key == 'documents' %}
+<a class="example-link" href="{{ urls.response }}#ejemplo-contratacion">{{ t('Ver presupuesto y fechas de ejemplo','Ikusi aurrekontuaren eta epeen adibidea') }} <span aria-hidden="true">→</span></a>
+{% elif service.key == 'ot' %}
+<a class="example-link" href="{{ urls.ot }}#industrial"><span>INDUSTRIAL · <span class="price-unit">{{ prices.industrial }}</span> {{ t('por centro','zentroko') }}</span> <span aria-hidden="true">→</span></a>
+{% else %}
+<a class="example-link" href="{{ urls.software }}#ampliado"><span>{{ t('Dos módulos con verificación','Bi modulu, egiaztapenarekin') }} · <span class="price-unit">{{ extended_total }}</span></span> <span aria-hidden="true">→</span></a>
+{% endif %}
 <a class="example-link" href="{{ urls[service.sample] }}">
 {% if service.key == 'documents' %}{{ t('Ver respuesta de ejemplo','Ikusi erantzunaren adibidea') }}
 {% elif service.key == 'ot' %}{{ t('Ver plan de ejemplo','Ikusi planaren adibidea') }}

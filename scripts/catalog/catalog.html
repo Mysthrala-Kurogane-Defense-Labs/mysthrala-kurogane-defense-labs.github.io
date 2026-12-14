@@ -15,13 +15,15 @@
 <h2 id="{{ s.anchor + '-titulo' if key == 'services' else 'ot-check-titulo' }}">{{ s.title if key == 'services' else t('Precios y plazos','Prezioak eta epeak') }}</h2>
 {% if key == 'services' %}<p>{{ s.need }}</p>{% endif %}
 <div class="prices"{% if key != 'services' or s.anchor != s.slug %} id="{{ s.slug }}"{% endif %}>
-{% for row in s.rows %}<article class="row"{% if row.id == 'verify' %} id="verificacion"{% endif %}>
+{% for row in s.rows %}<article class="row"{% if row.id == 'verify' %} id="verificacion"{% elif row.id == 'industrial' %} id="industrial"{% elif row.id == 'extended' %} id="ampliado"{% endif %}>
 <h3>{{ row.name }}</h3>
-<p>{{ row.text }}</p>
+<p>{{ row.text }}{% if row.id == 'extended' and current %} <strong>{{ t('Con una ronda de verificación','Egiaztapen-txanda batekin') }} · <span class="price-unit">{{ extended_total }}</span></strong> {{ t('(hasta cinco hallazgos originales).','(gehienez bost jatorrizko aurkikuntza).') }}{% endif %}</p>
 <div class="amount"><strong>{{ row.price }}</strong><span>{{ row.duration }}</span></div>
 </article>{% endfor %}</div>
 <p class="scope">{{ s.terms }}</p>
 {% if s.key == 'documents' %}
+<p>{{ t('Los diez días laborables corresponden al primer borrador. En el ejemplo ficticio pasan 24 días naturales desde la consulta hasta el borrador y 45 hasta la versión revisada. Reserva tiempo para que gerencia la apruebe.', 'Hamar laneguneko epea lehen zirriborroari dagokio. Fikziozko adibidean, kontsultatik 24 egun natural igarotzen dira zirriborroa jaso arte eta 45 bertsio berrikusia jaso arte. Utzi tartea zuzendaritzak onar dezan.') }}
+<a href="{{ urls.response }}#ejemplo-contratacion">{{ t('Ver el calendario del ejemplo','Ikusi adibidearen egutegia') }} →</a></p>
 <p>{{ t('¿El comprador exige una prueba de recuperación? Antes de contratar, confirma qué datos, plazo y acta aceptará. La revisión documental y OT Check no ejecutan esa prueba.', 'Erosleak leheneratze-proba eskatzen du? Kontratatu aurretik, zehaztu zer datu, epe eta akta onartuko dituen. Ez dokumentuen berrikuspenak ez OT Check zerbitzuak ez dute proba hori egiten.') }}
 <a href="{{ urls.report }}#a04">{{ t('Cómo pedir un presupuesto al mantenedor','Nola eskatu aurrekontua mantentze-zerbitzuari') }} →</a></p>
 {% elif s.key == 'software' and current %}
@@ -42,7 +44,7 @@
 <p>{{ t('Acordemos por escrito quién puede ver cada registro, de qué fechas y qué copia puede conservar. Si necesitas confidencialidad o un anexo de tratamiento de datos, indícalo antes del intercambio.','Adostu dezagun idatziz nork ikus dezakeen erregistro bakoitza, zer alditakoa den eta zer kopia gorde dezakeen. Konfidentzialtasun-hitzarmena edo datuak tratatzeko eranskina behar baduzu, esan agiriak trukatu aurretik.') }}</p>
 <p>{{ t('El presupuesto ficticio muestra cómo verificar el correo cifrado, excluir el uso de IA con las evidencias, avisar de un envío indebido y dejar constancia del borrado.','Fikziozko aurrekontuak erakusten du nola egiaztatu posta zifratua, baztertu frogekin adimen artifiziala erabiltzea, jakinarazi bidalketa oker bat eta jaso ezabaketaren egiaztagiria.') }} <a href="{{ urls.terms }}#correo-cifrado">{{ t('Cómo preparar el intercambio','Nola prestatu trukea') }}</a> · <a href="{{ urls.privacidad }}">{{ names.privacidad }}</a></p></section>
 <section class="examples"><h2>{{ t('Zona y condiciones','Eremua eta baldintzak') }}</h2><p>{{ data.zone }}</p>
-<div class="actions"><a href="{{ urls.response }}#ejemplo-contratacion">{{ t("Presupuesto y contrato ficticios","Fikziozko aurrekontua eta kontratua") }}</a><a href="{{ urls.terms }}">{{ names.terms }} →</a><a href="{{ urls.response }}">{{ names.response }}</a></div></section>
+<div class="actions"><a href="{{ urls.response }}#ejemplo-contratacion">{{ t("Presupuesto y contrato ficticios","Fikziozko aurrekontua eta kontratua") }}</a><a href="{{ urls.response }}#autorizacion">{{ t('Hoja de autorización y cierre','Baimena eta itxiera jasotzeko orria') }}</a><a href="{{ urls.terms }}">{{ names.terms }} →</a><a href="{{ urls.response }}">{{ names.response }}</a></div></section>
 {% elif key == 'ot' %}
 <section class="cases">{% include 'case.html' %}
 <div>{% include 'questions.html' %}
