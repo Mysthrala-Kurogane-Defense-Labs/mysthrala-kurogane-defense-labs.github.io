@@ -4,6 +4,55 @@
     ["Ficticio · EJ-AC-001", "P-01", "¿Cuándo se revisaron los permisos de la carpeta compartida?", "Acta del 2 de noviembre con carpeta, permisos y firma.", "Responsable de la carpeta", "Documentado", "La revisión consta en el acta del 2 de noviembre.", "Gerencia debe autorizar la respuesta y el acta antes de enviarlas."],
     ["Ficticio · EJ-AC-001", "P-02", "¿Se retiró el acceso tras la baja y en qué fecha?", "Acta de baja del 3 de noviembre. El listado del día 5 aún muestra la cuenta activa.", "Responsable de informática", "Pendiente de comprobación", "Estamos comprobando si se retiró el acceso y en qué fecha.", "Confirmar el estado y documentar la retirada. Indicar la fecha solo si consta en el registro."]
   ],
+  "continuity": [
+    ["Ficticio · EJ-RD-001", "P-01", "¿Qué ejecuciones de la tarea de copia constan en el periodo solicitado?", "FICHEROS-01 · Copia_documentos. Cinco filas del 2 al 6 de noviembre de 2026 con estado «Correcto».", "Informática", "Documentado", "Constan cinco ejecuciones de la tarea en ese periodo.", "Gerencia debe aprobar la respuesta y el extracto exacto antes del envío."],
+    ["Ficticio · EJ-RD-001", "P-02", "¿Qué datos se han recuperado y cómo se validaron?", "El registro de copias no incluye un acta de recuperación.", "Mantenimiento", "Pendiente de comprobación", "Aún no podemos confirmar qué datos se recuperaron.", "Acordar qué admite el comprador. Buscar el acta de ese equipo y contrastar los datos recuperados con el criterio acordado."],
+    ["Ficticio · EJ-RD-001", "P-03", "¿Se cumplió el tiempo máximo de recuperación?", "Faltan el límite aceptado y las horas de inicio y fin de la prueba.", "Responsable de continuidad", "Sin acreditar", "El registro no permite calcular la duración de la recuperación.", "Confirmar el tiempo máximo y compararlo con la duración medida. Si hace falta otra prueba, pedir oferta mediante A04."]
+  ],
+  "buyer": {
+    "service": "Informe de seguridad para el comprador",
+    "pages": [
+      {
+        "role": "Muestra ficticia · Lote 17 · Versión 3.2.1",
+        "title": "Comprobación de la entrega corregida",
+        "lead": "El comprador debe poder identificar la revisión R4 del lote 17 y recibir solo los campos acordados. Se compararon dos documentos ficticios en un entorno aislado común.",
+        "blocks": [
+          [
+            "Resultado por módulo",
+            [
+              [
+                "Módulo",
+                "Comprobación",
+                "Resultado al 14/12/2026"
+              ],
+              [
+                "Preparación · C-01",
+                "La ficha L-17-V1 identifica el lote y la revisión R4.",
+                "Conforme para esta ficha."
+              ],
+              [
+                "Exportación · C-02",
+                "X-17-V1 coincide con la ficha en la revisión y contiene solo los campos acordados.",
+                "Criterio cumplido para este PDF. Se propone cerrar C-02."
+              ]
+            ]
+          ],
+          [
+            "Qué cambió desde la versión 3.2",
+            "La exportación inicial no permitía identificar la revisión y mostraba un campo no autorizado. Ese archivo queda excluido de la entrega. Solo se ha vuelto a comprobar el PDF corregido del mismo lote."
+          ],
+          [
+            "Decisión pendiente",
+            "El fabricante debe autorizar expresamente el envío de X-17-V1. El comprador decide si acepta la entrega. Si cambia el archivo o el criterio, hay que repetir la comprobación."
+          ]
+        ],
+        "note": [
+          "Alcance de esta muestra",
+          "Ejemplo de cotejo documental. No acredita una prueba de intrusión real ni certifica el producto. Quedan fuera otros lotes, formatos, equipos y producción."
+        ]
+      }
+    ]
+  },
   "executive": {
     "service": "Informe ejecutivo",
     "pages": [{

@@ -64,8 +64,14 @@ def check_coverage(path, lang):
                  "Decisión de envío", "Responsable del envío", "Fecha de decisión"] if lang == "ES"
                 else ["Barne-alderaketa", "Froga aurkeztu duena", "Egiaztatu duena", "Eranskinaren sinatzailea",
                       "Bidaltzeko erabakia", "Bidalketaren arduraduna", "Erabakiaren data"])
-    check(len(title) == 18 and title[11:] == decision, f"{path}: separate verification and release decisions")
+    correction = (["Responsable de corrección", "Fecha objetivo"] if lang == "ES"
+                  else ["Zuzenketaren arduraduna", "Helburu-data"])
+    check(len(title) == 20 and title[11:] == decision[:4] + correction + decision[4:],
+          f"{path}: separate verification, correction and release decisions")
     check([r[1] for r in rows] == ["C-01", "C-02"], f"{path}: unexpected control IDs")
+    check(rows[0][15:17] == ["No procede" if lang == "ES" else "Ez dagokio"] * 2 and
+          rows[1][15:17] == (["Producto", "11/12/2026"] if lang == "ES" else ["Produktu-taldea", "2026/12/11"]),
+          f"{path}: assign only the correction of C-02")
     for row, evidence in zip(rows, ("L-17", "X-17"), strict=True):
         check(row[11].startswith("Calidad" if lang == "ES" else "Kalitate-taldea")
               and row[12] == ("Producto" if lang == "ES" else "Produktu-taldea")
@@ -105,9 +111,9 @@ def check_samples(folder, pages, domain):
                 else:
                     check(f"/assets/{file}" in page.links, f"{base}: missing direct link to {file}")
                     primary.append(file)
-            expected = {"RD": [".pdf"] + [".docx"] * 5 + [".txt"] * 4 + [".csv"] * 2,
-                        "OT": [".pdf", ".csv", ".docx", ".txt", ".docx", ".txt"],
-                        "SW": [".pdf"] * 6 + [".csv"] * 2}[service]
+            expected = {"RD": [".pdf"] * 2 + [".docx"] * 5 + [".txt"] * 4 + [".csv"] * 3,
+                        "OT": [".pdf", ".csv"] + [".docx", ".txt"] * 4,
+                        "SW": [".pdf"] * 7 + [".csv"] * 2}[service]
             check(Counter(Path(f).suffix for f in primary) == Counter(expected), base)
             internal = "03-Uso-interno/" if lang == "ES" else "03-Barne-erabilera/"
             if service in ("RD", "OT"):
@@ -117,12 +123,27 @@ def check_samples(folder, pages, domain):
                 check_sheet(assets, decision, "DEC", 9)
             if service == "SW":
                 joint = ("-002.pdf", "-002-V1.pdf", "-002.csv", "-002-DIR.pdf", "-002-TEC.pdf")
-                check(set(primary) == {base + suffix for suffix in (".pdf", ".csv", "-V1.pdf", *joint)}, base)
+                check(set(primary) == {base + suffix for suffix in (".pdf", ".csv", "-V1.pdf", "-002-EXT.pdf", *joint)}, base)
+                external = "04-Comprador/" if lang == "ES" else "04-Eroslea/"
+                check([n for n in names if n.startswith(external)] == [external + base + "-002-EXT.pdf"],
+                      f"{base}: keep the external report apart from internal files")
                 joint_folder = "03-Dos-modulos/" if lang == "ES" else "03-Bi-modulu/"
                 check(all(joint_folder + base + suffix in names for suffix in joint),
                       f"{base}: keep EJ-SW-002 and its verification together")
                 check_coverage(assets / (base + "-002.csv"), lang)
             if service == "RD":
+                provider = "00-Proveedor/" if lang == "ES" else "00-Hornitzailea/"
+                check(provider + f"MKDL-HOM-{lang}.pdf" in names, f"{base}: separate the real supplier details")
+                continuity = base + "-CO-001.csv"
+                header, questions = csv_rows(assets / continuity)
+                check(internal + continuity in names and len(header) == 8
+                      and header[2] == ("Comprobación del taller" if lang == "ES" else "Lantegiaren egiaztapena")
+                      and [r[1] for r in questions] == ["P-01", "P-02", "P-03"]
+                      and all("EJ-RD-001" in r[0] and all(r) for r in questions)
+                      and all(s in questions[0][3] for s in ("FICHEROS-01", "Copia_documentos", "Correcto"))
+                      and [r[5] for r in questions] == (["Documentado", "Pendiente de comprobación", "Sin acreditar"]
+                          if lang == "ES" else ["Dokumentatuta", "Egiaztatzeke", "Frogatzeke"]),
+                      f"{base}: separate recorded copies from recovery and duration")
                 other = ("https://mkdl.eus/assets/MKDL-RD-EU.zip" if lang == "ES"
                          else "https://mkdl.jp/assets/MKDL-RD-ES.zip")
                 check(other in page.links and any(line.endswith(other) for line in index),
@@ -138,7 +159,7 @@ def check_samples(folder, pages, domain):
                       and "3" in withdrawal[3] and "5" in withdrawal[3],
                       f"{base}: preserve responsibility and conflicting dates in the access questionnaire")
                 check("autorizacion" in page.ids, f"{base}: worksheet anchor")
-                check_sheet(assets, base + "-AC", "AC", 17)
+                check_sheet(assets, base + "-AC", "AC", 18)
                 terms = ("Huellas PGP", "Prueba de correo cifrado") if lang == "ES" else (
                     "PGP hatz-markak", "Posta zifratuaren proba")
                 fields = (assets / f"{base}-AC.txt").read_text("utf-8").splitlines()
@@ -146,6 +167,9 @@ def check_samples(folder, pages, domain):
                 section = next((i for i, line in enumerate(fields) if line.startswith("2. ")), 0)
                 check(any(line.startswith(original + "  [") for line in fields[:section]),
                       f"{base}: decide on access to originals before authorising an extract")
+                owner = "Seguimiento del borrado" if lang == "ES" else "Ezabaketaren jarraipena"
+                check(any(line.startswith(owner + "  [") for line in fields[:section]),
+                      f"{base}: assign responsibility for obtaining confirmation at signature")
                 check(all(any(line.startswith(term + "  [") for line in fields) for term in terms),
                       f"{base}: missing checks for PGP fingerprints or encrypted email")
                 check_draft(assets, lang)
@@ -179,6 +203,10 @@ def check_samples(folder, pages, domain):
                         check(props.find("{*}text") is not None and props.find("{*}lock") is None
                               and alias is not None and label in alias.attrib.values(), f"{base}: check {label}")
                     schedule = ["".join(p.itertext()) for p in paragraphs]
+                    approval = (("La firma del presupuesto no autoriza la salida", "apartado 2") if lang == "ES"
+                                else ("ez du erregistro-zatia lantegitik ateratzeko baimenik ematen", "2. atalean"))
+                    check(any(all(term in p for term in approval) for p in schedule),
+                          f"{base}: separate the quote from the extract decision")
                     incidents = (("envío indebido", "pérdida del extracto", "sospecha de acceso no autorizado",
                                   "avisar sin demora") if lang == "ES" else
                                  ("oker bidali", "galdu", "baimenik gabe", "susmatuz gero", "jakinarazi berehala"))
@@ -186,12 +214,18 @@ def check_samples(folder, pages, domain):
                           f"{base}: missing incident notification conditions")
                     check(all(any(p.startswith(date) for p in schedule) for date in dates[:3])
                           and any(dates[3] in p for p in schedule), f"{base}: check the sample deadlines")
-            register, = (f for f in primary if f.endswith(".csv") and not f.endswith(("-002.csv", "-AC-001.csv")))
+            register, = (f for f in primary if f.endswith(".csv") and not f.endswith(("-002.csv", "-AC-001.csv", "-CO-001.csv")))
             content = (assets / register).read_text(encoding="utf-8-sig")
             rows = list(csv.reader(StringIO(content), delimiter=";"))
             check(len(rows) == count + 1 and all(len(r) == len(rows[0]) for r in rows), register)
             check(len(set(rows[0])) == len(rows[0]) and all(rows[0]), f"{register}: invalid headers")
             if service == "OT":
+                forms = "Pliegos/" if lang == "ES" else "Baldintza-agiriak/"
+                for code in ("A01", "A02"):
+                    stem = f"MKDL-{code}-{lang}"
+                    check(all(forms + stem + ext in names for ext in (".txt", ".docx")),
+                          f"{base}: missing editable {code}")
+                    check_sheet(assets, stem, code, 10)
                 trial = f"MKDL-A04-{lang}"
                 check(all(f"A04/{trial}.{ext}" in names for ext in ("docx", "txt")), f"{base}: missing A04")
                 check_sheet(assets, trial, "A04", 13)
@@ -216,6 +250,15 @@ def check_samples(folder, pages, domain):
                     "MKDL_Encargos_Proveedor.csv", "MKDL_Pliego_A02.pdf",
                 }
                 check("/assets/MKDL_Pliego_A02.pdf" in page.links, f"Missing A02 in {base}")
+                _, evidence = csv_rows(assets / "MKDL_Evidencias_Sinteticas.csv")
+                _, requests = csv_rows(assets / "MKDL_Encargos_Proveedor.csv")
+                source, = (r for r in evidence if r[0] == "E11")
+                brief, = (r for r in requests if r[1] == "A02")
+                empty, caveat = (("Sin valor en la exportación", "No documenta la fecha de caducidad")
+                                 if lang == "ES" else
+                                 ("Esportazioan baliorik gabe", "Iraungitze-data ez dago esportazioan dokumentatuta"))
+                check(empty in source[6] and caveat in brief[5],
+                      f"{base}: missing expiry data in E11 cannot establish that the account never expires")
                 if lang == "EU":
                     pair = "MKDL-A01-EU.zip"
                     members = {"MKDL-A01-EU.pdf", "MKDL-A01-EU.csv"}
@@ -396,6 +439,9 @@ def check_ot_pair(es, eu, parser):
                     check(target.path in offline.namelist(), f"Offline file missing: {link}")
             required = {"MKDL_Ejemplo_Informe_Gerencia.pdf", "MKDL_Decisiones_y_Plan.pdf", "MKDL_Pliego_A02.pdf"}
             check(f"assets/MKDL-A01-10S-{lang.upper()}.csv" in page.links, f"Offline follow-up {lang}")
+            for action in ("A01", "A02"):
+                check(all(f"assets/MKDL-{action}-{lang.upper()}.{ext}" in page.links for ext in ("docx", "txt")),
+                      f"Offline {action} worksheets {lang}")
             check(all(f"assets/MKDL-A04-{lang.upper()}.{ext}" in page.links for ext in ("docx", "txt")),
                   f"Offline A04 worksheets {lang}")
             check(all("assets/" + name in offline.namelist() for name in required), f"Offline report {lang}")

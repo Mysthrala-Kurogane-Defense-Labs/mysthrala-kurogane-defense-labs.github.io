@@ -104,6 +104,7 @@ def coverage_register(extra, t, fiction):
              t("Resultado", "Emaitza"), t("Estado tras la revisión", "Berrikuspenaren ondoko egoera"),
              t("Cotejo interno", "Barne-alderaketa"), t("Evidencia aportada por", "Froga aurkeztu duena"),
              t("Verificado por", "Egiaztatu duena"), t("Firma de la adenda", "Eranskinaren sinatzailea"),
+             t("Responsable de corrección", "Zuzenketaren arduraduna"), t("Fecha objetivo", "Helburu-data"),
              t("Decisión de envío", "Bidaltzeko erabakia"),
              t("Responsable del envío", "Bidalketaren arduraduna"),
              t("Fecha de decisión", "Erabakiaren data")]]
@@ -112,9 +113,11 @@ def coverage_register(extra, t, fiction):
         if before[0] != after[0]:
             raise ValueError(f"{code}: the verification refers to a different module")
         if code == "C-01":
+            owner = deadline = t("No procede", "Ez dagokio")
             criterion = t("La ficha del lote identifica R4.", "Lotearen fitxan R4 ageri da.")
             status = t("Ficha conforme. No autoriza el envío.", "Fitxa zuzena da. Ez du bidalketa baimentzen.")
         elif code == "C-02":
+            owner, deadline = t("Producto", "Produktu-taldea"), t("11/12/2026", "2026/12/11")
             criterion = initial[1][1]
             status = reviewed[1][0] + ". " + reviewed[2][1]
         else:
@@ -123,7 +126,7 @@ def coverage_register(extra, t, fiction):
                      decision, criterion, follow["date"], after[1], after[2], status,
                      t("Calidad del fabricante", "Kalitate-taldea (fabrikatzailea)"),
                      t("Producto", "Produktu-taldea"), t("Equipo de MKDL", "MKDLko taldea"),
-                     t("Persona designada por MKDL", "MKDLk izendatutako pertsona"), "", "", ""])
+                     t("Persona designada por MKDL", "MKDLk izendatutako pertsona"), owner, deadline, "", "", ""])
     return table(rows)
 
 
@@ -238,6 +241,11 @@ def build_samples(root, env, lang, domains, t, save, worksheets, cases):
             emit("text", stem + ".txt", plain, folder)
             links["questions"] = case["letter"]["questions"]
             emit("questionnaire", prefix + "-AC-001.csv", table(extra["questionnaire"]), internal)
+            columns = extra["questionnaire"][0].copy()
+            columns[2] = t("Comprobación del taller", "Lantegiaren egiaztapena")
+            emit("continuity", prefix + "-CO-001.csv", table([columns, *extra["continuity"]]), internal)
+            card = f"MKDL-HOM-{lang.upper()}.pdf"
+            files[t("00-Proveedor/", "00-Hornitzailea/") + card] = (assets / card).read_bytes()
             sheet = worksheets["sheet"]
             emit("sheet", prefix + "-AC.docx", sheet[0], internal)
             emit("sheet_text", prefix + "-AC.txt", sheet[1], internal)
@@ -251,6 +259,10 @@ def build_samples(root, env, lang, domains, t, save, worksheets, cases):
             emit("csv", prefix + ".csv", register(case, t, fiction, domain))
         emit("pdf", pdf_name, report(root, env, lang, domain, fiction, case))
         if key == "report":
+            for code in ("a01", "a02"):
+                for ext, blob in zip(("docx", "txt"), worksheets[code], strict=True):
+                    emit(code + "_" + ext, f"MKDL-{code.upper()}-{lang.upper()}.{ext}", blob,
+                         t("Pliegos/", "Baldintza-agiriak/"))
             trial = worksheets["trial"]
             stem = "MKDL-A04-" + lang.upper()
             emit("trial_word", stem + ".docx", trial[0], "A04/")
@@ -266,7 +278,7 @@ def build_samples(root, env, lang, domains, t, save, worksheets, cases):
                 attachments["MKDL-A01-EU.zip"] = archive({
                     name: attachments[name] for name in ("MKDL-A01-EU.pdf", "MKDL-A01-EU.csv")
                 })
-                links["full_html"] = complete_report(root, env, attachments, archive, table, trial)
+                links["full_html"] = complete_report(root, env, attachments, archive, table, worksheets)
                 names = ALIASES
             else:
                 originals = SOURCE.parents[1] / "assets"
@@ -292,6 +304,9 @@ def build_samples(root, env, lang, domains, t, save, worksheets, cases):
         if key == "example":
             folder = t("03-Dos-modulos/", "03-Bi-modulu/")
             emit("coverage_csv", prefix + "-002.csv", coverage_register(extra, t, fiction), folder)
+            buyer = {**extra["buyer"], "ref": extra["coverage"]["ref"], "date": extra["coverage_follow"]["date"]}
+            emit("buyer", prefix + "-002-EXT.pdf", report(root, env, lang, domain, fiction, buyer),
+                 t("04-Comprador/", "04-Eroslea/"))
             for label, suffix in (("executive", "DIR"), ("technical", "TEC")):
                 delivery = {**extra[label], "ref": extra["coverage"]["ref"], "date": extra["coverage"]["date"]}
                 emit(label, f"{prefix}-002-{suffix}.pdf", report(root, env, lang, domain, fiction, delivery), folder)

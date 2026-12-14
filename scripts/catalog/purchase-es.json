@@ -18,7 +18,7 @@
       ["field", ["Fechas comprometidas", "plan, prueba y entrega del acta firmada"]],
       ["field", ["Fechas límite", "aprobación interna y respuesta al comprador"]],
       ["Heading 1", "3. Propuesta a los socios"],
-      ["field", ["Decisión", "usar el acta, pedir aclaraciones o proponer gasto, motivo, responsable y fecha"]],
+      ["field", ["Decisión", "usar el acta, pedir aclaraciones, proponer gasto o descartar o aplazar por coste, plazo o alcance. Indica motivo, responsable y fecha"]],
       ["Normal", "Esta ficha no autoriza trabajos. Preparación y prueba requieren autorizaciones por separado. Una prueba fallida no demuestra la recuperación."]
     ]
   },
@@ -31,6 +31,7 @@
       ["field", ["Encargo y finalidad", "referencia del original, equipo, periodo, campos visibles y pregunta"]],
       ["field", ["Personas autorizadas", "quién consulta el original, quién recibe el extracto y para qué"]],
       ["field", ["Acuerdos previos", "confidencialidad y anexo de tratamiento, si procede"]],
+      ["field", ["Seguimiento del borrado", "al firmar, designa quién pedirá el justificante de borrado o devolución"]],
       ["field", ["Consulta del original", "autoriza o deniega, responsable, fecha y referencia del acuerdo"]],
       ["Heading 1", "2. Qué puede salir del taller"],
       ["field", ["Origen", "equipo, tarea, registro y periodo exacto"]],
@@ -41,7 +42,7 @@
       ["field", ["Prueba de correo cifrado", "envío y recepción con datos inocuos, resultado y fecha"]],
       ["field", ["Incidentes", "a quién avisar sin demora y por qué canal"]],
       ["Normal", "Este modelo excluye el uso de IA con las evidencias."],
-      ["field", ["Acceso al extracto", "autoriza o deniega, responsable, fecha y referencia del acuerdo"]],
+      ["field", ["Acceso al extracto", "gerencia autoriza o deniega la salida al destinatario indicado, responsable, fecha y referencia"]],
       ["Heading 1", "3. Antes de enviar al comprador"],
       ["field", ["Envío propuesto", "destinatario, versión de la respuesta, nombre y versión exacta del adjunto"]],
       ["field", ["Decisión final de gerencia", "aprueba o rechaza el envío, responsable, fecha y referencia"]],
@@ -50,6 +51,52 @@
       ["field", ["Cierre", "fecha, responsable y fecha prevista de borrado o devolución"]],
       ["field", ["Confirmación escrita", "acción realizada, fecha, responsable y referencia del justificante"]],
       ["field", ["Excepciones", "qué se conserva aparte, motivo legal o reclamación y plazo"]]
+    ]
+  },
+  "a01": {
+    "stamp": "SOLICITUD DE OFERTA · SIN AUTORIZACIÓN DE ACCESO",
+    "rows": [
+      ["Title", "A01 · Conservación de copias"],
+      ["Normal", "Adjunta el catálogo del proveedor con los objetos de su competencia. Para cada uno, separa lo ya conservado de lo pendiente. La conservación no demuestra que se pueda restaurar la máquina."],
+      ["Heading 1", "1. Alcance y responsables"],
+      ["field", ["Destinatario", "empresa, persona de contacto y parte que debe presupuestar"]],
+      ["field", ["Taller", "contacto, referencia de la petición, máquina y proceso"]],
+      ["field", ["Plazos", "fecha límite de la oferta y fecha necesaria para la entrega"]],
+      ["field", ["Catálogo adjunto", "nombre, revisión, códigos de objeto, responsable e interfaces"]],
+      ["field", ["Punto de partida", "copias disponibles, versiones por confirmar y carencias"]],
+      ["Normal", "En el ejemplo M-01, AS05 incluye la configuración. La identidad y el permiso de OR24 se tratan solo en A02. Si dos copias difieren, acuerda con Ingeniería y el fabricante cuál es válida."],
+      ["Heading 1", "2. Oferta por objeto"],
+      ["field", ["Trabajo y coste", "validación, localización, exportación o reconstrucción, precio y plazo por objeto"]],
+      ["field", ["Evidencia para aceptar", "paquete, versión, compatibilidad, método, ubicación, custodio y acta firmada"]],
+      ["Normal", "Indica qué sigue abierto y quién lo comprobará. No sobrescribas una copia. Cualquier prueba de recuperación requiere otra solicitud y autorización."],
+      ["Heading 1", "3. Condiciones antes de intervenir"],
+      ["field", ["Impacto en producción", "observaciones sin parada, restricciones, ventana y alternativa de soporte"]],
+      ["field", ["Oferta total", "importe sin IVA, viaje, dependencias, exclusiones y vigencia"]],
+      ["field", ["Autorización independiente", "quién debe aprobar, alcance y referencia del permiso escrito que se exigirá"]],
+      ["Normal", "Esta solicitud y la aceptación del precio no autorizan accesos ni cambios. Antes de intervenir, se requiere permiso escrito independiente del taller."]
+    ]
+  },
+  "a02": {
+    "stamp": "SOLICITUD DE OFERTA · SIN AUTORIZACIÓN DE ACCESO",
+    "rows": [
+      ["Title", "A02 · Acceso de soporte"],
+      ["Normal", "Solicita a cada proveedor solo su parte. Separa la comprobación de los registros disponibles del presupuesto de cambios. No adjuntes credenciales ni el informe interno."],
+      ["Heading 1", "1. Alcance y responsables"],
+      ["field", ["Destinatario", "empresa, persona de contacto y parte que debe presupuestar"]],
+      ["field", ["Taller", "contacto, referencia de la petición, máquina y proceso"]],
+      ["field", ["Plazos", "fecha límite de la oferta y fecha necesaria para la entrega"]],
+      ["field", ["Reparto", "contacto de mantenimiento, fabricante, informática y límites de cada parte"]],
+      ["field", ["Datos disponibles", "referencias autorizadas, periodo revisado y datos que faltan"]],
+      ["Normal", "En el ejemplo M-01, OR24 corresponde a A02. E11 no documenta la fecha de caducidad. Indica qué falta por comprobar. No dupliques la conservación de la configuración de AS05 en A01."],
+      ["Heading 1", "2. Oferta y criterio de aceptación"],
+      ["field", ["Trabajo y coste", "precio y plazo para contrastar registros y para cada cambio propuesto"]],
+      ["field", ["Evidencia para aceptar", "identidad, ticket, aprobación, ventana acordada, cierre y excepciones"]],
+      ["Normal", "Identifica las discrepancias y los registros pendientes. Acordad con el taller cómo mantener el soporte disponible antes de cualquier intervención."],
+      ["Heading 1", "3. Condiciones antes de intervenir"],
+      ["field", ["Impacto en producción", "observaciones sin parada, restricciones, ventana y alternativa de soporte"]],
+      ["field", ["Oferta total", "importe sin IVA, viaje, dependencias, exclusiones y vigencia"]],
+      ["field", ["Autorización independiente", "quién debe aprobar, alcance y referencia del permiso escrito que se exigirá"]],
+      ["Normal", "Esta solicitud y la aceptación del precio no autorizan accesos ni cambios. Antes de intervenir, se requiere permiso escrito independiente del taller."]
     ]
   },
   "trial": {
@@ -184,7 +231,7 @@
       ],
       [
         "Normal",
-        "Se autoriza una copia del extracto de cinco filas de Copia_documentos de FICHEROS-01 del 2 al 6 de noviembre. Sin credenciales ni otros registros. Se excluye el uso de IA con las evidencias."
+        "La firma del presupuesto no autoriza la salida del extracto. Gerencia decide en el apartado 2 de la hoja de autorización. Se propone una copia para la revisora de MKDL, limitada a las cinco filas de Copia_documentos de FICHEROS-01 del 2 al 6 de noviembre y los campos aprobados. Sin credenciales ni otros registros. Se excluye el uso de IA con las evidencias."
       ],
       [
         "Heading 1",

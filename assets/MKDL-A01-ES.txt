@@ -1,0 +1,20 @@
+SOLICITUD DE OFERTA · SIN AUTORIZACIÓN DE ACCESO
+
+A01 · Conservación de copias
+Adjunta el catálogo del proveedor con los objetos de su competencia. Para cada uno, separa lo ya conservado de lo pendiente. La conservación no demuestra que se pueda restaurar la máquina.
+1. Alcance y responsables
+Destinatario  [empresa, persona de contacto y parte que debe presupuestar]
+Taller  [contacto, referencia de la petición, máquina y proceso]
+Plazos  [fecha límite de la oferta y fecha necesaria para la entrega]
+Catálogo adjunto  [nombre, revisión, códigos de objeto, responsable e interfaces]
+Punto de partida  [copias disponibles, versiones por confirmar y carencias]
+En el ejemplo M-01, AS05 incluye la configuración. La identidad y el permiso de OR24 se tratan solo en A02. Si dos copias difieren, acuerda con Ingeniería y el fabricante cuál es válida.
+2. Oferta por objeto
+Trabajo y coste  [validación, localización, exportación o reconstrucción, precio y plazo por objeto]
+Evidencia para aceptar  [paquete, versión, compatibilidad, método, ubicación, custodio y acta firmada]
+Indica qué sigue abierto y quién lo comprobará. No sobrescribas una copia. Cualquier prueba de recuperación requiere otra solicitud y autorización.
+3. Condiciones antes de intervenir
+Impacto en producción  [observaciones sin parada, restricciones, ventana y alternativa de soporte]
+Oferta total  [importe sin IVA, viaje, dependencias, exclusiones y vigencia]
+Autorización independiente  [quién debe aprobar, alcance y referencia del permiso escrito que se exigirá]
+Esta solicitud y la aceptación del precio no autorizan accesos ni cambios. Antes de intervenir, se requiere permiso escrito independiente del taller.

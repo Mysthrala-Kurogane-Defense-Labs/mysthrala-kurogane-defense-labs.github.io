@@ -4,6 +4,55 @@
     ["Fikziozkoa · EJ-AC-001", "P-01", "Noiz berrikusi ziren karpeta partekatuaren baimenak?", "Azaroaren 2ko akta, karpeta, baimenak eta sinadura jasotzen dituena.", "Karpetaren arduraduna", "Dokumentatuta", "Azaroaren 2ko aktan jaso da berrikuspena.", "Zuzendaritzak erantzuna eta akta onartu behar ditu bidali aurretik."],
     ["Fikziozkoa · EJ-AC-001", "P-02", "Bajaren ondoren sarbidea kendu al zen? Noiz?", "Azaroaren 3ko baja-akta. Hilaren 5eko zerrendan kontua aktibo ageri da oraindik.", "Informatikako arduraduna", "Egiaztatzeke", "Kontuari sarbidea kendu zitzaion ala ez egiaztatzen ari gara. Hala bada, data ere egiaztatuko dugu.", "Egiaztatu egoera eta dokumentatu sarbidea kendu dela. Adierazi data erregistroan ageri bada soilik."]
   ],
+  "continuity": [
+    ["Fikziozkoa · EJ-RD-001", "P-01", "Zenbat aldiz gauzatu da kopia-ataza eskatutako aldian?", "FICHEROS-01 · Copia_documentos. 2026ko azaroaren 2tik 6ra bitarteko bost lerro, «Correcto» egoerarekin.", "Informatika", "Dokumentatuta", "Ataza bost aldiz gauzatu dela ageri da aldi horretan.", "Bidali aurretik zuzendaritzak erantzuna eta bidali beharreko zati zehatza onartu behar ditu."],
+    ["Fikziozkoa · EJ-RD-001", "P-02", "Zer datu leheneratu dira eta nola balioztatu dira?", "Kopien erregistroan ez dago leheneratze-aktarik.", "Mantentze-taldea", "Egiaztatzeke", "Oraindik ezin dugu baieztatu zer datu leheneratu diren.", "Adostu erosleak zer onartzen duen. Bilatu ekipoaren akta eta alderatu leheneratutako datuak adostutako irizpidearekin."],
+    ["Fikziozkoa · EJ-RD-001", "P-03", "Bete al da leheneratzeko gehieneko denbora?", "Onartutako muga eta probaren hasierako eta amaierako orduak falta dira.", "Jarraikortasunaren arduraduna", "Frogatzeke", "Erregistroak ez du aukerarik ematen leheneratzearen iraupena kalkulatzeko.", "Baieztatu gehieneko denbora eta alderatu neurtutako iraupenarekin. Beste proba bat behar bada, eskatu eskaintza A04 bidez."]
+  ],
+  "buyer": {
+    "service": "Eroslearentzako segurtasun-txostena",
+    "pages": [
+      {
+        "role": "Fikziozko adibidea · 17. lotea · 3.2.1 bertsioa",
+        "title": "Zuzendutako entregaren egiaztapena",
+        "lead": "Erosleak 17. lotearen R4 berrikuspena identifikatu behar du eta adostutako eremuak soilik jaso. Fikziozko bi dokumentu alderatu dira ingurune isolatu berean.",
+        "blocks": [
+          [
+            "Emaitza moduluka",
+            [
+              [
+                "Modulua",
+                "Egiaztapena",
+                "Emaitza 2026/12/14an"
+              ],
+              [
+                "Prestaketa · C-01",
+                "L-17-V1 fitxak lotea eta R4 berrikuspena identifikatzen ditu.",
+                "Fitxa honek irizpidea betetzen du."
+              ],
+              [
+                "Esportazioa · C-02",
+                "X-17-V1 agirian fitxako berrikuspen bera eta adostutako eremuak soilik ageri dira.",
+                "PDF honek irizpidea betetzen du. C-02 ixtea proposatu da."
+              ]
+            ]
+          ],
+          [
+            "Zer aldatu da 3.2 bertsiotik?",
+            "Hasierako esportazioan ezin zen berrikuspena identifikatu eta baimendu gabeko eremu bat ageri zen. Fitxategi hori entregatik kanpo geratu da. Lote bereko PDF zuzendua soilik egiaztatu da berriro."
+          ],
+          [
+            "Hartu beharreko erabakia",
+            "Fabrikatzaileak berariaz baimendu behar du X-17-V1 bidaltzea. Erosleak erabakiko du entrega onartu ala ez. Fitxategia edo irizpidea aldatuz gero, berriro egiaztatu behar da."
+          ]
+        ],
+        "note": [
+          "Adibidearen irismena",
+          "Dokumentuen alderaketaren adibidea. Ez du benetako sartze-probarik egiaztatzen, ezta produktua ziurtatzen ere. Beste lote, formatu eta ekipo batzuk eta ekoizpena kanpo daude."
+        ]
+      }
+    ]
+  },
   "executive": {
     "service": "Zuzendaritzarako txostena",
     "pages": [{
@@ -137,7 +186,7 @@
         "blocks": [
           [
             "Arduradunak eta mugak",
-            "Lantegiko mantentze-taldeak koordinatuko du lana. CNCaren fabrikatzaileak edo mantentzaileak makinaren paketea aztertuko du. CAM hornitzaileak proiektua eta lizentziak aztertuko ditu, informatikakoak lanpostuak eta kopiak, eta sarekoak kommutadorea. Bakoitzak bere mugak, loturak eta mendekotasunak zehaztuko ditu."
+            "Lantegiko mantentze-taldeak koordinatuko du lana. CNCaren fabrikatzaileak edo mantentzaileak makinaren paketea aztertuko du. CAM hornitzaileak proiektua, postprozesadorea, liburutegiak eta lizentzien berraktibazioa aztertuko ditu. Informatikakoak lanpostuak, kopiak eta autentifikazioa aztertuko ditu, eta sarekoak kommutadorearen konfigurazioa eta konexioak. Bakoitzak bere mugak, loturak eta mendekotasunak zehaztuko ditu."
           ],
           [
             "M-01 · Zer dakigu?",

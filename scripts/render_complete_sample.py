@@ -156,10 +156,12 @@ with zipfile.ZipFile(ASSETS/'MKDL_Muestra_Sintetica.zip','w') as z:
  def add_file(name,data):
   info=zipfile.ZipInfo(name,date_time=(2026,10,26,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED;info.external_attr=0o644<<16;z.writestr(info,data)
  terms,logo=purchase.materials(ROOT,'es')
- word,plain=purchase.worksheet(terms,'trial','es',logo)
- add_file('assets/MKDL-A04-ES.docx',word)
- add_file('assets/MKDL-A04-ES.txt',plain)
+ for code,key in [('A01','a01'),('A02','a02'),('A04','trial')]:
+  word,plain=purchase.worksheet(terms,key,'es',logo)
+  add_file(f'assets/MKDL-{code}-ES.docx',word)
+  add_file(f'assets/MKDL-{code}-ES.txt',plain)
  forms='<p>A04 · Para pedir presupuesto al mantenedor, rellena el modelo en <a href="assets/MKDL-A04-ES.docx">Word (DOCX)</a> o <a href="assets/MKDL-A04-ES.txt">texto (TXT)</a>.</p>'
+ forms+='<p>Adapta el pliego para pedir oferta. Adjunta el catálogo del proveedor con A01. <a href="assets/MKDL-A01-ES.docx">A01 · Copias (DOCX)</a> · <a href="assets/MKDL-A01-ES.txt">A01 (TXT)</a> · <a href="assets/MKDL-A02-ES.docx">A02 · Soporte (DOCX)</a> · <a href="assets/MKDL-A02-ES.txt">A02 (TXT)</a>.</p>'
  add_file('muestra-ot-check.html',offline.replace('</h1>','</h1>'+forms,1))
  add_file('LEEME.txt','MKDL OT Check: ejemplo ficticio\n\nAbre muestra-ot-check.html o assets/MKDL_Ejemplo_Informe_Gerencia.pdf. Incluyen decisiones, proceso, catálogo por activo, plan, seguimiento y quince fichas legibles. Las dos primeras páginas del PDF resumen la decisión y los recursos. No necesitan Internet.\n\nConserva assets junto al HTML. Las tablas CSV se importan con punto y coma y UTF-8. Para A01, comparte MKDL_Encargo_A01.zip: contiene MKDL_Pliego_A01.pdf junto con MKDL_Catalogo_Proveedor.csv. No envíes A01 como PDF suelto. A02 y A04 son pliegos autónomos. El catálogo interno conserva trazabilidad al informe; la copia de proveedor elimina referencias internas no necesarias para presupuestar.\n\nEn MKDL-Seguimiento-ES.csv usa una fila por acción, proceso y proveedor. Distingue la evidencia exigida para cerrar cada fila de la que has recibido. Anota la fecha de revisión acordada. Si queda algo pendiente, fija en la última columna cuándo lo comprobará el taller. Esa fecha es interna y no añade otra revisión de MKDL. MKDL-A01-10S-ES.csv muestra otro caso ficticio en la semana 10 de INDUSTRIAL. Aceptar la copia de un proveedor deja pendiente la del otro.\n\nCaso inventado. No se ha realizado una visita, cambio, seguimiento o restauración real.\n')
  for name,data in ot_content.offline_styles(ASSETS):add_file('assets/'+name,data)
