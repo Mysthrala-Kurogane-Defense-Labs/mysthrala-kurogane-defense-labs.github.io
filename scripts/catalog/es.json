@@ -26,7 +26,7 @@
       [
         [
           "Respuesta para tu cliente",
-          "Primera entrega en un máximo de 10 días laborables desde la visita de revisión y la recepción de todos los documentos acordados.",
+          "Primera entrega en un máximo de 10 días laborables tras finalizar la visita, consultar el último original y recibir los extractos autorizados que hagan falta.",
           "Una petición y un taller. Recibes una respuesta editable y un informe para dirección que distingue lo acreditado de lo pendiente."
         ]
       ]
@@ -100,7 +100,7 @@
       ],
       [
         "Plazos y revisión",
-        "Tras la visita previa y una vez acordadas las preguntas y los documentos, recibirás el presupuesto gratuito en un máximo de tres días laborables. Fijaremos las fechas de la primera entrega y de la revisión. El plazo de diez días laborables para el borrador empieza cuando terminan la visita de revisión y la recepción de todos los documentos. Después de la entrega tienes diez días laborables para enviar una ronda de comentarios. Corregiré los errores sin coste."
+        "Tras la visita previa y una vez acordadas las preguntas y los documentos, recibirás el presupuesto gratuito en un máximo de tres días laborables. Fijaremos las fechas de la primera entrega y de la revisión. Dejaremos por escrito qué originales se consultaron en el taller y en qué fecha. Solo hay que entregar los extractos necesarios y autorizados. Después de la entrega tienes diez días laborables para enviar una ronda de comentarios. Corregiré los errores sin coste."
       ]
     ],
     [
@@ -124,7 +124,7 @@
     [
       [
         "¿Qué informe pide tu comprador?",
-        "Pide al comprador que confirme por escrito el alcance y quién puede firmar. Antes del pedido, confirma con MKDL los nombres y funciones de quienes harán y firmarán el trabajo, las acreditaciones exigidas y la participación de terceros. Una evaluación de vulnerabilidades no sustituye al pentest."
+        "Pide al comprador que confirme por escrito el alcance y quién puede firmar. Antes del pedido, confirma con MKDL los nombres y funciones de quienes harán y firmarán el trabajo, las acreditaciones exigidas y la participación de terceros. Solicita justificantes de experiencia y cobertura profesional. Si necesitas una versión para el comprador, acuerda por escrito su contenido y si el precio la incluye. Una evaluación de vulnerabilidades no sustituye al pentest."
       ],
       [
         "¿Qué recibo si no hay hallazgos?",
@@ -293,6 +293,7 @@
     "software": [
       "Informe exigido, versión, módulos relacionados y entorno común",
       "Fecha, criterios del comprador y requisitos de firma o acreditación",
+      "Experiencia, cobertura y firmantes. ¿Incluye la oferta el informe para el comprador?",
       "¿Exige tu comprador verificar todos los hallazgos o admite una selección priorizada?",
       "Si no hay hallazgos, ¿qué documento exige y cómo se presupuesta la ronda?",
       "¿Hay un límite de gasto?"

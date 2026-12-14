@@ -26,7 +26,7 @@
       [
         [
           "Bezeroarentzako erantzuna",
-          "Lehen entrega gehienez 10 lanegunetan, berrikuspen-bisita egin eta adostutako dokumentu guztiak jaso ondoren.",
+          "Lehen entrega gehienez 10 lanegunetan, bisita amaitu, azken jatorrizko agiria aztertu eta beharrezko zati baimenduak jaso ondoren.",
           "Eskaera bat eta lantegi bat. Erantzun editagarria eta zuzendaritzarako txostena, egiaztatutakoa eta argitzeke dagoena bereizita."
         ]
       ]
@@ -100,7 +100,7 @@
       ],
       [
         "Epeak eta berrikuspena",
-        "Aurretiazko bisita egin eta galderak eta agiriak adostu ondoren, gehienez hiru lanegunetan jasoko duzu doako aurrekontua. Lehen entregaren eta bertsio berrikusiaren datak finkatuko ditugu. Lehen epea berrikuspen-bisita egin eta agiri guztiak jaso ondoren hasiko da. Lehen entregaren ondoren hamar lanegun dituzu oharrak txanda bakarrean bidaltzeko. Akatsak doan zuzenduko ditut."
+        "Aurretiazko bisita egin eta galderak eta agiriak adostu ondoren, gehienez hiru lanegunetan jasoko duzu doako aurrekontua. Lehen entregaren eta bertsio berrikusiaren datak finkatuko ditugu. Idatziz jasoko dugu zer jatorrizko agiri aztertu diren lantegian eta noiz. Beharrezko zati baimenduak soilik entregatu behar dira. Lehen entregaren ondoren hamar lanegun dituzu oharrak txanda bakarrean bidaltzeko. Akatsak doan zuzenduko ditut."
       ]
     ],
     [
@@ -124,7 +124,7 @@
     [
       [
         "Zein txosten eskatzen dizu erosleak?",
-        "Eskatu erosleari idatziz berresteko irismena eta nork sina dezakeen. Eskaera egin aurretik, zehaztu MKDLrekin nork egingo eta sinatuko duen lana, bakoitzaren eginkizunak, eskatutako egiaztagiriak eta hirugarrenen parte-hartzea. Ahulezien ebaluazioak ez du sartze-proba ordezten."
+        "Eskatu erosleari idatziz berresteko irismena eta nork sina dezakeen. Eskaera egin aurretik, zehaztu MKDLrekin nork egingo eta sinatuko duen lana, bakoitzaren eginkizunak, eskatutako egiaztagiriak eta hirugarrenen parte-hartzea. Eskatu esperientziaren eta aseguru-estalduraren egiaztagiriak. Eroslearentzako bertsioa behar baduzu, adostu idatziz zer jasoko duen eta prezioan sartzen den. Ahulezien ebaluazioak ez du sartze-proba ordezten."
       ],
       [
         "Zer jasoko dut aurkikuntzarik ez badago?",
@@ -293,6 +293,7 @@
     "software": [
       "Eskatutako txostena, bertsioa, lotutako moduluak eta ingurune komuna",
       "Data, eroslearen onarpen-irizpideak, sinadura-baldintzak eta eskatutako egiaztagiriak",
+      "Esperientzia, estaldura eta sinatzaileak. Eroslearentzako txostena eskaintzan sartzen da?",
       "Erosleak aurkikuntza guztiak egiaztatzea eskatzen du ala lehentasunen arabera aukeratutakoak egiaztatzea onartzen du?",
       "Aurkikuntzarik ez badago, zer agiri eskatzen du eta nola jasoko da txanda aurrekontuan?",
       "Gastu-mugarik badago?"

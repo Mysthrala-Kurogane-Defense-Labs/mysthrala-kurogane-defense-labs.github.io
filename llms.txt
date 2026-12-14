@@ -26,7 +26,7 @@ Acepto consultas y solicitudes de presupuesto. Confirmo cada encargo por escrito
 
 Preparo una respuesta editable para tu cliente y un informe para dirección con lo que puedes acreditar y lo que queda pendiente.
 
-- Respuesta para tu cliente · Desde 1.950 € + IVA · Primera entrega en un máximo de 10 días laborables desde la visita de revisión y la recepción de todos los documentos acordados. · Una petición y un taller. Recibes una respuesta editable y un informe para dirección que distingue lo acreditado de lo pendiente.
+- Respuesta para tu cliente · Desde 1.950 € + IVA · Primera entrega en un máximo de 10 días laborables tras finalizar la visita, consultar el último original y recibir los extractos autorizados que hagan falta. · Una petición y un taller. Recibes una respuesta editable y un informe para dirección que distingue lo acreditado de lo pendiente.
 
 El precio final depende de las preguntas y del plazo. El desplazamiento está incluido en ocho municipios de Debabarrena.
 

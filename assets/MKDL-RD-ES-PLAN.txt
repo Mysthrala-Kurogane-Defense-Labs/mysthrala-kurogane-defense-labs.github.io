@@ -1,0 +1,18 @@
+PLANTILLA · USO INTERNO DEL TALLER
+
+Calendario y coste de la respuesta
+Empieza por la fecha límite del comprador. Guarda esta ficha en el taller. Marca lo desconocido como pendiente.
+1. Qué hace falta y cuándo
+Petición  [referencia del comprador, versión exigida, idioma y fecha límite]
+Evidencias  [qué acepta el comprador, qué falta, responsable y fecha prevista]
+Prueba externa  [si hace falta, proveedor, fecha de prueba y entrega del acta firmada]
+2. Del primer documento al envío
+Inicio del plazo  [fin de la visita, consulta del último original y recepción del último extracto necesario y autorizado, si procede]
+Borrador  [fecha de inicio confirmada por ambas partes y fecha de primera entrega]
+Revisión  [fin de comentarios, versión revisada y margen para imprevistos]
+Aprobación y envío  [responsable, fecha de aprobación interna y fecha de envío]
+3. Coste conjunto antes de IVA
+Presupuestos  [MKDL, mantenedor y otros costes. Cuenta cada desplazamiento una sola vez]
+Total  [importe conjunto, límite disponible y diferencia]
+Decisión  [seguir, aclarar, aplazar o descartar. Motivo, responsable y fecha]
+Si el plazo o el coste no encajan, confirma los cambios antes de hacer el pedido. Esta ficha no autoriza trabajos ni envíos.

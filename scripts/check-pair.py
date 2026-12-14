@@ -111,32 +111,43 @@ def check_samples(folder, pages, domain):
                 else:
                     check(f"/assets/{file}" in page.links, f"{base}: missing direct link to {file}")
                     primary.append(file)
-            expected = {"RD": [".pdf"] * 2 + [".docx"] * 5 + [".txt"] * 4 + [".csv"] * 3,
+            expected = {"RD": [".pdf"] * 2 + [".docx"] * 6 + [".txt"] * 5 + [".csv"] * 3,
                         "OT": [".pdf", ".csv"] + [".docx", ".txt"] * 4,
-                        "SW": [".pdf"] * 7 + [".csv"] * 2}[service]
+                        "SW": [".pdf"] * 8 + [".csv"] * 2}[service]
             check(Counter(Path(f).suffix for f in primary) == Counter(expected), base)
             internal = "03-Uso-interno/" if lang == "ES" else "03-Barne-erabilera/"
             if service in ("RD", "OT"):
                 decision = f"MKDL-DEC-{lang}"
                 check(all(internal + decision + ext in names for ext in (".docx", ".txt")),
                       f"{base}: keep the decision sheet internal")
-                check_sheet(assets, decision, "DEC", 9)
+                check_sheet(assets, decision, "DEC", 10)
+                response = "Respuesta del comprador" if lang == "ES" else "Eroslearen erantzuna"
+                check(response in (assets / (decision + ".txt")).read_text("utf-8"),
+                      f"{base}: record the buyer's response to the specific test report")
             if service == "SW":
                 joint = ("-002.pdf", "-002-V1.pdf", "-002.csv", "-002-DIR.pdf", "-002-TEC.pdf")
-                check(set(primary) == {base + suffix for suffix in (".pdf", ".csv", "-V1.pdf", "-002-EXT.pdf", *joint)}, base)
+                check(set(primary) == {base + suffix for suffix in (".pdf", ".csv", "-V1.pdf", "-002-EXT.pdf", "-003.pdf", *joint)}, base)
                 external = "04-Comprador/" if lang == "ES" else "04-Eroslea/"
                 check([n for n in names if n.startswith(external)] == [external + base + "-002-EXT.pdf"],
                       f"{base}: keep the external report apart from internal files")
                 joint_folder = "03-Dos-modulos/" if lang == "ES" else "03-Bi-modulu/"
                 check(all(joint_folder + base + suffix in names for suffix in joint),
                       f"{base}: keep EJ-SW-002 and its verification together")
+                security = "05-Pruebas/" if lang == "ES" else "05-Probak/"
+                check(security + base + "-003.pdf" in names, f"{base}: separate the security test example")
                 check_coverage(assets / (base + "-002.csv"), lang)
             if service == "RD":
                 provider = "00-Proveedor/" if lang == "ES" else "00-Hornitzailea/"
                 check(provider + f"MKDL-HOM-{lang}.pdf" in names, f"{base}: separate the real supplier details")
+                plan = base + "-PLAN"
+                check(all(internal + plan + ext in names for ext in (".docx", ".txt")),
+                      f"{base}: keep the planning sheet internal")
+                check_sheet(assets, plan, "PLAN", 10)
                 continuity = base + "-CO-001.csv"
                 header, questions = csv_rows(assets / continuity)
-                check(internal + continuity in names and len(header) == 8
+                check(internal + continuity in names and len(header) == 9
+                      and header[-1] == ("Referencia del comprador" if lang == "ES" else "Eroslearen erreferentzia")
+                      and all(len(r) == len(header) and r[-1] == "CONT-01" for r in questions)
                       and header[2] == ("Comprobación del taller" if lang == "ES" else "Lantegiaren egiaztapena")
                       and [r[1] for r in questions] == ["P-01", "P-02", "P-03"]
                       and all("EJ-RD-001" in r[0] and all(r) for r in questions)
@@ -275,12 +286,14 @@ def check_samples(folder, pages, domain):
                       f"{base}: check the full report, provider briefs and tables")
                 blank = Path(template).name
                 title, entries = csv_rows(assets / blank)
-                check("/assets/" + blank in page.links and len(title) == 12 and len(entries) == count
+                check("/assets/" + blank in page.links and len(title) == 14 and len(entries) == count
                       and all(not any(row) for row in entries), f"{base}: expected one empty row per action")
                 check(title[1:3] == (["Proceso", "Proveedor"] if lang == "ES" else ["Prozesua", "Hornitzailea"]),
                       f"{base}: distinguish the process and supplier for each action")
                 evidence = (["Evidencia exigida para cerrar", "Evidencia recibida"] if lang == "ES" else
                             ["Ixteko eskatutako froga", "Jasotako froga"])
+                identifiers = ["Activo", "ID de objeto"] if lang == "ES" else ["Aktiboa", "Objektuaren IDa"]
+                check(title[11:13] == identifiers, f"{base}: distinguish each asset and object")
                 check(title[5:7] == evidence, f"{base}: separate required and received evidence")
                 rule = ("una fila por acción, proceso y proveedor" if lang == "ES" else
                         "errenkada bana ekintza, prozesu eta hornitzaile konbinazio bakoitzeko")
@@ -289,6 +302,8 @@ def check_samples(folder, pages, domain):
                 check("/assets/" + example in page.links and headers == title and len(partial) == 2,
                       f"{base}: missing two-supplier example")
                 closed, pending = partial
+                check([r[11:13] for r in partial] == [["MEC-01", "PAR-01"], ["MON-02", "PRG-02"]],
+                      f"{base}: identify the two copies in the industrial review")
                 states = ("Cerrada", "Pendiente") if lang == "ES" else ("Itxita", "Egiteke")
                 check("ACT-MEC-017" in closed[6] and "ACT-MEC-017" not in pending[6],
                       f"{base}: identify the signed record for the accepted supplier only")
@@ -300,7 +315,7 @@ def check_samples(folder, pages, domain):
                       f"{base}: the second A01 supplier must stay open")
                 internal, date_format = (("Próxima comprobación interna", "%d/%m/%Y") if lang == "ES" else
                                          ("Hurrengo barne-egiaztapena", "%Y/%m/%d"))
-                check(title[-1] == internal and datetime.strptime(pending[11], date_format)
+                check(title[-1] == internal and datetime.strptime(pending[-1], date_format)
                       > datetime.strptime(pending[10], date_format),
                       f"{base}: schedule the workshop check after the supplier review")
                 followup, _ = csv_rows(assets / "MKDL_Revision_Trimestral.csv")
@@ -543,6 +558,13 @@ def main(es, eu):
             for name in (service, catalog, "muestra-respuesta"):
                 check(f"/assets/MKDL-HOM-{language}.pdf" in pages[f"https://{domain}/{name}.html"].links,
                       f"{domain}/{name}: missing supplier sheet")
+            for name in (service, catalog, "muestra-respuesta", "detalle-servicio"):
+                links = pages[f"https://{domain}/{name}.html"].links
+                check(all(f"/assets/MKDL-RD-{language}-{kind}-001.csv" in links for kind in ("AC", "CO")),
+                      f"{domain}/{name}: link both questionnaires")
+            home = pages[f"https://{domain}/"]
+            check({"#acta", "/muestra-respuesta.html#plazo", f"/assets/MKDL-OT-{language}.zip"} <= set(home.links),
+                  f"{domain}: missing a direct link to A04, planning or the OT kit")
             for name in ("ot-check", catalog):
                 industrial = (folder / f"{name}.html").read_text("utf-8").partition('id="industrial"')[2]
                 check(f'/assets/MKDL-A01-10S-{language}.csv' in industrial.partition("</article>")[0],
