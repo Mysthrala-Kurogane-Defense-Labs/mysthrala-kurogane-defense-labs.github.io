@@ -6,6 +6,14 @@
 <a href="tel:+34690840360">+34 690 840 360</a>
 </div>
 <p id="horario-llamadas">{{ t('Lunes a viernes de 8:00 a 17:00. Respondo en un máximo de tres días laborables.','Astelehenetik ostiralera, 8:00etatik 17:00etara. Gehienez hiru lanegunetan erantzungo dizut.') }}</p>
+{% set subject = parent if key in ['response','example','report','terms'] else key %}
+{% if subject == 'documents' %}
+<p>{{ t('Indica el municipio, qué evidencia admite tu cliente y su fecha límite. Distingue el borrador de la versión revisada y reserva tiempo para aprobarla.','Adierazi udalerria, zure bezeroak zer froga onartzen duen eta epemuga. Bereizi zirriborroa eta bertsio berrikusia, eta utzi denbora hura onartzeko.') }}</p>
+{% elif subject == 'ot' %}
+<p>{{ t('Indica el municipio y la fecha. Estima procesos, activos, segmentos de red, vías remotas y proveedores críticos. Si hay que mantener la línea en marcha, dímelo para valorar la visita y el coste total con viaje.', 'Adierazi udalerria eta data. Zenbat prozesu, aktibo, sare-segmentu, urruneko sarbide eta hornitzaile kritiko dituzue gutxi gorabehera? Lerroak martxan jarraitu behar badu, esan bisita eta joan-etorria barne hartzen duen prezioa zehazteko.') }}</p>
+{% elif subject == 'software' %}
+<p>{{ t('Indica la versión, los módulos, el plazo y los requisitos de firma y verificación del comprador.','Adierazi bertsioa, moduluak, epea eta eroslearen sinadura- eta egiaztapen-baldintzak.') }}</p>
+{% endif %}
 <p id="primer-correo">{{ t('Dime qué necesitas y para cuándo. Evita contraseñas, configuraciones y documentos confidenciales. Acordaremos un canal seguro para compartirlos.','Esan zer behar duzun eta noizko. Ez bidali pasahitzik, konfiguraziorik edo dokumentu konfidentzialik. Kanal segurua adostuko dugu lehenik.') }}</p>
 <p>{{ t('Para concertar una cita','Hitzordua adosteko') }} · <a href="https://wa.me/34690840360" rel="noreferrer">WhatsApp</a> · <a href="https://t.me/mysthrala_kurogane_defense_labs" rel="noreferrer">Telegram</a></p>
 </section>

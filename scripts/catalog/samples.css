@@ -28,3 +28,10 @@ aside strong { display: block; margin-bottom: 1mm }
 .work-plan p.label { margin-top: 6mm }
 .work-plan aside strong { display: inline; margin-right: 1.5mm }
 .work-plan aside { margin-top: 4mm }
+.brief table { font-size: 11pt; line-height: 1.28 }
+.brief th, .brief td { padding: 2.4mm 2.3mm }
+.brief .lead { font-size: 13.8pt }
+.brief h2, .brief h3 { margin-top: 5.5mm; font-size: 15pt }
+.brief h2.title { margin-top: 2mm; font-size: 24pt }
+.brief aside { margin-top: 6mm; padding: 4mm 5mm; font-size: 11.5pt }
+.brief .label { margin-top: 5mm }

@@ -106,14 +106,14 @@
     "pending": ["Borrador sin enviar", "Cobertura incompleta", "Revisión pendiente", "Especificación en borrador"],
     "evidence": ["C01 C03 C04 C05", "C01 C03 C05", "C04 C06", "C03 C05"],
     "immediate": "A02.0 · Del 26 al 30/10, sin esperar presupuesto, comprobar con Informática si la cuenta está habilitada fuera de la ventana autorizada. Si lo está, aplicar el procedimiento vigente con el mantenedor y una alternativa de soporte acordada. Informática reúne los registros de VPN, puesto de salto y cuenta local de todo el periodo disponible, como mínimo desde la última ventana autorizada. Contrastar cada sesión con su ticket y ventana. Documentar resultados y lagunas. Si hubo uso no autorizado, seguir el procedimiento de incidentes de la empresa.",
-    "reviewed_ot_sha256": "8708df82b41894ebae7f9fb1a338c05a0037b6a94254adfe0ad03dc7f9a888d8"
+    "reviewed_ot_sha256": "aaf28a53d9a51bc3965f1a60d4be61b732e60fbee9a99c92a370a77ec142c66e"
   },
   "example": {
     "service": "Seguridad de software",
     "ref": "EJ-SW-001",
     "date": "01/12/2026",
-    "description": "Informe de dos páginas y registro editable de hallazgos. El ZIP separa la entrega inicial de una adenda ficticia de verificación opcional.",
-    "guide": "Lee la decisión y contrástala con los dos extractos de la segunda página. Usa el CSV para asignar la corrección. La carpeta 02 contiene un ejemplo posterior e independiente de verificación opcional. No sustituye la decisión inicial ni representa una prueba de intrusión.",
+    "description": "Informe de dos páginas y registro editable de hallazgos. El ZIP separa la entrega inicial, la verificación opcional y un segundo ejemplo de dos módulos.",
+    "guide": "Lee la decisión y contrástala con los dos extractos de la segunda página. Usa el CSV para asignar la corrección. La carpeta 02 contiene un ejemplo posterior e independiente de verificación opcional. No sustituye la decisión inicial ni representa una prueba de intrusión. La carpeta 03 contiene un caso independiente de dos módulos (EJ-SW-002).",
     "pages": [
       {
         "role": "Dirección   /   Entrega inicial",

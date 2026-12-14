@@ -8,7 +8,7 @@
 </head>
 <body>
 {% for page in pages %}
-<section{% if immediate is defined and loop.index == 2 %} class="work-plan"{% endif %}>
+<section{% if pages|length == 9 or ref in ['A01', 'A04'] %} class="brief"{% elif immediate is defined and loop.index == 2 %} class="work-plan"{% endif %}>
 <header><img src="assets/mkdl-siglas.svg" alt="MKDL"><div><b>{{ service }}</b><br>{{ ref }} &nbsp; / &nbsp; {{ date }}</div></header>
 <div class="content">
 <p class="label">{{ page.role }}</p>

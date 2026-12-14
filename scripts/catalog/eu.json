@@ -13,7 +13,7 @@
     ],
     [
       "OT Check",
-      "Lantegiko prozesu bat aztertuko dugu. Plan batean jasoko dituzu hornitzaile bakoitzari zer eskatu, nork har dezakeen ardura eta nola egiaztatu lana amaitu dela.",
+      "Modalitatearen arabera, lantegiko prozesu bat edo bi aztertuko ditugu. Planak jasoko du hornitzaile bakoitzari zer eskatu, nork har dezakeen ardura eta nola egiaztatu lana amaitu dela.",
       [
         [
           "START",
@@ -49,7 +49,7 @@
         [
           "Sartze-proba zabaldua",
           "3 aste",
-          "Elkarri lotutako bi modulu, bertsio eta ingurune berean. Emaitza bateratuak eta azalpen-bilera."
+          "Elkarri lotutako bi modulu, bertsio eta ingurune berean. Zuzendaritzarako eta teknikarientzako txosten bateratuak, bertsioa, modulu bakoitzaren estaldura, salbuespenak eta aurkikuntza bakoitza ixteko irizpidea jasota. Azalpen-bilera."
         ],
         [
           "Zuzenketen egiaztapena",
@@ -68,7 +68,7 @@
     [
       [
         "Zer bidali lehen kontsultan?",
-        "Azaldu zer eskatu dizun bezeroak, noizko behar duzun erantzuna eta zein udalerritan dagoen lantegia. Dokumentuak trukatzeko bide segurua gero adostuko dugu."
+        "Esan zer eskatu dizuten, udalerria eta epemuga. Nahikoa duzu lehen entrega ala bertsio berrikusia eta hura onartzeko denbora behar dituzu? Agiriak partekatu aurretik kanala adostuko dugu."
       ],
       [
         "Nola prestatuko dugu erantzuna?",
@@ -80,7 +80,7 @@
       ],
       [
         "Epeak eta berrikuspena",
-        "Aurretiko bisitan galderak eta dokumentuak adostu ondoren, gehienez hiru lanegunetan jasoko duzu doako aurrekontua. Berrikuspen-bisita egin eta dokumentu guztiak jasotakoan, gehienez hamar lanegunetan jasoko duzu lehen entrega. Ondorengo hamar lanegunetan oharrak txanda bakarrean bidal ditzakezu. Akatsak doan zuzenduko ditut."
+        "Aurretiazko bisita egin eta galderak eta agiriak adostu ondoren, gehienez hiru lanegunetan jasoko duzu doako aurrekontua. Lehen entregaren eta bertsio berrikusiaren datak finkatuko ditugu. Lehen epea berrikuspen-bisita egin eta agiri guztiak jaso ondoren hasiko da. Lehen entregaren ondoren hamar lanegun dituzu oharrak txanda bakarrean bidaltzeko. Akatsak doan zuzenduko ditut."
       ]
     ],
     [
@@ -95,16 +95,20 @@
       [
         "Zer geratzen da kanpoan?",
         "OT Check zerbitzuan ez dugu eskaneatzerik, sartze-probarik, aldaketarik edo leheneratzerik egiten. Ez ditu barne hartzen ziurtapena, gorabeheren kudeaketa edo etengabeko laguntza."
+      ],
+      [
+        "Ekoizpen-lerroak martxan jarrai dezake?",
+        "Adierazi udalerria eta zenbat prozesu, aktibo, sare-segmentu, urruneko sarbide eta hornitzaile kritiko dituzun, gutxi gorabehera. Lerroak martxan jarraitu behar badu, egoera horretan zer ikus dezakegun egiaztatuko dugu produkzio-taldearekin, bisita eta joan-etorria barne hartzen duen azken prezioa adostu aurretik."
       ]
     ],
     [
       [
         "Zein txosten eskatzen dizu erosleak?",
-        "Erosleak sartze-proba bat (pentest) eskatzen badu, lehenik argituko dugu zer onarpen-irizpide eta zer akreditazio eskatzen dituen. Ahultasunen ebaluazioak ez du sartze-proba ordezkatzen."
+        "Eskatu erosleari idatziz berresteko irismena eta nork sina dezakeen. Eskaera egin aurretik, zehaztu MKDLrekin nork egingo eta sinatuko duen lana, bakoitzaren eginkizunak, eskatutako egiaztagiriak eta hirugarrenen parte-hartzea. Ahulezien ebaluazioak ez du sartze-proba ordezten."
       ],
       [
         "Aurrekontuaren adibidea",
-        "Sartze-proba mugatua eta zuzenketen egiaztapena batera kontratatuz gero, guztira {small} € + BEZa. Hasierako bi asteen ondoren, zure taldeak zuzenketak egiteko behar duen tartea utziko dugu. Ondoren, beste aste bat gordeko dugu egiaztapenerako. Proba zabalduarekin, guztira {large} € + BEZa."
+        "Sartze-proba mugatua eta egiaztapen bat, {small} € + BEZa. Proba zabaldua eta egiaztapen bat, {large} € + BEZa. Hasierako bi edo hiru aste, hurrenez hurren, zure taldeak zuzenketak egiteko behar duen denbora eta beste aste bat aldaketak egiaztatzeko."
       ],
       [
         "Zer adostu behar dugu hasi aurretik?",
@@ -113,6 +117,10 @@
       [
         "Zer geratzen da kanpoan?",
         "Prezio horiek ez dituzte barne hartzen sare korporatibo osoa, produkzioko sistemak, makinak, zerbitzuaren nahita eragindako etenak, kode osoaren berrikuspena, zuzenketen ezarpena edo ziurtapena."
+      ],
+      [
+        "Eta bost aurkikuntza baino gehiago badaude?",
+        "Eroslearekin adostuko dugu zein bosti eman lehentasuna. Txandatik kanpokoak egiaztatzeke geratuko dira. Berrikusitakoen emaitza jasoko dugu, zuzenketa nahikoa izan ez bada puntua irekita utzita. Guztiak egiaztatu edo egiaztapena errepikatu behar baduzu, eskatu prezioa eta epea idatziz eskaera egin aurretik."
       ]
     ]
   ],
@@ -188,8 +196,8 @@
     },
     {
       "need": "Mantentze-taldeari zer eskatu jakin nahi dut",
-      "result": "Prozesu bat eta gehienez hamar aktibo. Lehentasunak eta arduradun-proposamenak jasoko dituzu. Leheneratze-probak kanpo geratzen dira.",
-      "note": "Joan-etorriak aparte. Bi aste, bisita egin eta adostutako dokumentuak jaso ondoren."
+      "result": "START aukerak prozesu bat eta gehienez hamar aktibo hartzen ditu. INDUSTRIAL eta FOLLOW UP aukerek, gehienez bi prozesu. Mantentze-plana jasoko duzu.",
+      "note": "Joan-etorria aparte. Bi aste bisita egin eta agiriak jaso ondoren. Leheneratze-probarik gabe."
     },
     {
       "need": "Softwarearen bertsio bat entregatuko dut",
@@ -202,12 +210,12 @@
     "example": "Zein bertsiori dagokio txostena?"
   },
   "descriptions": {
+    "404": "Egiaztatu helbidea edo aukeratu esteka hauetako bat.",
     "services": "Alderatu zer jasoko duzun, prezioa eta mugak. Irismena, egutegia eta azken prezioa idatziz adostuko ditugu.",
     "response": "Kopien erregistroan oinarritutako erantzuna eta zuzendaritzarako txostena. Fikziozko adibidea.",
     "terms": "Dokumentuen berrikuspenaren epeak, bisitak, kostuak eta baldintzak Debabarrenean.",
     "report": "P-204 programaren kopia bat dator jatorrizkoarekin. Gordetako parametroak mantentze-lanetan egindako aldaketaren aurrekoak dira.",
-    "example": "Enpresa batek frogatu behar du softwarearen zein bertsiok sortu duen txosten bakoitza. Adibideak erakusten du nola dokumentatu onarpenari buruzko erabakia.",
-    "404": "Egiaztatu helbidea edo aukeratu esteka hauetako bat."
+    "example": "Enpresa batek frogatu behar du softwarearen zein bertsiok sortu duen txosten bakoitza. Adibideak erakusten du nola dokumentatu onarpenari buruzko erabakia."
   },
   "report_index": [
     [
@@ -241,17 +249,22 @@
       "Epea eta lantegiaren udalerria"
     ],
     "documents": [
-      "Bezeroak eskatu didana",
-      "Epea eta lantegiaren udalerria"
+      "Erosleak zer eskatzen duen eta zer froga onartzen duen",
+      "Udalerria eta eroslearen epemuga",
+      "Lehen entregaren, berrikuspenaren eta barne-onarpenaren datak",
+      "Bisitaren, bileraren eta agirien hizkuntza"
     ],
     "ot": [
-      "Berrikusi nahi dudan prozesua",
-      "Epea eta lantegiaren udalerria"
+      "Udalerria, data eta prozesu kopurua",
+      "Aktibo, sare-segmentu, urruneko sarbide eta hornitzaile kritikoen gutxi gorabeherako kopuruak",
+      "Lerroak martxan jarraitu behar du? Jarraipena behar duzu?",
+      "Aurrekontu osoa, joan-etorria barne"
     ],
     "software": [
-      "Eskatutako txostena eta bertsioa",
-      "Entrega-data"
+      "Eskatutako txostena, bertsioa, lotutako moduluak eta ingurune komuna",
+      "Data, eroslearen onarpen-irizpideak, sinadura-baldintzak eta eskatutako egiaztagiriak",
+      "Zenbat puntu egiaztatu beharko dira? Gastu-mugarik badago?"
     ],
-    "warning": "Lehen mezuan, ez bidali fitxategi konfidentzialik."
+    "warning": "Ez bidali kredentzialik, konfiguraziorik edo eranskin konfidentzialik lehen mezuan."
   }
 }

@@ -1,0 +1,48 @@
+{
+  "coverage": {
+    "service": "Cobertura de software",
+    "ref": "EJ-SW-002",
+    "date": "09/12/2026",
+    "pages": [
+      {
+        "role": "Extracto de informe conjunto · versión 3.2",
+        "title": "Dos módulos, una decisión de entrega",
+        "lead": "Un fabricante prepara un lote y lo exporta desde el mismo entorno aislado. Se propone retener el envío hasta que ambas salidas identifiquen la revisión y muestren solo los campos aprobados.",
+        "blocks": [
+          [
+            "Qué cubre cada módulo",
+            [
+              [
+                "Módulo",
+                "Evidencia ficticia",
+                "Decisión"
+              ],
+              [
+                "Preparación",
+                "L-17 · La ficha aprobada identifica la versión 3.2 y la revisión R4 del lote.",
+                "C-01 · Conforme para la ficha revisada."
+              ],
+              [
+                "Exportación",
+                "X-17 · El PDF del mismo lote omite R4 y conserva una nota de uso interno.",
+                "C-02 · Abierto. Riesgo de confusión y de divulgar información interna."
+              ]
+            ]
+          ],
+          [
+            "Criterio de cierre de C-02",
+            "Producto corrige la exportación. Calidad compara ficha y PDF del mismo lote con la lista de campos permitidos. Ambos deben identificar la misma revisión y excluir las notas. Conserva los archivos, versión, fecha, resultado y responsable."
+          ],
+          [
+            "Alcance de la decisión",
+            "Se excluyen otros lotes, versiones, producción y maquinaria. La coincidencia de la ficha no valida la exportación. Compras debe confirmar quién ejecuta y firma y qué acreditación admite el comprador."
+          ]
+        ],
+        "note": [
+          "Ejemplo de presentación, sin pentest real",
+          "Caso independiente de EJ-SW-001. La verificación opcional se acuerda aparte. Una ronda cubre hasta cinco hallazgos originales. Los demás quedan registrados como pendientes."
+        ]
+      }
+    ]
+  }
+}

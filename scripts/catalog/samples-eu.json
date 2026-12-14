@@ -4,7 +4,7 @@
     "ref": "EJ-RD-001",
     "date": "2026/11/26",
     "description": "Paketeak bi orrialdeko barne-txostena, zirriborroa Word formatuan eta testu arruntean eta CSV erregistroa dakartza. Erregistroak kopia egiteko ataza beraren bost exekuzio jasotzen ditu. Barne-txostena tailerrean geratuko da.",
-    "guide": "Irakurri lehenik zuzendaritzaren txostena. Berrikusi zirriborroa tailerrarekin eta egiaztatu erantsitako erregistroa. Barne-txostena ez zaio erosleari bidaltzen. Aurrekontuaren eta kontratuaren adibideak webgunean daude, gaztelaniaz.",
+    "guide": "Irakurri lehenik zuzendaritzaren txostena. Berrikusi zirriborroa tailerrarekin eta egiaztatu erantsitako erregistroa. Barne-txostena ez zaio erosleari bidaltzen. Aurrekontuaren eta kontratuaren adibideak webgunean daude, euskaraz.",
     "pages": [
       {
         "role": "Barne-txostena   /   Zuzendaritza",
@@ -62,8 +62,8 @@
     "service": "OT Check",
     "ref": "M-01",
     "date": "2026/10/26",
-    "description": "Bi orrialdeko laburpena eta lau ekintzako plan editagarria euskaraz. ZIP fitxategiak 15 orrialdeko txostena, matrizeak eta hornitzaileentzako agiriak ere badakartza, gaztelaniaz.",
-    "guide": "Hasi laburpenetik eta esleitu arduradunak plan laburrean. Lau ekintzek matrize osoko kodeak dituzte. Anexos-ES karpetan txosten teknikoa eta taulak daude, gaztelaniaz. A01erako, Anexos-ES/A01 karpetako bi fitxategiak batera bidal dakizkioke hornitzaileari, barne-txostenik eta gainerako agiririk gabe. A01en ZIP bereziko agiri eta katalogo berak dira. Fikziozko adibideak ez du benetako datuak bidaltzeko baimenik ematen. Hiru hilabeteren buruko berrikuspena fikziozko jarraipena da. Ez da hasierako egoera, eta START aukerak ez du berrikuspen hori barne hartzen.",
+    "description": "Bi orrialdeko laburpena eta lau ekintzako plan editagarria euskaraz. A01 eskaera eta katalogoa, A04 agiria eta jarraipen-orria ere euskaraz daude. ZIP fitxategiak jatorrizko eranskinak eta 15 orrialdeko txostena dakartza gaztelaniaz.",
+    "guide": "Hasi laburpenetik eta esleitu arduradunak plan laburrean. Lau ekintzek matrize osoko kodeak dituzte. Anexos-ES karpetan txosten teknikoa eta taulak daude, gaztelaniaz. A01erako, Eranskinak-EU/A01 karpetako bi fitxategiak batera bidal dakizkioke hornitzaileari, barne-txostenik eta gainerako agiririk gabe. MKDL-A01-EU.zip fitxategiko agiri eta katalogo berak dira. A04 eskaera eta jarraipena ere Eranskinak-EU karpetan daude. Fikziozko adibideak ez du benetako datuak bidaltzeko baimenik ematen. Hiru hilabeteren buruko berrikuspena fikziozko jarraipena da. Ez da hasierako egoera, eta START aukerak ez du berrikuspen hori barne hartzen.",
     "pages": [
       {
         "role": "Zuzendaritzaren erabakia   /   Lehen entrega",
@@ -106,14 +106,14 @@
     "pending": ["Zirriborroa bidali gabe", "Estaldura osatu gabe", "Berrikusteko", "Agiriaren zirriborroa"],
     "evidence": ["C01 C03 C04 C05", "C01 C03 C05", "C04 C06", "C03 C05"],
     "immediate": "A02.0 · Urriaren 26tik 30era, aurrekontuaren zain egon gabe, egiaztatu Informatikarekin kontua baimendutako tartetik kanpo gaituta dagoen. Hala bada, aplikatu indarreko prozedura mantentze-zerbitzuarekin, ordezko laguntza adostuta. Informatikak VPNaren, tarteko ekipoaren eta tokiko kontuaren erregistroak bilduko ditu, eskura dagoen aldi osokoak, gutxienez baimendutako azken tartetik aurrera. Alderatu saio bakoitza bere tiketarekin eta tartearekin. Jaso emaitza eta hutsuneak. Baimenik gabeko erabilerarik izan bada, jarraitu enpresaren gorabeheretarako prozedurari.",
-    "reviewed_ot_sha256": "8708df82b41894ebae7f9fb1a338c05a0037b6a94254adfe0ad03dc7f9a888d8"
+    "reviewed_ot_sha256": "aaf28a53d9a51bc3965f1a60d4be61b732e60fbee9a99c92a370a77ec142c66e"
   },
   "example": {
     "service": "Softwarearen segurtasuna",
     "ref": "EJ-SW-001",
     "date": "2026/12/01",
-    "description": "Bi orrialdeko txostena eta aurkikuntzen erregistro editagarria. ZIP fitxategian bereizita daude hasierako entrega eta aukerako egiaztapenaren fikziozko eranskina.",
-    "guide": "Irakurri erabakia eta alderatu bigarren orrialdeko bi pasarteekin. Erabili CSV fitxategia zuzenketaren arduraduna izendatzeko. 02 karpetan geroko aukerako egiaztapenaren adibide bat dago. Ez du hasierako erabakia ordezten, eta ez da sartze-proba bat.",
+    "description": "Bi orrialdeko txostena eta aurkikuntzen erregistro editagarria. ZIP fitxategian bereizita daude hasierako entrega, aukerako egiaztapena eta bi moduluko beste adibide bat.",
+    "guide": "Irakurri erabakia eta alderatu bigarren orrialdeko bi pasarteekin. Erabili CSV fitxategia zuzenketaren arduraduna izendatzeko. 02 karpetan geroko aukerako egiaztapenaren adibide bat dago. Ez du hasierako erabakia ordezten, eta ez da sartze-proba bat. 03 karpetan bi moduluko beste kasu bat dago (EJ-SW-002).",
     "pages": [
       {
         "role": "Zuzendaritza   /   Hasierako entrega",

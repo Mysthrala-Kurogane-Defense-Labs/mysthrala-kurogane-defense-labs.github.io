@@ -29,6 +29,10 @@ def check_samples(folder, pages, domain):
             check(kit.testzip() is None and len(set(names)) == len(names), base)
             guide = "LEEME.txt" if lang == "ES" else "IRAKURRI.txt"
             index = kit.read(guide).decode().splitlines()
+            translated = {"Eranskinak-EU/A01/MKDL-A01-EU.pdf", "Eranskinak-EU/A01/MKDL-A01-EU.csv",
+                          "Eranskinak-EU/MKDL-A04-EU.pdf", "Eranskinak-EU/MKDL-Jarraipena-EU.csv"}
+            expected_eu = translated if lang == "EU" and service == "OT" else set()
+            check({n for n in names if n.startswith("Eranskinak-EU/")} == expected_eu, base)
             primary = []
             for name in names:
                 if name == guide:
@@ -36,12 +40,21 @@ def check_samples(folder, pages, domain):
                 file = Path(name).name
                 check(name in index and kit.read(name) == (assets / file).read_bytes(),
                       f"{base}: missing or outdated {name}")
-                if not name.startswith("Anexos-ES/"):
+                if name in expected_eu:
+                    if "/A01/" not in name:
+                        check(f"/assets/{file}" in page.links, f"Missing translated attachment {file}")
+                elif not name.startswith("Anexos-ES/"):
                     check(f"/assets/{file}" in page.links, f"{base}: missing direct link to {file}")
                     primary.append(file)
             expected = {"RD": [".pdf", ".docx", ".txt", ".csv"], "OT": [".pdf", ".csv"],
-                        "SW": [".pdf", ".csv", ".pdf"]}[service]
+                        "SW": [".pdf", ".csv", ".pdf", ".pdf"]}[service]
             check(Counter(Path(f).suffix for f in primary) == Counter(expected), base)
+            if service == "SW":
+                check(set(primary) == {base + suffix for suffix in (".pdf", ".csv", "-V1.pdf", "-002.pdf")}, base)
+            if service == "RD":
+                docs = ("ejemplo-presupuesto", "ejemplo-contrato-servicios") if lang == "ES" else (
+                    "adibidea-aurrekontua", "adibidea-kontratua")
+                check(all(f"/assets/{f}.docx" in page.links for f in docs), f"{base}: contracting samples")
             register = next(f for f in primary if f.endswith(".csv"))
             content = (assets / register).read_text(encoding="utf-8-sig")
             rows = list(csv.reader(StringIO(content), delimiter=";"))
@@ -73,6 +86,8 @@ def check_samples(folder, pages, domain):
                 owners = assignments(assets / "MKDL_Catalogo_Recuperacion.csv")
                 check(owners == assignments(assets / "MKDL_Catalogo_Proveedor.csv"),
                       "Provider and recovery catalogues disagree")
+                if lang == "EU":
+                    check_eu_briefs(assets, page, kit)
                 counts = Counter(owners.values())
                 check(counts.keys() <= actions.keys(), "Missing action for a catalogue item")
                 amount = re.search(r"\b(\d+) (?:objetos|elementu\w*)\b", actions["A01"])
@@ -83,6 +98,42 @@ def check_samples(folder, pages, domain):
                     if code == "A02":
                         check(references == {ref for ref, owner in owners.items() if owner == code}
                               and "A02.0" in criteria, f"{register}: incomplete support scope")
+
+
+# A price request must preserve the difference between confirmed scope and open questions.
+APPLICABILITY_EU = {
+    "Aplicable en el escenario": "Kasu honetan aplikagarria",
+    "Pendiente de confirmar con fabricante": "Fabrikatzailearekin baieztatzeke",
+    "Aplicabilidad por validar": "Aplikagarritasuna balioztatzeke",
+    "Dependencia por determinar": "Mendekotasuna zehazteke",
+    "Recorrido declarado; aplicabilidad por validar": "Ibilbidea adierazita, aplikagarritasuna balioztatzeke",
+    "Pendiente de confirmar si es gestionable": "Kudeagarria den baieztatzeke",
+}
+
+
+def check_eu_briefs(assets, page, kit):
+    check("/assets/MKDL-A01-EU.zip" in page.links, "Missing A01 (EU)")
+    with ZipFile(assets / "MKDL-A01-EU.zip") as pair:
+        check(sorted(pair.namelist()) == ["MKDL-A01-EU.csv", "MKDL-A01-EU.pdf"], "A01 provider files")
+        for file in pair.namelist():
+            check(pair.read(file) == kit.read("Eranskinak-EU/A01/" + file), f"Outdated {file}")
+    for original, localized, ids in (
+        ("MKDL_Catalogo_Proveedor.csv", "MKDL-A01-EU.csv", (1, 2, 10)),
+        ("MKDL_Revision_Trimestral.csv", "MKDL-Jarraipena-EU.csv", (1, 7, 9)),
+    ):
+        def identifiers(filename):
+            with (assets / filename).open(encoding="utf-8-sig", newline="") as src:
+                title, *items = csv.reader(src, delimiter=";")
+            check(len(set(title)) == len(title) and all(title), f"Invalid headers in {filename}")
+            check(items and all(len(row) == len(title) for row in items), f"Invalid rows in {filename}")
+            pairs = [tuple(row[i] for i in ids) for row in items]
+            if original == "MKDL_Catalogo_Proveedor.csv":
+                for i, row in enumerate(items):
+                    status = row[4] if filename == localized else APPLICABILITY_EU.get(row[4])
+                    check(status, f"{filename}: unknown applicability for {row[1]}")
+                    pairs[i] += (status,)
+            return len(title), pairs
+        check(identifiers(original) == identifiers(localized), f"Outdated references in {localized}")
 
 
 def assignments(path):

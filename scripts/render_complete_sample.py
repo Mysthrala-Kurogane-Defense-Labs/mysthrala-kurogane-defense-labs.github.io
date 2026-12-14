@@ -100,62 +100,35 @@ assert not re.search('[\u2013\u2014]',html)
 fragment = main.partition('>')[2].removesuffix('</main>')
 (ROOT/'scripts/catalog/ot-report.html').write_text(fragment + '\n', encoding='utf-8', newline='\n')
 
-from reportlab import rl_config
-from reportlab.lib import colors
-from reportlab.lib.pagesizes import A4
-from reportlab.lib.styles import ParagraphStyle
-from reportlab.lib.utils import ImageReader
-from reportlab.platypus import SimpleDocTemplate,Paragraph,PageBreak,KeepTogether,LongTable,TableStyle,Spacer
-rl_config.invariant=True
-# Fixed authoring timestamp for reproducibility, distinct from fictional evidence dates.
+# Preserve headings, tables, links and reading order in every exported PDF.
+from weasyprint import HTML
 import os
-os.environ['SOURCE_DATE_EPOCH']='1792969200'
-styles={
- 'title':ParagraphStyle('title',fontName='Helvetica-Bold',fontSize=23,leading=27,spaceAfter=14),
- 'h2':ParagraphStyle('h2',fontName='Helvetica-Bold',fontSize=17,leading=21,spaceBefore=8,spaceAfter=12,keepWithNext=True,textColor=colors.HexColor('#3d3049')),
- 'h3':ParagraphStyle('h3',fontName='Helvetica-Bold',fontSize=11.7,leading=15,spaceBefore=9,spaceAfter=5,keepWithNext=True),
- 'body':ParagraphStyle('body',fontName='Helvetica',fontSize=10,leading=13.3,spaceAfter=7),
- 'field':ParagraphStyle('field',fontName='Helvetica',fontSize=9.6,leading=12.3,spaceAfter=4),
- 'small':ParagraphStyle('small',fontName='Helvetica',fontSize=9,leading=12.4,spaceAfter=8,textColor=colors.HexColor('#60636a')),
- 'cell':ParagraphStyle('cell',fontName='Helvetica',fontSize=9.1,leading=12)}
-def para(text,style='body'):return Paragraph(text,styles[style])
-story=[para(esc(case.VERSION),'small'),para(esc(case.TITLE),'title'),para(esc(case.NOTICE),'small')]
-for i,s in enumerate(sections):
- if s['id'] in ['compromiso','perimetro','seguimiento','evidencias']:story.append(PageBreak())
- story.append(para('<a name="'+s['id']+'"/>'+esc(s['title']),'h2'))
- last_record_parts=None
- for b in s['blocks']:
-  t=b['type']
-  if t not in ['sources','related']:last_record_parts=None
-  if t=='p':story.append(para(esc(b['text'])))
-  elif t=='h3':story.append(para(('<a name="'+b['id']+'"/>' if b.get('id') else '')+esc(b['text']),'h3'))
-  elif t=='dl':
-   paragraphs=[para('<b>'+esc(k)+'.</b> '+esc(v),'field') for k,v in b['items']]
-   # Keep the record heading with its fields and sources, not on a preceding page.
-   if story and isinstance(story[-1],Paragraph) and story[-1].style.name=='h3':paragraphs.insert(0,story.pop())
-   if sum(len(k)+len(v) for k,v in b['items'])<1500:
-    last_record_parts=paragraphs
-    story.append(KeepTogether(paragraphs))
-   else:story.extend(paragraphs)
-  elif t=='list':story.extend(para('• '+esc(v)) for v in b['items'])
-  elif t in ['sources','related']:
-   if t=='sources':sources=para('Fuentes: '+', '.join('<link href="#evidencia-'+e.lower()+'" color="#3d3049">'+esc(case.evidence_by_id[e]['title'])+' ('+e+')</link>' for e in b['ids'])+'.','small')
-   else:sources=para('Volver al plan: '+', '.join('<link href="#accion-'+a.lower()+'" color="#3d3049">'+a+'</link>' for a in b['ids'])+'.','small')
-   if last_record_parts is not None:
-    story.pop()
-    story.append(KeepTogether(last_record_parts+[sources]))
-   else:story.append(sources)
-   last_record_parts=None
-  elif t=='table':
-   data=[[para('<b>'+esc(v)+'</b>','cell') for v in b['headers']]]+[[para(esc(v),'cell') for v in row] for row in b['rows']]
-   tab=LongTable(data,colWidths=[w*(A4[0]-88) for w in b['widths']],repeatRows=1,hAlign='LEFT')
-   tab.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#ecebea')),('VALIGN',(0,0),(-1,-1),'TOP'),('LINEBELOW',(0,0),(-1,-1),.4,colors.HexColor('#c9c7c4')),('LEFTPADDING',(0,0),(-1,-1),7),('RIGHTPADDING',(0,0),(-1,-1),7),('TOPPADDING',(0,0),(-1,-1),7),('BOTTOMPADDING',(0,0),(-1,-1),7)]))
-   story.extend([tab,Spacer(1,12)])
-def frame(canvas,doc):
- canvas.saveState();canvas.drawImage(ImageReader(str(ASSETS/'mkdl-logo-print.png')),44,A4[1]-54,width=140,height=140*214/970,mask='auto')
- canvas.setStrokeColor(colors.HexColor('#c9c7c4'));canvas.line(44,A4[1]-65,A4[0]-44,A4[1]-65)
- canvas.setFont('Helvetica',8);canvas.setFillColor(colors.HexColor('#60636a'));canvas.drawString(44,27,'MKDL | Ejemplo ficticio | 26/10/2026');canvas.drawRightString(A4[0]-44,27,'Página '+str(doc.page));canvas.restoreState()
-SimpleDocTemplate(str(ASSETS/'MKDL_Ejemplo_Informe_Gerencia.pdf'),pagesize=A4,leftMargin=44,rightMargin=44,topMargin=82,bottomMargin=48,title='OT Check: caso ficticio completo, proceso y encargos',author='MKDL').build(story,onFirstPage=frame,onLaterPages=frame)
+
+os.environ.setdefault('SOURCE_DATE_EPOCH', '1792969200')
+css = (ROOT / 'scripts/catalog/annex.css').read_text('utf-8')
+
+
+def pdf(name, title, body, expected_pages):
+    markup = ('<!doctype html><html lang="es"><meta charset="utf-8">'
+              '<meta name="author" content="MKDL"><title>' + esc(title) + '</title>'
+              '<style>' + css + '</style><body><header>'
+              '<img src="assets/mkdl-logo.svg" alt="MKDL"></header>' + body + '</body></html>')
+    doc = HTML(string=markup, base_url=ROOT.as_uri() + '/').render()
+    if len(doc.pages) != expected_pages:
+        pages = [list(page.anchors) for page in doc.pages]
+        raise ValueError(f'{name} expected {expected_pages} pages, got {len(pages)}: {pages}')
+    (ASSETS / name).write_bytes(doc.write_pdf(pdf_tags=True))
+
+
+def report(chapters):
+    return ('<h1>' + esc(case.TITLE) + '</h1><p class="notice">' + esc(case.VERSION)
+            + '</p><p>' + esc(case.NOTICE) + '</p>' + ''.join(
+                f'<h2 id="{s["id"]}">{esc(s["title"])}</h2>'
+                + ''.join(block_html(b) for b in s['blocks']) for s in chapters))
+
+
+pdf('MKDL_Ejemplo_Informe_Gerencia.pdf', 'OT Check · Caso ficticio completo', report(sections), 15)
+pdf('MKDL_Decisiones_y_Plan.pdf', 'OT Check · Decisión y recursos', report(sections[:2]), 2)
 
 # Supplier-facing requests stand alone; internal action tasks stay in the client matrix.
 supplier_fields={
@@ -174,33 +147,35 @@ supplier_fields={
  'A04': [
   ('Destinatario',case.supplier_repartition('A04')),
   ('Trabajo solicitado','Presupuestar primero la definición de una prueba de recuperación aislada o en entorno aprobado por fabricante. Identificar servicio a recuperar, paquete de partida, licencias, recursos, entorno, pasos, autorizaciones, criterios de éxito y parada, conservación de evidencias y vuelta al estado anterior. Cotizar ejecución como fase separada, sin autorización implícita.'),
-  ('Punto de partida y pendientes','Célula de seis activos: CNC, operación, ingeniería CAM, almacén de copias, acceso de soporte y conmutador. Producción propone recuperar preparación del siguiente trabajo en ocho horas y tolerar un cambio de turno; son objetivos por aprobar, no tiempos probados. Catálogo y paquetes aún deben validarse con sus proveedores. Calidad exige revisión aprobada y primera pieza antes de liberar producción.'),
+  ('Punto de partida y pendientes','Célula de seis activos: CNC, operación, ingeniería CAM, almacén de copias, acceso de soporte y conmutador. Producción propone recuperar el servicio de preparación del siguiente trabajo en ocho horas y tolerar como máximo la pérdida de trabajo de un cambio de turno. Ambos objetivos están pendientes de aprobación y medición. Catálogo y paquetes aún deben validarse con sus proveedores. Calidad exige revisión aprobada y primera pieza antes de liberar producción.'),
   ('Resultado solicitado','Especificación y presupuesto por fases con alcance, dependencias y exclusiones. Un acta posterior deberá registrar entorno, pasos, resultados, incidencias y tiempos medidos frente a criterios aprobados y validación técnica y de producción. Un ensayo fallido no acredita recuperación; aceptar la especificación no acredita haber ejecutado la prueba.'),
  ]
 }
 for a in case.actions:
  if a['id'] not in brief_names:continue
- fields=[('Contacto del cliente','[Persona de contacto designada por el cliente]'),*supplier_fields[a['id']],('Condiciones antes de intervenir',a['change_safety']),('Siguiente paso','Proponer alcance, coste, plazo, interfaces, autorizaciones y exclusiones. Este documento solicita presupuesto y no autoriza una intervención. La persona de contacto debe confirmar alcance y destinatarios antes de utilizarlo.')]
- parts=[para('Petición de presupuesto | '+a['id'],'small'),para(esc(a['title']),'h2'),para('Ejercicio ficticio: proceso M-01. Sin cliente, instalación ni autorización reales.','small')]
- parts.extend(para('<b>'+esc(k)+'.</b> '+esc(v),'field') for k,v in fields)
- if a['id']=='A01':
-  parts.extend([PageBreak(),para('Cobertura y reparto por proveedor','h2'),para('Resumen de seis activos. Compartir este PDF junto con MKDL_Catalogo_Proveedor.csv, incluidos en MKDL_Encargo_A01.zip. El catálogo tiene una fila por objeto; la columna Pliego correspondiente separa el alcance: los objetos A01 se cotizan aquí y OR24 se solicita sólo en A02. Para AS05, A01 conserva configuración de VPN y puesto de salto, mientras A02 concilia identidades, ticket y autorización. Ninguna fila autoriza intervenir.','small')])
-  for r in case.recovery:
-   providers=', '.join(dict.fromkeys(x['supplier'] for x in case.recovery_objects if x['asset']==r[0] and x['brief']=='A01'))
-   selected=[x for x in case.recovery_objects if x['asset']==r[0] and x['brief']=='A01']
-   content=('; '.join(x['object'] for x in selected).rstrip('.')+'.') if r[0]=='AS05' else r[1]
-   coverage='; '.join(x['state'] for x in selected)+'. Identidad, ticket y autorización se solicitan sólo en el pliego A02.' if r[0]=='AS05' else r[2]
-   parts.extend([para('<b>'+r[0]+'.</b> '+esc(content),'field'),para('Disponible y pendiente: '+esc(coverage)+' Proveedor a consultar: '+esc(providers)+'. Área del cliente: '+esc(r[3])+'.','small')])
- SimpleDocTemplate(str(ASSETS/brief_names[a['id']]),pagesize=A4,leftMargin=44,rightMargin=44,topMargin=82,bottomMargin=48,title='OT Check: pliego '+a['id'],author='MKDL').build(parts,onFirstPage=frame,onLaterPages=frame)
+ fields=[('Contacto del cliente','[Persona de contacto designada por el cliente]'),*supplier_fields[a['id']],('Condiciones antes de intervenir',a['change_safety']),('Siguiente paso','Proponer alcance, coste, fecha, plazo, interfaces, autorizaciones y exclusiones. Este documento solicita presupuesto y no autoriza una intervención. La persona de contacto debe confirmar alcance y destinatarios antes de utilizarlo.')]
+ parts = ['<main class="brief"><p>Petición de presupuesto · ' + a['id'] + '</p>',
+          '<h1>' + esc(a['title']) + '</h1>',
+          '<p class="notice">Ejercicio ficticio M-01. Sin cliente, instalación ni autorización reales.</p>']
+ for label, text in fields:
+  parts.append(f'<h2>{esc(label)}</h2><p>{esc(text)}</p>')
+ if a['id'] == 'A01':
+  parts.extend(['<h2 class="new-page">Cobertura y reparto por proveedor</h2>',
+                '<p>Compartir este PDF junto con MKDL_Catalogo_Proveedor.csv, incluidos en MKDL_Encargo_A01.zip. '
+                'Se cotizan aquí los objetos A01. OR24 se solicita solo en A02. Para AS05, A01 conserva la '
+                'configuración de VPN y puesto de salto. A02 concilia identidades, ticket y autorización. '
+                'Ninguna fila autoriza intervenir.</p>'])
+  for code, content, status, owner, *_ in case.recovery:
+   selected = [x for x in case.recovery_objects if x['asset'] == code and x['brief'] == 'A01']
+   providers = ', '.join(dict.fromkeys(x['supplier'] for x in selected))
+   if code == 'AS05':
+    content = '; '.join(x['object'] for x in selected).rstrip('.') + '.'
+    status = '; '.join(x['state'] for x in selected) + '. Identidad, ticket y autorización se solicitan solo en A02.'
+   parts.append(f'<h2>{code} · {esc(owner)}</h2><p>{esc(content)} {esc(status)} '
+                f'Proveedor a consultar: {esc(providers)}.</p>')
+ parts.append('</main>')
+ pdf(brief_names[a['id']], 'OT Check · Pliego ' + a['id'], ''.join(parts), 2 if a['id']=='A01' else 1)
 
-from pypdf import PdfReader,PdfWriter
-reader=PdfReader(ASSETS/'MKDL_Ejemplo_Informe_Gerencia.pdf')
-assert 'Recursos y condiciones de la decisión' in reader.pages[1].extract_text()
-assert 'Proceso, dependencias y alcance' in reader.pages[2].extract_text()
-summary=PdfWriter()
-for page in reader.pages[:2]:summary.add_page(page)
-summary.add_metadata({'/Title':'OT Check: decisión y recursos, ejemplo ficticio','/Author':'MKDL','/CreationDate':'D:20261025230000Z','/ModDate':'D:20261025230000Z'})
-with (ASSETS/'MKDL_Decisiones_y_Plan.pdf').open('wb') as f:summary.write(f)
 import pypdfium2
 from PIL import Image
 preview=pypdfium2.PdfDocument(str(ASSETS/'MKDL_Decisiones_y_Plan.pdf'))

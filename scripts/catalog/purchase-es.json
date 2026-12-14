@@ -1,0 +1,249 @@
+{
+  "stamp": "EJEMPLO FICTICIO · SIN EFECTOS CONTRACTUALES",
+  "page": "Página",
+  "quote": [
+    [
+      [
+        "Title",
+        "Presupuesto de revisión documental"
+      ],
+      [
+        "Subtitle",
+        "Una petición sobre recuperación de datos"
+      ],
+      [
+        "Normal",
+        "EJ-RD-001 · Emitido el 10 de noviembre de 2026 en el supuesto"
+      ],
+      [
+        "Normal",
+        "MKDL · Taller ficticio de Elgoibar · FICHEROS-01 · Copia_documentos · Del 2 al 6 de noviembre de 2026"
+      ],
+      [
+        "Heading 1",
+        "Qué cubre el precio"
+      ],
+      [
+        "Normal",
+        "Una petición y un taller en Elgoibar. El cliente del taller pide evidencias de que se pueden recuperar los datos. MKDL revisa el registro de cinco ejecuciones de una sola tarea en FICHEROS-01 y determina qué permite afirmar ese registro."
+      ],
+      [
+        "Normal",
+        "Incluye el desplazamiento y una visita de revisión de hasta cuatro horas."
+      ],
+      [
+        "Normal",
+        "Si hace falta, la visita previa gratuita incluye ayuda con el correo cifrado para una persona, una cuenta y un equipo."
+      ],
+      [
+        "Heading 1",
+        "Qué recibe el taller"
+      ],
+      [
+        "Normal",
+        "MKDL entrega un borrador editable para el cliente del taller (DOCX o TXT), con el registro CSV como adjunto del caso, y un informe breve en PDF para gerencia. El taller revisa, aprueba y envía la respuesta. MKDL explica las conclusiones a gerencia."
+      ],
+      [
+        "Normal",
+        "El resultado se limita a ese equipo, tarea y periodo. Los demás equipos, periodos y preguntas quedan sin evaluar. El encargo excluye ejecutar una restauración, probar sistemas, implantar medidas y emitir certificaciones."
+      ],
+      [
+        "Heading 1",
+        "Importe cerrado del ejemplo"
+      ],
+      [
+        "table",
+        [
+          [
+            "Concepto",
+            "Importe"
+          ],
+          [
+            "Revisión documental del caso",
+            "1.950,00 €"
+          ],
+          [
+            "IVA general del 21 %",
+            "409,50 €"
+          ],
+          [
+            "Total con IVA antes de retenciones",
+            "2.359,50 €"
+          ]
+        ]
+      ],
+      [
+        "Normal",
+        "Importe máximo para este alcance, con desplazamiento. El taller aprueba por separado la respuesta final y el registro que se puede adjuntar."
+      ]
+    ],
+    [
+      [
+        "Heading 1",
+        "Calendario del supuesto"
+      ],
+      [
+        "Normal",
+        "Consulta el 2 de noviembre de 2026. Aceptación escrita el 11. Visita y documentación completa el 12. Primera entrega el 26 de noviembre, 24 días naturales desde la consulta. Una ronda de comentarios hasta el 10 de diciembre, diez días laborables después. Si los hay, revisión el 17 de diciembre, 45 días naturales desde la consulta. El taller reserva tiempo para aprobarla. Ejemplo de lunes a viernes sin descontar festivos."
+      ],
+      [
+        "Heading 1",
+        "Idioma y acceso pactados en este caso"
+      ],
+      [
+        "Normal",
+        "Visita y reunión en castellano. En este ejemplo, informe y borrador en castellano y euskera. El registro conserva las etiquetas de origen. En otro encargo se acuerda el idioma de cada parte antes de contratar."
+      ],
+      [
+        "Normal",
+        "Gerencia designa a la persona de informática del taller y a la revisora de MKDL. Identificar a ambas por escrito y firmar la confidencialidad antes de mostrar los originales en el taller. Si procede, formalizar primero el anexo de tratamiento de datos."
+      ],
+      [
+        "Normal",
+        "Se autoriza una copia del extracto de cinco filas de Copia_documentos de FICHEROS-01 del 2 al 6 de noviembre. Sin credenciales ni otros registros. Se excluye el uso de IA con las evidencias."
+      ],
+      [
+        "Heading 1",
+        "Intercambio y cierre"
+      ],
+      [
+        "Normal",
+        "Verificar por teléfono las claves públicas PGP y probar envío y recepción con datos inocuos. Asunto neutro, clave privada en el taller y mensajería solo para citas. Ante un envío indebido, avisar sin demora a gerencia y al contacto designado de MKDL por el canal pactado."
+      ],
+      [
+        "Normal",
+        "Registrar la fecha de cierre y confirmar por escrito el borrado de las copias de trabajo a los 90 días naturales del cierre. Documentar aparte las excepciones legales y por reclamaciones. Si hay un encargo de tratamiento, rigen sus instrucciones de devolución o supresión y la ley."
+      ],
+      [
+        "Heading 1",
+        "Pago y aceptación"
+      ],
+      [
+        "Normal",
+        "Pago único por transferencia a los 30 días naturales de recibir la primera entrega, con factura emitida en esa entrega. La factura recogería la retención que procediera en el caso real. La conversación, la visita previa y el presupuesto son gratuitos. El pago siempre es posterior a la aceptación escrita."
+      ],
+      [
+        "Normal",
+        "Aceptar por escrito presupuesto y contrato identificados antes de empezar. Cualquier ampliación requiere aprobación escrita previa de alcance, precio y fecha."
+      ]
+    ]
+  ],
+  "contract": [
+    [
+      [
+        "Title",
+        "Contrato de revisión documental"
+      ],
+      [
+        "Subtitle",
+        "Modelo para el presupuesto ficticio EJ-RD-001"
+      ],
+      [
+        "Normal",
+        "Referencia EJ-RD-001. Esta muestra describe un encargo entre profesionales. El presupuesto de ejemplo de 10 de noviembre de 2026 identifica la pregunta, las evidencias, el calendario y el pago de este supuesto."
+      ],
+      [
+        "Heading 1",
+        "1 Partes y aceptación"
+      ],
+      [
+        "Normal",
+        "Prestadora del ejemplo, MKDL. Cliente del ejemplo, un taller ficticio de Elgoibar. En la versión para firma se indicarán nombre o razón social, NIF, domicilio y, si procede, representante y facultades de cada parte. Las partes aceptarán por escrito el contrato y el presupuesto identificado antes del inicio."
+      ],
+      [
+        "Heading 1",
+        "2 Objeto y límites"
+      ],
+      [
+        "Normal",
+        "Una petición y un taller en Elgoibar. El cliente del taller pide evidencias de que se pueden recuperar los datos. MKDL revisa el registro de cinco ejecuciones de una sola tarea en FICHEROS-01 y determina qué permite afirmar ese registro. El resultado se limita a ese equipo, tarea y periodo. Los demás equipos, periodos y preguntas quedan sin evaluar. El encargo excluye ejecutar una restauración, probar sistemas, implantar medidas y emitir certificaciones."
+      ],
+      [
+        "Normal",
+        "La revisión documenta qué respalda el registro y qué evidencia falta. La aceptación de la respuesta corresponde al cliente del taller."
+      ],
+      [
+        "Heading 1",
+        "3 Visita, entrega y revisión"
+      ],
+      [
+        "Normal",
+        "El taller designará un contacto y facilitará la documentación acordada. La visita de revisión dura hasta cuatro horas y el desplazamiento está incluido."
+      ],
+      [
+        "Normal",
+        "MKDL entrega un borrador editable para el cliente del taller (DOCX o TXT), con el registro CSV como adjunto del caso, y un informe breve en PDF para gerencia. El taller revisa, aprueba y envía la respuesta. MKDL explica las conclusiones a gerencia."
+      ],
+      [
+        "Normal",
+        "La primera entrega se realiza en un máximo de diez días laborables desde que terminan la visita de revisión y la recepción de toda la documentación acordada. El taller puede enviar juntos sus comentarios en una ronda en los diez días laborables posteriores a la entrega. El presupuesto fija la fecha de la versión revisada. El plazo de comentarios no limita la corrección de errores."
+      ],
+      [
+        "Heading 1",
+        "4 Precio y cambios"
+      ],
+      [
+        "Normal",
+        "El presupuesto fija 1.950,00 € de base. Con el IVA general del 21 %, el total asciende a 2.359,50 € antes de retenciones. Pago único por transferencia a los 30 días naturales de recibir la primera entrega, con factura emitida en esa entrega. La factura recogería la retención que procediera en el caso real. La conversación, la visita previa y el presupuesto son gratuitos. El pago siempre es posterior a la aceptación escrita."
+      ],
+      [
+        "Normal",
+        "Las partes aprobarán por escrito el alcance, el precio y la fecha de cualquier ampliación antes de realizarla. Si faltan documentos o se retrasa una visita, MKDL avisará y las partes acordarán cómo afecta al calendario."
+      ]
+    ],
+    [
+      [
+        "Heading 1",
+        "5 Confidencialidad y documentación"
+      ],
+      [
+        "Normal",
+        "Ambas partes usarán la información confidencial solo para este encargo y limitarán su acceso a las personas autorizadas. Cuando una obligación legal exija comunicar información, se limitará la comunicación a lo requerido. El deber de reserva continúa tras el cierre mientras la información conserve su carácter confidencial."
+      ],
+      [
+        "Normal",
+        "MKDL revisará los originales en el taller y conservará solo las copias necesarias y autorizadas. Antes de intercambiar documentos confidenciales se verificará el correo cifrado. La ayuda inicial con PGP cubre una persona, una cuenta y un equipo. La clave privada permanece bajo control del taller. El uso de IA con datos de una consulta requiere autorización expresa previa. Este contrato no autoriza el uso de IA con la documentación del encargo."
+      ],
+      [
+        "Heading 1",
+        "6 Datos personales y cierre"
+      ],
+      [
+        "Normal",
+        "El registro de la muestra usa datos ficticios. Si un encargo real requiere que MKDL trate datos personales por cuenta del taller, ambas partes formalizarán antes del tratamiento el anexo de encargo previsto en el artículo 28 del RGPD. Ese anexo fijará las instrucciones, los datos, las medidas y su devolución o supresión. Esta cláusula no sustituye al anexo."
+      ],
+      [
+        "Normal",
+        "MKDL eliminará las copias de trabajo bajo su control a los 90 días naturales desde el cierre. Se preservarán por separado los documentos que deban conservarse por ley o para atender reclamaciones. Si existe un encargo de tratamiento, se aplicarán sus instrucciones de retorno o borrado y las obligaciones legales correspondientes."
+      ],
+      [
+        "Heading 1",
+        "7 Finalización y desacuerdos"
+      ],
+      [
+        "Normal",
+        "El encargo termina con las entregas y los ajustes acordados. Las partes pueden ponerle fin por escrito de común acuerdo o ejercer los derechos que les correspondan ante incumplimiento. Al terminar, acordarán la entrega de lo realizado y, cuando proceda, su liquidación conforme al presupuesto y a la ley. El acuerdo se rige por la legislación española y se somete a los órganos competentes conforme a ella."
+      ],
+      [
+        "Heading 1",
+        "8 Firma"
+      ],
+      [
+        "Normal",
+        "Lugar y fecha  __________________________________"
+      ],
+      [
+        "Normal",
+        "Firma de la prestadora  __________________________________"
+      ],
+      [
+        "Normal",
+        "Firma de la persona autorizada por el taller  __________________________________"
+      ],
+      [
+        "Normal",
+        "Este ejemplo queda sin firmar."
+      ]
+    ]
+  ]
+}

@@ -12,4 +12,17 @@
 <div class="actions"><a download href="{{ sample.csv }}" type="text/csv">{{ t('Plan de cuatro acciones','Lau ekintzako plana') }} (CSV)</a>
 <a href="/assets/MKDL_Ejemplo_Informe_Gerencia.pdf" hreflang="es" type="application/pdf">{{ t('Informe completo (PDF)','Txosten osoa (PDF gaztelaniaz)') }}</a></div>
 {% endif %}
+{% if key == 'report' %}
+<h3 id="a04">{{ t('¿Te piden demostrar que puedes recuperar los datos?', 'Datuak leheneratu ditzakezula frogatu behar duzu?') }}</h3>
+<p>{{ t('Busca primero el acta de una prueba anterior. Si falta, pide al mantenedor alcance, precio y fecha por separado para preparar y ejecutar el ensayo. Este modelo solo solicita presupuesto.', 'Bilatu aurreko proba baten akta. Halakorik ez badago, eskatu mantentze-zerbitzuari prestaketaren eta probaren irismena, prezioa eta data bereizita. Eredu honekin aurrekontua baino ez da eskatzen.') }}</p>
+<p><a href="{{ sample.trial }}">{{ t('A04 · Pedir presupuesto para una prueba de recuperación (PDF)','A04 · Leheneratze-probaren aurrekontua eskatu (PDF)') }}</a></p>
+<h3>{{ t('Para mantenimiento','Mantentze-taldearentzat') }}</h3>
+<p>{{ t('Comparte el pliego A01 con su catálogo, sin el informe interno. El seguimiento trimestral es una continuación ficticia. START termina con la entrega inicial.', 'Partekatu A01 baldintza-agiria katalogoarekin batera, barne-txostenik gabe. Hiru hilabeteko jarraipena fikziozko adibidea da. START hasierako entregarekin amaitzen da.') }}</p>
+<div class="actions"><a download href="{{ sample.supplier }}">{{ t('A01 · Pliego y catálogo (ZIP)','A01 · Baldintza-agiria eta katalogoa (ZIP)') }}</a>
+<a download href="{{ sample.tracking }}">{{ t('Seguimiento trimestral (CSV)','Hiru hilabeteko jarraipena (CSV)') }}</a></div>
+{% elif key == 'example' %}
+<h3 id="cobertura">{{ t('Si el comprador pide dos módulos','Erosleak bi modulu eskatzen baditu') }}</h3>
+<p>{{ t('Otro caso ficticio muestra cómo separar el alcance, las evidencias y los puntos abiertos de dos módulos relacionados en una misma versión. Es un extracto de entrega, sin una prueba de intrusión real.', 'Beste fikziozko kasu batean, bertsio bereko bi modulu loturen irismena, frogak eta puntu irekiak bereizi ditugu. Entregaren pasarte bat da. Ez da benetako sartze-probarik egin.') }}</p>
+<p><a href="{{ sample.coverage }}">{{ t('EJ-SW-002 · Cobertura conjunta (PDF)','EJ-SW-002 · Estaldura bateratua (PDF)') }}</a></p>
+{% endif %}
 </section>

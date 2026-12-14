@@ -14,7 +14,8 @@ from resvg_py import svg_to_bytes
 from weasyprint import HTML
 
 SOURCE = Path(__file__).parent
-INPUTS = {"samples.py", "samples.html", "samples.css", "samples-es.json", "samples-eu.json"}
+INPUTS = {"annex-es.json", "annex-eu.json", "supplier-eu.csv", "tracking-eu.csv",
+          "samples.py", "samples.html", "samples.css", "samples-es.json", "samples-eu.json"}
 # Keep the provider's A01 brief with its own catalogue. Exclude the separate
 # quarterly scenario from the initial evidence set.
 OT_ANNEXES = (
@@ -24,7 +25,7 @@ OT_ANNEXES = (
     "MKDL_Encargos_Proveedor.csv", "MKDL_Pliego_A02.pdf", "MKDL_Pliego_A04.pdf",
     "MKDL_Pliego_A01.pdf", "MKDL_Catalogo_Proveedor.csv", "MKDL_Revision_Trimestral.csv",
 )
-OT_SHARED = (*OT_ANNEXES, "MKDL_Decisiones_y_Plan.pdf", "MKDL_Muestra_Sintetica.zip",
+OT_SHARED = (*OT_ANNEXES, "muestra-decision.png", "muestra-decision-384.webp", "muestra-decision-1072.webp", "MKDL_Decisiones_y_Plan.pdf", "MKDL_Muestra_Sintetica.zip",
              "MKDL_Encargo_A01.zip")
 OT_SOURCES = sorted(["scripts/ot_check_case.py", "scripts/catalog/ot-report.html",
                      *("assets/" + name for name in OT_ANNEXES if name.endswith(".csv"))])
@@ -180,6 +181,7 @@ def build_samples(root, env, lang, domain, t, save, generated, cases):
         else:
             save("assets/" + name, (originals / name).read_bytes())
     fiction = t("Ejemplo ficticio", "Fikziozko adibidea")
+    extra = json.loads((SOURCE / f"annex-{lang}.json").read_text("utf-8"))
     downloads = {}
     for key, case in cases.items():
         code = {"response": "RD", "report": "OT", "example": "SW"}[key]
@@ -215,7 +217,27 @@ def build_samples(root, env, lang, domain, t, save, generated, cases):
                 if name == "MKDL_Revision_Trimestral.csv":
                     folder += "Seguimiento/"
                 files[folder + name] = (assets / name).read_bytes()
+            links.update(trial="/assets/MKDL_Pliego_A04.pdf", supplier="/assets/MKDL_Encargo_A01.zip",
+                         tracking="/assets/MKDL_Revision_Trimestral.csv")
+            if lang == "eu":
+                def localized_csv(name):
+                    source = (SOURCE / name).read_text("utf-8")
+                    return table(list(csv.reader(StringIO(source), delimiter=";")))
+
+                folder = "Eranskinak-EU/"
+                brief = report(root, env, lang, domain, fiction, extra["A01"])
+                catalog = localized_csv("supplier-eu.csv")
+                pair = {"MKDL-A01-EU.pdf": brief, "MKDL-A01-EU.csv": catalog}
+                for name, blob in pair.items():
+                    save("assets/" + name, blob)
+                    files[folder + "A01/" + name] = blob
+                save("assets/MKDL-A01-EU.zip", archive(pair))
+                links["supplier"] = "/assets/MKDL-A01-EU.zip"
+                emit("trial", "MKDL-A04-EU.pdf", report(root, env, lang, domain, fiction, extra["A04"]), folder)
+                emit("tracking", "MKDL-Jarraipena-EU.csv", localized_csv("tracking-eu.csv"), folder)
         if key == "example":
+            emit("coverage", prefix + "-002.pdf", report(root, env, lang, domain, fiction, extra["coverage"]),
+                 t("03-Dos-modulos/", "03-Bi-modulu/"))
             emit("follow", prefix + "-V1.pdf", report(root, env, lang, domain, fiction, case["follow"]),
                  t("02-Verificacion-opcional/", "02-Aukerako-egiaztapena/"))
         guide = [f"MKDL · {case['service']} · {case['ref']}", fiction, "", case["guide"],

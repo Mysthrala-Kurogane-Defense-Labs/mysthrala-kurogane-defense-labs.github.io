@@ -12,7 +12,8 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from weasyprint import HTML
 
 from identity import render_identity
-from samples import INPUTS as SAMPLE_INPUTS, build_samples, reviewed_samples
+from purchase import build_terms
+from samples import INPUTS as SAMPLE_INPUTS, build_samples, reviewed_samples, report as make_report
 
 SOURCE = Path(__file__).resolve().parent
 ENV = Environment(loader=FileSystemLoader(SOURCE), autoescape=True, undefined=StrictUndefined,
@@ -22,7 +23,8 @@ REVISION = "20261214"
 LEGAL = ("aviso-legal", "privacidad", "cookies", "accesibilidad", "security-policy")
 # List intentional inputs, so editor backups never become publication dependencies.
 CATALOG_INPUTS = {
-    *SAMPLE_INPUTS, "downloads.html",
+    *SAMPLE_INPUTS, "downloads.html", "purchase.py", "purchase-es.json", "purchase-eu.json", "annex.css",
+    "weekly-es.json", "weekly-eu.json",
     "build.py", "identity.py", "requirements.txt", "prices.json", "style.css", "print.css",
     "layout.html", "home.html", "case.html", "bio.html", "catalog.html", "questions.html",
     "contact.html", "info.html", "report.html", "ot-report.html", "software.html", "print.html",
@@ -134,9 +136,23 @@ def build(root, lang, cases):
         save("assets/" + name, blob)
     save("assets/catalog.css", read("style.css"))
     downloads = build_samples(root, ENV, lang, base, t, save, generated, cases)
+    weekly = "/assets/" + t("MKDL-Ofertas-v2.pdf", "MKDL-Eskaintzak.pdf")
+    values = json.loads(read("prices.json"))
+    build_terms(root, lang, t, save)
+    parts = {**values, "step": values["test"] - values["assessment"],
+             "extra": values["extended"] - values["test"],
+             "small": values["test"] + values["verify"], "large": values["extended"] + values["verify"]}
+    amounts = {key: money(value) for key, value in parts.items()}
+    for sku in PRODUCTS["ot"]:
+        euros, remainder = divmod(values[sku], 2)
+        amounts["half_" + sku] = grouped(euros) + (",50 €" if remainder else " €")
+    source = read(f"weekly-{lang}.json")
+    schedule = json.loads(re.sub(r"\{([a-z_]+)\}", lambda m: amounts[m[1]], source))
+    schedule["date"] = email
+    save(weekly[1:], make_report(root, ENV, lang, base, t("Ejemplos ficticios", "Fikziozko adibideak"), schedule))
     common = dict(lang=lang, t=t, other=t("eu", "es"), urls=urls, base=base, names=names,
                   data=data, services=services, prices=prices, pdf=pdf, address=email,
-                  legal=LEGAL, revision=REVISION, cases=list(zip(("proveedores", "copias", "comprador"),
+                  legal=LEGAL, revision=REVISION, weekly=weekly, cases=list(zip(("proveedores", "copias", "comprador"),
                                                                data["cases"], strict=True)))
     products = {s["key"]: s for s in services}
     for key, url in urls.items():
@@ -189,6 +205,7 @@ def build(root, lang, cases):
     for s in services:
         intro.extend(["## " + s["title"], s["lead"], "\n".join(
             f"- {r['name']} · {r['price']} · {r['duration']} · {r['text']}" for r in s["rows"]), s["terms"]])
+    intro.append(f"- [{t('Presupuestos por semanas', 'Aurrekontuak asteka')}]({base}{weekly})")
     markdown = "\n\n".join(intro)
     save("index.md", markdown)
     labels = {"response": t("Informe interno para gerencia", "Zuzendaritzarako barne-txostena"),
@@ -214,9 +231,14 @@ def build(root, lang, cases):
     pages = HTML(string=document, base_url=root.resolve().as_uri() + "/").render()
     if len(pages.pages) != 4:
         raise ValueError(f"{lang}: review overflow before publishing the four-page catalog")
-    save(pdf[1:], pages.write_pdf())
+    for i, sheet in enumerate(pages.pages, 1):
+        gap = sheet.anchors[f"foot-{i}"][1] - sheet.anchors[f"end-{i}"][1]
+        print(lang, "catalog", i, "clearance", round(gap * 25.4 / 96, 1))
+        if gap < 12:
+            raise ValueError(f"{lang} catalogue overlaps the footer on page {i}")
+    save(pdf[1:], pages.write_pdf(pdf_tags=True))
     if lang == "es":
-        generated.add("scripts/ot_check_case.py")
+        generated.update(("scripts/ot_check_case.py", "scripts/render_complete_sample.py", "scripts/build-sample.py"))
         generated.update("scripts/catalog/" + name for name in CATALOG_INPUTS)
     generated.update(("assets/mkdl-logo.svg", "assets/fonts/Barlow-Regular.ttf",
                       "assets/fonts/Barlow-SemiBold.ttf", "assets/kalista-portrait.webp"))

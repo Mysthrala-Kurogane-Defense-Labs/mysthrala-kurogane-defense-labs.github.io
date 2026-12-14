@@ -1,0 +1,465 @@
+{
+  "service": "Presupuestos por semanas",
+  "ref": "2026.12",
+  "pages": [
+    {
+      "role": "Precios sin IVA",
+      "title": "Qué encargo necesitas",
+      "lead": "Elige la decisión que necesitas tomar. Para responder a una petición concreta, consulta también la revisión documental en la web.",
+      "note": [
+        "Cómo leer esta guía",
+        "Páginas 2–6, OT Check. Páginas 7–9, software. Precios orientativos por proyecto. La oferta escrita confirma alcance, equipo, calendario y coste, incluido el desplazamiento que se cotiza aparte en OT."
+      ],
+      "blocks": [
+        [
+          "Trabajo inicial",
+          [
+            [
+              "Modalidad",
+              "Resultado",
+              "Semanas",
+              "Precio"
+            ],
+            [
+              "START",
+              "Prioridades de un proceso",
+              "2",
+              "{start}"
+            ],
+            [
+              "INDUSTRIAL",
+              "Hasta dos procesos y una revisión",
+              "2",
+              "{industrial}"
+            ],
+            [
+              "FOLLOW UP",
+              "Hasta dos procesos y tres revisiones",
+              "2",
+              "{follow}"
+            ],
+            [
+              "Evaluación",
+              "Riesgos priorizados",
+              "1",
+              "{assessment}"
+            ],
+            [
+              "Pentest acotado",
+              "Un módulo",
+              "2",
+              "{test}"
+            ],
+            [
+              "Pentest ampliado",
+              "Dos módulos relacionados",
+              "3",
+              "{extended}"
+            ],
+            [
+              "Verificación",
+              "Adenda opcional",
+              "1",
+              "{verify}"
+            ]
+          ]
+        ],
+        [
+          "Si lo exige tu cliente",
+          "Confirma qué informe acepta, quién debe firmar, si exige independencia o acreditaciones y qué puntos deberán verificarse después."
+        ]
+      ]
+    },
+    {
+      "role": "OT Check  /  Un centro",
+      "title": "Cómo elegir la modalidad",
+      "lead": "La primera entrega llega en dos semanas desde la visita y la recepción de todos los documentos acordados.",
+      "note": [
+        "Una decisión distinta",
+        "Si necesitas una respuesta editable para el comprador, consulta la revisión documental. Ninguna de las dos revisiones ejecuta una restauración."
+      ],
+      "blocks": [
+        [
+          "Alcance por proyecto",
+          [
+            [
+              "Modalidad",
+              "Decisión",
+              "Sin IVA"
+            ],
+            [
+              "START",
+              "Qué priorizar en un proceso.",
+              "{start}"
+            ],
+            [
+              "INDUSTRIAL",
+              "Cómo coordinar hasta dos procesos y revisar una vez los avances.",
+              "{industrial}"
+            ],
+            [
+              "FOLLOW UP",
+              "Cómo justificar cambios a lo largo de tres revisiones.",
+              "{follow}"
+            ]
+          ]
+        ],
+        [
+          "En las tres modalidades",
+          "Informe para dirección, mapa del proceso y matrices editables de activos, dependencias, evidencias y acciones. En la reunión de entrega repasamos prioridades y proponemos responsables. Incluye una ronda de aclaraciones."
+        ],
+        [
+          "Antes de la visita",
+          "Si la línea debe seguir en marcha, la oferta debe precisar con producción qué observaciones son posibles. Pide el total con desplazamiento antes de aprobar el gasto."
+        ]
+      ]
+    },
+    {
+      "role": "OT Check  /  Límites",
+      "title": "Qué cubre cada oferta",
+      "lead": "Una máquina puede incluir varios activos. Contamos como activo cada equipo o instancia con gestión propia.",
+      "note": [
+        "Revisiones remotas tras la entrega",
+        "INDUSTRIAL en la semana 10. FOLLOW UP en las semanas 13, 26 y 39. Actualizamos cada acción con las evidencias recibidas. Las ampliaciones requieren precio y plazo acordados por escrito."
+      ],
+      "blocks": [
+        [
+          "Máximos por centro",
+          [
+            [
+              "Alcance",
+              "START",
+              "INDUSTRIAL",
+              "FOLLOW UP"
+            ],
+            [
+              "Procesos",
+              "1",
+              "2",
+              "2"
+            ],
+            [
+              "Activos",
+              "10",
+              "30",
+              "30"
+            ],
+            [
+              "Segmentos",
+              "2",
+              "4",
+              "4"
+            ],
+            [
+              "Vías remotas",
+              "2",
+              "4",
+              "4"
+            ],
+            [
+              "Proveedores críticos",
+              "2",
+              "3",
+              "3"
+            ],
+            [
+              "Revisiones",
+              "0",
+              "1",
+              "3"
+            ]
+          ]
+        ],
+        [
+          "Semana 1 · Contraste",
+          "Acordamos responsables y fuentes, observamos el proceso en la visita y contrastamos lo declarado con los documentos disponibles."
+        ],
+        [
+          "Semana 2 · Entrega",
+          "Informe, matrices y plan por prioridad. Si hace falta pedir precios, preparamos pliegos separados para comparar propuestas."
+        ]
+      ]
+    },
+    {
+      "role": "OT Check  /  Ejemplos ficticios",
+      "title": "Tres presupuestos de planta",
+      "lead": "Ejemplos sin IVA ni desplazamientos. Cada fila semanal expresa el valor de un hito, no una fecha de cobro.",
+      "note": [
+        "FOLLOW UP · Dos procesos y 28 activos",
+        "Matriz inicial en dos semanas y revisiones a las 13, 26 y 39 semanas de la entrega. Total de {follow}, con dos partes de {half_follow} vinculadas al inicio y al primer informe."
+      ],
+      "blocks": [
+        [
+          "START · Un proceso, ocho activos y un mantenedor",
+          [
+            [
+              "Semana",
+              "Célula CNC",
+              "Importe"
+            ],
+            [
+              "1",
+              "Inventario, responsables y copias disponibles.",
+              "{half_start}"
+            ],
+            [
+              "2",
+              "Matriz de cobertura y encargo al mantenedor.",
+              "{half_start}"
+            ],
+            [
+              "Total",
+              "Entrega inicial.",
+              "{start}"
+            ]
+          ]
+        ],
+        [
+          "INDUSTRIAL · Dos líneas, 24 activos y tres proveedores",
+          [
+            [
+              "Semana",
+              "Asistencia externa",
+              "Importe"
+            ],
+            [
+              "1",
+              "Mapa de responsabilidades de las dos líneas.",
+              "{half_industrial}"
+            ],
+            [
+              "2",
+              "Informe, criterios de cierre y devolución.",
+              "{half_industrial}"
+            ],
+            [
+              "+10",
+              "Revisión tras la entrega.",
+              "Incluida"
+            ],
+            [
+              "Total",
+              "Una revisión.",
+              "{industrial}"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "role": "OT Check  /  Ejemplo ficticio",
+      "title": "Qué falta para cerrar una acción",
+      "lead": "El taller necesita decidir si puede recuperar una máquina tras cambiar los parámetros. La única copia documentada es anterior al cambio.",
+      "note": [
+        "Límite",
+        "La copia documentada no acredita la recuperación. Si falta un acta aceptable, pide presupuesto para una prueba separada con el modelo A04."
+      ],
+      "blocks": [
+        [
+          "Lo que se conserva",
+          "El programa coincide con su copia. Falta identificar la revisión vigente de los parámetros y comprobar si hay una copia posterior al cambio."
+        ],
+        [
+          "Encargos propuestos",
+          [
+            [
+              "Responsable",
+              "Evidencia necesaria",
+              "Estado"
+            ],
+            [
+              "Producción",
+              "T-204 y T-205 registran la selección del programa liberado P-204 Rev. C. No se comprobó su ejecución en máquina.",
+              "Respaldado"
+            ],
+            [
+              "Mantenimiento",
+              "Copia de parámetros posterior al cambio.",
+              "Pendiente"
+            ],
+            [
+              "Integrador",
+              "Acta de recuperación en condiciones acordadas.",
+              "Pendiente"
+            ]
+          ]
+        ],
+        [
+          "Cómo decidir",
+          "Planta confirma la correspondencia de versiones, dónde se guarda la evidencia y el resultado que acepta del proveedor. Mientras falte esa comprobación, la acción sigue abierta."
+        ]
+      ]
+    },
+    {
+      "role": "OT Check  /  Contratación",
+      "title": "Antes de dar la orden",
+      "lead": "Pide un importe total por centro con viaje incluido y deja por escrito las condiciones de la visita.",
+      "note": [
+        "Límites de OT Check",
+        "Entrevistas, documentos y observación acordada. Se excluyen escaneos, intrusión, cambios, restauración, implantación, respuesta a incidentes, operación permanente y certificación."
+      ],
+      "blocks": [
+        [
+          "1 · Describe la decisión",
+          "Indica el objetivo, quién usará el informe, el municipio y la fecha. Evita adjuntos, credenciales, configuraciones y datos de terceros."
+        ],
+        [
+          "2 · Confirma los límites",
+          "Estima procesos, activos, segmentos de red, vías remotas y proveedores críticos. Si faltan cifras, las aclaramos antes de confirmar la modalidad."
+        ],
+        [
+          "3 · Acuerda las condiciones",
+          "Confirma alcance, equipo, disponibilidad, cobertura profesional, confidencialidad, permisos, datos, calendario y pago. Proponemos el 50 % al inicio y el resto a mes vencido tras el primer informe. El contrato fija las condiciones."
+        ],
+        [
+          "4 · Revisa la entrega",
+          "Contrasta informe y matrices con el alcance. Corregimos sin coste los defectos respecto a lo acordado. Cualquier proceso adicional requiere acuerdo previo."
+        ]
+      ]
+    },
+    {
+      "role": "Software  /  Un módulo",
+      "title": "Evaluación de vulnerabilidades",
+      "lead": "Una semana de trabajo sobre una aplicación sencilla o un módulo delimitado, una versión y un entorno de pruebas aislado.",
+      "note": [
+        "Fuera del encargo",
+        "Se excluyen pruebas de intrusión, correcciones, revisión de otras versiones y certificación. Los módulos adicionales requieren otra propuesta."
+      ],
+      "blocks": [
+        [
+          "Cuándo elegirla",
+          "Sirve para priorizar correcciones. Si tu comprador exige una prueba de intrusión, pide directamente la modalidad correspondiente. No se requiere una evaluación previa."
+        ],
+        [
+          "Entrega",
+          "Resumen ejecutivo, inventario de observaciones, impacto, recomendaciones y exclusiones. Identificamos qué se ha podido comprobar y qué requiere confirmación."
+        ],
+        [
+          "Ejemplo ficticio de presupuesto",
+          [
+            [
+              "Semana",
+              "Resultado",
+              "Sin IVA"
+            ],
+            [
+              "1",
+              "Evaluación, informe priorizado y reunión con producto.",
+              "{assessment}"
+            ],
+            [
+              "Total",
+              "Una versión de un módulo.",
+              "{assessment}"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "role": "Software  /  Presupuestos ficticios",
+      "title": "Pruebas de intrusión de software",
+      "lead": "Recibes un informe ejecutivo y otro técnico. Detallan versión, cobertura por módulo, límites, evidencias confidenciales, impacto, prioridades y criterio de cierre de cada hallazgo.",
+      "note": [
+        "Precios alternativos",
+        "Confirmamos complejidad y autorización antes de ampliar. Los hitos no son servicios acumulables. No se garantiza un mínimo de hallazgos ni la ausencia de vulnerabilidades."
+      ],
+      "blocks": [
+        [
+          "Acotado · Un módulo de complejidad moderada",
+          [
+            [
+              "Semana",
+              "Hito",
+              "Sin IVA"
+            ],
+            [
+              "1",
+              "Alcance, evaluación y aviso de incidencias relevantes.",
+              "{assessment}"
+            ],
+            [
+              "2",
+              "Evidencias, informes y reunión.",
+              "{step}"
+            ],
+            [
+              "Total",
+              "Un módulo.",
+              "{test}"
+            ]
+          ]
+        ],
+        [
+          "Ampliado · Dos módulos relacionados",
+          [
+            [
+              "Semana",
+              "Misma versión y entorno aislado común",
+              "Sin IVA"
+            ],
+            [
+              "1",
+              "Alcance aprobado y primer módulo.",
+              "{assessment}"
+            ],
+            [
+              "2",
+              "Segundo módulo y resultados conjuntos.",
+              "{step}"
+            ],
+            [
+              "3",
+              "Cierre, informes conjuntos y reunión.",
+              "{extra}"
+            ],
+            [
+              "Total",
+              "Dos módulos.",
+              "{extended}"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "role": "Software  /  Seguimiento",
+      "title": "Verificación y condiciones",
+      "lead": "Una ronda opcional de {verify} + IVA para un máximo de cinco hallazgos originales en el mismo entorno. La semana empieza cuando la versión corregida está identificada y disponible.",
+      "note": [
+        "Exclusiones",
+        "Sin producción, maquinaria, sistemas ajenos, interrupciones deliberadas, correcciones, revisión integral de código ni certificación. Red corporativa completa aparte. Pago propuesto del 50 % al inicio y el resto a mes vencido tras el primer informe. Verificación aparte."
+      ],
+      "blocks": [
+        [
+          "Total con una ronda, sin contar el tiempo para corregir",
+          [
+            [
+              "Modalidad",
+              "Semanas de trabajo",
+              "Sin IVA"
+            ],
+            [
+              "Acotado",
+              "2 + 1",
+              "{small}"
+            ],
+            [
+              "Ampliado",
+              "3 + 1",
+              "{large}"
+            ]
+          ]
+        ],
+        [
+          "Si quedan puntos abiertos",
+          "Acordamos con el comprador qué cinco priorizar. La adenda indica estado y límites. Los excluidos de la ronda quedan sin verificar. Una corrección insuficiente queda revisada y abierta. Si necesitas cubrirlos todos o repetir la ronda, pide precio y plazo antes de firmar."
+        ],
+        [
+          "Antes de contratar",
+          "Confirma con el comprador alcance, responsables, firma y acreditaciones. Acordamos por escrito disponibilidad, cobertura profesional, permisos del titular y terceros, aislamiento, interrupción y custodia. Identificamos y acordamos cualquier especialista externo antes de compartir datos."
+        ]
+      ]
+    }
+  ]
+}
