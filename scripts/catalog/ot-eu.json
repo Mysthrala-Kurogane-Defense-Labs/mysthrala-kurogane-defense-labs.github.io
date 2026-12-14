@@ -455,6 +455,7 @@
   "Validar conservación del programa liberado": "Baieztatu onartutako programa gorde dela",
   "Fabricante o mantenedor CNC": "CNC fabrikatzailea edo mantentzailea",
   "Abierto: evidencia de conservación por objeto pendiente": "Irekita, objektuaren kontserbazio-froga falta da",
+  "Pendiente de conciliar identidad, ticket, autorización y ventana de acceso según A02": "Identitatea, tiketa, baimena eta sarbide-tartea A02ren arabera alderatzeke",
   "Parámetros CNC M-01": "M-01 CNC parametroak",
   "Copia revisión 1; revisión 2 y extractos con contenido discordante": "1. berrikuspeneko kopia, erregistratutako 2. berrikuspena eta 2. berrikuspenaren etiketa duten bi pasarte, eduki desberdinekoak",
   "Resolver revisión válida con ingeniería y fabricante antes de conservar": "Argitu berrikuspen egokia ingeniaritzarekin eta fabrikatzailearekin, gorde aurretik",

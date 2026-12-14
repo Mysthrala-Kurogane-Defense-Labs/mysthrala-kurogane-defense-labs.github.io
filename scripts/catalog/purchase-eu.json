@@ -130,7 +130,11 @@
       [
         "Normal",
         "Irismen horretarako gehieneko zenbatekoa, joan-etorria barne. Lantegiak bereiz onartuko ditu azken erantzuna eta erantsi daitekeen erregistroa."
-      ]
+      ],
+      ["Heading 1", "Lantegiarentzat · Alderatu eskaintzak bidalketa onartu aurretik"],
+      ["field", ["MKDLren guztizkoa BEZik gabe", "zenbatekoa, joan-etorria barne"]],
+      ["field", ["Kanpoko kostua BEZik gabe", "zenbatekoa, eskaintzaren zain edo ez dagokio"]],
+      ["field", ["Barne-onarpenerako azken eguna", "urtea/hila/eguna"]]
     ],
     [
       [

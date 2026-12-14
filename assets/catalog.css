@@ -147,10 +147,10 @@ a:focus-visible, summary:focus-visible, [tabindex="0"]:focus-visible {
 .contact-box .btn:hover { background: var(--soft) }
 .contact-box .btn:focus-visible { outline-color: white }
 .contact-box p { max-width: 76ch }
-.service-enquiries { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; padding: 0; list-style: none }
-.service-enquiries li { margin: 0 }
-.service-enquiries a { display: inline-flex; align-items: center; min-height: 44px }
-.service-enquiries a:focus-visible { outline-color: white }
+.service-enquiries, .trial-files { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; padding: 0; list-style: none }
+.service-enquiries li, .trial-files li { margin: 0 }
+.service-enquiries a, .trial-files a { display: inline-flex; align-items: center; min-height: 44px }
+.contact-box a:focus-visible { outline-color: white }
 .site-footer {
   justify-content: space-between;
   align-items: flex-start;
@@ -381,7 +381,7 @@ summary + p, details[open] summary { margin-bottom: .8rem }
   width: 100%;
 }
 .option .recovery { font-size: 1rem }
-.option .recovery a, .option .rate a { color: var(--violet); text-decoration: underline }
+.option .recovery a, .option .rate a, .option .access-reminder a { color: var(--violet); text-decoration: underline }
 .option .example-link {
   display: inline-flex;
   margin-top: 0;

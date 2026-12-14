@@ -80,7 +80,8 @@ def document(pages, terms, lang, logo, reference="EJ-RD-001"):
         for index, (kind, content) in enumerate(page):
             if kind == "field":
                 field_number += 1
-                add_field(doc.add_paragraph(), *content, field_number, reference.split("-")[-1])
+                prefix = "RD" if reference == "EJ-RD-001" else reference.split("-")[-1]
+                add_field(doc.add_paragraph(), *content, field_number, prefix)
                 continue
             if kind != "table":
                 p = doc.add_paragraph(content, style=kind)

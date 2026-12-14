@@ -1,6 +1,7 @@
 """Verify reciprocal navigation and shared pricing after packaging both checkouts."""
 from collections import Counter
 import csv
+from datetime import datetime
 from io import StringIO
 import json
 from pathlib import Path
@@ -146,7 +147,17 @@ def check_samples(folder, pages, domain):
                 dates = (("26/11/2026", "17/12/2026", "18/12/2026", "21/12/2026") if lang == "ES"
                          else ("2026/11/26", "2026/12/17", "2026/12/18", "2026/12/21"))
                 with ZipFile(assets / (docs[0] + ".docx")) as quote:
-                    paragraphs = ElementTree.fromstring(quote.read("word/document.xml")).findall(".//{*}p")
+                    document = ElementTree.fromstring(quote.read("word/document.xml"))
+                    paragraphs = document.findall(".//{*}p")
+                    controls = document.findall(".//{*}sdt")
+                    labels = (["Total de MKDL sin IVA", "Coste externo sin IVA", "Fecha límite de aprobación interna"]
+                              if lang == "ES" else
+                              ["MKDLren guztizkoa BEZik gabe", "Kanpoko kostua BEZik gabe", "Barne-onarpenerako azken eguna"])
+                    for control, label in zip(controls, labels, strict=True):
+                        props = control.find("{*}sdtPr")
+                        alias = props.find("{*}alias")
+                        check(props.find("{*}text") is not None and props.find("{*}lock") is None
+                              and alias is not None and label in alias.attrib.values(), f"{base}: check {label}")
                     schedule = ["".join(p.itertext()) for p in paragraphs]
                     incidents = (("envío indebido", "pérdida del extracto", "sospecha de acceso no autorizado",
                                   "avisar sin demora") if lang == "ES" else
@@ -201,7 +212,7 @@ def check_samples(folder, pages, domain):
                       f"{base}: check the full report, provider briefs and tables")
                 blank = Path(template).name
                 title, entries = csv_rows(assets / blank)
-                check("/assets/" + blank in page.links and len(title) == 11 and len(entries) == count
+                check("/assets/" + blank in page.links and len(title) == 12 and len(entries) == count
                       and all(not any(row) for row in entries), f"{base}: expected one empty row per action")
                 check(title[1:3] == (["Proceso", "Proveedor"] if lang == "ES" else ["Prozesua", "Hornitzailea"]),
                       f"{base}: distinguish the process and supplier for each action")
@@ -216,12 +227,17 @@ def check_samples(folder, pages, domain):
                       f"{base}: missing two-supplier example")
                 closed, pending = partial
                 states = ("Cerrada", "Pendiente") if lang == "ES" else ("Itxita", "Egiteke")
-                check(closed[0] == pending[0] and closed[0].startswith("A01 ") and all(closed)
+                check(closed[0] == pending[0] and closed[0].startswith("A01 ") and all(closed[:-1]) and not closed[-1]
                       and (closed[8], pending[8]) == states
                       and all(pending[:9]) and closed[9] == closed[10] == pending[10] and not pending[9]
                       and all(row[5] != row[6] for row in partial)
                       and all(closed[i] != pending[i] for i in (1, 2, 5, 6, 7, 8)),
                       f"{base}: the second A01 supplier must stay open")
+                internal, date_format = (("Próxima comprobación interna", "%d/%m/%Y") if lang == "ES" else
+                                         ("Hurrengo barne-egiaztapena", "%Y/%m/%d"))
+                check(title[-1] == internal and datetime.strptime(pending[11], date_format)
+                      > datetime.strptime(pending[10], date_format),
+                      f"{base}: schedule the workshop check after the supplier review")
                 followup, _ = csv_rows(assets / "MKDL_Revision_Trimestral.csv")
                 check([title[i] for i in (0, 3, 6, 7, 8, 9, 10)] == [followup[i] for i in (1, 6, 3, 4, 8, 9, 10)],
                       f"{base}: check tracking fields against the example")
@@ -314,6 +330,11 @@ def check_ot_pair(es, eu, parser):
                   and all(not row[10] for row in original), f"Check the blank review dates in {name}")
         for src, dst in zip(original, translated, strict=True):
             check(all(src[i] == dst[i] for i in indexes), f"Outdated references in {name}")
+            if stem == "Catalogo_Proveedor" and src[1] == "OR24":
+                check(src[10] == "A02" and all(word in src[14] for word in
+                      ("identidad", "ticket", "autorización", "ventana", "A02"))
+                      and all(word in dst[14] for word in ("Identitatea", "tiketa", "baimena", "sarbide-tartea", "A02")),
+                      f"{name}: OR24 closes on reconciliation of access records under A02")
             if stem == "Matriz_Sintetica":
                 check(src[24] == "Pendiente de asignar tras aprobación" and dst[24] == "Onartu ondoren esleitzeke",
                       f"Wrong next review for {src[2]}")
@@ -451,8 +472,15 @@ def main(es, eu):
             for slug in ("index", contact, catalog):
                 html = (folder / f"{slug}.html").read_text(encoding="utf-8")
                 section = parser()
-                section.feed(html.partition('id="contacto"')[2].partition("</section>")[0])
+                block = html.partition('id="contacto"')[2].partition("</section>")[0]
+                section.feed(block)
                 section.close()
+                language = "ES" if domain == "mkdl.jp" else "EU"
+                check(all(f"/assets/MKDL-A04-{language}.{ext}" in section.links for ext in ("docx", "txt")),
+                      f"{domain}/{slug}: add both editable A04 files to contact")
+                check("/muestra-respuesta.html#autorizacion" in section.links
+                      and ("sin adjuntos" if language == "ES" else "eranskinik gabe") in block,
+                      f"{domain}/{slug}: explain when to authorise access to originals")
                 mail = {s for s in section.links if s.startswith("mailto:")}
                 check(guided < mail, f"{domain}/{slug}: expected guided and general enquiries in contact")
             check_samples(folder, pages, domain)
