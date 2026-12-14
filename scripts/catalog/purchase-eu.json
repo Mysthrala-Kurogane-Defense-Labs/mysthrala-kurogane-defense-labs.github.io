@@ -18,7 +18,7 @@
       ["field", ["Hitzartutako datak", "plana, proba eta akta sinatuaren entrega"]],
       ["field", ["Epeak", "barne-onarpena eta erosleari erantzuteko azken eguna"]],
       ["Heading 1", "3. Bazkideentzako proposamena"],
-      ["field", ["Erabakia", "akta erabili, argibideak eskatu edo gastua proposatu, arrazoia, arduraduna eta data"]],
+      ["field", ["Erabakia", "akta erabili, argibideak eskatu, gastua proposatu edo erosketa baztertu edo atzeratu kostuagatik, epeagatik edo irismenagatik. Adierazi arrazoia, arduraduna eta data"]],
       ["Normal", "Fitxak ez du lanik baimentzen. Prestaketa eta proba bereizita baimendu behar dira. Huts egindako probak ez du leheneratzea frogatzen."]
     ]
   },
@@ -31,6 +31,7 @@
       ["field", ["Enkargua eta helburua", "jatorrizkoaren erreferentzia, ekipoa, aldia, ikusgai dauden eremuak eta galdera"]],
       ["field", ["Baimendutako pertsonak", "nork ikusiko duen jatorrizkoa, nork jasoko duen zatia eta zertarako"]],
       ["field", ["Aurretiko akordioak", "konfidentzialtasuna eta, hala badagokio, datuak tratatzeko eranskina"]],
+      ["field", ["Ezabaketaren jarraipena", "sinatzean, zehaztu nork eskatuko duen datuak ezabatu edo itzuli izanaren egiaztagiria"]],
       ["field", ["Jatorrizkoa ikusteko baimena", "eman edo ukatu, arduraduna, data eta erabakiaren erreferentzia"]],
       ["Heading 1", "2. Zer atera daitekeen lantegitik"],
       ["field", ["Jatorria", "ekipoa, ataza, erregistroa eta aldi zehatza"]],
@@ -41,7 +42,7 @@
       ["field", ["Posta zifratuaren proba", "datu kaltegabeen bidalketa eta harrera, emaitza eta data"]],
       ["field", ["Gorabeherak", "nori jakinarazi behar zaion berehala eta zein kanaletatik"]],
       ["Normal", "Eredu honetan ezin da adimen artifizialik erabili frogekin."],
-      ["field", ["Zatia ikusteko baimena", "eman edo ukatu, arduraduna, data eta erreferentzia"]],
+      ["field", ["Zatia ikusteko baimena", "zuzendaritzak hartzaileari zatia bidaltzea baimendu edo ukatu, arduraduna, data eta erreferentzia"]],
       ["Heading 1", "3. Erosleari bidali aurretik"],
       ["field", ["Bidalketa", "hartzailea, erantzunaren bertsioa, eranskinaren izena eta bertsio zehatza"]],
       ["field", ["Zuzendaritzaren azken erabakia", "bidalketa onartu edo baztertu, arduraduna, data eta erreferentzia"]],
@@ -50,6 +51,52 @@
       ["field", ["Itxiera", "data, arduraduna eta kopiak ezabatzeko edo itzultzeko aurreikusitako data"]],
       ["field", ["Idatzizko berrespena", "ekintza, data, arduraduna eta egiaztagiriaren erreferentzia"]],
       ["field", ["Salbuespenak", "zer gordeko den bereiz, lege-oinarria edo erreklamazioa eta epea"]]
+    ]
+  },
+  "a01": {
+    "stamp": "ESKAINTZA-ESKAERA · EZ DU SARBIDERIK BAIMENTZEN",
+    "rows": [
+      ["Title", "A01 · Kopiak gordetzea"],
+      ["Normal", "Erantsi hornitzaileari dagozkion objektuen katalogoa. Bereizi objektu bakoitzean zer dagoen gordeta eta zer falta den. Kopia gordetzeak ez du frogatzen makina leheneratu daitekeenik."],
+      ["Heading 1", "1. Irismena eta arduradunak"],
+      ["field", ["Hartzailea", "enpresa, solaskidea eta aurrekontuan jaso beharreko zatia"]],
+      ["field", ["Lantegia", "solaskidea, eskaeraren erreferentzia, makina eta prozesua"]],
+      ["field", ["Epeak", "eskaintza jasotzeko eta lana entregatzeko azken egunak"]],
+      ["field", ["Erantsitako katalogoa", "izena, berrikuspena, objektuen kodeak, arduraduna eta loturak"]],
+      ["field", ["Abiapuntua", "eskura dauden kopiak, egiaztatu beharreko bertsioak eta gabeziak"]],
+      ["Normal", "M-01 adibidean, AS05ek konfigurazioa hartzen du. OR24ren identitatea eta baimena A02ri dagozkio soilik. Bi kopia bat ez badatoz, argitu ingeniaritzarekin eta fabrikatzailearekin zein den baliozkoa."],
+      ["Heading 1", "2. Eskaintza objektuka"],
+      ["field", ["Lana eta kostua", "balioztatzea, bilaketa, esportazioa edo berreraikuntza, prezioa eta epea objektuka"]],
+      ["field", ["Onartzeko froga", "paketea, bertsioa, bateragarritasuna, metodoa, kokapena, zaintzailea eta akta sinatua"]],
+      ["Normal", "Zehaztu zer geratu den irekita eta nork egiaztatuko duen. Ez gainidatzi kopiarik. Leheneratze-probak beste eskaera bat eta beste baimen bat behar ditu."],
+      ["Heading 1", "3. Esku hartu aurreko baldintzak"],
+      ["field", ["Ekoizpenean duen eragina", "linea gelditu gabe beha daitekeena, mugak, tartea eta ordezko laguntza"]],
+      ["field", ["Eskaintza osoa", "zenbatekoa BEZik gabe, joan-etorria, mendekotasunak, salbuespenak eta indarraldia"]],
+      ["field", ["Baimen bereizia", "nork onartu behar duen, irismena eta eskatuko den idatzizko baimenaren erreferentzia"]],
+      ["Normal", "Eskaera honek eta prezioa onartzeak ez dute sarbiderik edo aldaketarik baimentzen. Esku hartu aurretik lantegiaren idatzizko baimen bereizia behar da."]
+    ]
+  },
+  "a02": {
+    "stamp": "ESKAINTZA-ESKAERA · EZ DU SARBIDERIK BAIMENTZEN",
+    "rows": [
+      ["Title", "A02 · Laguntzarako sarbidea"],
+      ["Normal", "Eskatu hornitzaile bakoitzari bere zatia soilik. Bereizi erregistroen egiaztapena eta aldaketen aurrekontua. Ez erantsi kredentzialik edo barne-txostenik."],
+      ["Heading 1", "1. Irismena eta arduradunak"],
+      ["field", ["Hartzailea", "enpresa, solaskidea eta aurrekontuan jaso beharreko zatia"]],
+      ["field", ["Lantegia", "solaskidea, eskaeraren erreferentzia, makina eta prozesua"]],
+      ["field", ["Epeak", "eskaintza jasotzeko eta lana entregatzeko azken egunak"]],
+      ["field", ["Lanaren banaketa", "mantentze-taldeko solaskidea, fabrikatzailea, informatika eta bakoitzaren mugak"]],
+      ["field", ["Eskuragarri dauden datuak", "baimendutako erreferentziak, aztertutako aldia eta falta dena"]],
+      ["Normal", "M-01 adibidean, OR24 A02ri dagokio. E11 esportazioak ez du iraungitze-data jasotzen. Zehaztu zer falta den egiaztatzeko. Ez errepikatu A01en jasotako AS05en konfigurazioaren kontserbazioa."],
+      ["Heading 1", "2. Eskaintza eta onartzeko irizpidea"],
+      ["field", ["Lana eta kostua", "erregistroak alderatzeko eta proposatutako aldaketa bakoitzerako prezioa eta epea"]],
+      ["field", ["Onartzeko froga", "identitatea, tiketa, onarpena, adostutako tartea, itxiera eta salbuespenak"]],
+      ["Normal", "Jaso desadostasunak eta falta diren erregistroak. Esku hartu aurretik, adostu lantegiarekin nola eutsi laguntza-zerbitzuari."],
+      ["Heading 1", "3. Esku hartu aurreko baldintzak"],
+      ["field", ["Ekoizpenean duen eragina", "linea gelditu gabe beha daitekeena, mugak, tartea eta ordezko laguntza"]],
+      ["field", ["Eskaintza osoa", "zenbatekoa BEZik gabe, joan-etorria, mendekotasunak, salbuespenak eta indarraldia"]],
+      ["field", ["Baimen bereizia", "nork onartu behar duen, irismena eta eskatuko den idatzizko baimenaren erreferentzia"]],
+      ["Normal", "Eskaera honek eta prezioa onartzeak ez dute sarbiderik edo aldaketarik baimentzen. Esku hartu aurretik lantegiaren idatzizko baimen bereizia behar da."]
     ]
   },
   "trial": {
@@ -184,7 +231,7 @@
       ],
       [
         "Normal",
-        "FICHEROS-01 ekipoko Copia_documentos atazaren azaroaren 2tik 6rako bost lerroen kopia bakarra baimendu da. Kredentzialik edo bestelako erregistrorik gabe. Ezin da adimen artifizialik erabili frogekin."
+        "Aurrekontua sinatzeak ez du erregistro-zatia lantegitik ateratzeko baimenik ematen. Zuzendaritzak baimen-orriaren 2. atalean hartuko du erabakia. MKDLko berrikusleari kopia bakarra ematea proposatzen da, FICHEROS-01 ekipoko Copia_documentos atazaren azaroaren 2tik 6rako bost lerroekin eta onartutako eremuekin. Kredentzialik edo bestelako erregistrorik gabe. Ezin da adimen artifizialik erabili frogekin."
       ],
       [
         "Heading 1",

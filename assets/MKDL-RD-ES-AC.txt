@@ -6,6 +6,7 @@ Abre una hoja por original y extracto previsto. Rellena cada apartado cuando cor
 Encargo y finalidad  [referencia del original, equipo, periodo, campos visibles y pregunta]
 Personas autorizadas  [quién consulta el original, quién recibe el extracto y para qué]
 Acuerdos previos  [confidencialidad y anexo de tratamiento, si procede]
+Seguimiento del borrado  [al firmar, designa quién pedirá el justificante de borrado o devolución]
 Consulta del original  [autoriza o deniega, responsable, fecha y referencia del acuerdo]
 2. Qué puede salir del taller
 Origen  [equipo, tarea, registro y periodo exacto]
@@ -16,7 +17,7 @@ Huellas PGP  [huellas de las claves públicas cotejadas por teléfono, resultado
 Prueba de correo cifrado  [envío y recepción con datos inocuos, resultado y fecha]
 Incidentes  [a quién avisar sin demora y por qué canal]
 Este modelo excluye el uso de IA con las evidencias.
-Acceso al extracto  [autoriza o deniega, responsable, fecha y referencia del acuerdo]
+Acceso al extracto  [gerencia autoriza o deniega la salida al destinatario indicado, responsable, fecha y referencia]
 3. Antes de enviar al comprador
 Envío propuesto  [destinatario, versión de la respuesta, nombre y versión exacta del adjunto]
 Decisión final de gerencia  [aprueba o rechaza el envío, responsable, fecha y referencia]

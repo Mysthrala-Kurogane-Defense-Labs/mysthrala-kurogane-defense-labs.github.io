@@ -1,0 +1,20 @@
+SOLICITUD DE OFERTA · SIN AUTORIZACIÓN DE ACCESO
+
+A02 · Acceso de soporte
+Solicita a cada proveedor solo su parte. Separa la comprobación de los registros disponibles del presupuesto de cambios. No adjuntes credenciales ni el informe interno.
+1. Alcance y responsables
+Destinatario  [empresa, persona de contacto y parte que debe presupuestar]
+Taller  [contacto, referencia de la petición, máquina y proceso]
+Plazos  [fecha límite de la oferta y fecha necesaria para la entrega]
+Reparto  [contacto de mantenimiento, fabricante, informática y límites de cada parte]
+Datos disponibles  [referencias autorizadas, periodo revisado y datos que faltan]
+En el ejemplo M-01, OR24 corresponde a A02. E11 no documenta la fecha de caducidad. Indica qué falta por comprobar. No dupliques la conservación de la configuración de AS05 en A01.
+2. Oferta y criterio de aceptación
+Trabajo y coste  [precio y plazo para contrastar registros y para cada cambio propuesto]
+Evidencia para aceptar  [identidad, ticket, aprobación, ventana acordada, cierre y excepciones]
+Identifica las discrepancias y los registros pendientes. Acordad con el taller cómo mantener el soporte disponible antes de cualquier intervención.
+3. Condiciones antes de intervenir
+Impacto en producción  [observaciones sin parada, restricciones, ventana y alternativa de soporte]
+Oferta total  [importe sin IVA, viaje, dependencias, exclusiones y vigencia]
+Autorización independiente  [quién debe aprobar, alcance y referencia del permiso escrito que se exigirá]
+Esta solicitud y la aceptación del precio no autorizan accesos ni cambios. Antes de intervenir, se requiere permiso escrito independiente del taller.

@@ -109,7 +109,7 @@ def previews(data):
         yield f"muestra-decision-{width}.webp", buf.getvalue()
 
 
-def complete_report(root, env, attachments, archive, table, trial):
+def complete_report(root, env, attachments, archive, table, worksheets):
     case, requests, local = translation()
     sections = chapters(case, local)
     for section in sections:
@@ -135,11 +135,12 @@ def complete_report(root, env, attachments, archive, table, trial):
     attachments.update(previews(attachments["MKDL_Decisiones_y_Plan.pdf"]))
     attachments.update({old: attachments[new] for old, new in ALIASES.items()})
     standalone = {
-        "assets/MKDL-A04-EU.docx": trial[0],
-        "assets/MKDL-A04-EU.txt": trial[1],
         "muestra-ot-check.html": template.render(**parts, mode="offline").encode(),
         "IRAKURRI.txt": (SOURCE / "ot-offline-eu.txt").read_text("utf-8").encode(),
     }
+    for code, key in (("A01", "a01"), ("A02", "a02"), ("A04", "trial")):
+        for ext, blob in zip(("docx", "txt"), worksheets[key], strict=True):
+            standalone[f"assets/MKDL-{code}-EU.{ext}"] = blob
     for name, blob in offline_styles(ORIGINALS):
         standalone["assets/" + name] = blob
     for name in ("sample.css", "mkdl-logo.svg", "mkdl-icon.svg"):

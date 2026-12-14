@@ -10,6 +10,10 @@
 <p>{{ t('El presupuesto de ejemplo incluye el informe y el borrador en dos idiomas. Este paquete contiene la versión en castellano.', 'Adibideko aurrekontuak txostena eta zirriborroa bi hizkuntzatan jasotzen ditu. Pakete honetan euskarazko bertsioa dago.') }}
 <a href="{{ sample.other_zip }}" hreflang="{{ other }}" type="application/zip">{{ t('Descargar el paquete en euskera (ZIP)', 'Deskargatu paketea gaztelaniaz (ZIP)') }}</a></p>
 <h3>{{ t('Para preparar el pedido','Eskaera prestatzeko') }}</h3>
+<p>{{ t('La ficha de homologación contiene los datos reales de MKDL. Está separada de las muestras en la carpeta 00 del ZIP.', 'Homologazio-fitxan MKDLren benetako datuak daude. ZIP fitxategiko 00 karpetan dago, adibideetatik bereizita.') }}
+<a href="{{ supplier }}">{{ t('Ficha de homologación (PDF)', 'Homologazio-fitxa (PDF)') }}</a></p>
+<p>{{ t('Para responder a una sola pregunta del comprador, el taller hace tres comprobaciones. El registro acredita cinco ejecuciones de la tarea de copia. Queda por demostrar qué datos se recuperaron y en cuánto tiempo.', 'Eroslearen galdera bakarrari erantzuteko, lantegiak hiru egiaztapen egiten ditu. Erregistroak kopia-ataza bost aldiz gauzatu dela jasotzen du. Zer datu eta zenbat denboran leheneratu diren frogatu behar da oraindik.') }}
+<a download href="{{ sample.continuity }}">EJ-RD-001 · {{ t('Cuestionario de continuidad (CSV)', 'Jarraikortasunari buruzko galdetegia (CSV)') }}</a></p>
 <p>{{ t('En otro caso ficticio, el taller puede justificar la revisión de permisos, pero sigue comprobando una baja. El cuestionario separa las dos preguntas, las evidencias, los responsables y el estado de cada respuesta.', 'Beste fikziozko kasu batean, lantegiak baimenen berrikuspena froga dezake, baina baja bat egiaztatzen ari da oraindik. Galdetegiak bi galderak, frogak, arduradunak eta erantzun bakoitzaren egoera bereizten ditu.') }}</p>
 <p><a download href="{{ sample.questionnaire }}">EJ-AC-001 · {{ t('Cuestionario de accesos (CSV)','Sarbideei buruzko galdetegia (CSV)') }}</a></p>
 {% elif key == 'example' %}
@@ -32,6 +36,11 @@
 <a download href="{{ sample.trial_text }}">{{ t('Editar A04 en texto (TXT)', 'Editatu A04 testu arruntean (TXT)') }}</a></div>
 <p><a href="{{ sample.trial }}">{{ t('A04 · Ejemplo ficticio M-01 (PDF)','A04 · M-01 fikziozko adibidea (PDF)') }}</a></p>
 <h3>{{ t('Para mantenimiento','Mantentze-taldearentzat') }}</h3>
+<p>{{ t('Para pedir oferta, adapta un pliego por proveedor. Indica el plazo y el impacto en producción. La intervención requiere autorización escrita aparte.', 'Eskaintza eskatzeko, egokitu baldintza-agiri bana hornitzaile bakoitzarentzat. Zehaztu epea eta ekoizpenean duen eragina. Esku hartzeko beste idatzizko baimen bat behar da.') }}</p>
+{% for code, purpose, docx, txt in [('A01', t('Conservación de copias', 'Kopiak gordetzea'), sample.a01_docx, sample.a01_txt), ('A02', t('Acceso de soporte', 'Laguntzarako sarbidea'), sample.a02_docx, sample.a02_txt)] %}
+<div class="actions"><a download href="{{ docx }}">{{ code }} · {{ purpose }} (DOCX)</a>
+<a download href="{{ txt }}">{{ code }} · {{ purpose }} (TXT)</a></div>
+{% endfor %}
 <p>{{ t('Comparte el pliego A01 con su catálogo y conserva el informe interno en el taller.', 'Partekatu A01 baldintza-agiria katalogoarekin batera eta gorde barne-txostena lantegian.') }}</p>
 <div class="actions"><a download href="{{ sample.supplier }}">{{ t('A01 · Pliego y catálogo (ZIP)','A01 · Baldintza-agiria eta katalogoa (ZIP)') }}</a>
 <a href="/assets/MKDL_Pliego_A02.pdf">{{ t('A02 · Condiciones del acceso de soporte (PDF)','A02 · Laguntzarako sarbidearen baldintzak (PDF)') }}</a></div>
@@ -49,5 +58,9 @@
 <div class="actions"><a href="{{ sample.coverage }}">{{ t('EJ-SW-002 · Cobertura conjunta (PDF)','EJ-SW-002 · Estaldura bateratua (PDF)') }}</a>
 <a href="{{ sample.coverage_follow }}">{{ t('EJ-SW-002 · Adenda de C-02 (PDF)','EJ-SW-002 · C-02ren eranskina (PDF)') }}</a>
 <a download href="{{ sample.coverage_csv }}" type="text/csv">{{ t('EJ-SW-002 · Registro de los dos módulos (CSV)','EJ-SW-002 · Bi moduluen erregistroa (CSV)') }}</a></div>
+<p>{{ t('Producto tiene como objetivo corregir C-02 el 11 de diciembre. La verificación del día 14 se registra aparte. La decisión de envío sigue pendiente.', 'Produktu-taldearen helburua abenduaren 11rako C-02 zuzentzea da. Hilaren 14ko egiaztapena bereiz jaso da. Bidaltzeko erabakia hartzeke dago.') }}</p>
+<h3>{{ t('Qué puede recibir el comprador', 'Zer jaso dezake erosleak?') }}</h3>
+<p>{{ t('Tras la autorización del fabricante, comparte solo el informe aprobado y el archivo identificado. Conserva el ZIP y el registro en la empresa.', 'Fabrikatzailearen baimena jaso ondoren, partekatu onartutako txostena eta identifikatutako fitxategia soilik. Gorde ZIPa eta erregistroa enpresan.') }}
+<a href="{{ sample.buyer }}">{{ t('Informe de seguridad para el comprador · ejemplo (PDF)', 'Eroslearentzako segurtasun-txostena · adibidea (PDF)') }}</a></p>
 {% endif %}
 </section>

@@ -390,7 +390,7 @@ def supplier_requests(case):
             ),
             (
                 "Punto de partida disponible",
-                "El procedimiento PR-SOP-02 exige aprobación de mantenimiento, identidad nominativa, ventana y registro de cierre. Una exportación ficticia muestra identidad genérica habilitada sin caducidad; no se aportan registros que vinculen esa identidad con VPN ni demuestren exposición, sesiones o MFA. El cliente facilitará procedimiento y extractos autorizados sin credenciales. Se requiere aclarar la discrepancia, no presumir una intrusión.",
+                "El procedimiento PR-SOP-02 exige aprobación de mantenimiento, identidad nominativa, ventana y registro de cierre. La exportación ficticia muestra una cuenta genérica habilitada. No documenta la fecha de caducidad. No se aportan registros que vinculen esa identidad con VPN ni demuestren exposición, sesiones o MFA. El cliente facilitará procedimiento y extractos autorizados sin credenciales. Se requiere aclarar la discrepancia, no presumir una intrusión.",
             ),
             (
                 "Resultado solicitado",

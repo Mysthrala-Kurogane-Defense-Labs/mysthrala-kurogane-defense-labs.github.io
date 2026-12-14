@@ -146,7 +146,6 @@ def build(root, lang, cases):
     save("assets/catalog.css", read("style.css"))
     css_version = hashlib.sha256((root / "assets/catalog.css").read_bytes()).hexdigest()[:12]
     worksheets = build_terms(root, lang, t, save)
-    downloads = build_samples(root, ENV, lang, DOMAINS, t, save, worksheets, cases)
     supplier = f"/assets/MKDL-HOM-{lang.upper()}.pdf"
     card = data["supplier"]
     card["pages"][0]["lead"] = (
@@ -154,6 +153,7 @@ def build(root, lang, cases):
         f'{PROVIDER["address"]}. {email}'
     )
     save(supplier[1:], make_report(root, ENV, lang, base, t("Datos de MKDL", "MKDLren datuak"), card))
+    downloads = build_samples(root, ENV, lang, DOMAINS, t, save, worksheets, cases)
     weekly = "/assets/" + t("MKDL-Ofertas-v2.pdf", "MKDL-Eskaintzak.pdf")
     values = json.loads(read("prices.json"))
     parts = {**values, "step": values["test"] - values["assessment"],

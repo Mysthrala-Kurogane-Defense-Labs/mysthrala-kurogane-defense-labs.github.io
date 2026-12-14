@@ -126,13 +126,13 @@ def build_terms(root, lang, t, save):
         raise ValueError(f"{lang}: check EJ-RD-001 contract against its quote")
     for key, name in commercial_files(t).items():
         save(f"assets/{name}.docx", document(terms[key], terms, lang, logo))
-    return {key: worksheet(terms, key, lang, logo) for key in ("sheet", "trial", "decision")}
+    return {key: worksheet(terms, key, lang, logo) for key in ("sheet", "trial", "decision", "a01", "a02")}
 
 
 def worksheet(terms, key, lang, logo):
     sheet = terms[key]
     rows = sheet["rows"]
-    ref = {"sheet": "RD-AC", "trial": "A04", "decision": "MKDL-DEC"}[key]
+    ref = {"sheet": "RD-AC", "trial": "A04", "decision": "MKDL-DEC", "a01": "A01", "a02": "A02"}[key]
     word = document([rows], {**sheet, "page": terms["page"]}, lang, logo, ref)
     plain = [sheet["stamp"], ""]
     for kind, value in rows:
