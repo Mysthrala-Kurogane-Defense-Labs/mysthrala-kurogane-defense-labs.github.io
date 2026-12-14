@@ -51,6 +51,13 @@ Antes de elegir una prueba, aclara qué informe exige el comprador para aceptar 
 
 Pruebas sobre una versión concreta, en un entorno aislado y con autorización escrita. Se excluyen sistemas en producción y maquinaria real.
 
+## Casos ficticios
+
+- [Informe interno para gerencia · PDF](https://mkdl.jp/assets/ejemplo-informe-respaldo.pdf) · [Paquete completo con informe interno para el taller · ZIP](https://mkdl.jp/assets/MKDL-RD-ES.zip)
+- [Borrador para el comprador pendiente de revisión de gerencia · DOCX](https://mkdl.jp/assets/ejemplo-respuesta-editable.docx)
+- [OT Check · Resumen y plan · PDF](https://mkdl.jp/assets/MKDL-OT-ES.pdf) · [OT Check con anexos · ZIP](https://mkdl.jp/assets/MKDL-OT-ES.zip)
+- [Informe de software · PDF](https://mkdl.jp/assets/MKDL-SW-ES.pdf) · [Software con registro y adenda opcional · ZIP](https://mkdl.jp/assets/MKDL-SW-ES.zip)
+
 [OT Check · PDF](https://mkdl.jp/assets/MKDL_Ejemplo_Informe_Gerencia.pdf)
 [OT Check · HTML](https://mkdl.jp/muestra-ot-check.html)
 [Privacidad](https://mkdl.jp/privacidad.html)

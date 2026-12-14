@@ -1,0 +1,15 @@
+<section class="extract screen-only" id="descargas" aria-labelledby="sample-heading">
+<h2 id="sample-heading">{{ t('Documentos del caso ficticio','Fikziozko kasuaren dokumentuak') }}</h2>
+<p>{{ sample.description }}</p>
+<div class="actions">
+<a class="btn" href="{{ sample.pdf }}" type="application/pdf">{{ t('Leer el resumen','Irakurri laburpena') if key == 'report' else t('Leer el informe','Irakurri txostena') }} (PDF)</a>
+<a download href="{{ sample.zip }}" type="application/zip">{{ t('Descargar el paquete','Deskargatu paketea') }} (ZIP)</a>
+</div>
+{% if key == 'example' %}
+<div class="actions"><a download href="{{ sample.csv }}" type="text/csv">{{ t('Registro de hallazgos','Aurkikuntzen erregistroa') }} (CSV)</a>
+<a href="{{ sample.follow }}" type="application/pdf">{{ t('Adenda de verificación opcional','Aukerako egiaztapenaren eranskina') }} (PDF)</a></div>
+{% elif key == 'report' %}
+<div class="actions"><a download href="{{ sample.csv }}" type="text/csv">{{ t('Plan de cuatro acciones','Lau ekintzako plana') }} (CSV)</a>
+<a href="/assets/MKDL_Ejemplo_Informe_Gerencia.pdf" hreflang="es" type="application/pdf">{{ t('Informe completo (PDF)','Txosten osoa (PDF gaztelaniaz)') }}</a></div>
+{% endif %}
+</section>

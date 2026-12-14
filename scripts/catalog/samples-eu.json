@@ -1,0 +1,192 @@
+{
+  "response": {
+    "service": "Dokumentuen berrikuspena",
+    "ref": "EJ-RD-001",
+    "date": "2026/11/26",
+    "description": "Paketeak bi orrialdeko barne-txostena, zirriborroa Word formatuan eta testu arruntean eta CSV erregistroa dakartza. Erregistroak kopia egiteko ataza beraren bost exekuzio jasotzen ditu. Barne-txostena tailerrean geratuko da.",
+    "guide": "Irakurri lehenik zuzendaritzaren txostena. Berrikusi zirriborroa tailerrarekin eta egiaztatu erantsitako erregistroa. Barne-txostena ez zaio erosleari bidaltzen. Aurrekontuaren eta kontratuaren adibideak webgunean daude, gaztelaniaz.",
+    "pages": [
+      {
+        "role": "Barne-txostena   /   Zuzendaritza",
+        "title": "Zer esan dezakegu kopiei buruz?",
+        "lead": "Bost aldiz egin da kopia egiteko ataza, erregistroaren arabera. Oraindik ezin dugu esan tailerrak datuak berreskuratuko lituzkeenik, ezta zenbat denbora beharko lukeen ere.",
+        "blocks": [
+          ["Eroslearen eskaera", "«Aurkeztu hutsegite bat gertatuz gero datuak berreskuratu ditzakezuela erakusten duten frogak». Tailerrak FICHEROS-01 ekipoko Copia_documentos atazaren erregistroa aurkeztu du."],
+          [
+            "Zer erakusten du erregistroak?",
+            [
+              ["Ondorioa", "Oinarria eta mugak"],
+              ["Erregistroan jasoa", "2026ko azaroaren 2tik 6ra bitartean lerro bat dago egun bakoitzeko. Bostetan «Correcto» ageri da. Erregistroak bakarrik ez du kopien osotasuna egiaztatzen."],
+              ["Froga falta da", "Ez dago leheneratze-aktarik. Ez dakigu zer datu berreskuratu diren, nola egiaztatu diren edo zenbat denbora behar izan den."],
+              ["Azterketatik kanpo", "Beste ekipo eta aldi batzuk, kopien konfigurazioa eta babesa. Dokumentuak baino ez ditugu aztertu. Ez gara ekipoan sartu eta ez dugu probarik egin."]
+            ]
+          ],
+          ["Aztertutako dokumentua", "Kasuaren iturri bakarra adibidea-kopien-erregistroa.csv da. Bost lerroek ataza beraren bost exekuzio jasotzen dituzte. Ez dira bost leheneratze-proba."]
+        ],
+        "note": ["Erabaki-proposamena", "Onartu zirriborroa eta partekatu baimendutako erregistroa bakarrik. Proba bat hitzartu aurretik, galdetu erosleari zer datu behar dituen eta zenbat denbora onartzen duen gehienez."]
+      },
+      {
+        "role": "Jarraipena   /   Barne-erabilera",
+        "title": "Zer falta da erantzuna osatzeko?",
+        "lead": "Galdera argitzeke dago. Probaren agiririk ez izateak ere ez du esan nahi datuak berreskuratzeak huts egingo duenik.",
+        "blocks": [
+          ["Erantzun aurretik", "Zuzendaritzak eskaera FICHEROS-01 ekipoari dagokiola egiaztatuko du. Hartzailea, aldia eta erregistroa partekatzeko baimena berrikusiko ditu. Eroslea beste ekipo bati buruz ari bada, eskatu ekipo horren frogak."],
+          [
+            "Nork argitu dezake puntu bakoitza?",
+            [
+              ["Proposatutako arduraduna", "Egitekoa eta gorde beharreko emaitza"],
+              ["Zuzendaritza", "Behin betiko testua onartu. Bidalitako erantzuna eta eranskina gorde. Barne-txostena tailerrean geratuko da."],
+              ["Eroslea", "Zehaztu zer datu berreskuratu nahi dituen, gehieneko epea eta frogak ontzat emateko irizpidea."],
+              ["Informatika edo hornitzailea", "Baloratu aparteko proba bat egitea ingurune isolatu eta baimendu batean. Data finkatu aurretik irismena eta erabilgarritasuna adostu."]
+            ]
+          ],
+          ["Zer jaso behar du aktak?", "Identifikatu jatorrizko kopia, hautatutako datuak, ingurunea, data eta arduraduna. Jaso hasiera, amaiera, emaitza eta datuen egiaztapena. Alderatu neurtutako denbora erosleak onartutako mugarekin."]
+        ],
+        "note": ["Noiz eguneratu erantzuna", "Akta jasotakoan, adierazi proba horretan zer berreskuratu eta egiaztatu den. Erosleari dagokio erantzuna onartzea."]
+      }
+    ],
+    "letter": {
+      "title": "Erosleari erantzuteko zirriborroa",
+      "warning": "Zuzendaritzak berrikusteko. Ez bidali benetako froga gisa.",
+      "fields": [
+        ["Nori", "Bezeroaren erosketa-sailari"],
+        ["Nork", "Tailerreko zuzendaritzak"],
+        ["Gaia", "FICHEROS-01 ekipoko kopien erregistroa eta datuen berreskurapena"]
+      ],
+      "body": ["Egun on,", "Zuen eskaerari erantzuteko, FICHEROS-01 ekipoko Copia_documentos atazaren erregistroa erantsi dugu. 2026ko azaroaren 2tik 6ra bitarteko bost exekuzioetan «Correcto» ageri da.", "Aztertutako dokumentazioarekin ezin dugu egiaztatu datuak berreskura daitezkeenik, ezta zenbat denbora beharko genukeen ere. Erantzuna aipatutako ekipora, atazara eta aldira mugatzen da.", "Zer datu berreskuratu behar dituzue eta zenbat denbora onartuko zenukete gehienez? Horrela, behar duzuen probaren irismena baloratu ahal izango dugu proba egitea adostu aurretik.", "Ondo izan,\nTailerreko zuzendaritza (fikziozko kasua)"],
+      "attachment": "Adibideko eranskina",
+      "columns": ["data", "ekipoa", "ataza", "egoera", "mota"]
+    }
+  },
+  "report": {
+    "service": "OT Check",
+    "ref": "M-01",
+    "date": "2026/10/26",
+    "description": "Bi orrialdeko laburpena eta lau ekintzako plan editagarria euskaraz. ZIP fitxategiak 15 orrialdeko txostena, matrizeak eta hornitzaileentzako agiriak ere badakartza, gaztelaniaz.",
+    "guide": "Hasi laburpenetik eta esleitu arduradunak plan laburrean. Lau ekintzek matrize osoko kodeak dituzte. Anexos-ES karpetan txosten teknikoa eta taulak daude, gaztelaniaz. A01erako, Anexos-ES/A01 karpetako bi fitxategiak batera bidal dakizkioke hornitzaileari, barne-txostenik eta gainerako agiririk gabe. A01en ZIP bereziko agiri eta katalogo berak dira. Fikziozko adibideak ez du benetako datuak bidaltzeko baimenik ematen. Hiru hilabeteren buruko berrikuspena fikziozko jarraipena da. Ez da hasierako egoera, eta START aukerak ez du berrikuspen hori barne hartzen.",
+    "pages": [
+      {
+        "role": "Zuzendaritzaren erabakia   /   Lehen entrega",
+        "title": "Zer kopia behar du M-01 makinak?",
+        "lead": "Hurrengo aldaketaren aurretik, eskatu mantentze-zerbitzuari 2. berrikuspeneko parametroen kopia. Eskura dagoena urriaren 21eko aldaketa baino lehenagokoa da.",
+        "blocks": [
+          ["Zer behar du tailerrak ekoizpenari berriz ekiteko?", "Ingeniaritzak programa prestatzen du eta operadoreak M-01 makinaren kontrolera eramaten du. Prozesua berreskuratzeko, indarreko parametroak, kopiak, baimendutako laguntza eta zelularen komunikazioak ere behar dira."],
+          [
+            "Zer dakigu M-01 makinari buruz?",
+            [
+              ["Erreferentzia", "Ondorioa eta frogak"],
+              ["C01 · Programa", "P-204 programaren C berrikuspena eta kopia bat datoz. Bi fitxategi horietarako bakarrik balio du emaitzak. Iturriak E07 eta E09 dira."],
+              ["C03 · Parametroak", "Irailaren 15eko kopia 1. berrikuspenekoa da. Urriaren 21eko aldaketari 2.a dagokio. Etiketa bera duten bi fitxategik eduki desberdina dute. Ikusi E07, E08, E12 eta E14."],
+              ["C04 · Kontua", "Prozedurak pertsona identifikatzea eskatzen du. Esportazioan kontu generiko bat gaituta ageri da, iraungitze-datarik dokumentatu gabe. Ez dira egiaztatu saioak, ezta baimendutako tartetik kanpo gaituta zegoen ere. Ikusi E10 eta E11."],
+              ["C06 · Laguntza", "Taldeak laguntza-zerbitzuaren ibilbidea azaldu du. Ez da egiaztatu VPNko identitatearen eta tokiko kontuaren arteko lotura. Ikusi E06, E10, E11 eta E13."],
+              ["C05 · Berreskurapena", "Prestaketa-zerbitzua berreskuratzeko proposatutako zortzi orduko epea ez da onartu, ezta neurtu ere. Ez dago prozesu osoa berreskuratu izanaren frogarik. Ikusi E02, E03, E07, E12 eta E15."]
+            ]
+          ]
+        ],
+        "note": ["Zer onartu gaur", "Izendatu arduradun bat ekintza bakoitzeko eta eskatu proposamenak hornitzaileei. Lantegiko aldaketek eta leheneratze-probak aparteko baimena eta aurrekontua behar dituzte."]
+      },
+      {
+        "role": "Lan-plana   /   Proposatutako arduradunak",
+        "title": "Lau egiteko eta amaitzeko irizpideak",
+        "lead": "Zuzendaritzak arduradunak izendatuko ditu. Ikusi baldintzak matrizean eta agirietan.",
+        "blocks": [
+          ["Mantentze-taldearen berehalako berrikuspena", "@immediate"],
+          ["Egiteko bakoitza amaitzeko baldintzak", "@actions"]
+        ],
+        "note": ["A04", "Aurrekontua eskatzeko balio du. Ez du proba baimentzen edo berreskurapena frogatzen."]
+      }
+    ],
+    "columns": ["Ekintza", "Proposatutako arduraduna", "Amaitzeko irizpidea"],
+    "actions": [
+      ["A03 · Erantzuna", "Kalitatea", "Azaroaren 3rako proposatu da erantzuna. Kalitateak koordinatu eta zuzendaritzak testua, iturriak eta egitekoak onartuko ditu. Bidali aurretik, berrikusi konfidentzialtasuna eta hartzaileak. Bidalketa eta eroslearen onarpena egiaztatutakoan jaso."],
+      ["A01 · Kopiak", "Mantentzea", "Egiaztatu 25 elementuak aldaketa baino lehen. OR02 · Parametroak gorde aurretik, Ingeniaritzak eta fabrikatzaileak 2. berrikuspeneko pasarte desberdinak alderatu eta baliozkoa zehaztu behar dute. Jaso data, aplikagarritasuna, iturria, paketea, berrikuspena eta zaintza. Frogarik gabe, irekita utzi."],
+      ["A02 · Laguntza", "Mantentzea", "OR24 · A02.0 egin eta hurrengo saioaren aurretik, lotu teknikaria VPNko identitatearekin, tarteko ekipoarekin, Ingeniaritzako sarbidearekin, tokiko kontuarekin, tiketarekin, baimenarekin eta tartearekin. Fabrikatzaileak mugak jarriz gero, onartu salbuespen arrazoitua, kontrol konpentsatzailea, arduraduna eta berrikuspena zehaztuta. Gorde hornitzailearen adostasuna eta onarpenaren, gaikuntzaren eta itxieraren erregistroa."],
+      ["A04 · Proba", "Ekoizpena", "A01 amaituta, onartu baldintza-agiria. Jaso helburua, ingurunea, baimenak, arduradunak, arrakasta- eta gelditze-irizpideak eta onartu beharreko aurrekontua."]
+    ],
+    "pending": ["Zirriborroa bidali gabe", "Estaldura osatu gabe", "Berrikusteko", "Agiriaren zirriborroa"],
+    "evidence": ["C01 C03 C04 C05", "C01 C03 C05", "C04 C06", "C03 C05"],
+    "immediate": "A02.0 · Urriaren 26tik 30era, aurrekontuaren zain egon gabe, egiaztatu Informatikarekin kontua baimendutako tartetik kanpo gaituta dagoen. Hala bada, aplikatu indarreko prozedura mantentze-zerbitzuarekin, ordezko laguntza adostuta. Informatikak VPNaren, tarteko ekipoaren eta tokiko kontuaren erregistroak bilduko ditu, eskura dagoen aldi osokoak, gutxienez baimendutako azken tartetik aurrera. Alderatu saio bakoitza bere tiketarekin eta tartearekin. Jaso emaitza eta hutsuneak. Baimenik gabeko erabilerarik izan bada, jarraitu enpresaren gorabeheretarako prozedurari.",
+    "reviewed_ot_sha256": "8708df82b41894ebae7f9fb1a338c05a0037b6a94254adfe0ad03dc7f9a888d8"
+  },
+  "example": {
+    "service": "Softwarearen segurtasuna",
+    "ref": "EJ-SW-001",
+    "date": "2026/12/01",
+    "description": "Bi orrialdeko txostena eta aurkikuntzen erregistro editagarria. ZIP fitxategian bereizita daude hasierako entrega eta aukerako egiaztapenaren fikziozko eranskina.",
+    "guide": "Irakurri erabakia eta alderatu bigarren orrialdeko bi pasarteekin. Erabili CSV fitxategia zuzenketaren arduraduna izendatzeko. 02 karpetan geroko aukerako egiaztapenaren adibide bat dago. Ez du hasierako erabakia ordezten, eta ez da sartze-proba bat.",
+    "pages": [
+      {
+        "role": "Zuzendaritza   /   Hasierako entrega",
+        "title": "Bidal daitezke txosten hauek?",
+        "lead": "Bi txostenak oraingoz ez bidaltzea gomendatzen dugu. Bietan falta da jatorrizko bertsioa eta batean talde barrurako ohar bat ageri da.",
+        "blocks": [
+          ["Entrega egiteko bi baldintzak", "Erosleak eskatu du txosten bakoitzean hura sortu duen moduluaren bertsioa agertzea. Enpresak lotearen laburpena, izenburua eta data barne, eta bertsio-eremua partekatzeko baimena eman du. Berrikuspeneko oharrak barne-erabilerarako dira. Taldeak dio 2.4 bertsioa erabili duela."],
+          [
+            "Zer konpondu lehenik?",
+            [
+              ["Lehentasuna", "Entregaren arriskua eta gomendioa"],
+              ["SW-02 · Bidali aurretik", "E-02 txostenean barne-ohar bat ageri da. Fitxategia bidaliz gero, adostutakotik kanpoko informazioa jasoko du erosleak. Produktu-taldeak baimendutako eremuak soilik sartu behar ditu."],
+              ["SW-01 · Onartu aurretik", "Erosleak emaitza beste entrega batekin lotu lezake. Produktu-taldeak txosten bakoitzean hura sortu duen moduluaren bertsioa jaso behar du."]
+            ]
+          ],
+          ["Zuzendaritzaren erabakia", "Eskatu produktu-taldeari bi zuzenketak egiteko. Bidalketa baimendu aurretik, kalitate-taldeak emaitza bakoitza bereizita jasoko du. Ez dago fitxategiak partekatu izanaren frogarik."]
+        ],
+        "note": ["Laginaren irismena", "Modulu bakarra, asmatutako datuak eta ingurune isolatua. Lehentasunak bidalketari eta onarpenari dagozkie. Ez dugu larritasun teknikorik zehaztu. Adibideak ez du sartze-probarik egiaztatzen."]
+      },
+      {
+        "role": "Produktua eta kalitatea   /   Fitxa teknikoa",
+        "title": "Nola egiaztatu zuzenketa?",
+        "lead": "Bi pasarteek «Lotearen laburpena» izenburua eta 2026/11/30 data dituzte. Berrikuspenean E-01 eta E-02 erreferentziak gehitu ditugu biak bereizteko.",
+        "blocks": [
+          [
+            "Hasierako entregaren pasarteak",
+            [
+              ["Dokumentua", "Bertsioa", "Agerian dagoen barne-oharra"],
+              ["E-01", "Ez da ageri", "Bat ere ez"],
+              ["E-02", "Ez da ageri", "«Marjina berrikusi» (asmatutako testua)"]
+            ]
+          ],
+          ["Nola lortu da emaitza?", "Ageriko eremuak entrega-baldintzekin alderatu ditugu. Taldearen adierazpena bakarrik ez da nahikoa dokumentu bakoitzaren jatorria jakiteko. E-01 txostenean oharrik ez egoteak ez du esan nahi E-02 ontzat eman daitekeenik."],
+          ["SW-02 · Konfidentzialtasun-irizpidea", "Kalitate-taldeak egiaztatuko du txosten bakoitzean zerrendak baimendutako eremuak soilik ageri direla. Lotearen laburpena (izenburua eta data barne) eta bertsioa bakarrik onartzen dira. Barne-ohar batek edo bestelako eremu batek bidalketa eragozten du. Gorde dokumentuak eta zerrenda."],
+          ["SW-01 · Trazabilitate-irizpidea", "Produktu-taldeak bi bertsio desberdinen txostenak eta entregen erregistroa aurkeztuko ditu. Kalitate-taldeak bertsio bakoitza erregistroarekin alderatuko du eta emaitza, data eta arduraduna jasoko ditu. Daturen bat falta bada edo bat ez badator, puntuak irekita jarraituko du."]
+        ],
+        "note": ["Hasierako entrega · Bi puntuak irekita", "MKDLren egiaztapena aparte aurrekontatzen da. Txanda batean jatorrizko txosteneko bost aurkikuntza azter daitezke gehienez. Azken erabakia eroslearena da."]
+      }
+    ],
+    "columns": ["Erreferentzia", "Proposatutako arduraduna", "Irizpidea"],
+    "actions": [
+      ["SW-01", "Produktua eta kalitatea", "Bi bertsio desberdinen txostenetan ageri den bertsio bakoitza bat dator entregen erregistroko sarrerarekin. Jaso alderaketa, data eta arduraduna."],
+      ["SW-02", "Produktua eta kalitatea", "Alderatu txosten bakoitza baimendutako eremuen zerrendarekin. Lotearen laburpena (izenburua eta data barne) eta bertsioa bakarrik onartzen dira. Ez da barne-oharrik edo bestelako eremurik onartzen. Gorde kopiak eta zerrenda."]
+    ],
+    "pending": ["Egiaztatzeko", "Bidalketa etenda"],
+    "summary": ["Jatorrizko bertsioa falta da", "Barne-oharra eroslearentzako dokumentuan"],
+    "priority": ["Onartu aurretik", "Bidali aurretik"],
+    "evidence": ["E-01 / E-02", "E-02"],
+    "follow": {
+      "service": "Aukerako egiaztapena",
+      "ref": "EJ-SW-001 / V1",
+      "date": "2026/12/11",
+      "pages": [
+        {
+          "role": "Eranskina   /   Fikziozko jarraipena",
+          "title": "Zer aldatu da zuzenketaren ondoren?",
+          "lead": "Bi laginetan bertsioa ageri da. Batean barne-oharrak ere hor jarraitzen du. Dokumentu hori zuzendu eta egiaztatu arte bidalketa atzeratzea gomendatzen dugu.",
+          "blocks": [
+            [
+              "Txanda honetako frogak",
+              [
+                ["Dokumentua", "Entregen erregistroa", "Bertsioa", "Barne-oharra"],
+                ["E-03", "L-31 lotea · 2.4.1", "2.4.1", "Ez da ageri"],
+                ["E-04", "L-32 lotea · 2.5", "2.5", "«Marjina berrikusi»"]
+              ]
+            ],
+            ["SW-01 · Laginean egiaztatuta", "2026ko abenduaren 11n, fikziozko kasuko kalitate-arduradunak bi txostenak abenduaren 10eko erregistroarekin alderatu zituen. Bertsio bakoitza dagokion erregistroko datuarekin bat dator. Txostenak eta erregistroa gorde zituen. Ondorio horrek ez du jatorrizko 2.4 bertsioa hartzen."],
+            ["SW-02 · Irekita jarraitzen du", "Berrikuspen berean, kalitate-arduradunak bi dokumentuak baimendutako zerrendarekin alderatu eta zerrenda eta kopiak gorde zituen. E-03 txostenak lotearen laburpena (izenburua eta data barne) eta bertsioa baino ez ditu. E-04 txostenak barne-oharra ere badu. Produktu-taldeak zuzendu egin behar du eta kalitate-taldeak eremu guztiak berrikusi, bidali aurretik."],
+            ["Zer jakinaraz daiteke?", "«2.4.1 eta 2.5 bertsioetako txostenek jatorrizko bertsioa identifikatzen dute. Baimendutako eremuak berrikusten ari gara eta oraindik ez ditugu fitxategiak bidali»."]
+          ],
+          "note": ["Aparteko txanda bat", "Aparte kontratatutako egiaztapen baten adibidea da. Emaitza aipatutako baldintzari eta fitxategiei dagokie soilik. Ez ditu beste funtzio edo bertsio batzuk edo segurtasun orokorra hartzen."]
+        }
+      ]
+    }
+  }
+}

@@ -3,23 +3,24 @@
 <h1>Qué demuestra un registro de copias</h1>
 <p class="entrada">El cliente quiere saber si el taller puede recuperar sus datos. El registro recoge cinco ejecuciones marcadas como «Correcto». Todavía falta demostrar que los datos se pueden restaurar.</p>
 </div>
+{% include 'downloads.html' %}
 <nav aria-label="En esta página" class="jump-links"><a href="#respuesta-titulo">Borrador</a><a href="#registro">Registro</a><a href="#respaldo-titulo">Informe</a><a href="#ejemplo-contratacion">Presupuesto y contrato</a></nav>
 <figure class="peticion">
 <figcaption>Lo que pide el cliente al taller</figcaption>
 <blockquote>«Aporta evidencias de que puedes recuperar tus datos si se produce un fallo».</blockquote>
 </figure>
 <section aria-labelledby="respuesta-titulo" class="contestacion">
-<h2 id="respuesta-titulo">Tu contestación · extracto</h2>
+<h2 id="respuesta-titulo">Borrador para el comprador · extracto</h2>
 <figure class="carta">
 <blockquote>
-<p>Buenos días:</p>
+<p>Buenos días,</p>
 <p>En relación con vuestra solicitud, adjuntamos el registro de la tarea Copia_documentos del equipo FICHEROS-01, del 2 al 6 de noviembre de 2026. Recoge cinco ejecuciones con estado «Correcto».</p>
 <p>En la documentación revisada no hay una prueba de restauración que permita acreditar la recuperación de los datos ni su duración. Esta respuesta se limita al equipo, la tarea y el periodo indicados.</p>
 <p>Para concretar qué prueba necesitáis, ¿podéis indicarnos qué datos deben recuperarse y qué tiempo máximo admitís? <span class="omision">[…]</span></p>
 <p class="carta-firma">Un saludo,<br/>Gerencia del taller (supuesto ficticio)</p>
 </blockquote>
 </figure>
-<p class="carta-archivos">Borrador completo en <a download="" href="/assets/ejemplo-respuesta-editable.docx" type="application/vnd.openxmlformats-officedocument.wordprocessingml.document">Word editable</a> <span class="format">DOCX</span> o <a download="" href="/assets/ejemplo-respuesta-editable.txt" type="text/plain">texto</a> <span class="format">TXT</span>, con su adjunto: <a download="" href="/assets/ejemplo-registro-copias.csv" type="text/csv">registro de copias</a> <span class="format">CSV</span>.</p>
+<p class="carta-archivos">Gerencia debe revisar y aprobar la respuesta y autorizar el adjunto antes del envío. Descarga el <a download="" href="{{ sample.word }}" type="application/vnd.openxmlformats-officedocument.wordprocessingml.document">borrador en Word</a> <span class="format">DOCX</span> o <a download="" href="{{ sample.text }}" type="text/plain">borrador en texto</a> <span class="format">TXT</span>, con su adjunto: <a download="" href="{{ sample.csv }}" type="text/csv">registro de copias</a> <span class="format">CSV</span>.</p>
 <section aria-labelledby="fuente-titulo" class="adjunto">
 <h3 id="fuente-titulo">Las cinco ejecuciones y lo que demuestran</h3>
 <div class="adjunto-cuerpo">
@@ -52,8 +53,8 @@
 <h2 id="respaldo-titulo">Mi informe para ti</h2>
 <p><strong>Qué consta.</strong> El registro recoge cinco ejecuciones de copia marcadas como «Correcto».</p>
 <p><strong>Qué falta.</strong> Un acta que recoja qué datos se restauraron, cómo se verificaron y cuánto se tardó.</p>
-<p><strong>Siguiente paso.</strong> Envía el registro con el borrador y pide a tu cliente que concrete qué datos necesita recuperar y en cuánto tiempo. Si exige una prueba, acuerda primero el alcance y la disponibilidad con tu responsable informático o proveedor.</p>
-<p class="file"><a href="/assets/ejemplo-informe-respaldo.pdf" type="application/pdf">Informe interno del ejemplo</a> <span class="format">PDF · <span class="page-count">2 páginas</span></span></p>
+<p><strong>Siguiente paso.</strong> Cuando gerencia dé su aprobación, envía al comprador la respuesta final y solo el registro autorizado. Pregúntale qué datos necesita recuperar y en cuánto tiempo. Si exige una prueba, acuerda primero el alcance y la disponibilidad con tu responsable informático o proveedor.</p>
+<p class="file"><a href="{{ sample.pdf }}" type="application/pdf">Informe interno del ejemplo</a> <span class="format">PDF · <span class="page-count">2 páginas</span></span></p>
 </div>
 </section>
 <section aria-labelledby="ejemplo-contratacion" class="cierre">

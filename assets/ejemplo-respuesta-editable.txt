@@ -1,10 +1,12 @@
-﻿EJEMPLO FICTICIO - SIN DATOS DE CLIENTES
-Muestra documental | 26/11/2026
-Borrador para revisión de gerencia. No enviar este ejemplo como evidencia real.
+Ejemplo ficticio   /   EJ-RD-001   /   26/11/2026
+Borrador para el comprador
+Para revisión de gerencia. No enviar como evidencia real.
 
-Asunto: Vuestra solicitud de evidencias de recuperación: registro de copias de FICHEROS-01
+Para  Departamento de compras del cliente
+De  Gerencia del taller
+Asunto  Registro de copias de FICHEROS-01 y alcance de la recuperación
 
-Buenos días:
+Buenos días,
 
 En relación con vuestra solicitud, adjuntamos el registro de la tarea Copia_documentos del equipo FICHEROS-01, del 2 al 6 de noviembre de 2026. Recoge cinco ejecuciones con estado «Correcto».
 
@@ -15,4 +17,4 @@ Para concretar qué prueba necesitáis, ¿podéis indicarnos qué datos deben re
 Un saludo,
 Gerencia del taller (supuesto ficticio)
 
-Adjunto del supuesto: ejemplo-registro-copias.csv (cinco filas ficticias).
+Adjunto del ejemplo  ·  ejemplo-registro-copias.csv

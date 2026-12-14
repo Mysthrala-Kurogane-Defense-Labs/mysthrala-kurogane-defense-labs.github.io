@@ -1,14 +1,16 @@
 <p class="kicker">EJ-RD-001 · Fikziozko kasua</p>
 <h1>Zer erakusten du kopien erregistro batek?</h1>
 <p class="lead">Bezeroak datuak berreskura daitezkeen jakin nahi du. Erregistroan, kopia egiteko atazaren bost exekuzioek «<span lang="es">Correcto</span>» egoera dute. Oraindik ez dago leheneratze-probaren agiririk.</p>
+{% include 'downloads.html' %}
 <nav class="jump-links" aria-label="Orri honetan">
 <a href="#respuesta-titulo">Erantzuna</a><a href="#registro">Erregistroa</a>
 <a href="#respaldo-titulo">Txostena</a><a href="#ejemplo-contratacion">Aurrekontua eta kontratua</a>
 </nav>
-<section class="extract" id="respuesta-titulo"><h2>Bezeroari bidaltzeko erantzunaren pasartea</h2>
+<section class="extract" id="respuesta-titulo"><h2>Bezeroarentzako zirriborroaren pasartea</h2>
 <p>FICHEROS-01 ekipoko Copia_documentos atazaren erregistroa erantsi dugu. 2026ko azaroaren 2tik 6ra bitarteko bost exekuzioetan «Correcto» ageri da.</p>
 <p>Aztertutako dokumentazioarekin ezin dugu egiaztatu datuak berreskura daitezkeenik, ezta zenbat denbora beharko genukeen ere. Zer datu berreskuratu behar dituzue eta zenbat denbora onartuko zenukete gehienez?</p>
-<p>Fitxategiak gaztelaniaz daude. <a href="https://mkdl.jp/assets/ejemplo-respuesta-editable.docx" hreflang="es">Erantzuna (DOCX)</a> · <a href="https://mkdl.jp/assets/ejemplo-respuesta-editable.txt" hreflang="es">Testua (TXT)</a> · <a href="https://mkdl.jp/assets/ejemplo-registro-copias.csv" hreflang="es">Erregistroa (CSV)</a></p></section>
+<p>Zuzendaritzak erantzuna onartu eta erregistroa partekatzeko baimena eman ondoren, bidali erosleari behin betiko erantzuna eta baimendutako erregistroa soilik. Barne-txostena tailerrean geratuko da.</p>
+<p><a download href="{{ sample.word }}">Erantzunaren zirriborroa (DOCX)</a> · <a download href="{{ sample.text }}">Zirriborroa testu arruntean (TXT)</a> · <a download href="{{ sample.csv }}">Erregistroa (CSV)</a></p></section>
 <section id="registro"><h2 id="registro-titulo">Erregistroa eta mugak</h2>
 <table><caption id="fuente-titulo">Copia_documentos · FICHEROS-01</caption><thead><tr><th scope="col">Data</th><th scope="col">Egoera</th></tr></thead><tbody>
 {% for n in range(2,7) %}<tr><td>2026-11-0{{ n }}</td><td lang="es">Correcto</td></tr>{% endfor %}
@@ -19,7 +21,7 @@
 <div><dt><span aria-hidden="true">—</span> Ebaluatu gabe</dt><dd>Gainerako ekipoak eta epeak, kopien konfigurazioa eta babesa eta proba teknikoak azterketatik kanpo geratu dira.</dd></div>
 </dl></section>
 <h2 id="respaldo-titulo">Zuzendaritzarako txostena</h2>
-<p>Eskatu zer datu leheneratu diren, nola egiaztatu diren eta zenbat denbora behar izan den jasotzen duen agiria. <a href="https://mkdl.jp/assets/ejemplo-informe-respaldo.pdf" hreflang="es">Barneko txostena (PDF gaztelaniaz)</a></p>
+<p>Eskatu zer datu leheneratu diren, nola egiaztatu diren eta zenbat denbora behar izan den jasotzen duen agiria. <a href="{{ sample.pdf }}">Barneko txostena (PDF)</a></p>
 <h2 id="ejemplo-contratacion">Zer sartzen da aurrekontuan?</h2>
 <p>Galderak adostea, gehienez lau orduko berrikuspen-bisita, taldearekin informazioa alderatzea, erantzun editagarria, zuzendaritzarako txostena, bi dokumentuen azalpena eta oharrak egiteko txanda bat. Bost lerroak aztertutako frogak dira.</p>
 <p>Fikziozko kasuan, 1.950 €-ko oinarria eta 409,50 €-ko BEZa (% 21). Guztira 2.359,50 €, atxikipenen aurretik. Azaroaren 11n onartu da aurrekontua eta 26an egin da lehen entrega. Oharrak abenduaren 10era arte eta bertsio berria, behar izanez gero, 17an. Ordainketa, transferentzia bidez, lehen entregatik 30 egun naturalera. Adibideak ez ditu jaiegunak kentzen.</p>

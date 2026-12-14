@@ -4,7 +4,7 @@
 <div class="actions">
 {% if key == 'services' %}<a class="btn" href="#documentacion">{{ t('Comparar precios','Alderatu prezioak') }} ↓</a>{% else %}
 <a class="btn" href="#contacto">{{ t('Consultar este servicio','Galdetu zerbitzu honi buruz') }}</a>
-<a href="{{ urls[current.sample] }}">{{ names[current.sample] }} →</a>
+<a href="{{ urls[current.sample] }}#descargas">{{ t('Ver documentos de muestra','Ikusi adibideko dokumentuak') }} →</a>
 {% endif %}
 <a href="{{ pdf }}" type="application/pdf">{{ t('Catálogo','Katalogoa') }} (PDF)</a>
 </div></div>
@@ -21,7 +21,7 @@
 <div class="amount"><strong>{{ row.price }}</strong><span>{{ row.duration }}</span></div>
 </article>{% endfor %}</div>
 <p class="scope">{{ s.terms }}</p>
-{% if key == 'services' %}<div class="actions"><a href="{{ urls[s.key] }}">{{ names[s.key] }} · {{ t('Ver alcance','Ikusi irismena') }} →</a><a href="{{ urls[s.sample] }}">{{ names[s.sample] }}</a></div>
+{% if key == 'services' %}<div class="actions"><a href="{{ urls[s.key] }}">{{ names[s.key] }} · {{ t('Ver alcance','Ikusi irismena') }} →</a><a href="{{ urls[s.sample] }}#descargas">{{ t('Ver muestra','Ikusi adibidea') }} · {{ names[s.sample] }}</a></div>
 {% else %}<div class="answers">
 {% for question, answer in s.details %}<section{% if loop.index == 2 %} id="entrega-titulo"{% endif %}>
 <h3>{{ question }}</h3><p>{{ answer }}</p>

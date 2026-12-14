@@ -42,17 +42,29 @@
 <a class="back" href="/pruebas-software.html">← Pruebas de software</a><p class="kicker">Informe de ejemplo · Caso ficticio</p>
 <h1>¿A qué versión corresponde el informe?</h1>
 <p class="lead">Una empresa necesita demostrar qué versión del software generó cada informe. Este ejemplo enseña cómo documentar la decisión de aceptación.</p>
-<section class="extract">
 <h2>Decisión para la entrega</h2>
-<p>El comprador exige que cada exportación identifique la versión que la generó. En la muestra faltan esos datos. La recomendación es aplazar la aceptación de este requisito hasta comprobar la corrección.</p>
-</section>
-<h2>Qué se revisó</h2>
-<p>Módulo ficticio de informes, versión 2.4, en un entorno aislado con datos inventados. Solo se compara el contenido de los informes con el criterio de trazabilidad acordado.</p>
-<h2>Observación y prioridad</h2>
-<p>Dos informes con el mismo título y fecha no permiten distinguir qué versión los produjo. Esto dificulta atribuir la evidencia a una entrega concreta. Es prioritario para la aceptación del comprador. No se asigna una gravedad técnica sin evidencia adicional.</p>
-<h2>Cuándo darlo por resuelto</h2>
-<p>El equipo de producto adjunta informes de dos versiones identificadas. La persona responsable de calidad compara los identificadores con el registro de entregas y documenta el resultado. Estado del ejemplo pendiente de verificación.</p>
-<p>Este extracto ilustra el formato de una decisión. No acredita un cliente, una prueba de intrusión, una certificación ni la seguridad de una versión real. La verificación posterior se presupuesta aparte.</p>
+<p>Recomendamos aplazar el envío. El comprador pide saber qué versión generó los informes. Ninguno incluye ese dato y uno contiene una nota interna que el comprador no debería recibir.</p>
+<section class="extract screen-only" id="descargas" aria-labelledby="sample-heading">
+<h2 id="sample-heading">Documentos del caso ficticio</h2>
+<p>Informe de dos páginas y registro editable de hallazgos. El ZIP separa la entrega inicial de una adenda ficticia de verificación opcional.</p>
+<div class="actions">
+<a class="btn" href="/assets/MKDL-SW-ES.pdf" type="application/pdf">Leer el informe (PDF)</a>
+<a download href="/assets/MKDL-SW-ES.zip" type="application/zip">Descargar el paquete (ZIP)</a>
+</div>
+<div class="actions"><a download href="/assets/MKDL-SW-ES.csv" type="text/csv">Registro de hallazgos (CSV)</a>
+<a href="/assets/MKDL-SW-ES-V1.pdf" type="application/pdf">Adenda de verificación opcional (PDF)</a></div>
+</section><h2>Qué se revisó</h2>
+<p>Dos informes atribuidos al módulo de informes 2.4 en un entorno aislado con datos inventados. Comparamos el contenido con la petición del comprador y la lista de campos que la empresa permite compartir.</p>
+<h2>Qué tiene que cambiar</h2>
+<dl>
+<dt>SW-02 · Confidencialidad</dt>
+<dd>El segundo informe incluye la nota ficticia «Revisar margen». Producto debe excluir las notas internas. Antes del envío, Calidad comprueba que cada archivo solo contiene el resumen de lote, con su título y fecha, y el campo de versión. Conserva una copia de cada informe y la lista de campos permitidos.</dd>
+<dt>SW-01 · Trazabilidad</dt>
+<dd>Los dos informes tienen el mismo título y fecha. Producto aporta dos informes nuevos de versiones distintas. Calidad compara la versión visible de cada informe con el registro de entregas y anota el resultado, la fecha y quién hizo la comprobación. Si falta un dato o hay una discrepancia, el punto sigue abierto.</dd>
+</dl>
+<h2>Qué muestra la adenda opcional</h2>
+<p>En la continuación ficticia, los informes de las versiones 2.4.1 y 2.5 ya identifican su origen. El de la 2.5 todavía contiene la nota. La trazabilidad queda verificada para esas dos muestras y el envío sigue pendiente.</p>
+<p>La verificación posterior se presupuesta aparte. Este ejemplo ilustra cómo comunicar los resultados. No acredita una prueba de intrusión, una certificación ni la seguridad de una versión real.</p>
 <a class="back" href="/pruebas-software.html">← Volver a pruebas y precios</a><section id="contacto" class="contact-box" aria-labelledby="contacto-titulo">
 <h2 id="contacto-titulo">Cuéntame qué necesitas</h2><div class="actions">
 <!--email_off--><a class="btn" href="mailto:mysthrala@mkdl.jp?subject=MKDL%20%7C%20Informe%20de%20software%20%7C%20Consulta&amp;body=Informe%20solicitado%20y%20versi%C3%B3n%0D%0AFecha%20de%20entrega%0D%0APrimer%20contacto%20sin%20adjuntos%20confidenciales.">mysthrala@mkdl.jp</a><!--/email_off-->

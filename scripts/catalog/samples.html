@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<title>{{ service }} · {{ ref }} · {{ fiction }}</title>
+<meta name="author" content="MKDL">
+<style>{{ css|safe }}</style>
+</head>
+<body>
+{% for page in pages %}
+<section{% if immediate is defined and loop.index == 2 %} class="work-plan"{% endif %}>
+<header><img src="assets/mkdl-siglas.svg" alt="MKDL"><div><b>{{ service }}</b><br>{{ ref }} &nbsp; / &nbsp; {{ date }}</div></header>
+<div class="content">
+<p class="label">{{ page.role }}</p>
+{% if loop.first %}<h1>{{ page.title }}</h1>{% else %}<h2 class="title">{{ page.title }}</h2>{% endif %}
+<p class="lead">{{ page.lead }}</p>
+{% set level = 2 if loop.first else 3 %}
+{% for block in page.blocks %}
+<h{{ level }}>{{ block[0] }}</h{{ level }}>
+{% set value = [columns] + actions if block[1] == '@actions' else immediate if block[1] == '@immediate' else block[1] %}
+{% if value is string %}
+<p>{{ value }}</p>
+{% else %}
+<table>
+<thead><tr>{% for field in value[0] %}<th scope="col">{{ field }}</th>{% endfor %}</tr></thead>
+<tbody>
+{% for row in value[1:] %}
+<tr><th scope="row">{{ row[0] }}</th>{% for field in row[1:] %}<td>{{ field }}</td>{% endfor %}</tr>
+{% endfor %}
+</tbody></table>
+{% endif %}
+{% endfor %}
+<aside><strong>{{ page.note[0] }}</strong> {{ page.note[1] }}</aside>
+<div id="end-{{ loop.index }}"></div>
+</div>
+<footer id="footer-{{ loop.index }}"><span>{{ fiction }} &nbsp; · &nbsp; {{ domain }}</span><b>{{ "%02d"|format(loop.index) }} &nbsp;/&nbsp; {{ "%02d"|format(loop.length) }}</b></footer>
+</section>
+{% endfor %}
+</body>
+</html>
