@@ -1,0 +1,11 @@
+<section id="contacto" class="contact-box" aria-labelledby="contacto-titulo">
+{% if key == 'contact' %}<h1 id="contacto-titulo">{{ t('Habla con Kalista','Hitz egin nirekin') }}</h1>{% else %}
+<h2 id="contacto-titulo">{{ t('Cuéntame qué necesitas','Azaldu zer behar duzun') }}</h2>{% endif %}
+<div class="actions">
+<a class="btn" href="{{ mailto }}">{{ address }}</a>
+<a href="tel:+34690840360">+34 690 840 360</a>
+</div>
+<p id="horario-llamadas">{{ t('Lunes a viernes de 8:00 a 17:00. Respondo en un máximo de tres días laborables.','Astelehenetik ostiralera, 8:00etatik 17:00etara. Gehienez hiru lanegunetan erantzungo dizut.') }}</p>
+<p id="primer-correo">{{ t('Dime qué necesitas y para cuándo. Evita contraseñas, configuraciones y documentos confidenciales. Acordaremos un canal seguro para compartirlos.','Esan zer behar duzun eta noizko. Ez bidali pasahitzik, konfiguraziorik edo dokumentu konfidentzialik. Kanal segurua adostuko dugu lehenik.') }}</p>
+<p>{{ t('Para concertar una cita','Hitzordua adosteko') }} · <a href="https://wa.me/34690840360" rel="noreferrer">WhatsApp</a> · <a href="https://t.me/mysthrala_kurogane_defense_labs" rel="noreferrer">Telegram</a></p>
+</section>

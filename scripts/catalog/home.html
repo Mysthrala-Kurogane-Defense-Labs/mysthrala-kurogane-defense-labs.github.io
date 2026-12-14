@@ -1,0 +1,29 @@
+<div class="opening" id="inicio">
+<section class="intro">
+<p class="kicker">Elgoibar · Gipuzkoa</p>
+<h1 id="inicio-titulo">{{ t('Ciberseguridad para talleres industriales','Zibersegurtasuna zure lantegirako') }}</h1>
+<p class="lead">{{ data.lead }}</p>
+<div class="actions" id="precio"><a class="btn" href="#servicio">{{ t('Comparar servicios','Alderatu zerbitzuak') }} <span aria-hidden="true">↓</span></a><a href="#contacto">{{ names.contact }}</a></div>
+</section>
+{% include 'case.html' %}
+<section class="choice" id="servicio">
+<div class="section-title" id="servicio-titulo"><h2 id="ruta-titulo">{{ t('¿Qué necesitas resolver?','Zer behar duzu?') }}</h2>
+<a href="{{ urls.services }}">{{ t('Todas las tarifas','Prezio guztiak') }} →</a></div>
+<div id="home-delivery-title">
+{% for service in services %}<article class="option">
+<h3><a href="{{ urls[service.key] }}">{{ service.need }} <span aria-hidden="true">↗</span></a></h3>
+<p><strong>{{ service.label }}</strong><span>{{ service.result }}</span></p>
+<p><strong>{{ service.start }}</strong><span>{{ service.note }}</span></p>
+</article>
+{% endfor %}</div>
+<p class="muted">{{ t('Precios orientativos. Antes de empezar acordamos por escrito el alcance, el plazo y el precio cerrado.','Prezioak orientagarriak dira. Hasi aurretik, irismena, epea eta azken prezioa idatziz adostuko ditugu.') }}</p>
+</section>
+</div>
+<section class="examples">
+<h2>{{ t('Así es una entrega','Hona zer jasoko duzun') }}</h2>
+<p>{{ t('Tres ejemplos ficticios para que puedas valorar el trabajo antes de pedir presupuesto.','Hiru adibide asmatu, aurrekontua eskatu aurretik lana baloratu ahal izateko.') }}</p>
+<div class="sample-links">
+{% for service in services %}<a href="{{ urls[service.sample] }}">{{ names[service.sample] }} →</a>{% endfor %}
+</div>
+<div class="questions">{% include 'questions.html' %}</div></section>
+{% include 'bio.html' %}

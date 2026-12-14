@@ -2,18 +2,18 @@
   "groups": [
     [
       "Revisión documental",
-      "Tu cliente te pide pruebas de ciberseguridad. ¿Qué puedes responder con la documentación que ya tienes?",
+      "Preparo una respuesta editable para tu cliente y un informe para dirección con lo que puedes acreditar y lo que queda pendiente.",
       [
         [
           "Respuesta para tu cliente",
-          "Plazo acordado",
+          "Primera entrega en un máximo de 10 días laborables desde la visita de revisión y la recepción de todos los documentos acordados.",
           "Una petición y un taller. Recibes una respuesta editable y un informe para dirección que distingue lo acreditado de lo pendiente."
         ]
       ]
     ],
     [
       "OT Check",
-      "Quieres revisar un proceso de planta para establecer prioridades y decidir qué pedir a tus proveedores.",
+      "Revisamos un proceso de planta. Recibes un plan que indica qué pedir a cada proveedor, quién puede ocuparse y cómo dar cada medida por cerrada.",
       [
         [
           "START",
@@ -34,7 +34,7 @@
     ],
     [
       "Pruebas de seguridad de software",
-      "Estás preparando una versión nueva o un comprador te ha pedido un informe de seguridad. ¿Qué prueba necesitas?",
+      "Antes de elegir una prueba, aclara qué informe exige el comprador para aceptar tu versión de software.",
       [
         [
           "Evaluación de vulnerabilidades",
@@ -116,7 +116,7 @@
       ]
     ]
   ],
-  "lead": "Te ayudo a concretar qué comprobar para responder a un cliente, revisar el plan de recuperación de una máquina o evaluar la seguridad de tu software.",
+  "lead": "Soy Kalista. Preparo la respuesta que te pide un cliente, un plan para mantenimiento o un informe de seguridad para tu software.",
   "about": "MKDL es una consultoría de ciberseguridad para pequeñas empresas industriales. Trabajo desde Elgoibar con los equipos de producción, mantenimiento e informática.",
   "contact": "Escríbeme o llámame. Podemos hablar en tu taller, por teléfono o por videollamada. Evita enviar datos sensibles en el primer mensaje.",
   "privacy": "Si necesitas un acuerdo de confidencialidad, indícalo en la primera consulta. Acordaremos un canal seguro antes de intercambiar documentos. Para utilizar tus datos con herramientas de inteligencia artificial te pediré autorización expresa previa.",
@@ -134,5 +134,124 @@
       "Un comprador solicita información de seguridad",
       "Distintas áreas conocen partes de la respuesta y algunas carecen de respaldo documental. OT Check vincula las preguntas acordadas con sus evidencias para saber qué responder y qué validar antes. No garantiza una homologación ni incluye por defecto un cuestionario completo."
     ]
-  ]
+  ],
+  "status": "Acepto consultas y solicitudes de presupuesto. Confirmo cada encargo por escrito según el alcance, la disponibilidad y la cobertura profesional. Antes de contratar acordamos en qué idioma haremos la visita, la reunión y los informes.",
+  "cards": {
+    "social-preview": [
+      "MKDL · Elgoibar",
+      [
+        "Ciberseguridad para",
+        "talleres industriales"
+      ]
+    ],
+    "services": [
+      "Servicios y precios",
+      [
+        "¿Qué necesita tu taller",
+        "y cuánto cuesta?"
+      ]
+    ],
+    "evidencias-social": [
+      "Revisión documental",
+      [
+        "¿Qué puedes demostrarle",
+        "a tu cliente?"
+      ]
+    ],
+    "ot": [
+      "OT Check",
+      [
+        "¿La copia incluye",
+        "el último cambio?"
+      ]
+    ],
+    "software": [
+      "Seguridad de software",
+      [
+        "¿Qué informe exige",
+        "tu comprador?"
+      ]
+    ],
+    "contact": [
+      "Contacto",
+      [
+        "Habla con Kalista",
+        "sobre tu taller"
+      ]
+    ]
+  },
+  "choices": [
+    {
+      "need": "Un cliente me pide pruebas de ciberseguridad",
+      "result": "Recibes una respuesta editable y un informe para dirección. Una petición y un taller.",
+      "note": "Desplazamiento incluido en ocho municipios de Debabarrena."
+    },
+    {
+      "need": "Quiero saber qué pedir a mantenimiento",
+      "result": "Un proceso y hasta diez activos. Recibes un plan con prioridades y responsables propuestos. No incluye restauraciones.",
+      "note": "Desplazamiento aparte. Dos semanas desde la visita y la recepción de los documentos acordados."
+    },
+    {
+      "need": "Voy a entregar una versión de software",
+      "result": "Riesgos y recomendaciones para un módulo sencillo. Si te piden una prueba de intrusión, el alcance y el presupuesto cambian.",
+      "note": "Una semana. En un entorno aislado y con autorización escrita."
+    }
+  ],
+  "examples": {
+    "report": "¿Está lista la copia de la máquina M-01?",
+    "example": "¿A qué versión corresponde el informe?"
+  },
+  "descriptions": {
+    "services": "Compara qué recibes, cuánto cuesta y qué queda fuera. Acordamos por escrito el alcance, el calendario y el precio cerrado.",
+    "response": "Ejemplo ficticio de una respuesta a un comprador y un informe para dirección a partir de un registro de copias.",
+    "terms": "Plazos, visitas, costes y condiciones de una revisión documental en Debabarrena.",
+    "report": "La copia del programa P-204 coincide. Los parámetros guardados son anteriores al cambio de mantenimiento.",
+    "example": "Una empresa necesita demostrar qué versión del software generó cada informe. Este ejemplo enseña cómo documentar la decisión de aceptación.",
+    "404": "Comprueba la dirección o elige uno de estos destinos."
+  },
+  "report_index": [
+    [
+      "decision",
+      "Decisión"
+    ],
+    [
+      "recuperacion",
+      "Recuperación"
+    ],
+    [
+      "comprobaciones",
+      "Comprobaciones"
+    ],
+    [
+      "plan",
+      "Plan de trabajo"
+    ],
+    [
+      "evidencias",
+      "Evidencias"
+    ],
+    [
+      "aceptacion",
+      "Entrega"
+    ]
+  ],
+  "mail": {
+    "general": [
+      "Necesito aclarar",
+      "Fecha límite y municipio del taller"
+    ],
+    "documents": [
+      "Mi cliente me pide",
+      "Fecha límite y municipio del taller"
+    ],
+    "ot": [
+      "Proceso que quiero revisar",
+      "Fecha límite y municipio del taller"
+    ],
+    "software": [
+      "Informe solicitado y versión",
+      "Fecha de entrega"
+    ],
+    "warning": "Primer contacto sin adjuntos confidenciales."
+  }
 }

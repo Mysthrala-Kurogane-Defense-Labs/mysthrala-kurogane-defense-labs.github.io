@@ -95,7 +95,10 @@ main+='<p><a href="assets/MKDL_Decisiones_y_Plan.pdf" download>Decisión y recur
 main+='<p>Tablas editables para hoja de cálculo: '+', '.join('<a href="assets/'+name+'" download>'+label+' (CSV)</a>' for name,label in csv_labels.items())+'.</p></main>'
 html=head+header+main+footer
 assert not re.search('[\u2013\u2014]',html)
-(ROOT/'muestra-ot-check.html').write_text(html,encoding='utf-8',newline='\n')
+# The online report shares navigation and an executive summary with both sites.
+# Run catalog/build.py after refreshing this fragment. Keep the offline ZIP standalone.
+fragment = main.partition('>')[2].removesuffix('</main>')
+(ROOT/'scripts/catalog/ot-report.html').write_text(fragment + '\n', encoding='utf-8', newline='\n')
 
 from reportlab import rl_config
 from reportlab.lib import colors
