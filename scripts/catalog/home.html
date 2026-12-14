@@ -57,6 +57,7 @@
 <a class="example-link" download href="{{ trial.trial_text }}">A04 · TXT</a>
 </div>
 <a class="example-link" href="{{ service_mailtos.documents }}">{{ t('Pedir presupuesto de revisión documental por correo', 'Eskatu dokumentuak berrikusteko aurrekontua posta elektronikoz') }} <span aria-hidden="true">→</span></a>
+{{ access_reminder() }}
 {% elif service.key == 'ot' %}
 <a class="example-link" href="{{ urls.ot }}#industrial"><span>INDUSTRIAL · <span class="price-unit">{{ prices.industrial }}</span> {{ t('por centro','zentroko') }}</span> <span aria-hidden="true">→</span></a>
 <a class="example-link" href="{{ urls.ot }}#follow-up"><span>FOLLOW UP · <span class="price-unit">{{ prices.follow }}</span> {{ t('por centro','zentroko') }}</span> <span aria-hidden="true">→</span></a>

@@ -130,7 +130,11 @@
       [
         "Normal",
         "Importe máximo para este alcance, con desplazamiento. El taller aprueba por separado la respuesta final y el registro que se puede adjuntar."
-      ]
+      ],
+      ["Heading 1", "Para el taller · Comparar ofertas antes de aprobar el envío"],
+      ["field", ["Total de MKDL sin IVA", "importe con desplazamiento"]],
+      ["field", ["Coste externo sin IVA", "importe, pendiente de oferta o no procede"]],
+      ["field", ["Fecha límite de aprobación interna", "día/mes/año"]]
     ],
     [
       [

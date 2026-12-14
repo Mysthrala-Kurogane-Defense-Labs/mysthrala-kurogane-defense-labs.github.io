@@ -41,6 +41,10 @@
 </header>
 <main id="contenido" tabindex="-1" class="{{ kind }}">
 {% if parent %}<a class="back" href="{{ urls[parent] }}">← {{ names[parent] }}</a>{% endif %}
+{% macro access_reminder() -%}
+<p class="access-reminder">{{ t('Puedes pedir presupuesto sin adjuntos. Antes de mostrar el primer original, completa la', 'Aurrekontua eranskinik gabe eska dezakezu. Jatorrizko lehen agiria erakutsi aurretik, bete') }}
+<a href="{{ urls.response }}#autorizacion">{{ t('hoja de autorización','baimen-orria') }}</a>.</p>
+{%- endmacro %}
 {% include template %}
 {% if show_contact %}{% include 'contact.html' %}{% endif %}
 {% if key in ['terms', 'response'] %}<p class="print-origin">{{ t('Versión del texto','Testuaren bertsioa') }} · <time datetime="{{ revision[:4] }}-{{ revision[4:6] }}-{{ revision[6:] }}">{{ revision[6:] }}/{{ revision[4:6] }}/{{ revision[:4] }}</time><br>

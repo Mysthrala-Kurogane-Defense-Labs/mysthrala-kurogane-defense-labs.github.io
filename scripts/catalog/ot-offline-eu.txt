@@ -4,6 +4,6 @@ Atera ZIP fitxategiaren eduki osoa karpeta batera. Utzi assets karpeta HTML fitx
 
 Inportatu CSV fitxategiak UTF-8 kodetzea eta puntu eta koma bereizlea erabiliz. A01erako, partekatu assets/MKDL-A01-EU.zip fitxategia. Baldintza-agiria eta hornitzailearen katalogoa batera bidali behar dira. A02 eta A04 agiriak banaka erabil daitezke. Barne-katalogoak txosteneko iturriak aipatzen ditu. Hornitzailearen bertsioak aurrekontua prestatzeko behar ez diren barne-erreferentziak kentzen ditu.
 
-MKDL-Jarraipen-orria-EU.csv txantiloian, erabili errenkada bana ekintza, prozesu eta hornitzaile konbinazio bakoitzeko. Bereizi errenkada bakoitza ixteko eskatutako froga eta jasotakoa. Idatzi adostutako data azken zutabean. MKDL-A01-10S-EU.csv fitxategiak beste fikziozko kasu bat erakusten du INDUSTRIAL aukeraren 10. astean. Hornitzaile baten kopia onartu arren, bestearena egiaztatzeke dago.
+MKDL-Jarraipen-orria-EU.csv txantiloian, erabili errenkada bana ekintza, prozesu eta hornitzaile konbinazio bakoitzeko. Bereizi errenkada bakoitza ixteko eskatutako froga eta jasotakoa. Idatzi adostutako berrikuspen-data. Zerbait egiteke geratzen bada, jaso azken zutabean lantegiak noiz egiaztatuko duen. Barneko data horrek ez dakar MKDLren beste berrikuspenik. MKDL-A01-10S-EU.csv fitxategiak beste fikziozko kasu bat erakusten du INDUSTRIAL aukeraren 10. astean. Hornitzaile baten kopia onartu arren, bestearena egiaztatzeke dago.
 
 Kasu osoa asmatua da. Ez da benetako bisitarik, aldaketarik, jarraipenik edo leheneratzerik egin.
