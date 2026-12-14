@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="{{ lang }}"><head><meta charset="utf-8"><title>MKDL · {{ names.services }}</title><style>{{ css|safe }}</style></head>
+<body>
+{% for s in services + [none] %}
+<section>
+<header><img src="assets/mkdl-siglas.svg" alt="MKDL"><span>{{ names.services }} · 2026.12</span></header>
+{% if s %}
+<h1>{{ s.title }}</h1><p>{{ s.lead }}</p><aside>{{ s.terms }}</aside>
+{% for row in s.rows %}<article><b>{{ row.price }}</b><strong>{{ row.name }}</strong><small>{{ row.duration }}</small>{{ row.text }}</article>{% endfor %}
+{% for h,p in s.details[:3 if s.key != 'software' else 1] %}<h2>{{ h }}</h2><p>{{ p }}</p>{% endfor %}
+{% if s.key == 'documents' %}<p>{{ data.zone }}</p>{% endif %}
+<p class="sample"><a href="{{ base }}{{ urls[s.sample] }}">{{ names[s.sample] }} · {{ t('Ejemplo ficticio','Fikziozko adibidea') }}</a></p>
+{% else %}
+<h1>{{ t('Condiciones de las pruebas','Software-proben baldintzak') }}</h1>
+{% for h,p in services[2].details[1:] %}<h2>{{ h }}</h2><p>{{ p }}</p>{% endfor %}
+<aside>{{ data.status }} {{ t('El precio final, los plazos y el pago se acuerdan antes de empezar.','Lana hasi aurretik adostuko ditugu azken prezioa, epeak eta ordainketa.') }}</aside>
+<h2>{{ names.contact }}</h2><p>{{ data.contact }}</p>
+<p>+34 690 840 360 · {{ t('Lunes a viernes','Astelehenetik ostiralera') }} · 8:00–17:00</p>
+{% endif %}
+{% set target = urls[s.key] if s else urls.contact %}
+<footer><span><a href="{{ base }}{{ target }}">{{ base[8:] }}{{ target }}</a></span><span><a href="mailto:{{ address }}">{{ address }}</a></span><span>0{{ loop.index }} / 04</span></footer>
+</section>
+{% endfor %}
+</body></html>

@@ -1,0 +1,16 @@
+<p class="kicker">OT Check · M-01 · {{ t('Ejemplo ficticio','Fikziozko adibidea') }}</p>
+<h1>{{ title }}</h1>
+<p class="lead">{{ desc }}</p>
+<section class="extract"><h2>{{ t('Decisión para gerencia','Zuzendaritzak hartu beharreko erabakia') }}</h2>
+<p>{{ t('Pide a mantenimiento que obtenga del proveedor la copia de parámetros posterior al cambio del 21 de octubre y el registro que identifica la versión. La copia disponible es del 15 de septiembre.','Eskatu mantentze-taldeari hornitzailearengandik urriaren 21eko aldaketaren ondorengo parametroen kopia eta bertsioaren erregistroa eskuratzeko. Eskura dagoen kopia irailaren 15ekoa da.') }}</p>
+<p>{{ t('Para cerrar esta tarea hay que identificar la versión y dejar constancia de la comparación. La prueba de restauración requeriría un encargo aparte.','Lan hau amaitutzat emateko, bertsioa identifikatu eta alderaketaren emaitza jaso behar da. Leheneratze-proba egiteko beste enkargu bat beharko litzateke.') }}</p>
+<a class="screen-only" href="{{ urls.ot }}">{{ t('Volver a OT Check y ver precios','Itzuli OT Check zerbitzura eta ikusi prezioak') }} →</a></section>
+<p>{{ t('El informe y los archivos descargables contienen datos sintéticos.','Txosten osoa eta deskargatzeko fitxategiak gaztelaniaz daude. Datu guztiak asmatuak dira.') }}</p>
+<div class="actions"><a class="btn" href="#informe">{{ t('Leer el informe','Irakurri txostena (gaztelaniaz)') }} ↓</a>
+<a href="/assets/MKDL_Decisiones_y_Plan.pdf" hreflang="es">{{ t('Resumen (PDF)','Laburpena (PDF gaztelaniaz)') }}</a></div>
+<nav id="indice" class="jump-links" aria-label="{{ t('Secciones del informe','Txostenaren atalak') }}">
+{% for target, label in report_index %}<a href="#{{ target }}">{{ label }}</a>{% endfor %}</nav>
+<div class="sample-report" lang="es" id="informe">
+{{ report|safe }}
+</div>
+<a class="back" href="{{ urls.ot }}">← {{ t('Volver a OT Check','Itzuli OT Check zerbitzura') }}</a>

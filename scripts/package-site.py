@@ -17,6 +17,7 @@ from urllib.parse import unquote, urlsplit
 SOURCE = Path(__file__).resolve().parents[1]
 OUTPUT_NAMES = {"github": "_site", "cloudflare": "_site-cloudflare"}
 PUBLIC_FILES = (
+    "muestra-software.html",
     "contacto.html", "documentacion.html", "pruebas-software.html", "sobre-mkdl.html",
     "index.html", "404.html", "aviso-legal.html", "privacidad.html",
     "cookies.html", "accesibilidad.html", "security-policy.html",
@@ -38,6 +39,17 @@ class Page(HTMLParser):
         super().__init__()
         self.ids = set()
         self.links = []
+        self.references = set()
+        self.images = set()
+        self.languages = {}
+        self.lang = self.switch = self.social = None
+        self.headings = 0
+        self.email_off = False
+
+    def handle_comment(self, data):
+        if data in ("email_off", "/email_off"):
+            require(self.email_off == data.startswith("/"), "Unbalanced email exclusion")
+            self.email_off = not self.email_off
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -45,6 +57,41 @@ class Page(HTMLParser):
             require(attrs["id"] not in self.ids, f"Duplicate HTML id: {attrs['id']}")
             self.ids.add(attrs["id"])
         self.links.extend(attrs[key] for key in ("href", "src") if key in attrs)
+        for key in ("aria-labelledby", "aria-describedby"):
+            self.references.update(attrs.get(key, "").split())
+        if tag == "html":
+            self.lang = attrs.get("lang")
+        elif tag == "h1":
+            self.headings += 1
+        elif tag == "img":
+            require("alt" in attrs, f"Missing alt text: {attrs['src']}")
+            self.images.add(attrs["src"])
+        elif tag == "link" and "hreflang" in attrs:
+            self.languages[attrs["hreflang"]] = attrs["href"]
+        elif tag == "meta" and attrs.get("property") == "og:image":
+            self.social = urlsplit(attrs["content"])
+        elif tag == "a":
+            if attrs.get("href", "").startswith("mailto:"):
+                require(self.email_off, "A public email link is missing the email_off exclusion")
+            if "language" in attrs.get("class", "").split():
+                self.switch = attrs["href"]
+
+    def check_layout(self, path, domain):
+        lang, other, counterpart = ("es", "eu", "mkdl.eus") if domain == "mkdl.jp" else ("eu", "es", "mkdl.jp")
+        require(self.lang == lang and self.headings == 1, f"{path.name}: check page language and main heading")
+        require(self.references <= self.ids, f"{path.name}: missing ARIA targets {self.references - self.ids}")
+        require(not self.email_off, f"{path.name}: unclosed email exclusion")
+        require({"/assets/mkdl-siglas.svg", "/assets/mkdl-logo.svg"} <= self.images,
+                f"{path.name}: missing brand asset")
+        require(self.switch and self.switch.startswith(f"https://{counterpart}/"),
+                f"{path.name}: missing language switch")
+        if path.name != "404.html":
+            page = "" if path.name == "index.html" else path.name
+            require(self.languages == {lang: f"https://{domain}/{page}", other: self.switch},
+                    f"{path.name}: check language alternates")
+            require(self.social and self.social.scheme == "https" and self.social.netloc == domain
+                    and self.social.path.startswith("/assets/"), f"{path.name}: invalid social image")
+            self.links.append(self.social.path)
 
 
 def validate(output):
@@ -58,14 +105,17 @@ def validate(output):
     require(not any(path.is_symlink() for path in output.rglob("*")), "Symlinks must not be published")
 
     pages = {}
+    domain = (output / "CNAME").read_text().strip()
     for path in output.glob("*.html"):
         page = Page()
         page.feed(path.read_text(encoding="utf-8"))
+        page.close()
+        page.check_layout(path, domain)
         pages[path] = page
     for source, page in pages.items():
         for link in page.links:
             target = urlsplit(link)
-            if target.scheme or target.netloc:
+            if (target.scheme or target.netloc) and target.netloc != domain:
                 continue
             path = unquote(target.path)
             destination = (

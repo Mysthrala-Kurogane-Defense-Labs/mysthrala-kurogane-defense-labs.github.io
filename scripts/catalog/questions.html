@@ -1,0 +1,4 @@
+{% for anchor, case in cases %}
+<details id="situacion-{{ anchor }}"><summary>{{ case[0] }}</summary><p>{{ case[1] }}</p></details>
+<div class="print-answer"><p><strong>{{ case[0] }}</strong></p><p>{{ case[1] }}</p></div>
+{% endfor %}

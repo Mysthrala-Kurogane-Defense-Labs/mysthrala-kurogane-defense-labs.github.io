@@ -1,0 +1,42 @@
+<div class="page-head">
+<h1>{{ title }}</h1>
+<p class="lead">{{ desc }}</p>
+<div class="actions">
+{% if key == 'services' %}<a class="btn" href="#documentacion">{{ t('Comparar precios','Alderatu prezioak') }} ↓</a>{% else %}
+<a class="btn" href="#contacto">{{ t('Consultar este servicio','Galdetu zerbitzu honi buruz') }}</a>
+<a href="{{ urls[current.sample] }}">{{ names[current.sample] }} →</a>
+{% endif %}
+<a href="{{ pdf }}" type="application/pdf">{{ t('Catálogo','Katalogoa') }} (PDF)</a>
+</div></div>
+{% if key == 'services' %}<nav class="jump-links" aria-label="{{ t('Precios por servicio','Prezioak zerbitzuka') }}">
+{% for s in services %}<a href="#{{ s.anchor }}">{{ names[s.key] }}</a>{% endfor %}</nav>{% endif %}
+{% for s in listings %}
+<section id="{{ s.anchor if key == 'services' else 'precios' }}" class="listing">
+<h2 id="{{ s.anchor + '-titulo' if key == 'services' else 'ot-check-titulo' }}">{{ s.title if key == 'services' else t('Precios y plazos','Prezioak eta epeak') }}</h2>
+{% if key == 'services' %}<p>{{ s.need }}</p>{% endif %}
+<div class="prices"{% if key != 'services' or s.anchor != s.slug %} id="{{ s.slug }}"{% endif %}>
+{% for row in s.rows %}<article class="row"{% if row.id == 'verify' %} id="verificacion"{% endif %}>
+<h3>{{ row.name }}</h3>
+<p>{{ row.text }}</p>
+<div class="amount"><strong>{{ row.price }}</strong><span>{{ row.duration }}</span></div>
+</article>{% endfor %}</div>
+<p class="scope">{{ s.terms }}</p>
+{% if key == 'services' %}<div class="actions"><a href="{{ urls[s.key] }}">{{ names[s.key] }} · {{ t('Ver alcance','Ikusi irismena') }} →</a><a href="{{ urls[s.sample] }}">{{ names[s.sample] }}</a></div>
+{% else %}<div class="answers">
+{% for question, answer in s.details %}<section{% if loop.index == 2 %} id="entrega-titulo"{% endif %}>
+<h3>{{ question }}</h3><p>{{ answer }}</p>
+</section>{% endfor %}
+</div>{% endif %}
+</section>
+{% endfor %}
+{% if key == 'services' %}
+<p class="more"><a href="https://mkdl.jp/assets/MKDL-Ofertas-v2.pdf" hreflang="es">{{ t('Ejemplos de presupuestos por semanas (PDF, 9 páginas)','Aurrekontuen adibideak asteka (PDF gaztelaniaz, 9 orrialde)') }}</a></p>
+{% elif key == 'documents' %}
+<section class="examples"><h2>{{ t('Zona y condiciones','Eremua eta baldintzak') }}</h2><p>{{ data.zone }}</p>
+<div class="actions"><a href="{{ urls.terms }}">{{ names.terms }} →</a><a href="{{ urls.response }}">{{ names.response }}</a></div></section>
+{% elif key == 'ot' %}
+<section class="cases">{% include 'case.html' %}
+<div>{% include 'questions.html' %}
+<p><a href="/assets/MKDL_Decisiones_y_Plan.pdf" hreflang="es">{{ t('Decisiones y plan (PDF)','Erabakiak eta plana (PDF gaztelaniaz)') }}</a></p></div></section>
+{% endif %}
+<p class="status">{{ data.status }}</p>

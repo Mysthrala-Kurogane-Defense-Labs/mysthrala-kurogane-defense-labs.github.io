@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self' data:; script-src 'none'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+<title>{{ title }} | MKDL</title>
+<meta name="description" content="{{ desc }}">
+<meta name="theme-color" content="#f9f9fc">
+{% if key == '404' %}<meta name="robots" content="noindex">
+{% else %}<link rel="canonical" href="{{ base }}{{ urls[key] }}">
+{% for code, target in alternates.items() %}<link rel="alternate" hreflang="{{ code }}" href="{{ target }}">
+{% endfor %}<meta property="og:url" content="{{ base }}{{ urls[key] }}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="{{ lang }}_ES">
+<meta property="og:title" content="{{ title }} | MKDL">
+<meta property="og:description" content="{{ desc }}">
+<meta property="og:image" content="{{ base }}/assets/mkdl-{{ image }}.png?v={{ revision }}">
+<meta property="og:image:alt" content="MKDL · {{ data.cards[image][1]|join(' ') }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+{% endif %}<link rel="icon" href="/assets/mkdl-icon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/Barlow-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/catalog.css?v={{ revision }}-fusion">
+<link rel="sitemap" href="/sitemap.xml" type="application/xml">
+{% if key == 'home' %}<link rel="alternate" type="text/markdown" href="/index.md">
+{% endif %}<link rel="describedby" type="text/plain" href="/llms.txt">
+</head>
+<body>
+<a class="skip" href="#contenido">{{ t('Saltar al contenido','Edukira joan') }}</a>
+<header class="mast">
+<a class="brand" href="/" aria-label="MKDL · {{ names.home }}"{% if key == 'home' %} aria-current="page"{% endif %}><img src="/assets/mkdl-siglas.svg" width="175" height="57" alt="MKDL"></a>
+<nav aria-label="{{ t('Navegación principal','Nabigazio nagusia') }}">
+{% for item in ['services','about','contact'] %}<a class="{{ item }}" href="{{ urls[item] }}"{% if key == item %} aria-current="page"{% endif %}>{{ names[item] }}</a>
+{% endfor %}</nav>
+<a class="phone" href="tel:+34690840360"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M5 3h4l2 5-3 2c1 3 3 5 6 6l2-3 5 2v4c0 1-1 2-2 2C11 21 3 13 3 5c0-1 1-2 2-2Z"/></svg>+34 690 840 360</a>
+<a class="language" href="{{ alternates[other] }}" lang="{{ other }}" hreflang="{{ other }}">{{ t('Euskara','Castellano') }}</a>
+</header>
+<main id="contenido" tabindex="-1" class="{{ kind }}">
+{% if parent %}<a class="back" href="{{ urls[parent] }}">← {{ names[parent] }}</a>{% endif %}
+{% include template %}
+{% if show_contact %}{% include 'contact.html' %}{% endif %}
+{% if key in ['terms', 'response'] %}<p class="print-origin">{{ t('Versión del texto','Testuaren bertsioa') }} · <time datetime="{{ revision[:4] }}-{{ revision[4:6] }}-{{ revision[6:] }}">{{ revision[6:] }}/{{ revision[4:6] }}/{{ revision[:4] }}</time><br>
+<a href="{{ base }}{{ urls[key] }}">{{ base }}{{ urls[key] }}</a> · © 2026 Mysthrala Kurogane Defense Labs</p>
+{% endif %}
+</main>
+<footer class="site-footer">
+<div><a href="/" aria-label="MKDL · {{ names.home }}"{% if key == 'home' %} aria-current="page"{% endif %}><img src="/assets/mkdl-logo.svg" alt="Mysthrala Kurogane Defense Labs" width="970" height="226" loading="lazy"></a>
+<p>© 2026 Mysthrala Kurogane Defense Labs<br>Elgoibar · Gipuzkoa</p></div>
+<nav aria-label="{{ t('Información legal','Lege-informazioa') }}">
+{% for item in legal %}<a href="{{ urls[item] }}"{% if key == item %} aria-current="page"{% endif %}>{{ names[item] }}</a>
+{% endfor %}</nav>
+<div>{% for item in ['about', 'contact'] %}<a href="{{ urls[item] }}"{% if key == item %} aria-current="page"{% endif %}>{{ names[item] }}</a>{% if not loop.last %} · {% endif %}{% endfor %}<br>
+<a href="https://www.instagram.com/mkdl_kk/" rel="noreferrer">Instagram</a> · <a href="https://x.com/mkdl_kk" rel="noreferrer">X</a></div>
+</footer>
+</body>
+</html>

@@ -1,1 +1,17 @@
-@page{size:A4;margin:0}body{margin:0;color:#242329;font:10.5pt/1.38 'DejaVu Sans'}section{height:296mm;box-sizing:border-box;padding:16mm;position:relative;break-after:page}header,footer{font-size:10pt;color:#634d76;display:flex;align-items:center;justify-content:space-between;padding:0 0 12px;border-bottom:1px solid #d5ccdf}footer{position:absolute;bottom:15mm;left:17mm;right:17mm;border:0;border-top:1px solid #d5ccdf;padding-top:12px}img{width:152px}h1{font-size:24pt;line-height:1.13;letter-spacing:-1px;margin:32px 0 14px}h2{font-size:13pt;color:#543b6c;margin:18px 0 4px}p{margin:0 0 8px}article{padding:10px 0;border-top:1px solid #d5ccdf;font-size:10pt}b{float:right;color:#5a4079}aside{background:#f2eff6;padding:15px;margin:18px 0;font-size:10.3pt;border-left:4px solid #a085bd}small{display:block;color:#644e79;margin-bottom:4px;font-size:10pt}a{color:inherit}
+@font-face { font-family: Barlow; src: url(assets/fonts/Barlow-Regular.ttf) }
+@font-face { font-family: Barlow; src: url(assets/fonts/Barlow-SemiBold.ttf); font-weight: bold }
+@page { size: A4; margin: 0 }
+body { margin: 0; color: #222129; font: 11pt/1.35 Barlow, sans-serif }
+section { height: 296mm; box-sizing: border-box; padding: 14mm 17mm; position: relative; break-after: page }
+header, footer { font-size: 10pt; color: #392d47; display: flex; align-items: center; justify-content: space-between; padding: 0 0 10px; border-bottom: 1px solid #d6cec3 }
+footer { position: absolute; bottom: 12mm; left: 17mm; right: 17mm; border: 0; border-top: 1px solid #d6cec3; padding-top: 11px }
+img { width: 108px }
+h1 { font-size: 25pt; line-height: 1.1; letter-spacing: -.5px; margin: 22px 0 11px }
+h2 { font-size: 14pt; color: #392d47; margin: 14px 0 4px }
+p { margin: 0 0 7px }
+article { padding: 9px 0; border-top: 1px solid #d6cec3; font-size: 10.8pt }
+b { float: right; color: #392d47 }
+aside { background: #f9f6ef; padding: 12px; margin: 14px 0; border-left: 3px solid #994728 }
+small { display: block; clear: both; color: #55485e; margin-bottom: 4px; font-size: 10.5pt }
+a { color: inherit }
+.sample { margin-top: 13px; font-weight: bold; color: #994728 }
