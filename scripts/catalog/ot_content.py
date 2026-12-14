@@ -9,22 +9,26 @@ def industrial_followup(lang):
         return [
             ["A01 · Copias (ficticio)", "Mecanizado", "Proveedor A", "Responsable de mecanizado", "11/01/2027",
              "Acta firmada con versión, ubicación y custodio de la copia de parámetros.",
+             "El proveedor A entrega el acta firmada con los tres datos.",
              "Aceptar la conservación de esta copia. La recuperación requiere una prueba aparte.",
              "Cerrada", "11/01/2027", "11/01/2027"],
             ["A01 · Copias (ficticio)", "Montaje", "Proveedor B", "Responsable de montaje", "11/01/2027",
+             "Acta firmada con versión, ubicación y custodio de la copia de programas.",
              "Inventario de programas sin versión ni ubicación de la copia.",
-             "Pedir al proveedor B un acta con versión, ubicación y custodio. Mantener abierta esta fila.",
+             "Pedir al proveedor B el acta firmada con versión, ubicación y custodio. Mantener abierta esta fila.",
              "Pendiente", "", "11/01/2027"],
         ]
     if lang == "eu":
         return [
             ["A01 · Kopiak (fikziozkoa)", "Mekanizazioa", "A hornitzailea", "Mekanizazioko arduraduna", "2027/01/11",
              "Akta sinatua, parametroen kopiaren bertsioa, kokapena eta zaintzailea jasotzen dituena.",
+             "A hornitzaileak hiru datuak jasotzen dituen akta sinatua entregatu du.",
              "Onartu kopia gorde dela. Leheneratzea egiaztatzeko beste proba bat behar da.",
              "Itxita", "2027/01/11", "2027/01/11"],
             ["A01 · Kopiak (fikziozkoa)", "Muntaketa", "B hornitzailea", "Muntaketako arduraduna", "2027/01/11",
+             "Akta sinatua, programen kopiaren bertsioa, kokapena eta zaintzailea jasotzen dituena.",
              "Programen inbentarioa, kopiaren bertsiorik eta kokapenik gabe.",
-             "Eskatu B hornitzaileari bertsioa, kokapena eta zaintzailea jasotzen dituen akta. Utzi errenkada irekita.",
+             "Eskatu B hornitzaileari bertsioa, kokapena eta zaintzailea jasotzen dituen akta sinatua. Utzi errenkada irekita.",
              "Egiteke", "", "2027/01/11"],
         ]
     raise ValueError(lang)

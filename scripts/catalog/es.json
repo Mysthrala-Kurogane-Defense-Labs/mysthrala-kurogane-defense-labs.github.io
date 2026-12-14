@@ -121,6 +121,10 @@
       [
         "¿Y si hay más de cinco hallazgos?",
         "El presupuesto firmado recogerá si el comprador exige verificar todos los hallazgos o admite una selección priorizada. Acordamos con el comprador qué hallazgos revisar, hasta cinco por ronda. La adenda identifica quién aportó la evidencia, quién la comprobó por parte de MKDL y quién firma el resultado. Para cada punto recoge evidencia, criterio de cierre y estado. Los demás quedan pendientes y las correcciones insuficientes siguen abiertas. Si necesitas más de cinco o repetir la ronda, pide precio y plazo por escrito antes del pedido."
+      ],
+      [
+        "Qué incluir en el pedido de dos módulos",
+        "Identifica la versión y los dos módulos. Pide un informe ejecutivo y otro técnico para el conjunto, con la cobertura y las exclusiones de cada módulo, y una reunión de entrega. Si contratas la verificación, incluye una adenda firmada con la evidencia, el criterio de cierre y el estado de cada hallazgo seleccionado. La adenda debe identificar también los puntos pendientes. Solo el fabricante autoriza el envío."
       ]
     ]
   ],
@@ -249,6 +253,7 @@
       "Fecha límite y municipio del taller"
     ],
     "documents": [
+      "Referencia de cada pregunta del cuestionario",
       "Qué pide el comprador y qué evidencia acepta",
       "Municipio y fecha límite del comprador",
       "Fecha necesaria para la primera entrega, revisión y aprobación interna",

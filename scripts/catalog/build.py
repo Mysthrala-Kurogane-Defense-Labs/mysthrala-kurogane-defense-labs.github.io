@@ -195,7 +195,7 @@ def build(root, lang, cases):
         alternates = {l: d + URLS[l][key] for l, d in DOMAINS.items()}
         html = ENV.get_template("layout.html").render(
             **common, key=key, kind=kind, template=template, current=current, parent=parent,
-            sample=downloads.get(key),
+            sample=downloads.get(key), trial=downloads["report"],
             alternates=alternates, title=title, desc=desc, mailto=enquiry(key),
             image=IMAGES.get(PARENTS.get(key, key), "social-preview"),
             show_contact=key not in (*LEGAL, "404", "contact"),

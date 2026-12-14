@@ -201,10 +201,13 @@ def check_samples(folder, pages, domain):
                       f"{base}: check the full report, provider briefs and tables")
                 blank = Path(template).name
                 title, entries = csv_rows(assets / blank)
-                check("/assets/" + blank in page.links and len(title) == 10 and len(entries) == count
+                check("/assets/" + blank in page.links and len(title) == 11 and len(entries) == count
                       and all(not any(row) for row in entries), f"{base}: expected one empty row per action")
                 check(title[1:3] == (["Proceso", "Proveedor"] if lang == "ES" else ["Prozesua", "Hornitzailea"]),
                       f"{base}: distinguish the process and supplier for each action")
+                evidence = (["Evidencia exigida para cerrar", "Evidencia recibida"] if lang == "ES" else
+                            ["Ixteko eskatutako froga", "Jasotako froga"])
+                check(title[5:7] == evidence, f"{base}: separate required and received evidence")
                 rule = ("una fila por acción, proceso y proveedor" if lang == "ES" else
                         "errenkada bana ekintza, prozesu eta hornitzaile konbinazio bakoitzeko")
                 check(any(rule in line.lower() for line in index), f"{base}: explain how to track partial deliveries")
@@ -214,12 +217,13 @@ def check_samples(folder, pages, domain):
                 closed, pending = partial
                 states = ("Cerrada", "Pendiente") if lang == "ES" else ("Itxita", "Egiteke")
                 check(closed[0] == pending[0] and closed[0].startswith("A01 ") and all(closed)
-                      and (closed[7], pending[7]) == states
-                      and all(pending[:8]) and closed[9] == pending[9] and not pending[8]
-                      and all(closed[i] != pending[i] for i in (1, 2, 5, 6, 7)),
+                      and (closed[8], pending[8]) == states
+                      and all(pending[:9]) and closed[9] == closed[10] == pending[10] and not pending[9]
+                      and all(row[5] != row[6] for row in partial)
+                      and all(closed[i] != pending[i] for i in (1, 2, 5, 6, 7, 8)),
                       f"{base}: the second A01 supplier must stay open")
                 followup, _ = csv_rows(assets / "MKDL_Revision_Trimestral.csv")
-                check([title[i] for i in (0, 3, 5, 6, 7, 8, 9)] == [followup[i] for i in (1, 6, 3, 4, 8, 9, 10)],
+                check([title[i] for i in (0, 3, 6, 7, 8, 9, 10)] == [followup[i] for i in (1, 6, 3, 4, 8, 9, 10)],
                       f"{base}: check tracking fields against the example")
                 check("/assets/" + pair in page.links, f"Missing {pair}")
                 with ZipFile(assets / pair) as original:
@@ -397,6 +401,12 @@ def main(es, eu):
                           f"{url}: check OT family name and example lead time")
                     check("/muestra-software.html#cobertura" in page.links
                           and "/muestra-ot-check.html#a04" in page.links, f"{url}: missing example links")
+                    lang = "ES" if domain == "mkdl.jp" else "EU"
+                    check(all(f'/assets/MKDL-A04-{lang}.{ext}' in page.links for ext in ("docx", "txt")),
+                          f"{url}: offer both editable A04 formats")
+                    limit = "hasta cinco hallazgos originales" if lang == "ES" else "jatorrizko bost aurkikuntza"
+                    terms = html.partition('#ampliado"')[2].partition('</p>')[0]
+                    check(limit in terms, f"{url}: missing verification limit beside the combined price")
                     for href, value in (("/ot-check.html#start", prices["start"]),
                                         ("/ot-check.html#industrial", prices["industrial"]),
                                         ("/ot-check.html#follow-up", prices["follow"]),
@@ -406,10 +416,18 @@ def main(es, eu):
                         check(link and amount in link[1], f"{url}: check {href} and {amount}")
                 if path.name == "muestra-respuesta.html":
                     block = html.partition('id="ejemplo-contratacion"')[2].partition('id="autorizacion"')[0]
+                    note = "la respuesta y el extracto aprobados" if domain == "mkdl.jp" else (
+                        "onartutako erantzuna eta erregistro-zatia")
+                    check(note in html.partition('id="descargas"')[2].partition("</section>")[0],
+                          f"{url}: identify what may be shared with the buyer")
                     start = f'{prices["documents"]:,}'.replace(",", ".")
                     tax = " € + IVA" if domain == "mkdl.jp" else " € + BEZa"
                     check(start + tax in block, f"{url}: current tariff missing beside the historical quote")
                 if path.name in ("pruebas-software.html", "segurtasun-probak.html"):
+                    acceptance = (("reunión de entrega", "adenda firmada", "estado de cada hallazgo")
+                                  if domain == "mkdl.jp" else
+                                  ("aurkezteko bilera", "eranskin sinatua", "ixteko irizpidea"))
+                    check(all(term in html for term in acceptance), f"{url}: missing order acceptance terms")
                     choices = (("todos los hallazgos", "selección priorizada", "límite de gasto")
                                if domain == "mkdl.jp" else
                                ("aurkikuntza guztiak", "lehentasunen arabera", "Gastu-muga"))
@@ -421,6 +439,9 @@ def main(es, eu):
             check(public == listed and public, f"{domain}: sitemap differs from the packaged pages")
             service = "documentacion" if domain == "mkdl.jp" else "dokumentazioa"
             specific = {link for link in pages[f"https://{domain}/{service}.html"].links if link.startswith("mailto:")}
+            reference = ("Referencia de cada pregunta del cuestionario" if domain == "mkdl.jp" else
+                         "Galdera bakoitzaren erreferentzia")
+            check(any(reference in unquote(link) for link in specific), f"{domain}: missing question references")
             home_mail = {link for link in pages[f"https://{domain}/"].links if link.startswith("mailto:")}
             check(specific and specific < home_mail, f"{domain}: keep both general and documentary enquiries")
             contact, catalog = ("contacto", "servicios") if domain == "mkdl.jp" else ("kontaktua", "zerbitzuak")
