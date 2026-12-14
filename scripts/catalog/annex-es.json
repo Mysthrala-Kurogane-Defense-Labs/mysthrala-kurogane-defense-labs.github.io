@@ -9,6 +9,91 @@
     ["Ficticio · EJ-RD-001", "P-02", "¿Qué datos se han recuperado y cómo se validaron?", "El registro de copias no incluye un acta de recuperación.", "Mantenimiento", "Pendiente de comprobación", "Aún no podemos confirmar qué datos se recuperaron.", "Acordar qué admite el comprador. Buscar el acta de ese equipo y contrastar los datos recuperados con el criterio acordado."],
     ["Ficticio · EJ-RD-001", "P-03", "¿Se cumplió el tiempo máximo de recuperación?", "Faltan el límite aceptado y las horas de inicio y fin de la prueba.", "Responsable de continuidad", "Sin acreditar", "El registro no permite calcular la duración de la recuperación.", "Confirmar el tiempo máximo y compararlo con la duración medida. Si hace falta otra prueba, pedir oferta mediante A04."]
   ],
+  "security": {
+    "service": "Pruebas de seguridad de software",
+    "ref": "EJ-SW-003",
+    "date": "14/12/2026",
+    "pages": [
+      {
+        "role": "CASO FICTICIO · INFORME EJECUTIVO",
+        "title": "¿Puede publicarse el informe de turno?",
+        "lead": "En este supuesto, una empresa prepara informes para dos plantas. Cada responsable solo puede consultar su centro. Antes de entregar la versión 4.1 hay que confirmar que el resumen respeta ese límite.",
+        "blocks": [
+          [
+            "Decisión sobre la versión 4.1",
+            "Aplazar la entrega. El detalle del centro A muestra sus ocho órdenes. El resumen cuenta once porque suma tres del centro B. El total revela actividad ajena y puede alterar la planificación del turno."
+          ],
+          [
+            "Cobertura y prioridad",
+            [
+              [
+                "Módulo",
+                "Criterio acordado",
+                "Resultado inicial"
+              ],
+              [
+                "Órdenes · S-01",
+                "Solo órdenes del centro asignado.",
+                "Conforme en los dos perfiles revisados."
+              ],
+              [
+                "Resumen · S-02",
+                "El total coincide con el detalle autorizado.",
+                "Abierto. Corregir antes de entregar."
+              ]
+            ]
+          ],
+          [
+            "Condición para levantar la retención",
+            "Producto debe corregir el resumen. Calidad aportará el registro de los dos centros. La revisión de S-02 exige coincidencia en ambos y que el detalle siga limitado a su centro."
+          ]
+        ],
+        "note": [
+          "Alcance del ejemplo.",
+          "Datos y resultados inventados. No corresponde a un cliente, una prueba real ni una certificación."
+        ]
+      },
+      {
+        "role": "CASO FICTICIO · INFORME TÉCNICO Y VERIFICACIÓN",
+        "title": "Separación de datos entre centros",
+        "lead": "Entorno de pruebas aislado y datos sintéticos. Dos perfiles de lectura, uno por centro. La matriz de permisos permite ocho órdenes a A y tres a B. Cada perfil debe ver únicamente su propio total.",
+        "blocks": [
+          [
+            "Evidencias del 9 de diciembre · 4.1",
+            [
+              [
+                "Registro",
+                "Resultado esperado",
+                "Resultado observado"
+              ],
+              [
+                "E-01 · S-01",
+                "Detalle de A y B separado.",
+                "A ve sus ocho órdenes y B sus tres."
+              ],
+              [
+                "E-02 · S-02",
+                "A cuenta 8 y B cuenta 3.",
+                "Ambos resúmenes muestran 11. Sin nombres ni detalle del otro centro."
+              ]
+            ]
+          ],
+          [
+            "Verificación del 14 de diciembre · 4.1.1",
+            "Calidad entrega E-03 con los dos resúmenes corregidos. En la simulación, MKDL compara cada total con el detalle y la matriz inicial. A muestra 8 y B muestra 3. El detalle conserva la separación. Se propone cerrar S-02 para esta versión."
+          ],
+          [
+            "Límites y pendientes",
+            "Quedan fuera otros perfiles, periodos, exportaciones, producción y maquinaria. El fabricante decide el envío de 4.1.1. La aceptación corresponde al comprador."
+          ]
+        ],
+        "note": [
+          "Modelo ficticio.",
+          "En un encargo real, la adenda identifica a quien verifica y firma, las evidencias y los puntos pendientes."
+        ]
+      }
+    ]
+  },
   "buyer": {
     "service": "Informe de seguridad para el comprador",
     "pages": [
@@ -39,7 +124,7 @@
           ],
           [
             "Qué cambió desde la versión 3.2",
-            "La exportación inicial no permitía identificar la revisión y mostraba un campo no autorizado. Ese archivo queda excluido de la entrega. Solo se ha vuelto a comprobar el PDF corregido del mismo lote."
+            "La exportación inicial no permitía identificar la revisión y mostraba un campo no autorizado. Ese archivo queda excluido de la entrega. Para verificar C-02 se comparó el PDF corregido X-17-V1 con la ficha L-17-V1 del mismo lote."
           ],
           [
             "Decisión pendiente",

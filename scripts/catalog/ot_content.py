@@ -11,12 +11,12 @@ def industrial_followup(lang):
              "Acta firmada con versión, ubicación y custodio de la copia de parámetros.",
              "El proveedor A entrega el acta firmada ACT-MEC-017 con los tres datos.",
              "Aceptar la conservación de esta copia. La recuperación requiere una prueba aparte.",
-             "Cerrada", "11/01/2027", "11/01/2027", ""],
+             "Cerrada", "11/01/2027", "11/01/2027", "MEC-01", "PAR-01", ""],
             ["A01 · Copias (ficticio)", "Montaje", "Proveedor B", "Responsable de montaje", "11/01/2027",
              "Acta firmada con versión, ubicación y custodio de la copia de programas.",
              "Inventario de programas sin versión ni ubicación de la copia.",
              "Pedir al proveedor B el acta firmada con versión, ubicación y custodio. Si falta en la próxima comprobación interna, reclamarla y mantener abierta la fila.",
-             "Pendiente", "", "11/01/2027", "18/01/2027"],
+             "Pendiente", "", "11/01/2027", "MON-02", "PRG-02", "18/01/2027"],
         ]
     if lang == "eu":
         return [
@@ -24,12 +24,12 @@ def industrial_followup(lang):
              "Akta sinatua, parametroen kopiaren bertsioa, kokapena eta zaintzailea jasotzen dituena.",
              "A hornitzaileak hiru datuak jasotzen dituen ACT-MEC-017 akta sinatua entregatu du.",
              "Onartu kopia gorde dela. Leheneratzea egiaztatzeko beste proba bat behar da.",
-             "Itxita", "2027/01/11", "2027/01/11", ""],
+             "Itxita", "2027/01/11", "2027/01/11", "MEC-01", "PAR-01", ""],
             ["A01 · Kopiak (fikziozkoa)", "Muntaketa", "B hornitzailea", "Muntaketako arduraduna", "2027/01/11",
              "Akta sinatua, programen kopiaren bertsioa, kokapena eta zaintzailea jasotzen dituena.",
              "Programen inbentarioa, kopiaren bertsiorik eta kokapenik gabe.",
              "Eskatu B hornitzaileari bertsioa, kokapena eta zaintzailea jasotzen dituen akta sinatua. Hurrengo barne-egiaztapenean akta falta bada, eskatu berriro eta utzi errenkada irekita.",
-             "Egiteke", "", "2027/01/11", "2027/01/18"],
+             "Egiteke", "", "2027/01/11", "MON-02", "PRG-02", "2027/01/18"],
         ]
     raise ValueError(lang)
 

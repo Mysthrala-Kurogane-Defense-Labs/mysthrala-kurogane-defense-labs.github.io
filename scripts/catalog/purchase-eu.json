@@ -10,6 +10,7 @@
       ["field", ["Eskaera", "erreferentzia, makina eta leheneratu beharreko datuak eta funtzioak"]],
       ["field", ["Irizpidea", "gehieneko denbora, baliozkotzea eta aktan jaso beharrekoa"]],
       ["field", ["Dagoen froga", "aktaren erreferentzia, data, irismena eta gabeziak"]],
+      ["field", ["Eroslearen erantzuna", "aurkeztutako akta, onartua, baztertua edo erantzunaren zain, data eta mezuaren erreferentzia"]],
       ["Heading 1", "2. Frogarik falta bada, eskatu eskaintza mantentzaileari A04 bidez"],
       ["Normal", "Dokumentuen berrikuspenak eta OT Check zerbitzuak ez dute leheneratzea barne hartzen. Idatzi zenbatekoak BEZik gabe. Preziorik falta bada, utzi zehazteke."],
       ["field", ["Mantentzailea", "prestaketa, proba, joan-etorria eta akta sinatua"]],
@@ -20,6 +21,27 @@
       ["Heading 1", "3. Bazkideentzako proposamena"],
       ["field", ["Erabakia", "akta erabili, argibideak eskatu, gastua proposatu edo erosketa baztertu edo atzeratu kostuagatik, epeagatik edo irismenagatik. Adierazi arrazoia, arduraduna eta data"]],
       ["Normal", "Fitxak ez du lanik baimentzen. Prestaketa eta proba bereizita baimendu behar dira. Huts egindako probak ez du leheneratzea frogatzen."]
+    ]
+  },
+  "plan": {
+    "stamp": "TXANTILOIA · LANTEGIAN ERABILTZEKO",
+    "rows": [
+      ["Title", "Erantzunaren egutegia eta kostua"],
+      ["Normal", "Hasi eroslearen epemugatik. Gorde fitxa lantegian. Adierazi zer dagoen baieztatzeke."],
+      ["Heading 1", "1. Zer behar da eta noiz?"],
+      ["field", ["Eskaera", "eroslearen erreferentzia, eskatutako bertsioa, hizkuntza eta epemuga"]],
+      ["field", ["Frogak", "erosleak zer onartzen duen, zer falta den, arduraduna eta aurreikusitako data"]],
+      ["field", ["Kanpoko proba", "behar izanez gero, hornitzailea, probaren data eta akta sinatuaren entrega"]],
+      ["Heading 1", "2. Lehen agiritik bidalketara"],
+      ["field", ["Epearen hasiera", "bisitaren amaiera, azken jatorrizko agiriaren kontsulta eta, hala badagokio, beharrezko eta baimendutako azken zatiaren harrera"]],
+      ["field", ["Zirriborroa", "bi aldeek berretsitako hasiera-data eta lehen entrega noiz egingo den"]],
+      ["field", ["Berrikuspena", "oharrak egiteko azken eguna, bertsio berrikusia eta ezustekoetarako tartea"]],
+      ["field", ["Onarpena eta bidalketa", "arduraduna, barne-onarpenaren data eta bidalketa-data"]],
+      ["Heading 1", "3. Kostu osoa BEZik gabe"],
+      ["field", ["Aurrekontuak", "MKDL, mantentzailea eta gainerako kostuak. Zenbatu joan-etorri bakoitza behin bakarrik"]],
+      ["field", ["Guztira", "zenbateko osoa, muga eta bien arteko aldea"]],
+      ["field", ["Erabakia", "jarraitu, argitu, atzeratu edo baztertu. Arrazoia, arduraduna eta data"]],
+      ["Normal", "Epea edo kostua egokia ez bada, berretsi aldaketak eskaera egin aurretik. Fitxak ez du lanik edo bidalketarik baimentzen."]
     ]
   },
   "sheet": {
@@ -149,7 +171,7 @@
       ],
       [
         "Normal",
-        "Eskaera bat eta Elgoibarko lantegi bat. Lantegiaren bezeroak datuak leheneratu daitezkeela frogatzeko eskatu du. MKDLk FICHEROS-01 ekipoko ataza bakarraren bost exekuzioen erregistroa aztertuko du eta horrek zer baieztatzeko aukera ematen duen zehaztuko du."
+        "CONT-01 · Eskaera bat eta Elgoibarko lantegi bat. Lantegiaren bezeroak datuak leheneratu daitezkeela frogatzeko eskatu du. MKDLk FICHEROS-01 ekipoko ataza bakarraren bost exekuzioen erregistroa aztertuko du eta horrek zer baieztatzeko aukera ematen duen zehaztuko du."
       ],
       [
         "Normal",
@@ -212,7 +234,7 @@
       ],
       [
         "Normal",
-        "Kontsulta 2026ko azaroaren 2an, idatzizko onarpena 11n eta bisita agiri guztiekin 12an. Astelehenetik ostiralera zenbatu da, jaiegunak kendu gabe."
+        "Kontsulta 2026ko azaroaren 2an eta idatzizko onarpena 11n. Epea 12an hasten da, bisita amaitu, azken jatorrizko agiria aztertu eta baimendutako zatia jaso ondoren. Astelehenetik ostiralera, jaiegunak kendu gabe."
       ],
       ["Normal", "2026/11/26 · Lehen zirriborroa, kontsultatik 24 egun naturalera. Oharrak txanda bakarrean, abenduaren 10era arte, hamar laneguneko epean."],
       ["Normal", "2026/12/17 · Bertsio berrikusia, oharrik badago, kontsultatik 45 egun naturalera."],
@@ -287,7 +309,7 @@
       ],
       [
         "Normal",
-        "Eskaera bat eta Elgoibarko lantegi bat. Lantegiaren bezeroak datuak leheneratu daitezkeela frogatzeko eskatu du. MKDLk FICHEROS-01 ekipoko ataza bakarraren bost exekuzioen erregistroa aztertuko du eta horrek zer baieztatzeko aukera ematen duen zehaztuko du. Emaitza ekipo, ataza eta aldi horretara mugatzen da. Gainerako ekipoak, aldiak eta galderak ebaluatu gabe geratuko dira. Enkargutik kanpo daude leheneratzeak, sistemak probatzea, neurriak ezartzea eta ziurtagiriak ematea."
+        "CONT-01 · Eskaera bat eta Elgoibarko lantegi bat. Lantegiaren bezeroak datuak leheneratu daitezkeela frogatzeko eskatu du. MKDLk FICHEROS-01 ekipoko ataza bakarraren bost exekuzioen erregistroa aztertuko du eta horrek zer baieztatzeko aukera ematen duen zehaztuko du. Emaitza ekipo, ataza eta aldi horretara mugatzen da. Gainerako ekipoak, aldiak eta galderak ebaluatu gabe geratuko dira. Enkargutik kanpo daude leheneratzeak, sistemak probatzea, neurriak ezartzea eta ziurtagiriak ematea."
       ],
       [
         "Normal",
@@ -307,7 +329,7 @@
       ],
       [
         "Normal",
-        "Berrikuspen-bisita amaitu eta agiri guztiak jaso ondoren, gehienez hamar lanegunetan egingo da lehen entrega. Lantegiak hurrengo hamar lanegunetan oharrak batera bidal ditzake, txanda bakarrean. Aurrekontuak zehazten du bertsio berrikusiaren data. Oharrak egiteko epeak ez du akatsak zuzentzeko aukera mugatzen."
+        "Lehen entrega gehienez hamar lanegunetan egingo da. Bi aldeek hasiera-data jasoko dute bisita amaituta eta azken jatorrizko agiria aztertuta dagoenean. Baimendutako zatiak behar badira, ordurako jasota egon behar dute. Lantegiak hurrengo hamar lanegunetan oharrak batera bidal ditzake, txanda bakarrean. Aurrekontuak zehazten du bertsio berrikusiaren data. Oharrak egiteko epeak ez du akatsak zuzentzeko aukera mugatzen."
       ],
       [
         "Heading 1",

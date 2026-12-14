@@ -120,7 +120,7 @@ def complete_report(root, env, attachments, archive, table, worksheets):
     columns = ["Ekintza", "Prozesua", "Hornitzailea", "Izendatutako pertsona", "Helburuko data",
                "Ixteko eskatutako froga", "Jasotako froga",
                "Hurrengo erabakia", "Egoera", "Itxiera-data", "Adostutako berrikuspen-data",
-               "Hurrengo barne-egiaztapena"]
+               "Aktiboa", "Objektuaren IDa", "Hurrengo barne-egiaztapena"]
     attachments["MKDL-Jarraipen-orria-EU.csv"] = table([columns] + [[""] * len(columns) for _ in case.actions])
     attachments["MKDL-A01-10S-EU.csv"] = table([columns, *industrial_followup("eu")])
     a02 = next(a for a in case.actions if a["id"] == "A02")

@@ -9,6 +9,91 @@
     ["Fikziozkoa · EJ-RD-001", "P-02", "Zer datu leheneratu dira eta nola balioztatu dira?", "Kopien erregistroan ez dago leheneratze-aktarik.", "Mantentze-taldea", "Egiaztatzeke", "Oraindik ezin dugu baieztatu zer datu leheneratu diren.", "Adostu erosleak zer onartzen duen. Bilatu ekipoaren akta eta alderatu leheneratutako datuak adostutako irizpidearekin."],
     ["Fikziozkoa · EJ-RD-001", "P-03", "Bete al da leheneratzeko gehieneko denbora?", "Onartutako muga eta probaren hasierako eta amaierako orduak falta dira.", "Jarraikortasunaren arduraduna", "Frogatzeke", "Erregistroak ez du aukerarik ematen leheneratzearen iraupena kalkulatzeko.", "Baieztatu gehieneko denbora eta alderatu neurtutako iraupenarekin. Beste proba bat behar bada, eskatu eskaintza A04 bidez."]
   ],
+  "security": {
+    "service": "Softwarearen segurtasun-probak",
+    "ref": "EJ-SW-003",
+    "date": "2026/12/14",
+    "pages": [
+      {
+        "role": "FIKZIOZKO KASUA · ZUZENDARITZARAKO TXOSTENA",
+        "title": "Txanda-txostena argitara daiteke?",
+        "lead": "Adibide honetan, enpresa batek bi lantegitarako txostenak egiten ditu. Arduradun bakoitzak bere lantegiko datuak soilik ikus ditzake. 4.1 bertsioa entregatu aurretik laburpenak muga hori betetzen duen egiaztatu behar da.",
+        "blocks": [
+          [
+            "4.1 bertsioari buruzko erabakia",
+            "Entrega atzeratu. A lantegiko xehetasunetan bertako zortzi aginduak ageri dira. Laburpenak hamaika zenbatzen ditu, B lantegiko hirurak gehituta. Guztizkoak beste lantegiko jarduera agerian uzten du eta txandaren plangintzan eragin dezake."
+          ],
+          [
+            "Estaldura eta lehentasuna",
+            [
+              [
+                "Modulua",
+                "Adostutako irizpidea",
+                "Hasierako emaitza"
+              ],
+              [
+                "Aginduak · S-01",
+                "Esleitutako lantegiko aginduak soilik.",
+                "Bat dator bi profil aztertuetan."
+              ],
+              [
+                "Laburpena · S-02",
+                "Guztizkoa eta baimendutako xehetasunak bat datoz.",
+                "Irekita. Entregatu aurretik zuzendu."
+              ]
+            ]
+          ],
+          [
+            "Entrega berriro aztertzeko baldintza",
+            "Produktu-taldeak laburpena zuzendu behar du. Kalitate-taldeak bi lantegien erregistroa emango du. S-02 ixteko, bi guztizkoek bat etorri behar dute eta xehetasunetan lantegi bakoitzeko aginduak soilik agertu behar dira."
+          ]
+        ],
+        "note": [
+          "Adibidearen irismena.",
+          "Datuak eta emaitzak asmatuak dira. Ez dagokio benetako bezero, proba edo ziurtagiri bati."
+        ]
+      },
+      {
+        "role": "FIKZIOZKO KASUA · TXOSTEN TEKNIKOA ETA EGIAZTAPENA",
+        "title": "Lantegien datuak bereiztea",
+        "lead": "Proba-ingurune isolatua eta datu sintetikoak. Irakurtzeko bi profil, bat lantegi bakoitzeko. Baimen-matrizearen arabera, A profilari zortzi agindu dagozkio eta B profilari hiru. Bakoitzak bere guztizkoa soilik ikusi behar du.",
+        "blocks": [
+          [
+            "Abenduaren 9ko frogak · 4.1",
+            [
+              [
+                "Erregistroa",
+                "Espero zen emaitza",
+                "Ikusitako emaitza"
+              ],
+              [
+                "E-01 · S-01",
+                "A eta B bereizita.",
+                "A profilak bere zortzi aginduak ikusten ditu eta B profilak bere hirurak."
+              ],
+              [
+                "E-02 · S-02",
+                "A guztira 8 eta B guztira 3.",
+                "Biek 11 erakusten dute. Beste lantegiko izenik edo xehetasunik ez."
+              ]
+            ]
+          ],
+          [
+            "Abenduaren 14ko egiaztapena · 4.1.1",
+            "Kalitate-taldeak bi laburpen zuzenduekin batera E-03 eman du. Simulazioan, MKDLk guztizko bakoitza xehetasunekin eta hasierako matrizearekin alderatu du. A profilak 8 erakusten du eta B profilak 3. Xehetasunek bereizita jarraitzen dute. S-02 bertsio honetan ixtea proposatu da."
+          ],
+          [
+            "Mugak eta egiteke dagoena",
+            "Beste profilak, aldiak, esportazioak, ekoizpena eta makinak kanpo geratzen dira. Fabrikatzaileak erabaki behar du 4.1.1 bidali ala ez. Erosleari dagokio entrega onartzea."
+          ]
+        ],
+        "note": [
+          "Fikziozko eredua.",
+          "Benetako enkargu batean, eranskinak egiaztatzaileak, sinatzaileak, frogak eta egiteke dauden puntuak jasotzen ditu."
+        ]
+      }
+    ]
+  },
   "buyer": {
     "service": "Eroslearentzako segurtasun-txostena",
     "pages": [
@@ -39,7 +124,7 @@
           ],
           [
             "Zer aldatu da 3.2 bertsiotik?",
-            "Hasierako esportazioan ezin zen berrikuspena identifikatu eta baimendu gabeko eremu bat ageri zen. Fitxategi hori entregatik kanpo geratu da. Lote bereko PDF zuzendua soilik egiaztatu da berriro."
+            "Hasierako esportazioan ezin zen berrikuspena identifikatu eta baimendu gabeko eremu bat ageri zen. Fitxategi hori entregatik kanpo geratu da. C-02 egiaztatzeko, zuzendutako X-17-V1 PDFa lote bereko L-17-V1 fitxarekin alderatu zen."
           ],
           [
             "Hartu beharreko erabakia",

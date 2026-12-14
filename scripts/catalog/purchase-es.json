@@ -10,6 +10,7 @@
       ["field", ["Petición", "referencia, máquina, datos y funciones que se deben recuperar"]],
       ["field", ["Criterio", "tiempo máximo, validación y contenido exigido al acta"]],
       ["field", ["Evidencia existente", "referencia y fecha del acta, alcance y carencias"]],
+      ["field", ["Respuesta del comprador", "acta presentada, aceptación, rechazo o pendiente, fecha y referencia del correo"]],
       ["Heading 1", "2. Si falta evidencia, pide oferta al mantenedor con A04"],
       ["Normal", "La revisión documental y OT Check no ejecutan la restauración. Anota importes antes de IVA. Si falta un precio, márcalo como pendiente."],
       ["field", ["Mantenedor", "preparación, ejecución, desplazamiento y acta firmada"]],
@@ -20,6 +21,27 @@
       ["Heading 1", "3. Propuesta a los socios"],
       ["field", ["Decisión", "usar el acta, pedir aclaraciones, proponer gasto o descartar o aplazar por coste, plazo o alcance. Indica motivo, responsable y fecha"]],
       ["Normal", "Esta ficha no autoriza trabajos. Preparación y prueba requieren autorizaciones por separado. Una prueba fallida no demuestra la recuperación."]
+    ]
+  },
+  "plan": {
+    "stamp": "PLANTILLA · USO INTERNO DEL TALLER",
+    "rows": [
+      ["Title", "Calendario y coste de la respuesta"],
+      ["Normal", "Empieza por la fecha límite del comprador. Guarda esta ficha en el taller. Marca lo desconocido como pendiente."],
+      ["Heading 1", "1. Qué hace falta y cuándo"],
+      ["field", ["Petición", "referencia del comprador, versión exigida, idioma y fecha límite"]],
+      ["field", ["Evidencias", "qué acepta el comprador, qué falta, responsable y fecha prevista"]],
+      ["field", ["Prueba externa", "si hace falta, proveedor, fecha de prueba y entrega del acta firmada"]],
+      ["Heading 1", "2. Del primer documento al envío"],
+      ["field", ["Inicio del plazo", "fin de la visita, consulta del último original y recepción del último extracto necesario y autorizado, si procede"]],
+      ["field", ["Borrador", "fecha de inicio confirmada por ambas partes y fecha de primera entrega"]],
+      ["field", ["Revisión", "fin de comentarios, versión revisada y margen para imprevistos"]],
+      ["field", ["Aprobación y envío", "responsable, fecha de aprobación interna y fecha de envío"]],
+      ["Heading 1", "3. Coste conjunto antes de IVA"],
+      ["field", ["Presupuestos", "MKDL, mantenedor y otros costes. Cuenta cada desplazamiento una sola vez"]],
+      ["field", ["Total", "importe conjunto, límite disponible y diferencia"]],
+      ["field", ["Decisión", "seguir, aclarar, aplazar o descartar. Motivo, responsable y fecha"]],
+      ["Normal", "Si el plazo o el coste no encajan, confirma los cambios antes de hacer el pedido. Esta ficha no autoriza trabajos ni envíos."]
     ]
   },
   "sheet": {
@@ -149,7 +171,7 @@
       ],
       [
         "Normal",
-        "Una petición y un taller en Elgoibar. El cliente del taller pide evidencias de que se pueden recuperar los datos. MKDL revisa el registro de cinco ejecuciones de una sola tarea en FICHEROS-01 y determina qué permite afirmar ese registro."
+        "CONT-01 · Una petición y un taller en Elgoibar. El cliente del taller pide evidencias de que se pueden recuperar los datos. MKDL revisa el registro de cinco ejecuciones de una sola tarea en FICHEROS-01 y determina qué permite afirmar ese registro."
       ],
       [
         "Normal",
@@ -212,7 +234,7 @@
       ],
       [
         "Normal",
-        "Consulta el 02/11/2026, aceptación escrita el 11/11 y visita con documentación completa el 12/11. El ejemplo cuenta de lunes a viernes sin descontar festivos."
+        "Consulta el 02/11/2026 y aceptación escrita el 11/11. Inicio el 12/11 al terminar la visita, consultar el último original y recibir el extracto autorizado. De lunes a viernes sin descontar festivos."
       ],
       ["Normal", "26/11/2026 · Primer borrador a los 24 días naturales de la consulta. Una ronda de comentarios hasta el 10/12, diez días laborables después."],
       ["Normal", "17/12/2026 · Versión revisada si hay comentarios, a los 45 días naturales de la consulta."],
@@ -287,7 +309,7 @@
       ],
       [
         "Normal",
-        "Una petición y un taller en Elgoibar. El cliente del taller pide evidencias de que se pueden recuperar los datos. MKDL revisa el registro de cinco ejecuciones de una sola tarea en FICHEROS-01 y determina qué permite afirmar ese registro. El resultado se limita a ese equipo, tarea y periodo. Los demás equipos, periodos y preguntas quedan sin evaluar. El encargo excluye ejecutar una restauración, probar sistemas, implantar medidas y emitir certificaciones."
+        "CONT-01 · Una petición y un taller en Elgoibar. El cliente del taller pide evidencias de que se pueden recuperar los datos. MKDL revisa el registro de cinco ejecuciones de una sola tarea en FICHEROS-01 y determina qué permite afirmar ese registro. El resultado se limita a ese equipo, tarea y periodo. Los demás equipos, periodos y preguntas quedan sin evaluar. El encargo excluye ejecutar una restauración, probar sistemas, implantar medidas y emitir certificaciones."
       ],
       [
         "Normal",
@@ -307,7 +329,7 @@
       ],
       [
         "Normal",
-        "La primera entrega se realiza en un máximo de diez días laborables desde que terminan la visita de revisión y la recepción de toda la documentación acordada. El taller puede enviar juntos sus comentarios en una ronda en los diez días laborables posteriores a la entrega. El presupuesto fija la fecha de la versión revisada. El plazo de comentarios no limita la corrección de errores."
+        "La primera entrega se realiza en un máximo de diez días laborables. Las partes registran el inicio cuando finaliza la visita y se ha consultado el último original. Si se necesitan extractos autorizados, también deben haberse recibido. El taller puede enviar juntos sus comentarios en una ronda en los diez días laborables posteriores a la entrega. El presupuesto fija la fecha de la versión revisada. El plazo de comentarios no limita la corrección de errores."
       ],
       [
         "Heading 1",

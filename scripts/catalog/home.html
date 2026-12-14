@@ -6,6 +6,7 @@
 <div class="actions" id="precio">
 <a class="btn" href="#contacto">{{ t('Pedir presupuesto','Eskatu aurrekontua') }} <span aria-hidden="true">→</span></a>
 <a class="sample" href="#ejemplo">{{ t('Ver ejemplo de OT Check','Ikusi OT Check zerbitzuaren adibidea') }} <span aria-hidden="true">↓</span></a>
+<a class="sample" href="#acta">{{ t('¿Te piden un acta de recuperación?', 'Leheneratze-probaren akta eskatu dizute?') }} <span aria-hidden="true">↓</span></a>
 </div>
 </div>
 <figure class="technical" aria-hidden="true">
@@ -48,7 +49,8 @@
 <div class="option-actions">
 {% if service.key == 'documents' %}
 <a class="example-link" href="{{ urls.response }}#ejemplo-contratacion">{{ t('Ver presupuesto y fechas de ejemplo','Ikusi aurrekontuaren eta epeen adibidea') }} <span aria-hidden="true">→</span></a>
-<p class="recovery">{{ t('¿Te exigen demostrar la recuperación? Busca primero el acta de esa máquina.', 'Leheneratzea frogatu behar duzu? Bilatu lehenik makina horren probaren akta.') }}
+<a class="example-link" href="{{ urls.response }}#plazo">{{ t('Mi cliente pide una respuesta en 30 días', 'Bezeroak 30 eguneko epean eskatu dit erantzuna') }} →</a>
+<p class="recovery" id="acta">{{ t('¿Te exigen demostrar la recuperación? Busca primero el acta de esa máquina.', 'Leheneratzea frogatu behar duzu? Bilatu lehenik makina horren probaren akta.') }}
 <a href="{{ urls.report }}#a04">{{ t('Si falta el acta o no cubre lo que pide el comprador, usa el modelo A04 para pedir precio y fecha al mantenedor', 'Aktarik ez baduzu edo erosleak eskatutakoa jasotzen ez badu, erabili A04 eredua mantentzaileari prezioa eta data eskatzeko') }}</a>.
 {{ t('Pide al mantenedor que confirme cuándo entregará el acta firmada.', 'Eskatu mantentzaileari akta sinatua noiz entregatuko duen baieztatzeko.') }}</p>
 <div class="trial-downloads">
@@ -62,6 +64,7 @@
 {% elif service.key == 'ot' %}
 <a class="example-link" href="{{ urls.ot }}#industrial"><span>INDUSTRIAL · <span class="price-unit">{{ prices.industrial }}</span> {{ t('por centro','zentroko') }}</span> <span aria-hidden="true">→</span></a>
 <a class="example-link" download href="{{ trial.industrial }}">{{ t('Semana 10 · Dos proveedores, una entrega aceptada y otra pendiente (CSV)', '10. astea · Bi hornitzaile, entrega bat onartuta eta bestea egiteke (CSV)') }}</a>
+<a class="example-link" download href="{{ trial.zip }}">{{ t('Mantenimiento · Pliegos, catálogo y seguimiento (ZIP de uso interno)', 'Mantentze-lanak · Baldintza-agiriak, katalogoa eta jarraipena (barne-erabilerarako ZIPa)') }}</a>
 <a class="example-link" href="{{ urls.ot }}#follow-up"><span>FOLLOW UP · <span class="price-unit">{{ prices.follow }}</span> {{ t('por centro','zentroko') }}</span> <span aria-hidden="true">→</span></a>
 <p class="terms recovery">{{ t('¿Necesitas una prueba nueva de recuperación? Pide primero oferta al mantenedor.', 'Leheneratze-proba berria behar duzu? Eskatu lehenik eskaintza mantentzaileari.') }}
 <a download href="{{ trial.decision }}">{{ t('Ficha para socios (DOCX)', 'Bazkideentzako fitxa (DOCX)') }}</a></p>
