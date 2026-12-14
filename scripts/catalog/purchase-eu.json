@@ -15,6 +15,8 @@
       ["field", ["Edukia", "baimendutako lerroak eta eremuak, baztertutakoak eta ezkutatutako datuak"]],
       ["field", ["Baimendutako kopiak", "kopurua, arduraduna eta baimendutako kokalekua"]],
       ["field", ["Trukea", "kanal zifratua, hartzailearen egiaztapena eta data"]],
+      ["field", ["PGP hatz-markak", "telefonoz erkaturiko gako publikoen hatz-markak, emaitza eta data"]],
+      ["field", ["Posta zifratuaren proba", "datu kaltegabeen bidalketa eta harrera, emaitza eta data"]],
       ["field", ["Gorabeherak", "nori jakinarazi behar zaion berehala eta zein kanaletatik"]],
       ["Normal", "Eredu honetan ezin da adimen artifizialik erabili frogekin."],
       ["field", ["Zatia ikusteko baimena", "eman edo ukatu, arduraduna, data eta erreferentzia"]],

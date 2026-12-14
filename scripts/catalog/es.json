@@ -120,14 +120,14 @@
       ],
       [
         "¿Y si hay más de cinco hallazgos?",
-        "Acordamos con el comprador qué cinco priorizar. Los que queden fuera figuran como pendientes de verificación. En los revisados registramos el resultado y dejamos abierto cada punto cuya corrección sea insuficiente. Si necesitas cubrirlos todos o repetir la verificación, pide precio y plazo por escrito antes del pedido."
+        "El presupuesto firmado recogerá si el comprador exige verificar todos los hallazgos o admite una selección priorizada. La ronda cubre hasta cinco. Acordamos con el comprador cuáles revisar y en la adenda indicamos el resultado de cada uno. Los demás quedan pendientes y las correcciones insuficientes siguen abiertas. Si necesitas más de cinco o repetir la ronda, pide precio y plazo por escrito antes del pedido."
       ]
     ]
   ],
   "lead": "Soy Kalista. Preparo la respuesta que te pide un cliente, un plan para mantenimiento o un informe de seguridad para tu software.",
   "about": "MKDL es una consultoría de ciberseguridad para pequeñas empresas industriales. Trabajo desde Elgoibar con los equipos de producción, mantenimiento e informática.",
   "contact": "Escríbeme o llámame. Podemos hablar en tu taller, por teléfono o por videollamada. Evita enviar datos sensibles en el primer mensaje.",
-  "privacy": "Si necesitas un acuerdo de confidencialidad, indícalo en la primera consulta. Acordaremos un canal seguro antes de intercambiar documentos. Para utilizar tus datos con herramientas de inteligencia artificial te pediré autorización expresa previa.",
+  "privacy": "Si necesitas un acuerdo de confidencialidad, indícalo en la primera consulta. Acordaremos un canal seguro antes de intercambiar documentos. Para usar inteligencia artificial (IA) con los datos de tu consulta comercial te pediré autorización expresa previa. Ese permiso no cubre los documentos ni las evidencias del encargo.",
   "zone": "Deba, Eibar, Elgoibar, Ermua, Mallabia, Mendaro, Mutriku y Soraluze. Consulta otros municipios al pedir presupuesto. La conversación inicial, la visita previa y el presupuesto son gratuitos. Solo se solicita el pago tras aceptar el presupuesto por escrito.",
   "cases": [
     [
@@ -264,7 +264,8 @@
     "software": [
       "Informe exigido, versión, módulos relacionados y entorno común",
       "Fecha, criterios del comprador y requisitos de firma o acreditación",
-      "¿Cuántos puntos habrá que verificar? ¿Hay un límite de gasto?"
+      "¿Exige tu comprador verificar todos los hallazgos o admite una selección priorizada?",
+      "¿Hay un límite de gasto?"
     ],
     "warning": "Primer contacto sin credenciales, configuraciones ni adjuntos confidenciales."
   }

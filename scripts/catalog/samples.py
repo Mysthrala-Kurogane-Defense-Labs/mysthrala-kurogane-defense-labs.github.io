@@ -225,6 +225,9 @@ def build_samples(root, env, lang, domain, t, save, worksheets, cases):
             sheet = worksheets["sheet"]
             emit("sheet", prefix + "-AC.docx", sheet[0], internal)
             emit("sheet_text", prefix + "-AC.txt", sheet[1], internal)
+            trial_name = f"MKDL-A04-{lang.upper()}.txt"
+            files["A04/" + trial_name] = worksheets["trial"][1]
+            links["trial_text"] = "/assets/" + trial_name
             emit("csv", evidence, table([case["letter"]["columns"]] + [
                 [f"2026-11-{n:02}", "FICHEROS-01", "Copia_documentos", "Correcto", fiction.upper()]
                 for n in range(2, 7)]), folder)

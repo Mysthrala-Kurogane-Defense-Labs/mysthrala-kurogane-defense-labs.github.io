@@ -11,6 +11,8 @@ Origen  [equipo, tarea, registro y periodo exacto]
 Contenido  [filas y campos permitidos, exclusiones y datos ocultos]
 Copias permitidas  [número, responsable y ubicación autorizada]
 Intercambio  [canal cifrado, comprobación del destinatario y fecha]
+Huellas PGP  [huellas de las claves públicas cotejadas por teléfono, resultado y fecha]
+Prueba de correo cifrado  [envío y recepción con datos inocuos, resultado y fecha]
 Incidentes  [a quién avisar sin demora y por qué canal]
 Este modelo excluye el uso de IA con las evidencias.
 Acceso al extracto  [autoriza o deniega, responsable, fecha y referencia del acuerdo]

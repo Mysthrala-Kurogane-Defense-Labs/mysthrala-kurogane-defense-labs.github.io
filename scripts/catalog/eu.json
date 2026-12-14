@@ -120,14 +120,14 @@
       ],
       [
         "Eta bost aurkikuntza baino gehiago badaude?",
-        "Eroslearekin adostuko dugu zein bosti eman lehentasuna. Txandatik kanpokoak egiaztatzeke geratuko dira. Berrikusitakoen emaitza jasoko dugu, zuzenketa nahikoa izan ez bada puntua irekita utzita. Guztiak egiaztatu edo egiaztapena errepikatu behar baduzu, eskatu prezioa eta epea idatziz eskaera egin aurretik."
+        "Sinatutako aurrekontuan jasoko dugu erosleak aurkikuntza guztiak egiaztatzea eskatzen duen ala lehentasunen arabera aukeratutakoak egiaztatzea onartzen duen. Txanda bakoitzean gehienez bost egiaztatuko ditugu. Eroslearekin adostuko dugu zein berrikusi eta eranskinean jasoko dugu bakoitzaren emaitza. Gainerakoak egiaztatzeke geratuko dira. Zuzenketa nahikoa ez bada, puntuak irekita jarraituko du. Bost baino gehiago egiaztatu edo txanda errepikatu behar baduzu, eskatu prezioa eta epea idatziz eskaera egin aurretik."
       ]
     ]
   ],
   "lead": "Kalista naiz. Bezeroari bidaltzeko erantzuna, mantentze-taldearentzako plana edo softwarearen segurtasun-txostena prestatzen dut.",
   "about": "MKDL industria-enpresa txikientzako zibersegurtasun-aholkularitza da. Elgoibartik lan egiten dut, produkzioko, mantentze-lanetako eta informatikako taldeekin.",
   "contact": "Idatzi edo deitu. Lantegian, telefonoz edo bideodei bidez hitz egin dezakegu. Lehen mezuan ez bidali datu sentikorrik.",
-  "privacy": "Konfidentzialtasun-hitzarmena behar baduzu, jakinarazi lehen kontsultan. Dokumentuak trukatu aurretik kanal segurua adostuko dugu. Zure datuak adimen artifizialeko tresnekin erabiltzeko, aldez aurretik berariazko baimena eskatuko dizut.",
+  "privacy": "Konfidentzialtasun-hitzarmena behar baduzu, jakinarazi lehen kontsultan. Dokumentuak trukatu aurretik kanal segurua adostuko dugu. Zure kontsulta komertzialeko datuekin adimen artifiziala (AA) erabiltzeko, aldez aurretik berariazko baimena eskatuko dizut. Baimen horrek ez du barne hartzen AA erabiltzea enkarguko agiriekin edo frogekin.",
   "zone": "Deba, Eibar, Elgoibar, Ermua, Mallabia, Mendaro, Mutriku eta Soraluze. Gainerako udalerrietarako, galdetu aurrekontua eskatzean. Hasierako elkarrizketa, aurretiko bisita eta aurrekontua doakoak dira. Ordainketa eskatu aurretik, aurrekontua idatziz onartu behar da.",
   "cases": [
     [
@@ -264,7 +264,8 @@
     "software": [
       "Eskatutako txostena, bertsioa, lotutako moduluak eta ingurune komuna",
       "Data, eroslearen onarpen-irizpideak, sinadura-baldintzak eta eskatutako egiaztagiriak",
-      "Zenbat puntu egiaztatu beharko dira? Gastu-mugarik badago?"
+      "Erosleak aurkikuntza guztiak egiaztatzea eskatzen du ala lehentasunen arabera aukeratutakoak egiaztatzea onartzen du?",
+      "Gastu-mugarik badago?"
     ],
     "warning": "Ez bidali kredentzialik, konfiguraziorik edo eranskin konfidentzialik lehen mezuan."
   }

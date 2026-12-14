@@ -6,7 +6,9 @@
 <header><img src="assets/mkdl-siglas.svg" alt="MKDL"><span>{{ names.services }} · 2026.12</span></header>
 {% if s %}
 <h1>{{ s.title }}</h1><p>{{ s.lead }}</p><aside>{{ s.terms }}</aside>
-{% for row in s.rows %}<article><b>{{ row.price }}</b><strong>{{ row.name }}</strong><small>{{ row.duration }}</small>{{ row.text }}</article>{% endfor %}
+{% for row in s.rows %}<article><b>{{ row.price }}</b><strong>{{ row.name }}</strong><small>{{ row.duration }}</small>
+{% if s.key == 'documents' %}<p>{{ t('En el ejemplo ficticio EJ-RD-001, desde la consulta pasan 24 días naturales hasta el borrador y 45 hasta la versión revisada.', 'EJ-RD-001 fikziozko adibidean, kontsultatik 24 egun natural igarotzen dira zirriborroa jaso arte eta 45 bertsio berrikusia jaso arte.') }}</p>{% endif %}
+{{ row.text }}</article>{% endfor %}
 {% for h,p in s.details[:3 if s.key != 'software' else 1] %}<h2>{{ h }}</h2><p>{{ p }}</p>{% endfor %}
 {% if s.key == 'documents' %}<p>{{ data.zone }}</p>{% endif %}
 <p class="sample"><a href="{{ base }}{{ urls[s.sample] }}">{{ names[s.sample] }} · {{ t('Ejemplo ficticio','Fikziozko adibidea') }}</a></p>

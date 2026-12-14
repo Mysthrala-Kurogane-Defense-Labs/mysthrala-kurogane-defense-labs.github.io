@@ -15,6 +15,8 @@
       ["field", ["Contenido", "filas y campos permitidos, exclusiones y datos ocultos"]],
       ["field", ["Copias permitidas", "número, responsable y ubicación autorizada"]],
       ["field", ["Intercambio", "canal cifrado, comprobación del destinatario y fecha"]],
+      ["field", ["Huellas PGP", "huellas de las claves públicas cotejadas por teléfono, resultado y fecha"]],
+      ["field", ["Prueba de correo cifrado", "envío y recepción con datos inocuos, resultado y fecha"]],
       ["field", ["Incidentes", "a quién avisar sin demora y por qué canal"]],
       ["Normal", "Este modelo excluye el uso de IA con las evidencias."],
       ["field", ["Acceso al extracto", "autoriza o deniega, responsable, fecha y referencia del acuerdo"]],
