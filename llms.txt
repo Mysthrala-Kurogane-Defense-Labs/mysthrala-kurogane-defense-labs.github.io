@@ -9,6 +9,7 @@ Acepto consultas y solicitudes de presupuesto. Confirmo cada encargo por escrito
 - [Revisión documental](https://mkdl.jp/documentacion.html)
 - [OT Check](https://mkdl.jp/ot-check.html)
 - [Pruebas de software](https://mkdl.jp/pruebas-software.html)
+- [Blog](https://mkdl.jp/blog.html)
 - [Sobre MKDL](https://mkdl.jp/sobre-mkdl.html)
 - [Contacto](https://mkdl.jp/contacto.html)
 - [Condiciones de la revisión documental](https://mkdl.jp/detalle-servicio.html)
