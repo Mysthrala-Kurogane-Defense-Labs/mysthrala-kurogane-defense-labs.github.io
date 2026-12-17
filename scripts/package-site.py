@@ -113,6 +113,10 @@ def validate(output):
         (output / "security.txt").read_bytes() == (output / ".well-known/security.txt").read_bytes(),
         "The two security.txt files must be identical",
     )
+    security_email = "security@mkdl.jp"
+    contacts = [line for line in (output / "security.txt").read_text(encoding="utf-8").splitlines()
+                if line.lower().startswith("contact:")]
+    require(contacts == [f"Contact: mailto:{security_email}"], "Check the security.txt reporting address")
     require(not (output / ".git").exists(), "Git metadata must not be published")
     require(not (output / ".github").exists(), "GitHub workflows must not be published")
     require(not any(path.is_symlink() for path in output.rglob("*")), "Symlinks must not be published")
@@ -124,6 +128,9 @@ def validate(output):
         page.feed(path.read_text(encoding="utf-8"))
         page.close()
         page.check_layout(path, domain)
+        if path.name == "security-policy.html":
+            recipients = [urlsplit(link).path for link in page.links if link.startswith("mailto:")]
+            require(recipients == [security_email], "Security reports must go to the security.txt contact")
         pages[path] = page
     for source, page in pages.items():
         for link in page.links:
