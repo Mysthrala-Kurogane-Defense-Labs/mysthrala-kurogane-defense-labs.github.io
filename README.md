@@ -125,4 +125,6 @@ En el repositorio de mkdl.jp, añade cada artículo aprobado a la lista de `scri
 
 Conserva el mismo `slug` al actualizar el texto. Cada dominio sirve su traducción en `/blog-copias-ot.html`. Añade secciones a `sections` y separa los párrafos con `\n\n`. En `social` puedes añadir las claves `LinkedIn` y `X` con las URL HTTPS de los posts originales. El sitio muestra enlaces sin incrustar las redes sociales.
 
+Para citar una fuente, añade el objeto `source` con la dirección HTTPS en `url` y el texto del enlace en `es` y `eu`. El enlace aparece al final del artículo en los dos idiomas.
+
 Regenera las dos webs con el comando anterior y valida ambos destinos en cada repositorio. Revisa el índice por fecha, los enlaces y el cambio de idioma antes de publicar las dos versiones juntas.

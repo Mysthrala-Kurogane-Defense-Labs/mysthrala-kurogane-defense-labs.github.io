@@ -21,6 +21,7 @@ Acepto consultas y solicitudes de presupuesto. Confirmo cada encargo por escrito
 - [Cookies](https://mkdl.jp/cookies.html)
 - [Accesibilidad](https://mkdl.jp/accesibilidad.html)
 - [Seguridad](https://mkdl.jp/security-policy.html)
+- [NIS2 y el acceso remoto de proveedores](https://mkdl.jp/blog-nis2-acceso-remoto.html)
 - [PDF](https://mkdl.jp/assets/MKDL-Servicios.pdf)
 
 ## Revisión documental
