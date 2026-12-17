@@ -153,8 +153,9 @@
     ]
   ],
   "lead": "Soy Kalista. Preparo la respuesta que te pide un cliente, un plan para mantenimiento o un informe de seguridad para tu software.",
-  "about": "MKDL es una consultoría de ciberseguridad para pequeñas empresas industriales. Trabajo desde Elgoibar con los equipos de producción, mantenimiento e informática.",
+  "about": "MKDL es una consultoría de ciberseguridad para pequeñas empresas industriales.",
   "contact": "Escríbeme o llámame. Podemos hablar en tu taller, por teléfono o por videollamada. Evita enviar datos sensibles en el primer mensaje.",
+  "meeting": "Podemos hablar en tu taller, por teléfono o por videollamada.",
   "privacy": "Si necesitas un acuerdo de confidencialidad, indícalo en la primera consulta. Acordaremos un canal seguro antes de intercambiar documentos. Para usar inteligencia artificial (IA) con los datos de tu consulta comercial te pediré autorización expresa previa. Ese permiso no cubre los documentos ni las evidencias del encargo.",
   "zone": "Deba, Eibar, Elgoibar, Ermua, Mallabia, Mendaro, Mutriku y Soraluze. Consulta otros municipios al pedir presupuesto. La conversación inicial, la visita previa y el presupuesto son gratuitos. Solo se solicita el pago tras aceptar el presupuesto por escrito.",
   "cases": [
@@ -216,21 +217,25 @@
       ]
     ]
   },
+  "comparison": {
+    "documents": "Una petición y un taller. Respuesta editable para el cliente e informe para dirección.",
+    "start": "Un proceso y hasta 10 activos. Informe inicial y reunión de entrega.",
+    "industrial": "Hasta 2 procesos y 30 activos. Revisión en la semana 10.",
+    "follow": "El alcance de INDUSTRIAL con revisiones en las semanas 13, 26 y 39.",
+    "assessment": "Un módulo sencillo. Riesgos y recomendaciones, sin prueba de intrusión.",
+    "test": "Un módulo de complejidad moderada. Informes para dirección y para el equipo técnico.",
+    "extended": "Dos módulos relacionados de la misma versión. Informes conjuntos y reunión de entrega.",
+    "verify": "Opcional. Una ronda para comprobar hasta cinco hallazgos del informe original."
+  },
   "choices": [
     {
-      "need": "Un cliente me pide pruebas de ciberseguridad",
-      "result": "Recibes una respuesta editable y un informe para dirección. Una petición y un taller.",
-      "note": "Desplazamiento incluido en ocho municipios de Debabarrena."
+      "result": "Te ayudo a responder al cuestionario de tu cliente con las pruebas que ya tienes."
     },
     {
-      "need": "Quiero saber qué pedir a mantenimiento",
-      "result": "START cubre un proceso y hasta diez activos. INDUSTRIAL y FOLLOW UP admiten hasta dos procesos. Recibes un plan para mantenimiento.",
-      "note": "Desplazamiento aparte. Dos semanas desde la visita y la recepción de los documentos. Sin restauraciones."
+      "result": "Tu equipo sabrá qué revisar en cada máquina y qué pedir al proveedor."
     },
     {
-      "need": "Voy a entregar una versión de software",
-      "result": "El precio inicial cubre la evaluación de vulnerabilidades de un módulo sencillo, con riesgos y recomendaciones. La prueba de intrusión se presupuesta aparte.",
-      "note": "Un módulo sencillo requiere una semana en un entorno aislado, con autorización escrita."
+      "result": "Reviso tu software y te indico qué fallos conviene corregir primero."
     }
   ],
   "examples": {
@@ -239,38 +244,12 @@
   },
   "descriptions": {
     "404": "Comprueba la dirección o elige uno de estos destinos.",
-    "services": "Compara qué recibes, cuánto cuesta y qué queda fuera. Acordamos por escrito el alcance, el calendario y el precio cerrado.",
+    "services": "Estos son los precios de partida. Antes de empezar acordamos por escrito el alcance, el plazo y el precio final.",
     "response": "Ejemplo ficticio de una respuesta a un comprador y un informe para dirección a partir de un registro de copias.",
     "terms": "Plazos, visitas, costes y condiciones de una revisión documental en Debabarrena.",
     "report": "La copia del programa P-204 coincide. Los parámetros guardados son anteriores al cambio de mantenimiento.",
     "example": "Una empresa necesita demostrar qué versión del software generó cada informe. Este ejemplo enseña cómo documentar la decisión de aceptación."
   },
-  "report_index": [
-    [
-      "decision",
-      "Decisión"
-    ],
-    [
-      "recuperacion",
-      "Recuperación"
-    ],
-    [
-      "comprobaciones",
-      "Comprobaciones"
-    ],
-    [
-      "plan",
-      "Plan de trabajo"
-    ],
-    [
-      "evidencias",
-      "Evidencias"
-    ],
-    [
-      "aceptacion",
-      "Entrega"
-    ]
-  ],
   "mail": {
     "general": [
       "Necesito aclarar",

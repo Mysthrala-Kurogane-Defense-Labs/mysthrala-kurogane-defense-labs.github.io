@@ -32,7 +32,7 @@ CATALOG_INPUTS = {
     *SAMPLE_INPUTS, "downloads.html", "purchase.py", "purchase-es.json", "purchase-eu.json", "annex.css",
     "weekly-es.json", "weekly-eu.json",
     "build.py", "identity.py", "requirements.txt", "prices.json", "style.css", "print.css",
-    "layout.html", "home.html", "case.html", "bio.html", "catalog.html", "questions.html",
+    "blog.html", "blog.json", "layout.html", "home.html", "case.html", "bio.html", "catalog.html", "questions.html",
     "contact.html", "info.html", "report.html", "ot-report.html", "software.html", "print.html",
 }
 for lang in DOMAINS:
@@ -44,6 +44,7 @@ ROUTES = {
     "documents": ("documentacion", "dokumentazioa", "Revisión documental", "Dokumentuen berrikuspena"),
     "ot": ("ot-check", "ot-check", "OT Check", "OT Check"),
     "software": ("pruebas-software", "segurtasun-probak", "Pruebas de software", "Software-probak"),
+    "blog": ("blog", "bloga", "Blog", "Bloga"),
     "about": ("sobre-mkdl", "guri-buruz", "Sobre MKDL", "MKDLri buruz"),
     "contact": ("contacto", "kontaktua", "Contacto", "Kontaktua"),
 }
@@ -68,6 +69,39 @@ PRODUCTS = {"documents": ("documents",), "ot": ("start", "industrial", "follow")
 PARENTS = {"terms": "documents", "response": "documents", "report": "ot", "example": "software"}
 IMAGES = {"documents": "evidencias-social", "ot": "ot", "software": "software",
           "services": "services", "contact": "contact"}
+def load_posts():
+    posts = {}
+    networks = {"LinkedIn": r"https://(?:www\.)?linkedin\.com/(?:posts|feed/update)/\S+",
+                "X": r"https://x\.com/[A-Za-z0-9_]+/status/[0-9]+(?:\?\S*)?"}
+    entries = json.loads((SOURCE / "blog.json").read_text(encoding="utf-8"))
+    for entry in sorted(entries, key=lambda item: item["date"], reverse=True):
+        day = datetime.strptime(entry["date"], "%Y-%m-%d").date()
+        slug = entry["slug"]
+        key = "blog-" + slug
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug) or key in posts or day.isoformat() != entry["date"]:
+            raise ValueError(f"Invalid blog slug or date: {slug}")
+        for network, link in entry.get("social", {}).items():
+            if network not in networks or not re.fullmatch(networks[network], link):
+                raise ValueError(f"Invalid social link: {slug}")
+        for lang in DOMAINS:
+            article = entry[lang]
+            sections = article["sections"]
+            if not isinstance(sections, list) or not sections:
+                raise ValueError(f"Missing sections: {slug}/{lang}")
+            fields = [article["title"], article["summary"]]
+            for section in sections:
+                fields.extend((section["heading"], section["text"]))
+            if not all(isinstance(value, str) and value.strip() for value in fields):
+                raise ValueError(f"Incomplete post: {slug}/{lang}")
+        posts[key] = entry
+    return posts
+
+
+POSTS = load_posts()
+for post_key, post in POSTS.items():
+    ROUTES[post_key] = (post_key, post_key, post["es"]["title"], post["eu"]["title"])
+    PARENTS[post_key] = "blog"
+
 URLS = {lang: {k: ("/" + v[i] + ".html") if v[i] else "/" for k, v in ROUTES.items()}
         for i, lang in enumerate(DOMAINS)}
 
@@ -109,10 +143,25 @@ def catalog_data(data, t):
     return amounts, services
 
 
-def report_fragment():
-    report = read("ot-report.html").replace("<h1>", '<p class="report-title">').replace("</h1>", "</p>")
-    # The Basque report is rendered directly from the translated case.
-    return report.replace("</section>", '<a class="return-link" href="#indice">Volver al índice ↑</a></section>')
+def report_sections(fragment):
+    """Split the flat sections shared by the standalone ES and EU reports."""
+    intro, first, rest = fragment.partition('<section ')
+    if not first:
+        raise ValueError("Missing OT report")
+    chapters = []
+    while first:
+        header, closing, rest = rest.partition('</section>')
+        match = re.fullmatch(r'aria-labelledby="([^"]+)">\s*<h2 id="\1">([^<]+)</h2>(.*)', header, re.S)
+        if not closing or not match:
+            raise ValueError("Unexpected OT chapter structure")
+        chapters.append(match.groups())
+        tail, first, rest = rest.partition('<section ')
+        if first and tail.strip():
+            raise ValueError("Unexpected content between OT chapters")
+    intro = intro.replace("<h1>", '<p class="report-title">').replace("</h1>", "</p>")
+    # The PDF is already linked in the download panel. Keep the offline ZIP.
+    intro = re.sub(r'<a href="assets/MKDL_Ejemplo_Informe_Gerencia.pdf"[^>]*>[^<]+</a>', '', intro)
+    return intro, chapters, tail
 
 
 def build(root, lang, cases):
@@ -190,6 +239,11 @@ def build(root, lang, cases):
             template, kind = "home.html", "home"
             title = t("Ciberseguridad industrial en Elgoibar", "Industria-zibersegurtasuna Elgoibarren")
             desc = data["lead"]
+        elif key == "blog" or key in POSTS:
+            template, kind = "blog.html", "reading"
+            desc = POSTS[key][lang]["summary"] if key in POSTS else t(
+                "Analizamos las noticias de ciberseguridad industrial y explicamos qué conviene revisar en tu taller.",
+                "Industria-zibersegurtasuneko albisteak aztertu eta zure lantegian zer berrikusi komeni den azaltzen dugu.")
         elif current or key == "services":
             template = "catalog.html"
             if current:
@@ -205,6 +259,7 @@ def build(root, lang, cases):
             desc = data[key]
         if key in LEGAL:
             parent = "home"
+            kind = "reading legal"
         alternates = {l: d + URLS[l][key] for l, d in DOMAINS.items()}
         html = ENV.get_template("layout.html").render(
             **common, key=key, kind=kind, template=template, current=current, parent=parent,
@@ -212,9 +267,11 @@ def build(root, lang, cases):
             provider=PROVIDER, supplier=supplier,
             alternates=alternates, title=title, desc=desc, mailto=enquiry(key),
             image=IMAGES.get(PARENTS.get(key, key), "social-preview"),
-            show_contact=key not in (*LEGAL, "404", "contact"),
-            listings=[current] if current else services, report_index=data["report_index"],
-            report=(downloads["report"]["full_html"] if lang == "eu" else report_fragment()) if key == "report" else "")
+            posts=POSTS, post=POSTS.get(key),
+            show_contact=key not in POSTS and key not in ("blog", *LEGAL, "404", "contact"),
+            listings=[current] if current else services,
+            report=report_sections(downloads["report"]["full_html"] if lang == "eu" else
+                                   read("ot-report.html")) if key == "report" else None)
         # Preserve readable mail addresses with a strict no-script policy behind Cloudflare.
         html = re.sub(r'<a\b[^>]*href="mailto:[^"]*"[^>]*>.*?</a>',
                       r'<!--email_off-->\g<0><!--/email_off-->', html, flags=re.S)

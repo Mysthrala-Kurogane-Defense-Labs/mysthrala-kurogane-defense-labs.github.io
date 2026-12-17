@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/mkdl-icon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/Barlow-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="/assets/catalog.css?v=9471701f4269">
+<link rel="stylesheet" href="/assets/catalog.css?v=2a460a586742">
 <link rel="sitemap" href="/sitemap.xml" type="application/xml">
 <link rel="describedby" type="text/plain" href="/llms.txt">
 </head>
@@ -32,19 +32,20 @@
 <a class="brand" href="/" aria-label="MKDL · Inicio"><img src="/assets/mkdl-siglas.svg" width="175" height="57" alt="MKDL"></a>
 <nav aria-label="Navegación principal">
 <a class="services" href="/servicios.html">Servicios y precios</a>
+<a class="blog" href="/blog.html">Blog</a>
 <a class="about" href="/sobre-mkdl.html">Sobre MKDL</a>
 <a class="contact" href="/contacto.html">Contacto</a>
 </nav>
 <a class="phone" href="tel:+34690840360"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M5 3h4l2 5-3 2c1 3 3 5 6 6l2-3 5 2v4c0 1-1 2-2 2C11 21 3 13 3 5c0-1 1-2 2-2Z"/></svg>+34 690 840 360</a>
 <a class="language" href="https://mkdl.eus/muestra-software.html" lang="eu" hreflang="eu">Euskara</a>
 </header>
-<main id="contenido" tabindex="-1" class="reading">
+<main id="contenido" tabindex="-1" class="reading" data-page="example">
 <a class="back" href="/pruebas-software.html">← Pruebas de software</a><p class="kicker">Informe de ejemplo · Caso ficticio</p>
 <h1>¿A qué versión corresponde el informe?</h1>
 <p class="lead">Una empresa necesita demostrar qué versión del software generó cada informe. Este ejemplo enseña cómo documentar la decisión de aceptación.</p>
 <h2>EJ-SW-001 · Decisión para la entrega de un módulo</h2>
 <p>Recomendamos aplazar el envío. El comprador pide saber qué versión generó los informes. Ninguno incluye ese dato y uno contiene una nota interna que el comprador no debería recibir.</p>
-<section class="extract screen-only" id="descargas" aria-labelledby="sample-heading">
+<section class="downloads screen-only" id="descargas" aria-labelledby="sample-heading">
 <h2 id="sample-heading">Documentos del caso ficticio</h2>
 <p>El ZIP contiene tres ejemplos ficticios. EJ-SW-001 y EJ-SW-002 incluyen informes, registros CSV y adendas. En la carpeta 05, el PDF de EJ-SW-003 muestra la separación de datos entre dos centros y la verificación de una corrección.</p>
 <div class="actions">
@@ -53,8 +54,8 @@
 </div>
 <div class="actions"><a download href="/assets/MKDL-SW-ES.csv" type="text/csv">Registro de hallazgos (CSV)</a>
 <a href="/assets/MKDL-SW-ES-V1.pdf" type="application/pdf">EJ-SW-001 · Verificación de un módulo (PDF)</a></div>
-<h3 id="cobertura">Si el comprador pide dos módulos</h3>
-<p>EJ-SW-002 muestra dos módulos relacionados en la versión 3.2. Los dos informes completos de este ejemplo ficticio documentan el cotejo de una ficha y su exportación. No se realizó una prueba de intrusión real.</p>
+<details><summary>Si el comprador pide dos módulos</summary>
+<div id="cobertura"><p>EJ-SW-002 muestra dos módulos relacionados en la versión 3.2. Los dos informes completos de este ejemplo ficticio documentan el cotejo de una ficha y su exportación. No se realizó una prueba de intrusión real.</p>
 <div class="actions"><a href="/assets/MKDL-SW-ES-002-DIR.pdf">Informe ejecutivo de los dos módulos (PDF)</a>
 <a href="/assets/MKDL-SW-ES-002-TEC.pdf">Informe técnico de los dos módulos (PDF)</a></div>
 <p>En el lote de ejemplo, la exportación omite la revisión R4 y conserva una nota interna. Producto aporta la ficha y el PDF corregidos. Calidad del fabricante los coteja internamente. MKDL verifica C-02 y la persona designada para firmar la adenda propone el cierre. Solo el fabricante autoriza el envío.</p>
@@ -62,14 +63,16 @@
 <a href="/assets/MKDL-SW-ES-002-V1.pdf">EJ-SW-002 · Adenda de C-02 (PDF)</a>
 <a download href="/assets/MKDL-SW-ES-002.csv" type="text/csv">EJ-SW-002 · Registro de los dos módulos (CSV)</a></div>
 <p>Producto tiene como objetivo corregir C-02 el 11 de diciembre. La verificación del día 14 se registra aparte. La decisión de envío sigue pendiente.</p>
-<h3>Qué puede recibir el comprador</h3>
+</div></details>
+<details><summary>Qué puede recibir el comprador</summary>
 <p>Tras la autorización del fabricante, comparte solo el informe aprobado y el archivo identificado. Conserva el ZIP y el registro en la empresa.
 <a href="/assets/MKDL-SW-ES-002-EXT.pdf">Informe de seguridad para el comprador · ejemplo (PDF)</a></p>
-<h3 id="pruebas">EJ-SW-003 · Pruebas de seguridad en dos módulos</h3>
-<p>En otro caso ficticio, cada centro ve sus propias órdenes, pero el resumen suma las de ambos. El informe muestra el impacto, las evidencias y la verificación de la corrección. Los resultados son inventados.
+</details>
+<details><summary>EJ-SW-003 · Pruebas de seguridad en dos módulos</summary>
+<div id="pruebas"><p>En otro caso ficticio, cada centro ve sus propias órdenes, pero el resumen suma las de ambos. El informe muestra el impacto, las evidencias y la verificación de la corrección. Los resultados son inventados.
 <a href="/assets/MKDL-SW-ES-003.pdf">Informe ejecutivo, detalle técnico y verificación (PDF)</a></p>
-</section><h2>EJ-SW-001 · Un módulo</h2>
-<h3>Qué se revisó</h3>
+</div></details>
+</section><h2>Qué se revisó</h2>
 <p>Dos informes atribuidos al módulo de informes 2.4 en un entorno aislado con datos inventados. Comparamos el contenido con la petición del comprador y la lista de campos que la empresa permite compartir.</p>
 <h2>Qué tiene que cambiar</h2>
 <dl>
@@ -82,18 +85,23 @@
 <p>En la continuación ficticia, los informes de las versiones 2.4.1 y 2.5 ya identifican su origen. El de la 2.5 todavía contiene la nota. La trazabilidad queda verificada para esas dos muestras y el envío sigue pendiente.</p>
 <p>La verificación posterior se presupuesta aparte. Este ejemplo ilustra cómo comunicar los resultados. No acredita una prueba de intrusión, una certificación ni la seguridad de una versión real.</p>
 <a class="back" href="/pruebas-software.html">← Volver a pruebas y precios</a><section id="contacto" class="contact-box" aria-labelledby="contacto-titulo">
+<div class="contact-main">
 <h2 id="contacto-titulo">Cuéntame qué necesitas</h2><div class="actions">
 <!--email_off--><a class="btn" href="mailto:mysthrala@mkdl.jp?subject=MKDL%20%7C%20Informe%20de%20software%20%7C%20Consulta&amp;body=Informe%20exigido%2C%20versi%C3%B3n%2C%20m%C3%B3dulos%20relacionados%20y%20entorno%20com%C3%BAn%0D%0AFecha%2C%20criterios%20del%20comprador%20y%20requisitos%20de%20firma%20o%20acreditaci%C3%B3n%0D%0AExperiencia%2C%20cobertura%20y%20firmantes.%20%C2%BFIncluye%20la%20oferta%20el%20informe%20para%20el%20comprador%3F%0D%0A%C2%BFExige%20tu%20comprador%20verificar%20todos%20los%20hallazgos%20o%20admite%20una%20selecci%C3%B3n%20priorizada%3F%0D%0ASi%20no%20hay%20hallazgos%2C%20%C2%BFqu%C3%A9%20documento%20exige%20y%20c%C3%B3mo%20se%20presupuesta%20la%20ronda%3F%0D%0A%C2%BFHay%20un%20l%C3%ADmite%20de%20gasto%3F%0D%0APrimer%20contacto%20sin%20credenciales%2C%20configuraciones%20ni%20adjuntos%20confidenciales.">mysthrala@mkdl.jp</a><!--/email_off-->
 <a href="tel:+34690840360">+34 690 840 360</a>
 </div>
 <p id="horario-llamadas">Lunes a viernes de 8:00 a 17:00. Respondo en un máximo de tres días laborables.</p>
-<p>Indica la versión, los módulos, el plazo y los requisitos de firma y verificación del comprador.</p>
-<p id="primer-correo">Dime qué necesitas y para cuándo. Evita contraseñas, configuraciones y documentos confidenciales. Acordaremos un canal seguro para compartirlos.</p>
 <p>Para concertar una cita · <a href="https://wa.me/34690840360" rel="noreferrer">WhatsApp</a> · <a href="https://t.me/mysthrala_kurogane_defense_labs" rel="noreferrer">Telegram</a></p>
-</section></main>
+</div>
+<div class="contact-guide">
+<p id="primer-correo">Evita enviar contraseñas, configuraciones y documentos confidenciales. Primero acordaremos un canal seguro.</p>
+<details><summary>Qué incluir en el primer mensaje</summary>
+<p>Indica la versión, los módulos, el plazo y los requisitos de firma y verificación del comprador.</p>
+</details>
+</div></section></main>
 <footer class="site-footer">
-<div><a href="/" aria-label="MKDL · Inicio"><img src="/assets/mkdl-logo.svg" alt="Mysthrala Kurogane Defense Labs" width="970" height="226" loading="lazy"></a>
-<p>© 2026 Mysthrala Kurogane Defense Labs<br>Elgoibar · Gipuzkoa</p></div>
+<div><a class="brand" href="/" aria-label="MKDL · Inicio"><img src="/assets/mkdl-siglas.svg" width="175" height="57" alt="MKDL"></a>
+<p>© 2026 MKDL · Elgoibar (Gipuzkoa)</p></div>
 <nav aria-label="Información legal">
 <a href="/aviso-legal.html">Aviso legal</a>
 <a href="/privacidad.html">Privacidad</a>
@@ -101,8 +109,8 @@
 <a href="/accesibilidad.html">Accesibilidad</a>
 <a href="/security-policy.html">Seguridad</a>
 </nav>
-<div><a href="/sobre-mkdl.html">Sobre MKDL</a> · <a href="/contacto.html">Contacto</a><br>
-<a href="https://www.instagram.com/mkdl_kk/" rel="noreferrer">Instagram</a> · <a href="https://x.com/mkdl_kk" rel="noreferrer">X</a></div>
+<div><a href="/blog.html">Blog</a> · <a href="/sobre-mkdl.html">Sobre MKDL</a> · <a href="/contacto.html">Contacto</a><br>
+<a href="https://www.linkedin.com/company/mkdl/" rel="noreferrer" aria-label="MKDL en LinkedIn">LinkedIn</a> · <a href="https://www.instagram.com/mkdl_kk/" rel="noreferrer">Instagram</a> · <a href="https://x.com/mkdl_kk" rel="noreferrer">X</a></div>
 </footer>
 </body>
 </html>

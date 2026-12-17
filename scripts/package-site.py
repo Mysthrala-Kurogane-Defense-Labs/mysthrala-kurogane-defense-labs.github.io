@@ -8,6 +8,7 @@ source files and the other hosting target are left intact.
 import argparse
 import hashlib
 import json
+import re
 from html.parser import HTMLParser
 from pathlib import Path
 import shutil
@@ -17,6 +18,7 @@ from urllib.parse import unquote, urlsplit
 SOURCE = Path(__file__).resolve().parents[1]
 OUTPUT_NAMES = {"github": "_site", "cloudflare": "_site-cloudflare"}
 PUBLIC_FILES = (
+    "blog.html",
     "muestra-software.html",
     "contacto.html", "documentacion.html", "pruebas-software.html", "sobre-mkdl.html",
     "index.html", "404.html", "aviso-legal.html", "privacidad.html",
@@ -41,6 +43,8 @@ class Page(HTMLParser):
         self.links = []
         self.references = set()
         self.images = set()
+        self.landmark = None
+        self.brand_locations = []
         self.languages = {}
         self.lang = self.switch = self.social = None
         self.headings = 0
@@ -63,9 +67,13 @@ class Page(HTMLParser):
             self.lang = attrs.get("lang")
         elif tag == "h1":
             self.headings += 1
+        elif tag in ("header", "footer"):
+            self.landmark = tag
         elif tag == "img":
             require("alt" in attrs, f"Missing alt text: {attrs['src']}")
             self.images.add(attrs["src"])
+            if attrs["src"] == "/assets/mkdl-siglas.svg" and attrs["alt"] == "MKDL":
+                self.brand_locations.append(self.landmark)
         elif tag == "link" and "hreflang" in attrs:
             self.languages[attrs["hreflang"]] = attrs["href"]
         elif tag == "meta" and attrs.get("property") == "og:image":
@@ -76,13 +84,17 @@ class Page(HTMLParser):
             if "language" in attrs.get("class", "").split():
                 self.switch = attrs["href"]
 
+    def handle_endtag(self, tag):
+        if tag == self.landmark:
+            self.landmark = None
+
     def check_layout(self, path, domain):
         lang, other, counterpart = ("es", "eu", "mkdl.eus") if domain == "mkdl.jp" else ("eu", "es", "mkdl.jp")
         require(self.lang == lang and self.headings == 1, f"{path.name}: check page language and main heading")
         require(self.references <= self.ids, f"{path.name}: missing ARIA targets {self.references - self.ids}")
         require(not self.email_off, f"{path.name}: unclosed email exclusion")
-        require({"/assets/mkdl-siglas.svg", "/assets/mkdl-logo.svg"} <= self.images,
-                f"{path.name}: missing brand asset")
+        require(self.brand_locations == ["header", "footer"] and "/assets/mkdl-logo.svg" not in self.images,
+                f"{path.name}: use the short MKDL logo in both header and footer")
         require(self.switch and self.switch.startswith(f"https://{counterpart}/"),
                 f"{path.name}: missing language switch")
         if path.name != "404.html":
@@ -95,6 +107,7 @@ class Page(HTMLParser):
 
 
 def validate(output):
+    require((output / "assets/mkdl-logo.svg").is_file(), "Missing original MKDL artwork")
     require((output / "CNAME").read_text().strip() == "mkdl.jp", "CNAME must contain mkdl.jp")
     require(
         (output / "security.txt").read_bytes() == (output / ".well-known/security.txt").read_bytes(),
@@ -139,7 +152,9 @@ def package(target):
                 f"Regenerate both catalogs with scripts/catalog/build.py in mkdl.jp: {name}")
     # CLI choices and this fixed map prevent arbitrary output paths.
     output = SOURCE / OUTPUT_NAMES[target]
-    inputs = [SOURCE / name for name in PUBLIC_FILES]
+    articles = [name for name in manifest if re.fullmatch(r"blog-[a-z0-9]+(?:-[a-z0-9]+)*\.html", name)]
+    public_files = (*PUBLIC_FILES, *articles)
+    inputs = [SOURCE / name for name in public_files]
     for name in PUBLIC_DIRECTORIES:
         directory = SOURCE / name
         require(directory.is_dir() and not directory.is_symlink(), f"Invalid public directory: {name}")
@@ -156,7 +171,7 @@ def package(target):
         require(output.is_dir(), f"Output path is not a directory: {output}")
         shutil.rmtree(output)
     output.mkdir()
-    for name in PUBLIC_FILES:
+    for name in public_files:
         shutil.copy2(SOURCE / name, output / name)
     for name in PUBLIC_DIRECTORIES:
         shutil.copytree(SOURCE / name, output / name, ignore=shutil.ignore_patterns('muestra-ot-check-evidencias') if name == 'assets' else None)

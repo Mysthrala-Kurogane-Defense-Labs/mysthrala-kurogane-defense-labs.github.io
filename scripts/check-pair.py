@@ -471,6 +471,30 @@ def check_ot_pair(es, eu, parser):
                     check(offline.read(name) == (assets / name.removeprefix("assets/")).read_bytes(), f"Stale {name}")
 
 
+def check_home(html, page, parser, domain, service, software):
+    spanish = domain == "mkdl.jp"
+    language = "ES" if spanish else "EU"
+    titles = (("Revisión documental", "OT Check", "Pruebas de seguridad de software") if spanish else
+              ("Dokumentuen berrikuspena", "OT Check", "Softwarearen segurtasun-probak"))
+    more = "Ver más" if spanish else "Gehiago ikusi"
+    catalog = "/servicios.html" if spanish else "/zerbitzuak.html"
+    check(catalog in page.links, f"{domain}: keep the full price list accessible from home")
+    block = html.partition('id="servicio"')[2].partition('</section>')[0]
+    choices = parser()
+    choices.feed(block)
+    choices.close()
+    targets = [f"/{slug}.html" for slug in (service, "ot-check", software)]
+    check(choices.links == targets, f"{domain}: one link per service on the home page")
+    check("€" not in html and "download" not in block, f"{domain}: keep prices and downloads off the cards")
+    for href, title in zip(targets, titles, strict=True):
+        card = block.partition(f'href="{href}"')[2].partition('</a>')[0]
+        check(title in card and more in card, f"{domain}: check service title and action for {href}")
+    check("acta" in page.ids and "/muestra-ot-check.html#a04" in page.links,
+          f"{domain}: keep the recovery link and its home page anchor")
+    check(all(f'/assets/MKDL-A04-{language}.{ext}' in page.links for ext in ("docx", "txt")),
+          f"{domain}: offer both editable A04 formats")
+
+
 def main(es, eu):
     roots = {"mkdl.jp": es, "mkdl.eus": eu}
     parser = run_path(str(es / "scripts/package-site.py"))["Page"]
@@ -480,6 +504,8 @@ def main(es, eu):
         sites = {domain: root / target for domain, root in roots.items()}
         pages = {}
         for domain, folder in sites.items():
+            service = "documentacion" if domain == "mkdl.jp" else "dokumentazioa"
+            tax = " € + IVA" if domain == "mkdl.jp" else " € + BEZa"
             software = "pruebas-software" if domain == "mkdl.jp" else "segurtasun-probak"
             sitemap = ElementTree.parse(folder / "sitemap.xml")
             listed = {n.text for n in sitemap.findall(".//{*}loc")}
@@ -493,31 +519,41 @@ def main(es, eu):
                 page.close()
                 page.check_layout(path, domain)
                 pages[url] = page
+                company = 'href="https://www.linkedin.com/company/mkdl/"'
+                main, _, footer = html.partition('<footer class="site-footer">')
+                check(footer.count(company) == 1, f"{url}: expected one company LinkedIn link in the footer")
+                if path.name in ("blog.html", "bloga.html", "sobre-mkdl.html", "guri-buruz.html"):
+                    check(company in main, f"{url}: missing MKDL LinkedIn page in the main content")
+                if path.name in ("sobre-mkdl.html", "guri-buruz.html"):
+                    intro = main.partition('<p class="lead">')[2].partition('</p>')[0]
+                    check("MKDL" in intro and "Mysthrala Kurogane Defense Labs" in intro,
+                          f"{url}: explain the MKDL initials in the introduction")
+                    check("https://www.linkedin.com/in/tears-mysthrala/" in page.links,
+                          f"{url}: keep Kalista's profile distinct from the company page")
                 if path.name != "404.html":
                     public.add(url)
                     links = [s for s in page.links if s.startswith("mailto:")]
                     check(links and all(urlsplit(s).path == "mysthrala@" + domain for s in links), url)
                 if path.name == "index.html":
-                    family = "Pruebas de seguridad de software" if domain == "mkdl.jp" else "Softwarearen segurtasun-probak"
-                    check(f'href="/{software}.html">{family} <span' in html, f"{url}: check software family name")
-                    check('href="/ot-check.html">OT Check <span' in html and
-                          ("24 días naturales" if domain == "mkdl.jp" else "24 egun natural") in html,
-                          f"{url}: check OT family name and example lead time")
-                    check("/muestra-software.html#cobertura" in page.links
-                          and "/muestra-ot-check.html#a04" in page.links, f"{url}: missing example links")
-                    lang = "ES" if domain == "mkdl.jp" else "EU"
-                    check(all(f'/assets/MKDL-A04-{lang}.{ext}' in page.links for ext in ("docx", "txt")),
-                          f"{url}: offer both editable A04 formats")
-                    limit = "hasta cinco hallazgos originales" if lang == "ES" else "jatorrizko bost aurkikuntza"
-                    terms = html.partition('#ampliado"')[2].partition('</p>')[0]
-                    check(limit in terms, f"{url}: missing verification limit beside the combined price")
-                    for href, value in (("/ot-check.html#start", prices["start"]),
-                                        ("/ot-check.html#industrial", prices["industrial"]),
-                                        ("/ot-check.html#follow-up", prices["follow"]),
-                                        (f"/{software}.html#ampliado", prices["extended"] + prices["verify"])):
-                        amount = f"{value:,}".replace(",", ".") + (" € + IVA" if domain == "mkdl.jp" else " € + BEZa")
-                        link = re.search(r'<a [^>]*href="' + re.escape(href) + r'"[^>]*>(.*?)</a>', html, re.S)
-                        check(link and amount in link[1], f"{url}: check {href} and {amount}")
+                    check_home(html, page, parser, domain, service, software)
+                if path.name == "muestra-ot-check.html":
+                    chapters = html.split('<details class="chapter">')[1:]
+                    check(len(chapters) == 12, f"{url}: expected eleven chapters and the appendices")
+                    for part in chapters[:-1]:
+                        chapter = part.partition("</details>")[0]
+                        check(chapter.count('href="#indice"') == 1, f"{url}: one return link per chapter")
+                    check({"indice", "decision", "comprobaciones", "plan", "evidencias", "aceptacion"} <= set(page.ids),
+                          f"{url}: keep the direct links to the report sections")
+                if path.name == f"{service}.html":
+                    lead_time = "24 días naturales" if domain == "mkdl.jp" else "24 egun natural"
+                    examples = {"/muestra-respuesta.html#plazo", "/muestra-respuesta.html#ejemplo-contratacion",
+                                "/muestra-ot-check.html#a04"}
+                    check(lead_time in html and examples <= set(page.links), f"{url}: check example timing and links")
+                if path.name == "ot-check.html":
+                    for anchor, sku in (("start", "start"), ("industrial", "industrial"), ("follow-up", "follow")):
+                        row = html.partition(f'id="{anchor}"')[2].partition("</article>")[0]
+                        amount = f"{prices[sku]:,}".replace(",", ".") + tax
+                        check(amount in row, f"{url}: check #{anchor} and {amount}")
                 if path.name == "muestra-respuesta.html":
                     if domain == "mkdl.eus":
                         check("Zer datu berreskuratu behar ditugu" in html,
@@ -528,9 +564,14 @@ def main(es, eu):
                     check(note in html.partition('id="descargas"')[2].partition("</section>")[0],
                           f"{url}: identify what may be shared with the buyer")
                     start = f'{prices["documents"]:,}'.replace(",", ".")
-                    tax = " € + IVA" if domain == "mkdl.jp" else " € + BEZa"
                     check(start + tax in block, f"{url}: current tariff missing beside the historical quote")
-                if path.name in ("pruebas-software.html", "segurtasun-probak.html"):
+                if path.name == f"{software}.html":
+                    check("/muestra-software.html#cobertura" in page.links, f"{url}: missing example coverage")
+                    total = f'{prices["extended"] + prices["verify"]:,}'.replace(",", ".") + tax
+                    limit = ("hasta cinco hallazgos originales" if domain == "mkdl.jp" else
+                             "gehienez bost jatorrizko aurkikuntza")
+                    terms = html.partition('id="ampliado"')[2].partition("</p>")[0]
+                    check(total in terms and limit in terms, f"{url}: check combined price and verification limit")
                     no_findings = "si no hay hallazgos" if domain == "mkdl.jp" else "aurkikuntzarik ez badago"
                     check(no_findings in html.lower(), f"{url}: explain delivery without findings")
                     acceptance = (("reunión de entrega", "adenda firmada", "estado de cada hallazgo")
@@ -545,8 +586,13 @@ def main(es, eu):
                 if path.name in ("servicios.html", "zerbitzuak.html"):
                     amounts = Counter(re.findall(r"([\d.]+) €(?:-tik)? \+ (?:IVA|BEZa)", html))
                     check(amounts == expected, f"{url}: unexpected prices {amounts}")
+                    rows = html.split('<article class="row"')[1:]
+                    check(len(rows) == len(prices), f"{url}: expected one row per price")
+                    for fragment in rows:
+                        row = fragment.partition("</article>")[0].partition("<details")[0]
+                        check('<div class="scope-text">' in row and '<div class="amount">' in row and "€" in row,
+                              f"{url}: keep scope and prices outside optional material")
             check(public == listed and public, f"{domain}: sitemap differs from the packaged pages")
-            service = "documentacion" if domain == "mkdl.jp" else "dokumentazioa"
             specific = {link for link in pages[f"https://{domain}/{service}.html"].links if link.startswith("mailto:")}
             reference = ("Referencia de cada pregunta del cuestionario" if domain == "mkdl.jp" else
                          "Galdera bakoitzaren erreferentzia")
@@ -562,9 +608,8 @@ def main(es, eu):
                 links = pages[f"https://{domain}/{name}.html"].links
                 check(all(f"/assets/MKDL-RD-{language}-{kind}-001.csv" in links for kind in ("AC", "CO")),
                       f"{domain}/{name}: link both questionnaires")
-            home = pages[f"https://{domain}/"]
-            check({"#acta", "/muestra-respuesta.html#plazo", f"/assets/MKDL-OT-{language}.zip"} <= set(home.links),
-                  f"{domain}: missing a direct link to A04, planning or the OT kit")
+            check(f"/assets/MKDL-OT-{language}.zip" in pages[f"https://{domain}/ot-check.html"].links,
+                  f"{domain}: missing OT kit on the service page")
             for name in ("ot-check", catalog):
                 industrial = (folder / f"{name}.html").read_text("utf-8").partition('id="industrial"')[2]
                 check(f'/assets/MKDL-A01-10S-{language}.csv' in industrial.partition("</article>")[0],
