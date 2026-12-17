@@ -11,7 +11,8 @@
 </section>
 </div>
 {% elif key == 'about' %}
-<div class="page-head"><h1>{{ title }}</h1><p class="lead">{{ data.about }}</p>
+<div class="page-head"><h1>{{ title }}</h1>
+<p class="lead">{{ data.about }} {{ t('Las siglas corresponden a Mysthrala Kurogane Defense Labs.', 'Siglak Mysthrala Kurogane Defense Labs izenetik datoz.') }}</p>
 <a href="{{ company_linkedin }}" rel="noreferrer">{{ t('MKDL en LinkedIn','MKDL LinkedInen') }} <span aria-hidden="true">→</span></a></div>
 {% include 'bio.html' %}
 <section class="copy">

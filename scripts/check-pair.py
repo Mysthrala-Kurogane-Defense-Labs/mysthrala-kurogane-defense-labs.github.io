@@ -525,6 +525,9 @@ def main(es, eu):
                 if path.name in ("blog.html", "bloga.html", "sobre-mkdl.html", "guri-buruz.html"):
                     check(company in main, f"{url}: missing MKDL LinkedIn page in the main content")
                 if path.name in ("sobre-mkdl.html", "guri-buruz.html"):
+                    intro = main.partition('<p class="lead">')[2].partition('</p>')[0]
+                    check("MKDL" in intro and "Mysthrala Kurogane Defense Labs" in intro,
+                          f"{url}: explain the MKDL initials in the introduction")
                     check("https://www.linkedin.com/in/tears-mysthrala/" in page.links,
                           f"{url}: keep Kalista's profile distinct from the company page")
                 if path.name != "404.html":
