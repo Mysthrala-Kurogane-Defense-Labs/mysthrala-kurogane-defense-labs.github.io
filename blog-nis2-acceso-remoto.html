@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self' data:; script-src 'none'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+<title>NIS2 y el acceso remoto de proveedores | MKDL</title>
+<meta name="description" content="El técnico cerró la sesión a las 10:35. ¿Podía volver a conectarse a la máquina cinco minutos después sin pedir permiso?">
+<meta name="theme-color" content="#f9f9fc">
+<link rel="canonical" href="https://mkdl.jp/blog-nis2-acceso-remoto.html">
+<link rel="alternate" hreflang="es" href="https://mkdl.jp/blog-nis2-acceso-remoto.html">
+<link rel="alternate" hreflang="eu" href="https://mkdl.eus/blog-nis2-acceso-remoto.html">
+<meta property="og:url" content="https://mkdl.jp/blog-nis2-acceso-remoto.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="NIS2 y el acceso remoto de proveedores | MKDL">
+<meta property="og:description" content="El técnico cerró la sesión a las 10:35. ¿Podía volver a conectarse a la máquina cinco minutos después sin pedir permiso?">
+<meta property="og:image" content="https://mkdl.jp/assets/mkdl-social-preview.png?v=20261214">
+<meta property="og:image:alt" content="MKDL · Ciberseguridad para talleres industriales">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/mkdl-icon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/Barlow-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/catalog.css?v=b7121e2a1dc9">
+<link rel="sitemap" href="/sitemap.xml" type="application/xml">
+<link rel="describedby" type="text/plain" href="/llms.txt">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="mast">
+<a class="brand" href="/" aria-label="MKDL · Inicio"><img src="/assets/mkdl-siglas.svg" width="175" height="57" alt="MKDL"></a>
+<nav aria-label="Navegación principal">
+<a class="services" href="/servicios.html">Servicios y precios</a>
+<a class="blog" href="/blog.html">Blog</a>
+<a class="about" href="/sobre-mkdl.html">Sobre MKDL</a>
+<a class="contact" href="/contacto.html">Contacto</a>
+</nav>
+<a class="phone" href="tel:+34690840360"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M5 3h4l2 5-3 2c1 3 3 5 6 6l2-3 5 2v4c0 1-1 2-2 2C11 21 3 13 3 5c0-1 1-2 2-2Z"/></svg>+34 690 840 360</a>
+<a class="language" href="https://mkdl.eus/blog-nis2-acceso-remoto.html" lang="eu" hreflang="eu">Euskara</a>
+</header>
+<main id="contenido" tabindex="-1" class="reading" data-page="blog">
+<a class="back" href="/blog.html">← Blog</a><article>
+<p class="for">MKDL · <time datetime="2026-12-17">17/12/2026</time>
+</p>
+<h1>NIS2 y el acceso remoto de proveedores</h1>
+<p class="lead">El técnico cerró la sesión a las 10:35. ¿Podía volver a conectarse a la máquina cinco minutos después sin pedir permiso?</p>
+<section>
+<h2>Una hora de permiso para una tarea de 35 minutos</h2>
+<p>Imagina que un taller pide al proveedor que revise a distancia una alarma de una fresadora. Para averiguar qué ocurrió, al técnico le basta con consultar el historial de alarmas. ¿Para qué darle también permiso para cambiar los ajustes?</p>
+<p>Mantenimiento y TI acuerdan dar a ese técnico acceso de solo lectura a esa máquina de 10:00 a 11:00. Si termina antes, le retirarán el permiso en cuanto avise.</p>
+<p>A las 10:35, el técnico cierra la sesión y avisa a Mantenimiento. El parte confirma que ha terminado. Queda por saber si el acceso sigue abierto.</p>
+</section>
+<section>
+<h2>Qué comprobar sin parar la producción</h2>
+<p>Mantenimiento puede empezar por la última intervención. En la autorización, ¿figuran la persona, la máquina, la tarea y el horario? En el registro de la sesión, ¿coinciden la cuenta, el equipo y las horas con lo autorizado?</p>
+<p>Después, TI busca cuándo se retiró el permiso de esa cuenta para esa máquina. Si el registro confirma la retirada a las 10:36, el taller puede explicar por qué esa autorización ya no servía a las 10:40. Si solo consta el cierre de sesión, falta comprobar cuándo dejó de ser válido el permiso.</p>
+<p>Los dos equipos pueden revisar estos documentos sin tocar la fresadora. Cualquier prueba en producción o cambio técnico requiere planificación y autorización previas.</p>
+</section>
+<section>
+<h2>Qué pide el artículo 21 de NIS2</h2>
+<p>Para las entidades esenciales e importantes, el artículo 21 exige medidas adecuadas y proporcionadas al riesgo. Hay que tener en cuenta el tamaño de la entidad, su exposición y la probabilidad y gravedad de un incidente. El apartado 2 incluye las políticas de control de acceso, la seguridad en la relación con los proveedores directos y la evaluación de la eficacia de las medidas.</p>
+<p>El horario y los registros de este ejemplo son una forma de aplicar ese criterio. Por sí solos no acreditan el cumplimiento de NIS2. Para saber si la directiva se aplica a una microempresa industrial hay que revisar su actividad y los supuestos del artículo 2.</p>
+<p>Si hoy la dirección del taller te preguntara cuándo se retiró el último permiso de acceso remoto, ¿qué registro le enseñarías?</p>
+</section>
+<p class="scope"><a href="https://www.boe.es/buscar/doc.php?id=DOUE-L-2022-81963" rel="noreferrer">Directiva (UE) 2022/2555, artículos 2 y 21 (DOUE)</a></p>
+</article>
+</main>
+<footer class="site-footer">
+<div><a class="brand" href="/" aria-label="MKDL · Inicio"><img src="/assets/mkdl-siglas.svg" width="175" height="57" alt="MKDL"></a>
+<p>© 2026 MKDL · Elgoibar (Gipuzkoa)</p></div>
+<nav aria-label="Información legal">
+<a href="/aviso-legal.html">Aviso legal</a>
+<a href="/privacidad.html">Privacidad</a>
+<a href="/cookies.html">Cookies</a>
+<a href="/accesibilidad.html">Accesibilidad</a>
+<a href="/security-policy.html">Seguridad</a>
+</nav>
+<div><a href="/blog.html">Blog</a> · <a href="/sobre-mkdl.html">Sobre MKDL</a> · <a href="/contacto.html">Contacto</a><br>
+<a href="https://www.linkedin.com/company/mkdl/" rel="noreferrer" aria-label="MKDL en LinkedIn">LinkedIn</a> · <a href="https://www.instagram.com/mkdl_kk/" rel="noreferrer">Instagram</a> · <a href="https://x.com/mkdl_kk" rel="noreferrer">X</a><br>
+<!--email_off--><a href="mailto:mysthrala@mkdl.jp?subject=MKDL%20%7C%20NIS2%20y%20el%20acceso%20remoto%20de%20proveedores%20%7C%20Consulta&amp;body=Necesito%20aclarar%0D%0AFecha%20l%C3%ADmite%20y%20municipio%20del%20taller%0D%0APrimer%20contacto%20sin%20credenciales%2C%20configuraciones%20ni%20adjuntos%20confidenciales.">mysthrala@mkdl.jp</a><!--/email_off--></div>
+</footer>
+</body>
+</html>

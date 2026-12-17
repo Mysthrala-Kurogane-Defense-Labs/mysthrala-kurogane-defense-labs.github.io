@@ -83,6 +83,13 @@ def load_posts():
         for network, link in entry.get("social", {}).items():
             if network not in networks or not re.fullmatch(networks[network], link):
                 raise ValueError(f"Invalid social link: {slug}")
+        if "source" in entry:
+            source = entry["source"]
+            if (not isinstance(source, dict)
+                    or not isinstance(source.get("url"), str)
+                    or not re.fullmatch(r"https://[a-zA-Z0-9.-]+/\S*", source.get("url", ""))
+                    or not all(isinstance(source.get(lang), str) and source[lang].strip() for lang in DOMAINS)):
+                raise ValueError(f"Invalid article source: {slug}")
         for lang in DOMAINS:
             article = entry[lang]
             sections = article["sections"]

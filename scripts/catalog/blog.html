@@ -13,6 +13,9 @@
 {% endfor %}
 </section>
 {% endfor %}
+{% if post.get('source') %}
+<p class="scope"><a href="{{ post.source.url }}" rel="noreferrer">{{ post.source[lang] }}</a></p>
+{% endif %}
 {% if post.get('social') %}
 <h2>{{ t('Publicaciones originales', 'Jatorrizko argitalpenak') }}</h2>
 <ul>

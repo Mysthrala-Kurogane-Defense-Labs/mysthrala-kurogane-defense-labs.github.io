@@ -1,1 +1,47 @@
-[]
+[
+  {
+    "slug": "nis2-acceso-remoto",
+    "date": "2026-12-17",
+    "es": {
+      "title": "NIS2 y el acceso remoto de proveedores",
+      "summary": "El técnico cerró la sesión a las 10:35. ¿Podía volver a conectarse a la máquina cinco minutos después sin pedir permiso?",
+      "sections": [
+        {
+          "heading": "Una hora de permiso para una tarea de 35 minutos",
+          "text": "Imagina que un taller pide al proveedor que revise a distancia una alarma de una fresadora. Para averiguar qué ocurrió, al técnico le basta con consultar el historial de alarmas. ¿Para qué darle también permiso para cambiar los ajustes?\n\nMantenimiento y TI acuerdan dar a ese técnico acceso de solo lectura a esa máquina de 10:00 a 11:00. Si termina antes, le retirarán el permiso en cuanto avise.\n\nA las 10:35, el técnico cierra la sesión y avisa a Mantenimiento. El parte confirma que ha terminado. Queda por saber si el acceso sigue abierto."
+        },
+        {
+          "heading": "Qué comprobar sin parar la producción",
+          "text": "Mantenimiento puede empezar por la última intervención. En la autorización, ¿figuran la persona, la máquina, la tarea y el horario? En el registro de la sesión, ¿coinciden la cuenta, el equipo y las horas con lo autorizado?\n\nDespués, TI busca cuándo se retiró el permiso de esa cuenta para esa máquina. Si el registro confirma la retirada a las 10:36, el taller puede explicar por qué esa autorización ya no servía a las 10:40. Si solo consta el cierre de sesión, falta comprobar cuándo dejó de ser válido el permiso.\n\nLos dos equipos pueden revisar estos documentos sin tocar la fresadora. Cualquier prueba en producción o cambio técnico requiere planificación y autorización previas."
+        },
+        {
+          "heading": "Qué pide el artículo 21 de NIS2",
+          "text": "Para las entidades esenciales e importantes, el artículo 21 exige medidas adecuadas y proporcionadas al riesgo. Hay que tener en cuenta el tamaño de la entidad, su exposición y la probabilidad y gravedad de un incidente. El apartado 2 incluye las políticas de control de acceso, la seguridad en la relación con los proveedores directos y la evaluación de la eficacia de las medidas.\n\nEl horario y los registros de este ejemplo son una forma de aplicar ese criterio. Por sí solos no acreditan el cumplimiento de NIS2. Para saber si la directiva se aplica a una microempresa industrial hay que revisar su actividad y los supuestos del artículo 2.\n\nSi hoy la dirección del taller te preguntara cuándo se retiró el último permiso de acceso remoto, ¿qué registro le enseñarías?"
+        }
+      ]
+    },
+    "eu": {
+      "title": "NIS2 eta hornitzaileen urruneko sarbidea",
+      "summary": "Teknikariak 10:35ean itxi zuen saioa. Bost minutu geroago, berriro konekta zitekeen makinara beste baimenik eskatu gabe?",
+      "sections": [
+        {
+          "heading": "Ordubeteko baimena 35 minutuko lan baterako",
+          "text": "Imajinatu tailer batek hornitzaileari eskatu diola fresatzeko makina baten alarma urrunetik aztertzeko. Zer gertatu den jakiteko, teknikariak nahikoa du alarmen historia kontsultatzea. Zertarako eman makinaren ezarpenak aldatzeko baimena ere?\n\nMantentze-lanetako arduradunak eta informatika-taldeak adostu dute teknikari horri makina horretako datuak irakurtzeko baimena soilik ematea, 10:00etatik 11:00etara. Lehenago amaitzen badu, abisatu bezain laster kenduko diote baimena.\n\n10:35ean, teknikariak saioa itxi eta mantentze-lanetako arduradunari abisatu dio. Lan-parteak baieztatzen du lana amaitu dela. Argitzeko dago oraindik makinara konektatzeko aukerarik duen."
+        },
+        {
+          "heading": "Zer egiaztatu ekoizpena gelditu gabe",
+          "text": "Mantentze-lanetako arduradunak azken esku-hartzea har dezake abiapuntu. Baimenean ageri al dira teknikaria, makina, zeregina eta ordutegia? Bat al datoz saioaren erregistroko kontua, ekipoa eta orduak baimendutakoekin?\n\nOndoren, informatika-taldeak egiaztatuko du noiz kendu zioten kontu horri makina horretara sartzeko baimena. Erregistroak erakusten badu 10:36an kendu ziotela, tailerrak azal dezake zergatik ezin zen teknikaria 10:40an baimen harekin berriro konektatu. Saioa noiz itxi zuen bakarrik ageri bada, baimena noiz iraungi zen argitu beharko dute.\n\nBi taldeek agiri horiek berrikus ditzakete makina ukitu gabe. Ekoizpenean probak egin edo aldaketa teknikoak ezarri aurretik, lanak planifikatu eta baimena lortu behar da."
+        },
+        {
+          "heading": "Zer eskatzen du NIS2 Zuzentarauaren 21. artikuluak?",
+          "text": "Funtsezko erakundeek eta erakunde garrantzitsuek arriskuarekiko neurri egokiak eta proportzionatuak hartu behar dituzte, 21. artikuluaren arabera. Kontuan hartu behar dira erakundearen tamaina, arriskuekiko esposizioa eta gorabehera bat gertatzeko probabilitatea eta larritasuna. Bigarren apartatuak, besteak beste, sarbideak kontrolatzeko politikak, zuzeneko hornitzaileekiko harremanen segurtasuna eta neurrien eraginkortasunaren ebaluazioa aipatzen ditu.\n\nAdibideko ordutegia eta erregistroak irizpide hori aplikatzeko modu bat dira. Berez ez dute frogatzen NIS2 betetzen denik. Zuzentaraua industriako mikroenpresa bati aplikatzen zaion jakiteko, haren jarduera eta 2. artikuluan jasotako kasuak aztertu behar dira.\n\nGaur tailerreko zuzendaritzak galdetuko balizu noiz kendu zenuten urrunetik sartzeko azken baimena, zer erregistro erakutsiko zenioke?"
+        }
+      ]
+    },
+    "source": {
+      "url": "https://www.boe.es/buscar/doc.php?id=DOUE-L-2022-81963",
+      "es": "Directiva (UE) 2022/2555, artículos 2 y 21 (DOUE)",
+      "eu": "2022/2555 (EB) Zuzentaraua, 2. eta 21. artikuluak (gaztelaniaz)"
+    }
+  }
+]
