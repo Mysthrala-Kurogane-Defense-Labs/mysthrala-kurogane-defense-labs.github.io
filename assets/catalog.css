@@ -230,8 +230,10 @@ summary + p, details[open] summary { margin-bottom: .8rem }
 .reading caption { text-align: left; margin-bottom: .65rem; font-weight: 600 }
 .cell-label { display: none }
 
-@media (max-width: 980px) {
+@media (max-width: 1040px) {
   .mast, .mast nav { column-gap: 1.15rem }
+}
+@media (max-width: 980px) {
   .mast .brand img { width: 7rem }
   .cases { grid-template-columns: minmax(0, 1fr) }
   .home .contact-box { width: 100%; margin: 0 }
@@ -239,7 +241,7 @@ summary + p, details[open] summary { margin-bottom: .8rem }
   .amount { grid-column: 2 }
   .row h3 { grid-row: span 2 }
 }
-@media (max-width: 850px) {
+@media (max-width: 920px) {
   .mast { display: grid; grid-template-columns: auto auto; justify-content: space-between; padding-block: .68rem; gap: .2rem .4rem }
   .mast nav, .mast .language { justify-self: end }
   .mast .phone { justify-self: start }
@@ -275,7 +277,15 @@ summary + p, details[open] summary { margin-bottom: .8rem }
   .phone svg { display: none }
   .case, .contact-box { padding: 1.22rem }
 }
+@media (max-width: 420px) {
+  .mast { grid-template-columns: auto 1fr auto }
+  .mast .brand img { width: clamp(5rem, 90vw - 13.25rem, 7rem) }
+  .mast nav { grid-column: 2/-1; column-gap: .6rem }
+  .mast .phone { grid-column: 1/3 }
+}
 @media (max-width: 22rem) {
+  .mast .phone { font-size: .85rem }
+  .mast nav { justify-content: flex-end; row-gap: 0 }
   h1, .reading h1 { font-size: 1.88rem }
   .actions { gap: .45rem .7rem }
 }

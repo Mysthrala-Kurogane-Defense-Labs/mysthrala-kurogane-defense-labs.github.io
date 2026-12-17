@@ -8,6 +8,7 @@ source files and the other hosting target are left intact.
 import argparse
 import hashlib
 import json
+import re
 from html.parser import HTMLParser
 from pathlib import Path
 import shutil
@@ -17,6 +18,7 @@ from urllib.parse import unquote, urlsplit
 SOURCE = Path(__file__).resolve().parents[1]
 OUTPUT_NAMES = {"github": "_site", "cloudflare": "_site-cloudflare"}
 PUBLIC_FILES = (
+    "blog.html",
     "muestra-software.html",
     "contacto.html", "documentacion.html", "pruebas-software.html", "sobre-mkdl.html",
     "index.html", "404.html", "aviso-legal.html", "privacidad.html",
@@ -139,7 +141,9 @@ def package(target):
                 f"Regenerate both catalogs with scripts/catalog/build.py in mkdl.jp: {name}")
     # CLI choices and this fixed map prevent arbitrary output paths.
     output = SOURCE / OUTPUT_NAMES[target]
-    inputs = [SOURCE / name for name in PUBLIC_FILES]
+    articles = [name for name in manifest if re.fullmatch(r"blog-[a-z0-9]+(?:-[a-z0-9]+)*\.html", name)]
+    public_files = (*PUBLIC_FILES, *articles)
+    inputs = [SOURCE / name for name in public_files]
     for name in PUBLIC_DIRECTORIES:
         directory = SOURCE / name
         require(directory.is_dir() and not directory.is_symlink(), f"Invalid public directory: {name}")
@@ -156,7 +160,7 @@ def package(target):
         require(output.is_dir(), f"Output path is not a directory: {output}")
         shutil.rmtree(output)
     output.mkdir()
-    for name in PUBLIC_FILES:
+    for name in public_files:
         shutil.copy2(SOURCE / name, output / name)
     for name in PUBLIC_DIRECTORIES:
         shutil.copytree(SOURCE / name, output / name, ignore=shutil.ignore_patterns('muestra-ot-check-evidencias') if name == 'assets' else None)

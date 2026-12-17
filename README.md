@@ -14,7 +14,7 @@ py -3 -m venv ../mkdl-author
 ../mkdl-author/Scripts/python.exe scripts/catalog/build.py . ../mkdl-eus
 ```
 
-El generador produce 17 páginas por idioma, incluido el 404, el CSS compartido, 6 imágenes sociales por idioma, un catálogo PDF de 4 páginas por idioma, el sitemap, Markdown y los manifiestos SHA-256. Los PDF y las tarjetas usan Barlow local. El logotipo provisional de cabecera reutiliza el símbolo y los contornos de las cuatro letras de `assets/mkdl-logo.svg`. Para sustituirlo por el oficial, actualiza `identity.py` y la proporción de la imagen en `layout.html`. Conserva la marca completa en el pie. Todas las muestras, el informe completo de OT Check y sus anexos se generan en castellano y euskera. Las URL históricas de mkdl.eus entregan la edición en euskera.
+El generador produce 18 páginas por idioma más una por artículo, incluido el 404, el CSS compartido, 6 imágenes sociales por idioma, un catálogo PDF de 4 páginas por idioma, el sitemap, Markdown y los manifiestos SHA-256. Los PDF y las tarjetas usan Barlow local. El logotipo provisional de cabecera reutiliza el símbolo y los contornos de las cuatro letras de `assets/mkdl-logo.svg`. Para sustituirlo por el oficial, actualiza `identity.py` y la proporción de la imagen en `layout.html`. Conserva la marca completa en el pie. Todas las muestras, el informe completo de OT Check y sus anexos se generan en castellano y euskera. Las URL históricas de mkdl.eus entregan la edición en euskera.
 
 ## Comprobar cada repositorio
 
@@ -100,3 +100,29 @@ La ausencia de formularios, analítica o almacenamiento programado en las fuente
 El workflow valida los paquetes en cada pull request. GitHub Pages publica desde `main`. El paquete para Cloudflare se describe en [su guía](cloudflare/README.md).
 
 Usar exclusivamente información sintética en incidencias. Documentación y contenido visual conservan los términos de [LICENSE](LICENSE).
+
+## Blog bilingüe
+
+En el repositorio de mkdl.jp, añade cada artículo aprobado a la lista de `scripts/catalog/blog.json`. El generador publica todas las entradas de la lista, incluso si tienen fecha futura. Guarda los borradores fuera de ella. El ejemplo siguiente muestra una entrada individual.
+
+```json
+{
+  "slug": "copias-ot",
+  "date": "2026-12-16",
+  "es": {
+    "title": "¿Cuándo probaste la última copia?",
+    "summary": "Qué comprobar antes de dar por buena una copia de seguridad.",
+    "sections": [{"heading": "La prueba de restauración", "text": "Texto del artículo."}]
+  },
+  "eu": {
+    "title": "Noiz probatu zenuen azken segurtasun-kopia?",
+    "summary": "Zer egiaztatu segurtasun-kopia ontzat eman aurretik.",
+    "sections": [{"heading": "Leheneratze-proba", "text": "Artikuluaren testua."}]
+  },
+  "social": {}
+}
+```
+
+Conserva el mismo `slug` al actualizar el texto. Cada dominio sirve su traducción en `/blog-copias-ot.html`. Añade secciones a `sections` y separa los párrafos con `\n\n`. En `social` puedes añadir las claves `LinkedIn` y `X` con las URL HTTPS de los posts originales. El sitio muestra enlaces sin incrustar las redes sociales.
+
+Regenera las dos webs con el comando anterior y valida ambos destinos en cada repositorio. Revisa el índice por fecha, los enlaces y el cambio de idioma antes de publicar las dos versiones juntas.

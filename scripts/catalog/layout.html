@@ -11,7 +11,7 @@
 {% else %}<link rel="canonical" href="{{ base }}{{ urls[key] }}">
 {% for code, target in alternates.items() %}<link rel="alternate" hreflang="{{ code }}" href="{{ target }}">
 {% endfor %}<meta property="og:url" content="{{ base }}{{ urls[key] }}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{{ 'article' if post else 'website' }}">
 <meta property="og:locale" content="{{ lang }}_ES">
 <meta property="og:title" content="{{ title }} | MKDL">
 <meta property="og:description" content="{{ desc }}">
@@ -34,7 +34,7 @@
 <header class="mast">
 <a class="brand" href="/" aria-label="MKDL · {{ names.home }}"{% if key == 'home' %} aria-current="page"{% endif %}><img src="/assets/mkdl-siglas.svg" width="175" height="57" alt="MKDL"></a>
 <nav aria-label="{{ t('Navegación principal','Nabigazio nagusia') }}">
-{% for item in ['services','about','contact'] %}<a class="{{ item }}" href="{{ urls[item] }}"{% if key == item %} aria-current="page"{% endif %}>{{ names[item] }}</a>
+{% for item in ['services','blog','about','contact'] %}<a class="{{ item }}" href="{{ urls[item] }}"{% if key == item %} aria-current="page"{% endif %}>{{ names[item] }}</a>
 {% endfor %}</nav>
 <a class="phone" href="tel:+34690840360"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M5 3h4l2 5-3 2c1 3 3 5 6 6l2-3 5 2v4c0 1-1 2-2 2C11 21 3 13 3 5c0-1 1-2 2-2Z"/></svg>+34 690 840 360</a>
 <a class="language" href="{{ alternates[other] }}" lang="{{ other }}" hreflang="{{ other }}">{{ t('Euskara','Castellano') }}</a>
@@ -58,8 +58,9 @@
 <nav aria-label="{{ t('Información legal','Lege-informazioa') }}">
 {% for item in legal %}<a href="{{ urls[item] }}"{% if key == item %} aria-current="page"{% endif %}>{{ names[item] }}</a>
 {% endfor %}</nav>
-<div>{% for item in ['about', 'contact'] %}<a href="{{ urls[item] }}"{% if key == item %} aria-current="page"{% endif %}>{{ names[item] }}</a>{% if not loop.last %} · {% endif %}{% endfor %}<br>
-<a href="https://www.instagram.com/mkdl_kk/" rel="noreferrer">Instagram</a> · <a href="https://x.com/mkdl_kk" rel="noreferrer">X</a></div>
+<div>{% for item in ['blog', 'about', 'contact'] %}<a href="{{ urls[item] }}"{% if key == item %} aria-current="page"{% endif %}>{{ names[item] }}</a>{% if not loop.last %} · {% endif %}{% endfor %}<br>
+<a href="https://www.instagram.com/mkdl_kk/" rel="noreferrer">Instagram</a> · <a href="https://x.com/mkdl_kk" rel="noreferrer">X</a>{% if key == "blog" or post %}<br>
+<a href="{{ mailto }}">{{ address }}</a>{% endif %}</div>
 </footer>
 </body>
 </html>

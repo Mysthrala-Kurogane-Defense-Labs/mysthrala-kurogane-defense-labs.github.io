@@ -1,0 +1,38 @@
+{% macro date(entry) %}
+<time datetime="{{ entry.date }}">{{ t(entry.date[8:] ~ '/' ~ entry.date[5:7] ~ '/' ~ entry.date[:4], entry.date|replace('-', '/')) }}</time>
+{% endmacro %}
+{% if post %}
+<article>
+<p class="for">MKDL · {{ date(post) }}</p>
+<h1>{{ title }}</h1>
+<p class="lead">{{ desc }}</p>
+{% for section in post[lang].sections %}
+<section>
+<h2>{{ section.heading }}</h2>
+{% for paragraph in section.text.split('\n\n') %}<p>{{ paragraph }}</p>
+{% endfor %}
+</section>
+{% endfor %}
+{% if post.get('social') %}
+<h2>{{ t('Publicaciones originales', 'Jatorrizko argitalpenak') }}</h2>
+<ul>
+{% for network, link in post.social.items() %}<li><a href="{{ link }}" rel="noreferrer">{{ network }}</a></li>
+{% endfor %}</ul>
+{% endif %}
+</article>
+{% else %}
+<div class="page-head">
+<h1>{{ t('Blog de MKDL', 'MKDLren bloga') }}</h1>
+<p class="lead">{{ desc }}</p>
+</div>
+{% for route, entry in posts.items() %}
+<section>
+<h2><a href="{{ urls[route] }}">{{ entry[lang].title }}</a></h2>
+{{ date(entry) }}
+<p>{{ entry[lang].summary }}</p>
+</section>
+{% else %}
+<p class="scope">{{ t('Mientras preparamos el primer artículo, puedes seguir las novedades de MKDL en', 'Lehen artikulua prestatzen dugun bitartean, MKDLren albisteak hemen aurkituko dituzu') }}
+<a href="https://x.com/mkdl_kk" rel="noreferrer">{{ t('X', 'X sarean') }}</a>.</p>
+{% endfor %}
+{% endif %}
