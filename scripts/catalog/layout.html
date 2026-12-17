@@ -30,6 +30,7 @@
 {% endif %}<link rel="describedby" type="text/plain" href="/llms.txt">
 </head>
 <body>
+{% set company_linkedin = 'https://www.linkedin.com/company/mkdl/' %}
 <a class="skip" href="#contenido">{{ t('Saltar al contenido','Edukira joan') }}</a>
 <header class="mast">
 <a class="brand" href="/" aria-label="MKDL · {{ names.home }}"{% if key == 'home' %} aria-current="page"{% endif %}><img src="/assets/mkdl-siglas.svg" width="175" height="57" alt="MKDL"></a>
@@ -73,7 +74,7 @@
 {% for item in legal %}<a href="{{ urls[item] }}"{% if key == item %} aria-current="page"{% endif %}>{{ names[item] }}</a>
 {% endfor %}</nav>
 <div>{% for item in ['blog', 'about', 'contact'] %}<a href="{{ urls[item] }}"{% if key == item %} aria-current="page"{% endif %}>{{ names[item] }}</a>{% if not loop.last %} · {% endif %}{% endfor %}<br>
-<a href="https://www.instagram.com/mkdl_kk/" rel="noreferrer">Instagram</a> · <a href="https://x.com/mkdl_kk" rel="noreferrer">X</a>{% if key == "blog" or post %}<br>
+<a href="{{ company_linkedin }}" rel="noreferrer" aria-label="{{ t('MKDL en LinkedIn','MKDL LinkedInen') }}">LinkedIn</a> · <a href="https://www.instagram.com/mkdl_kk/" rel="noreferrer">Instagram</a> · <a href="https://x.com/mkdl_kk" rel="noreferrer">X</a>{% if key == "blog" or post %}<br>
 <a href="{{ mailto }}">{{ address }}</a>{% endif %}</div>
 </footer>
 </body>

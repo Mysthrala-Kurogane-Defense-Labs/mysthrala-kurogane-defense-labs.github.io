@@ -519,6 +519,14 @@ def main(es, eu):
                 page.close()
                 page.check_layout(path, domain)
                 pages[url] = page
+                company = 'href="https://www.linkedin.com/company/mkdl/"'
+                main, _, footer = html.partition('<footer class="site-footer">')
+                check(footer.count(company) == 1, f"{url}: expected one company LinkedIn link in the footer")
+                if path.name in ("blog.html", "bloga.html", "sobre-mkdl.html", "guri-buruz.html"):
+                    check(company in main, f"{url}: missing MKDL LinkedIn page in the main content")
+                if path.name in ("sobre-mkdl.html", "guri-buruz.html"):
+                    check("https://www.linkedin.com/in/tears-mysthrala/" in page.links,
+                          f"{url}: keep Kalista's profile distinct from the company page")
                 if path.name != "404.html":
                     public.add(url)
                     links = [s for s in page.links if s.startswith("mailto:")]

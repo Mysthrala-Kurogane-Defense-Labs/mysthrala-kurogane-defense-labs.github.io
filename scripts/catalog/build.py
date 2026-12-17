@@ -242,8 +242,8 @@ def build(root, lang, cases):
         elif key == "blog" or key in POSTS:
             template, kind = "blog.html", "reading"
             desc = POSTS[key][lang]["summary"] if key in POSTS else t(
-                "Ampliamos las noticias de ciberseguridad industrial que compartimos en LinkedIn y X. Explicamos qué cambia para los talleres y qué conviene revisar en planta.",
-                "LinkedInen eta X sarean partekatzen ditugun industria-zibersegurtasuneko albisteak sakonago aztertzen ditugu. Tailerretan zer aldatzen den eta lantegian zer berrikusi komeni den azaltzen dugu.")
+                "Analizamos las noticias de ciberseguridad industrial y explicamos qué conviene revisar en tu taller.",
+                "Industria-zibersegurtasuneko albisteak aztertu eta zure lantegian zer berrikusi komeni den azaltzen dugu.")
         elif current or key == "services":
             template = "catalog.html"
             if current:
