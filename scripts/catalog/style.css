@@ -50,6 +50,8 @@ a:focus-visible, summary:focus-visible, [tabindex="0"]:focus-visible {
 /* Allow for text reflow above deep links while the local fonts load. */
 #ejemplo-accesos, #plazo, #pruebas, #a04, #cobertura, #ejemplo-contratacion,
 #start, #industrial, #follow-up, #ampliado { scroll-margin-top: min(9rem, 28vh) }
+/* CSP blocks the inline style on Cloudflare's hidden link before the skip link. */
+body > a[aria-hidden="true"][href*="/cdn-cgi/content?"]:empty { display: none }
 .skip { position: absolute; top: -10rem; left: 1rem; padding: .8rem; background: white; z-index: 3 }
 .skip:focus { top: 1rem }
 .mast, .mast nav, .actions, .stamp, .site-footer, .jump-links {
