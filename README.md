@@ -14,7 +14,7 @@ py -3 -m venv ../mkdl-author
 ../mkdl-author/Scripts/python.exe scripts/catalog/build.py . ../mkdl-eus
 ```
 
-El generador produce 18 páginas por idioma más una por artículo, incluido el 404, el CSS compartido, 6 imágenes sociales por idioma, un catálogo PDF de 4 páginas por idioma, el sitemap, Markdown y los manifiestos SHA-256. Los PDF y las tarjetas usan Barlow local. El logotipo provisional de cabecera reutiliza el símbolo y los contornos de las cuatro letras de `assets/mkdl-logo.svg`. Para sustituirlo por el oficial, actualiza `identity.py` y la proporción de la imagen en `layout.html`. Conserva la marca completa en el pie. Todas las muestras, el informe completo de OT Check y sus anexos se generan en castellano y euskera. Las URL históricas de mkdl.eus entregan la edición en euskera.
+El generador produce 18 páginas por idioma más una por artículo, incluido el 404, el CSS compartido, 6 imágenes sociales por idioma, un catálogo PDF de 4 páginas por idioma, el sitemap, Markdown y los manifiestos SHA-256. Los PDF y las tarjetas usan Barlow local. La cabecera y el pie enlazan al inicio con el mismo logotipo corto, `assets/mkdl-siglas.svg`. El generador `identity.py` reutiliza el símbolo y los contornos de las cuatro letras de `assets/mkdl-logo.svg`. Todas las muestras, el informe completo de OT Check y sus anexos se generan en castellano y euskera. Las URL históricas de mkdl.eus entregan la edición en euskera.
 
 ## Comprobar cada repositorio
 

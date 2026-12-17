@@ -216,7 +216,7 @@ a:focus-visible, summary:focus-visible, [tabindex="0"]:focus-visible {
   font-size: .97rem;
   gap: 1.65rem;
 }
-.site-footer img { width: 12.5rem; margin-bottom: 1.25rem }
+.site-footer .brand { display: block; width: fit-content; margin-bottom: .65rem }
 .site-footer nav { display: grid; grid-template-columns: repeat(2, auto); gap: .55rem 1.45rem }
 .site-footer a { display: inline-block; min-height: 26px }
 .site-footer [aria-current] { color: var(--violet); text-decoration-thickness: 2px }

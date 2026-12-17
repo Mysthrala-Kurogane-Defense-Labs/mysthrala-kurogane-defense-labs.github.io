@@ -31,9 +31,12 @@
 </head>
 <body>
 {% set company_linkedin = 'https://www.linkedin.com/company/mkdl/' %}
+{% macro brand() -%}
+<a class="brand" href="/" aria-label="MKDL · {{ names.home }}"{% if key == 'home' %} aria-current="page"{% endif %}><img src="/assets/mkdl-siglas.svg" width="175" height="57" alt="MKDL"></a>
+{%- endmacro %}
 <a class="skip" href="#contenido">{{ t('Saltar al contenido','Edukira joan') }}</a>
 <header class="mast">
-<a class="brand" href="/" aria-label="MKDL · {{ names.home }}"{% if key == 'home' %} aria-current="page"{% endif %}><img src="/assets/mkdl-siglas.svg" width="175" height="57" alt="MKDL"></a>
+{{ brand() }}
 <nav aria-label="{{ t('Navegación principal','Nabigazio nagusia') }}">
 {% for item in ['services','blog','about','contact'] %}<a class="{{ item }}" href="{{ urls[item] }}"{% if key == item %} aria-current="page"{% endif %}>{{ names[item] }}</a>
 {% endfor %}</nav>
@@ -68,8 +71,8 @@
 {% endif %}
 </main>
 <footer class="site-footer">
-<div><a href="/" aria-label="MKDL · {{ names.home }}"{% if key == 'home' %} aria-current="page"{% endif %}><img src="/assets/mkdl-logo.svg" alt="Mysthrala Kurogane Defense Labs" width="970" height="226" loading="lazy"></a>
-<p>© 2026 Mysthrala Kurogane Defense Labs<br>Elgoibar · Gipuzkoa</p></div>
+<div>{{ brand() }}
+<p>© 2026 MKDL · Elgoibar (Gipuzkoa)</p></div>
 <nav aria-label="{{ t('Información legal','Lege-informazioa') }}">
 {% for item in legal %}<a href="{{ urls[item] }}"{% if key == item %} aria-current="page"{% endif %}>{{ names[item] }}</a>
 {% endfor %}</nav>
