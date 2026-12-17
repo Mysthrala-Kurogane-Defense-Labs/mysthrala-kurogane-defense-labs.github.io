@@ -1,5 +1,5 @@
 <div class="muestra-cabeza">
-<p class="supuesto">Ejemplo ficticio. El taller y sus documentos son inventados.</p>
+<p class="kicker">EJ-RD-001 · Ejemplo ficticio</p>
 <h1>Qué demuestra un registro de copias</h1>
 <p class="entrada">El cliente quiere saber si el taller puede recuperar sus datos. El registro recoge cinco ejecuciones marcadas como «Correcto». Todavía falta demostrar que los datos se pueden restaurar.</p>
 </div>
@@ -58,8 +58,7 @@
 <p class="file"><a href="{{ sample.pdf }}" type="application/pdf">Informe interno del ejemplo</a> <span class="format">PDF · <span class="page-count">2 páginas</span></span></p>
 </div>
 </section>
-<section aria-labelledby="ejemplo-contratacion" class="cierre">
-<h2 id="ejemplo-contratacion">Presupuesto y contrato del ejemplo</h2><p class="scope">El precio incluye acordar las preguntas, una visita de revisión de hasta cuatro horas, el contraste con tu equipo, la respuesta editable, el informe para gerencia, la explicación de ambos documentos y una ronda de comentarios. Estas cinco filas son la evidencia que se revisa en el ejemplo.</p>
+<details class="chapter"><summary><h2>Presupuesto y contrato del ejemplo</h2></summary><div id="ejemplo-contratacion"><p class="scope">El precio incluye acordar las preguntas, una visita de revisión de hasta cuatro horas, el contraste con tu equipo, la respuesta editable, el informe para gerencia, la explicación de ambos documentos y una ronda de comentarios. Estas cinco filas son la evidencia que se revisa en el ejemplo.</p>
 <p>En este caso ficticio (EJ-RD-001), el taller pide revisar un registro con cinco ejecuciones de copia en FICHEROS-01 para contestar una pregunta.</p>
 <p><strong>2.359,50 € en total</strong> antes de retenciones. Base de 1.950 € y 409,50 € de IVA (21 %).</p>
 <p>CONT-01 es la referencia ficticia del comprador. El 12 de noviembre termina la visita, se consulta el último original y se recibe el extracto autorizado. Ese día empieza el plazo.</p>
@@ -69,16 +68,14 @@
 <p>Para tu encargo, el precio parte de {{ prices.documents }}. Tu presupuesto cerrado fija el importe y las fechas tras revisar la petición y confirmar disponibilidad.</p>
 <p><a download="" href="/assets/ejemplo-presupuesto.docx" type="application/vnd.openxmlformats-officedocument.wordprocessingml.document">Presupuesto de ejemplo</a> <span class="format">DOCX</span> · <a download="" href="/assets/ejemplo-contrato-servicios.docx" type="application/vnd.openxmlformats-officedocument.wordprocessingml.document">Contrato de ejemplo</a> <span class="format">DOCX</span></p>
 {{ access_reminder() }}
-<p><a download href="{{ supplier }}">Ficha de homologación de MKDL (PDF)</a> · Datos del aviso legal y documentación que puedes solicitar antes del pedido.</p>
-</section>
-<section aria-labelledby="autorizacion" class="cierre">
-<h2 id="autorizacion">Consulta de originales, autorización del extracto y cierre</h2>
+</div></details>
+<details class="chapter"><summary><h2>Consulta de originales, autorización del extracto y cierre</h2></summary><div id="autorizacion">
 <p>Guarda la hoja en el taller. En el apartado 1, indica si se permite consultar el original, quién decide y cuándo. Si se deniega, no lo muestres. Antes de compartir un extracto, delimita los campos y autoriza o deniega el acceso en el apartado 2. En el 3, gerencia decide si envía la respuesta y el adjunto al destinatario indicado. En el 4, registra el cierre, la fecha de borrado y su confirmación cuando la recibas.</p>
 <p><a download href="{{ sample.sheet }}">Hoja rellenable en Word (DOCX)</a> · <a download href="{{ sample.sheet_text }}">Plantilla en texto (TXT)</a></p>
-</section>
+</div></details>
 <section aria-labelledby="muestra-contacto" class="cierre">
-<h2 id="muestra-contacto">¿Te piden algo parecido?</h2>
-<p>Cuéntame qué te piden y para cuándo. La primera conversación es gratis. Guarda los documentos confidenciales para el correo cifrado.</p>
+<h2 id="muestra-contacto">Para tu taller</h2>
+<p>La primera conversación es gratuita.</p>
 <p class="screen-only"><a href="/detalle-servicio.html#ejemplo-accesos">Ver otro ejemplo sobre permisos de acceso</a></p>
 <p class="screen-only"><a href="/detalle-servicio.html">Condiciones y precio del servicio</a></p>
 </section>

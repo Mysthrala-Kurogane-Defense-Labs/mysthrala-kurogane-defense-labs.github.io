@@ -1,17 +1,14 @@
 <h1>Dokumentuen berrikuspenaren baldintzak</h1>
 <p class="lead" id="precio">{{ services[0].start }}. Eskaera bat eta lantegi bat. Galdera kopuruaren eta aztertu beharreko dokumentuen arabera zehaztuko dugu azken zenbatekoa.</p>
+<details class="resources"><summary>Aurrekontua, ordainketa eta joan-etorria</summary>
 <p id="zona">{{ data.zone }}</p>
-<nav class="jump-links" aria-label="Orri honetan">
-<a href="#entrega">Entregak</a><a href="#pasos">Urratsak</a><a href="#alcance">Irismena</a>
-<a href="#ot-check">OT Check</a><a href="#documentacion">Pribatutasuna</a><a href="#contacto">Kontaktua</a>
-</nav>
 <p>Eskaera, egutegia, ordainketa eta azken prezioa idatziz adostuko ditugu. Fakturan agertuko dira aplikatu beharreko zergak eta, hala badagokio, atxikipena.</p>
+</details>
 <h2 id="entrega">Zer jasoko duzu?</h2>
 <p id="entrega-titulo">Bezeroari bidaltzeko erantzun editagarria eta zuzendaritzarako PDF laburra. Zer dagoen egiaztatuta, zer falta den eta zer egitea komeni den azalduko dizut. Zuk erabakiko duzu zer bidali. Bezeroarekin zuzenean hitz egitea aparte adostuko dugu.</p>
 <p><a href="/muestra-respuesta.html">Ikusi erantzunaren adibidea</a> · <a href="/muestra-respuesta.html#ejemplo-contratacion">Aurrekontua eta kontratua</a></p>
 <p><a download href="{{ documents.continuity }}">EJ-RD-001 · Jarraikortasuna eta leheneratzea (CSV)</a> · <a href="{{ urls.response }}#plazo">Antolatu erantzuna 30 eguneko epean</a></p>
-<section class="extract">
-<h3 id="ejemplo-accesos">Beste fikziozko adibide bat, sarbideei buruzko bi galderarekin</h3>
+<details class="resources"><summary>Beste fikziozko adibide bat, sarbideei buruzko bi galderarekin</summary><div id="ejemplo-accesos">
 <p><a download href="{{ documents.questionnaire }}">EJ-AC-001 · Sarbideak · Frogak, arduradunak eta egoera (CSV)</a></p>
 <p><strong>Zer eskatu du bezeroak?</strong></p>
 <p>Jakin nahi du noiz berrikusi ziren karpeta partekatu bateko baimenak eta ea langile batek enpresa utzi ondoren haren kontuari sarbidea kendu zitzaion.</p>
@@ -25,16 +22,20 @@
 <dt>Arduradunak sarbidea kendu dela baieztatzen badu</dt>
 <dd>Eguneratu zirriborroa erregistroan ageri den datarekin. Data egiaztatu ezin bada, adierazi egiaztatutako egoera soilik.</dd>
 </dl>
-</section>
-<section id="pasos"><h2 id="pasos-titulo">Nola egingo dugu lan?</h2>
-<p>Esan zer eskatu dizuten, noizko eta zein udalerritan dagoen lantegia. Argitu lehen entrega edo bertsio berrikusia behar duzun. Lehen elkarrizketa eta aurretiazko bisita doakoak dira.</p>
-<ol><li>Galderak eta dokumentuak adostuta, gehienez hiru lanegunetan jasoko duzu doako aurrekontua.</li><li>Idatziz onartu ondoren, gehienez lau orduko berrikuspen-bisita egingo dut lantegian.</li><li>Epea hasteko, berrikuspen-bisita amaitu eta adostutako azken jatorrizko agiria lantegian aztertu behar dut. Zati baimenduak behar badira, horiek ere jaso behar ditut. Hasiera-data idatziz jasoko dugu. Lehen zirriborroa eta txostena gehienez hamar lanegunetan jasoko dituzu.</li><li>Hurrengo hamar lanegunetan oharrak batera bidal ditzakezu, txanda bakarrean. Aurrekontuan adostuko dugu bertsio berrikusiaren data. Akatsak doan zuzenduko ditut, baita epe hori igaro ondoren ere.</li></ol></section>
+</div></details>
+<details class="chapter"><summary><h2>Nola egingo dugu lan?</h2></summary>
+<div id="pasos"><div id="pasos-titulo"><p>Esan zer eskatu dizuten, noizko eta zein udalerritan dagoen lantegia. Argitu lehen entrega edo bertsio berrikusia behar duzun. Lehen elkarrizketa eta aurretiazko bisita doakoak dira.</p>
+<ol><li>Galderak eta dokumentuak adostuta, gehienez hiru lanegunetan jasoko duzu doako aurrekontua.</li><li>Idatziz onartu ondoren, gehienez lau orduko berrikuspen-bisita egingo dut lantegian.</li><li>Epea hasteko, berrikuspen-bisita amaitu eta adostutako azken jatorrizko agiria lantegian aztertu behar dut. Zati baimenduak behar badira, horiek ere jaso behar ditut. Hasiera-data idatziz jasoko dugu. Lehen zirriborroa eta txostena gehienez hamar lanegunetan jasoko dituzu.</li><li>Hurrengo hamar lanegunetan oharrak batera bidal ditzakezu, txanda bakarrean. Aurrekontuan adostuko dugu bertsio berrikusiaren data. Akatsak doan zuzenduko ditut, baita epe hori igaro ondoren ere.</li></ol>
 <p id="calendario">Fikziozko kasuan azaroaren 2tik lehen entregara 24 egun natural igarotzen dira, eta bertsio berrikusira 45, jaiegunak kendu gabe. Zuzendaritzak abenduaren 18a gorde du bidalketa onartu ala ez erabakitzeko, eroslearen epea hilaren 21ean amaitu aurretik. <a href="/muestra-respuesta.html#ejemplo-contratacion">Ikusi adibidearen egutegia</a></p>
-<section id="alcance"><h2 id="alcance-titulo">Zer sartzen da?</h2><p>Adostutako galderak eta dokumentuak soilik. Gainerakoa ebaluatu gabe geratuko da. Galdera berriak aparte aurrekontatuko ditugu.</p></section>
-<section id="limites"><h2 id="limites-titulo">Zer geratzen da kanpoan?</h2><p>Ez dut neurririk ezartzen, tresnarik integratzen, makinarik aldatzen edo martxan dauden sistemetan probarik egiten. Erosleak erabakitzen du erantzuna onartzen duen. Berrikuspenak ez dakar ziurtagiririk edo homologaziorik.</p></section>
-<section id="ot-check"><h2 id="ot-check-titulo">Dokumentuen berrikuspena ala OT Check?</h2><p>Bezeroari erantzuteko, aukeratu dokumentuen berrikuspena. Lantegiko prozesu batean zer hobetu erabakitzeko, ikusi <a href="/ot-check.html">OT Check</a>.</p></section>
-<section id="documentacion"><h2 id="documentacion-titulo">Dokumentuak eta pribatutasuna</h2>
-<p>Jatorrizko agiriak lantegian aztertuko ditut. Zuk baimendutako beharrezko kopiak soilik gordeko ditut. Lana itxi eta 90 egun naturalera ezabatuko ditut laneko kopiak. Kontratuak, fakturak eta legez edo erreklamazioei erantzuteko gorde beharreko agiriak bereiz gordeko ditut, dagokien epean.</p>
+</div></div></details>
+<details class="chapter"><summary><h2>Zer sartzen da?</h2></summary>
+<div id="alcance"><div id="alcance-titulo"><p>Adostutako galderak eta dokumentuak soilik. Gainerakoa ebaluatu gabe geratuko da. Galdera berriak aparte aurrekontatuko ditugu.</p></div></div></details>
+<details class="chapter"><summary><h2>Zer geratzen da kanpoan?</h2></summary>
+<div id="limites"><div id="limites-titulo"><p>Ez dut neurririk ezartzen, tresnarik integratzen, makinarik aldatzen edo martxan dauden sistemetan probarik egiten. Erosleak erabakitzen du erantzuna onartzen duen. Berrikuspenak ez dakar ziurtagiririk edo homologaziorik.</p></div></div></details>
+<details class="chapter"><summary><h2>Dokumentuen berrikuspena ala OT Check?</h2></summary>
+<div id="ot-check"><div id="ot-check-titulo"><p>Bezeroari erantzuteko, aukeratu dokumentuen berrikuspena. Lantegiko prozesu batean zer hobetu erabakitzeko, ikusi <a href="/ot-check.html">OT Check</a>.</p></div></div></details>
+<details class="chapter"><summary><h2>Dokumentuak eta pribatutasuna</h2></summary>
+<div id="documentacion"><div id="documentacion-titulo"><p>Jatorrizko agiriak lantegian aztertuko ditut. Zuk baimendutako beharrezko kopiak soilik gordeko ditut. Lana itxi eta 90 egun naturalera ezabatuko ditut laneko kopiak. Kontratuak, fakturak eta legez edo erreklamazioei erantzuteko gorde beharreko agiriak bereiz gordeko ditut, dagokien epean.</p>
 <p>Lantegiaren izenean datu pertsonalak tratatzen baditut, datuak itzultzeko edo ezabatzeko jarraibideak eta legezko betebeharrak beteko ditut. Konfidentzialtasun-hitzarmena edo datuen tratamendurako kontratua behar baduzu, esan lehen kontsultan.</p>
 <h3 id="correo-cifrado">Posta zifratua</h3><p>Baimena badut, aurretiazko bisitan PGP konfiguratzen lagunduko dizut, pertsona bati, kontu bakarrerako eta gailu bakarrean. Zuk gordeko duzu gako pribatua. Agiri konfidentzialak partekatu aurretik, gako publikoak egiaztatu eta mezu zifratuak bidali eta jaso ditzakezula probatuko dugu. Denbora gehiago behar badugu, kostu gehigarririk gabe jarraituko dugu. Gailuak, kontuak edo baimenek eragozten badute, zer falta den azalduko dizut.</p>
-<p>{{ data.privacy }} <a href="/privacidad.html#ia">Pribatutasuna eta adimen artifiziala</a></p></section>
+<p>{{ data.privacy }} <a href="/privacidad.html#ia">Pribatutasuna eta adimen artifiziala</a></p></div></div></details>

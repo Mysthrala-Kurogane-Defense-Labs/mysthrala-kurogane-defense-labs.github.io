@@ -1,67 +1,113 @@
+{% set overview = key == 'services' %}
 <div class="page-head">
 <h1>{{ title }}</h1>
-<p class="lead">{{ desc }}</p>
+<p class="lead">{% if key == 'documents' %}{{ t('Si un cliente te pide pruebas de ciberseguridad, reviso contigo qué puedes demostrar y qué queda pendiente.', 'Bezero batek zibersegurtasunari buruzko frogak eskatzen badizkizu, zurekin aztertuko dut zer froga dezakezun eta zer falta den.') }}{% else %}{{ desc }}{% endif %}</p>
+{% if overview %}
+<nav class="jump-links" aria-label="{{ t('Precios por servicio','Prezioak zerbitzuka') }}">
+{% for s in services %}<a href="#{{ s.anchor }}">{{ names[s.key] }}</a>{% endfor %}
+<a href="{{ pdf }}" type="application/pdf">{{ t('Catálogo', 'Katalogoa') }} (PDF)</a>
+</nav>
+{% else %}
 <div class="actions">
-{% if key == 'services' %}<a class="btn" href="#documentacion">{{ t('Comparar precios','Alderatu prezioak') }} ↓</a>{% else %}
 <a class="btn" href="#contacto">{{ t('Consultar este servicio','Galdetu zerbitzu honi buruz') }}</a>
-<a href="{{ urls[current.sample] }}#descargas">{{ t('Ver documentos de muestra','Ikusi adibideko dokumentuak') }} →</a>
+<a href="{{ urls[current.sample] }}">{{ t('Ver un ejemplo','Ikusi adibide bat') }} →</a>
+</div>
 {% endif %}
-<a href="{{ pdf }}" type="application/pdf">{{ t('Catálogo','Katalogoa') }} (PDF)</a>
-</div></div>
-{% if key == 'services' %}<nav class="jump-links" aria-label="{{ t('Precios por servicio','Prezioak zerbitzuka') }}">
-{% for s in services %}<a href="#{{ s.anchor }}">{{ names[s.key] }}</a>{% endfor %}</nav>{% endif %}
+</div>
 {% for s in listings %}
-<section id="{{ s.anchor if key == 'services' else 'precios' }}" class="listing">
-<h2 id="{{ s.anchor + '-titulo' if key == 'services' else 'ot-check-titulo' }}">{{ s.title if key == 'services' else t('Precios y plazos','Prezioak eta epeak') }}</h2>
-{% if key == 'services' %}<p>{{ s.need }}</p>{% endif %}
+<section id="{{ s.anchor if overview else 'precios' }}" class="listing">
+{% if overview %}
+<div class="listing-head">
+{{ service_icon(s.key) }}
+<h2 id="{{ s.anchor }}-titulo"><a href="{{ urls[s.key] }}"><span>{{ s.title }}</span>
+<span class="open-label"><span id="open-{{ s.key }}">{{ t('Ver servicio', 'Ikusi zerbitzua') }}</span> <span aria-hidden="true">→</span></span></a></h2>
+</div>
+{% else %}
+<h2 id="ot-check-titulo">{{ t('Precio y plazo' if s.key == 'documents' else 'Precios y plazos','Prezioa eta epea' if s.key == 'documents' else 'Prezioak eta epeak') }}</h2>
+{% endif %}
 <div class="prices"{% if key != 'services' or s.anchor != s.slug %} id="{{ s.slug }}"{% endif %}>
 {% set anchors = {'start':'start', 'industrial':'industrial', 'follow':'follow-up', 'extended':'ampliado', 'verify':'verificacion'} %}
 {% for row in s.rows %}<article class="row"{% if row.id in anchors %} id="{{ anchors[row.id] }}"{% endif %}>
 <h3>{{ row.name }}</h3>
-<p>{{ row.text }}{% if row.id == 'extended' and current %} <strong>{{ t('Con una ronda de verificación','Egiaztapen-txanda batekin') }} · <span class="price-unit">{{ extended_total }}</span></strong> {{ t('(hasta cinco hallazgos originales).','(gehienez bost jatorrizko aurkikuntza).') }}{% endif %}
-{% if row.id == 'industrial' %} {{ t('En esa revisión actualizamos cada acción con las evidencias recibidas. Concreta en la oferta qué documento recibirás y si incluye reunión.', 'Berrikuspen horretan ekintza bakoitza jasotako frogekin eguneratuko dugu. Zehaztu eskaintzan zer agiri jasoko duzun eta bilerarik izango den.') }}<br><a download href="{{ trial.industrial }}">{{ t('Ver qué se acepta y qué queda pendiente en la semana 10 (CSV)', 'Ikusi 10. astean zer onartu den eta zer dagoen egiteke (CSV)') }}</a>{% endif %}</p>
-<div class="amount"><strong>{{ row.price }}</strong><span>{{ row.duration }}</span></div>
-</article>{% endfor %}</div>
-<p class="scope">{{ s.terms }}</p>
+<div class="scope-text"><p>{{ data.comparison[row.id] if overview else row.text }}{% if row.id == 'extended' and current %} <strong>{{ t('Con una ronda de verificación','Egiaztapen-txanda batekin') }} · <span class="price-unit">{{ extended_total }}</span></strong> {{ t('(hasta cinco hallazgos originales).','(gehienez bost jatorrizko aurkikuntza).') }}{% endif %}</p>
+</div>
+<div class="amount"><strong>{{ row.price }}</strong>
+<span>{% if row.id == 'documents' %}{{ t('Borrador en un máximo de 10 días laborables','Zirriborroa gehienez 10 lanegunetan') }}{% else %}{{ row.duration }}{% endif %}</span></div>
+{% if row.id == 'industrial' %}
+<details class="inline-note"><summary>{{ t('Ejemplo de la semana 10', '10. asteko adibidea') }}</summary>
+<p>{{ t('Actualizamos cada acción con las evidencias recibidas. Concreta en la oferta qué documento recibirás y si incluye reunión.', 'Ekintza bakoitza jasotako frogekin eguneratuko dugu. Zehaztu eskaintzan zer agiri jasoko duzun eta bilerarik izango den.') }}<br><a download href="{{ trial.industrial }}">{{ t('Acciones aceptadas y pendientes (CSV)', 'Onartutako eta egiteke dauden ekintzak (CSV)') }}</a></p>
+</details>
+{% endif %}
+</article>{% endfor %}
+</div>
+<p class="scope">{% if s.key == 'documents' %}{{ t('El plazo empieza al completar la visita, consultar el último original y recibir los extractos autorizados necesarios.', 'Epea bisita amaitu, azken jatorrizko agiria aztertu eta beharrezko zati baimenduak jaso ondoren hasten da.') }} {% endif %}{{ s.terms }}</p>
+{% if overview %}
+<details class="resources">
+<summary>{{ t('Ejemplos y documentos', 'Adibideak eta dokumentuak') }}<span class="sr-only"> · {{ s.title }}</span></summary>
+<p><a href="{{ urls[s.sample] }}#descargas">{{ names[s.sample] }} →</a></p>
 {% if s.key == 'documents' %}
+<p><a href="{{ urls.response }}#ejemplo-contratacion">{{ t('Presupuesto y calendario de ejemplo','Aurrekontuaren eta egutegiaren adibidea') }}</a> · <a href="{{ urls.response }}#plazo">{{ t('Planificar una respuesta en 30 días', 'Antolatu erantzuna 30 egunetan') }}</a></p>
+<p><a href="{{ supplier }}" download>{{ t('Ficha de homologación de MKDL (PDF)','MKDLren homologazio-fitxa (PDF)') }}</a> · <a href="{{ documents.questionnaire }}" download>{{ t('Accesos · Dos preguntas (CSV)','Sarbideak · Bi galdera (CSV)') }}</a> ·
+<a href="{{ documents.continuity }}" download>{{ t('Continuidad y recuperación (CSV)', 'Jarraikortasuna eta leheneratzea (CSV)') }}</a></p>
+{% elif s.key == 'ot' %}
+<p>{{ t('Si necesitas una prueba nueva, pide primero oferta al mantenedor.', 'Proba berria behar baduzu, eskatu lehenik eskaintza mantentzaileari.') }}
+<a href="{{ urls.report }}#a04">A04</a> · <a download href="{{ trial.decision }}">{{ t('Ficha de decisión para socios (DOCX)', 'Bazkideentzako erabaki-fitxa (DOCX)') }}</a></p>
+{% else %}
+<p><a href="{{ urls.example }}#cobertura">{{ t('Ver cobertura y adenda de dos módulos','Ikusi bi moduluren estaldura eta eranskina') }}</a> · <a href="{{ weekly }}#page=8">{{ t('Desglose por semanas (PDF, pp. 8–9)','Astez asteko banaketa (PDF, 8.–9. or.)') }}</a></p>
+{% endif %}
+</details>
+{% else %}
+<div class="answers">
+<h2>{{ t('Preguntas frecuentes','Ohiko galderak') }}</h2>
+{% for question, answer in s.details %}
+<details><summary>{{ question }}</summary><p{% if loop.index == 2 %} id="entrega-titulo"{% endif %}>{{ answer }}</p></details>
+{% endfor %}
+{% if s.key == 'documents' %}
+<details><summary>{{ t('¿Y si mi cliente me da 30 días?', 'Eta bezeroak 30 egun ematen badizkit?') }}</summary>
 <p>{{ t('Los diez días laborables corresponden al primer borrador. En el ejemplo ficticio pasan 24 días naturales desde la consulta hasta el borrador y 45 hasta la versión revisada. Reserva tiempo para que gerencia la apruebe.', 'Hamar laneguneko epea lehen zirriborroari dagokio. Fikziozko adibidean, kontsultatik 24 egun natural igarotzen dira zirriborroa jaso arte eta 45 bertsio berrikusia jaso arte. Utzi tartea zuzendaritzak onar dezan.') }}
 <a href="{{ urls.response }}#ejemplo-contratacion">{{ t('Ver el calendario del ejemplo','Ikusi adibidearen egutegia') }} →</a>
 · <a href="{{ urls.response }}#plazo">{{ t('¿Vence en 30 días? Planifica la respuesta', '30 eguneko epea duzu? Antolatu erantzuna') }}</a></p>
-<p>{{ t('¿El comprador exige una prueba de recuperación? Busca primero el acta de esa máquina y confirma qué datos, plazo y acta aceptará. La revisión documental y OT Check no ejecutan esa prueba.', 'Erosleak leheneratze-proba eskatzen du? Bilatu lehenik makina horren probaren akta eta zehaztu zer datu, epe eta akta onartuko dituen. Ez dokumentuen berrikuspenak ez OT Check zerbitzuak ez dute proba hori egiten.') }}
+</details>
+<details><summary>{{ t('¿Qué hago si me piden demostrar la recuperación?', 'Zer egin leheneratzea frogatu behar badut?') }}</summary>
+<p>{{ t('Busca primero el acta de esa máquina y confirma qué datos, plazo y acta aceptará. La revisión documental y OT Check no ejecutan esa prueba.', 'Bilatu lehenik makina horren probaren akta eta zehaztu zer datu, epe eta akta onartuko dituen. Ez dokumentuen berrikuspenak ez OT Check zerbitzuak ez dute proba hori egiten.') }}
 {{ t('Si necesitas una prueba nueva, pide primero oferta al mantenedor.', 'Proba berria behar baduzu, eskatu lehenik eskaintza mantentzaileari.') }}
 <a href="{{ urls.report }}#a04">{{ t('Modelo para pedir precio y fecha al mantenedor (A04)','Mantentzaileari prezioa eta data eskatzeko eredua (A04)') }} →</a>
-{% if current %} · <a download href="{{ trial.decision }}">{{ t('Ficha de decisión para socios (DOCX)', 'Bazkideentzako erabaki-fitxa (DOCX)') }}</a>{% endif %}</p>
+ · <a download href="{{ trial.decision }}">{{ t('Ficha de decisión para socios (DOCX)', 'Bazkideentzako erabaki-fitxa (DOCX)') }}</a></p>
+</details>
+<details><summary>{{ t('Antes de mostrar un original','Jatorrizko agiri bat erakutsi aurretik') }}</summary>
+<p>{{ t('Acordemos por escrito quién puede ver cada registro, de qué fechas y qué copia puede conservar. Si necesitas confidencialidad o un anexo de tratamiento de datos, indícalo antes del intercambio.','Adostu dezagun idatziz nork ikus dezakeen erregistro bakoitza, zer alditakoa den eta zer kopia gorde dezakeen. Konfidentzialtasun-hitzarmena edo datuak tratatzeko eranskina behar baduzu, esan agiriak trukatu aurretik.') }}</p>
+<p>{{ t('El presupuesto ficticio muestra cómo verificar el correo cifrado, excluir el uso de IA con las evidencias, avisar de incidentes y dejar constancia del borrado. Ante un envío indebido, la pérdida del extracto o la sospecha de acceso no autorizado, avisa sin demora a gerencia y al contacto de MKDL por el canal acordado.','Fikziozko aurrekontuak erakusten du nola egiaztatu posta zifratua, baztertu frogekin adimen artifiziala erabiltzea, jakinarazi gorabeherak eta jaso ezabaketaren egiaztagiria. Erregistroaren zatia oker bidali edo galdu bada, edo norbait baimenik gabe sartu dela susmatuz gero, jakinarazi berehala zuzendaritzari eta MKDLko solaskideari adostutako kanaletik.') }} <a href="{{ urls.terms }}#correo-cifrado">{{ t('Cómo preparar el intercambio','Nola prestatu trukea') }}</a> · <a href="{{ urls.privacidad }}">{{ names.privacidad }}</a></p></details>
+<details><summary>{{ t('Desplazamiento y condiciones', 'Joan-etorria eta baldintzak') }}</summary>
+<p>{{ data.zone }}</p>
+<a href="{{ urls.terms }}">{{ t('Todas las condiciones','Baldintza guztiak') }} →</a></details>
+<details><summary>{{ t('Cuestionarios y documentos para el pedido','Galdetegiak eta eskaera egiteko dokumentuak') }}</summary>
 <p><a href="{{ supplier }}" download>{{ t('Ficha de homologación de MKDL (PDF)','MKDLren homologazio-fitxa (PDF)') }}</a> · <a href="{{ documents.questionnaire }}" download>{{ t('Accesos · Dos preguntas (CSV)','Sarbideak · Bi galdera (CSV)') }}</a> ·
 <a href="{{ documents.continuity }}" download>{{ t('Continuidad y recuperación (CSV)', 'Jarraikortasuna eta leheneratzea (CSV)') }}</a></p>
-{% elif s.key == 'software' and current %}
+<p><a href="{{ urls.response }}#autorizacion">{{ t('Hoja de autorización y cierre','Baimena eta itxiera jasotzeko orria') }}</a></p>
+</details>
+{% elif s.key == 'software' %}
+<details><summary>{{ t('Informes de ejemplo y documentos de compra', 'Txostenen adibideak eta erosketa-agiriak') }}</summary>
 <p><a href="{{ urls.example }}#cobertura">{{ t('Ver cobertura y adenda de dos módulos','Ikusi bi moduluren estaldura eta eranskina') }}</a> · <a href="{{ weekly }}#page=8">{{ t('Desglose por semanas (PDF, pp. 8–9)','Astez asteko banaketa (PDF, 8.–9. or.)') }}</a></p>
 <p><a href="{{ urls.example }}#pruebas">{{ t('Ver un informe ficticio de pruebas de seguridad y su verificación', 'Ikusi segurtasun-proben fikziozko txostena eta egiaztapena') }}</a> · <a href="{{ supplier }}">{{ t('Ficha de homologación (PDF)', 'Homologazio-fitxa (PDF)') }}</a></p>
 <p>{{ t('Antes del pedido, pide un total máximo para el seguimiento que exige tu cliente. Aclara qué se factura si no hay correcciones y qué costaría revisar más de cinco hallazgos o repetir la ronda.', 'Eskaera egin aurretik, eskatu bezeroak eskatutako jarraipenaren gehieneko kostua. Argitu zer fakturatuko den zuzenketarik ez badago eta zenbat kostatuko den bost aurkikuntza baino gehiago berrikustea edo txanda errepikatzea.') }}</p>
-{% endif %}
-{% if s.key == 'ot' %}
+</details>
+{% elif s.key == 'ot' %}
+<details><summary>{{ t('¿Cómo encargo una prueba de recuperación?', 'Nola eskatu leheneratze-proba bat?') }}</summary>
 <p>{{ t('Si necesitas una prueba nueva, pide primero oferta al mantenedor.', 'Proba berria behar baduzu, eskatu lehenik eskaintza mantentzaileari.') }}
 <a href="{{ urls.report }}#a04">A04</a> · <a download href="{{ trial.decision }}">{{ t('Ficha de decisión para socios (DOCX)', 'Bazkideentzako erabaki-fitxa (DOCX)') }}</a></p>
+</details>
 {% endif %}
-{% if key == 'services' %}<div class="actions"><a href="{{ urls[s.key] }}">{{ names[s.key] }} · {{ t('Ver alcance','Ikusi irismena') }} →</a><a href="{{ urls[s.sample] }}#descargas">{{ t('Ver muestra','Ikusi adibidea') }} · {{ names[s.sample] }}</a></div>
-{% else %}<div class="answers">
-{% for question, answer in s.details %}<section{% if loop.index == 2 %} id="entrega-titulo"{% endif %}>
-<h3>{{ question }}</h3><p>{{ answer }}</p>
-</section>{% endfor %}
-</div>{% endif %}
+</div>
+{% endif %}
 </section>
 {% endfor %}
-{% if key == 'services' %}
+{% if overview %}
 <p class="more"><a href="{{ weekly }}">{{ t('Ejemplos de presupuestos por semanas (PDF, 9 páginas)','Aurrekontuen adibideak asteka (PDF, 9 orrialde)') }}</a></p>
-{% elif key == 'documents' %}
-<section class="copy"><h2>{{ t('Antes de mostrar un original','Jatorrizko agiri bat erakutsi aurretik') }}</h2>
-<p>{{ t('Acordemos por escrito quién puede ver cada registro, de qué fechas y qué copia puede conservar. Si necesitas confidencialidad o un anexo de tratamiento de datos, indícalo antes del intercambio.','Adostu dezagun idatziz nork ikus dezakeen erregistro bakoitza, zer alditakoa den eta zer kopia gorde dezakeen. Konfidentzialtasun-hitzarmena edo datuak tratatzeko eranskina behar baduzu, esan agiriak trukatu aurretik.') }}</p>
-<p>{{ t('El presupuesto ficticio muestra cómo verificar el correo cifrado, excluir el uso de IA con las evidencias, avisar de incidentes y dejar constancia del borrado. Ante un envío indebido, la pérdida del extracto o la sospecha de acceso no autorizado, avisa sin demora a gerencia y al contacto de MKDL por el canal acordado.','Fikziozko aurrekontuak erakusten du nola egiaztatu posta zifratua, baztertu frogekin adimen artifiziala erabiltzea, jakinarazi gorabeherak eta jaso ezabaketaren egiaztagiria. Erregistroaren zatia oker bidali edo galdu bada, edo norbait baimenik gabe sartu dela susmatuz gero, jakinarazi berehala zuzendaritzari eta MKDLko solaskideari adostutako kanaletik.') }} <a href="{{ urls.terms }}#correo-cifrado">{{ t('Cómo preparar el intercambio','Nola prestatu trukea') }}</a> · <a href="{{ urls.privacidad }}">{{ names.privacidad }}</a></p></section>
-<section class="examples"><h2>{{ t('Zona y condiciones','Eremua eta baldintzak') }}</h2><p>{{ data.zone }}</p>
-<div class="actions"><a href="{{ urls.response }}#ejemplo-contratacion">{{ t("Presupuesto y contrato ficticios","Fikziozko aurrekontua eta kontratua") }}</a><a href="{{ urls.response }}#autorizacion">{{ t('Hoja de autorización y cierre','Baimena eta itxiera jasotzeko orria') }}</a><a href="{{ urls.terms }}">{{ names.terms }} →</a><a href="{{ urls.response }}">{{ names.response }}</a></div></section>
 {% elif key == 'ot' %}
 <section class="cases">{% include 'case.html' %}
-<div>{% include 'questions.html' %}
+<div class="questions">
+<h2>{{ t('Otros casos de taller','Lantegiko beste kasu batzuk') }}</h2>
+{% include 'questions.html' %}
 <p><a href="/assets/MKDL_Decisiones_y_Plan.pdf" hreflang="{{ lang }}">{{ t('Decisiones y plan (PDF)','Erabakiak eta plana (PDF)') }}</a></p>
 <p><a download href="{{ trial.zip }}">{{ t('Ejemplos para mantenimiento (ZIP de uso interno)', 'Mantentze-lanetarako adibideak (barne-erabilerarako ZIPa)') }}</a></p></div></section>
 {% endif %}
-<p class="status">{{ data.status }}</p>

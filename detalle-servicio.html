@@ -23,7 +23,7 @@
 <link rel="icon" href="/assets/mkdl-icon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/Barlow-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="/assets/fonts/Barlow-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="/assets/catalog.css?v=8413317849c1">
+<link rel="stylesheet" href="/assets/catalog.css?v=3975de77b10f">
 <link rel="sitemap" href="/sitemap.xml" type="application/xml">
 <link rel="describedby" type="text/plain" href="/llms.txt">
 </head>
@@ -40,7 +40,7 @@
 <a class="phone" href="tel:+34690840360"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M5 3h4l2 5-3 2c1 3 3 5 6 6l2-3 5 2v4c0 1-1 2-2 2C11 21 3 13 3 5c0-1 1-2 2-2Z"/></svg>+34 690 840 360</a>
 <a class="language" href="https://mkdl.eus/detalle-servicio.html" lang="eu" hreflang="eu">Euskara</a>
 </header>
-<main id="contenido" tabindex="-1" class="reading">
+<main id="contenido" tabindex="-1" class="reading" data-page="terms">
 <a class="back" href="/documentacion.html">← Revisión documental</a><div class="page-head">
 <h1>Condiciones de la revisión documental</h1>
 
@@ -48,13 +48,14 @@
 <p class="page-price">Desde 1.950 € + IVA</p>
 <div class="offer-details">
 <p class="reading-lead">El precio de partida cubre una petición de tu cliente y un taller. El importe final depende de cuántas preguntas haya y de qué haga falta comprobar en los documentos.</p>
+<details class="resources"><summary>Presupuesto, pago y desplazamiento</summary>
 <p class="quote-terms">El presupuesto escrito es gratuito. Detalla las preguntas, el calendario, el importe y el pago. Solo te pediré un pago después de que lo aceptes por escrito. La factura indica cuánto debes transferir, con la retención que corresponda. <a href="/muestra-respuesta.html#ejemplo-contratacion">Ver el presupuesto y el contrato de un ejemplo</a>.</p>
 <p class="quote-terms" id="zona">Incluyo el desplazamiento a Deba, Eibar, Elgoibar, Ermua, Mallabia, Mendaro, Mutriku y Soraluze, los ocho municipios que <a href="https://www.debegesa.eus/es/debegesa/debabarrena/">Debegesa agrupa en Debabarrena</a>. Si estás fuera, consulta si puedo atender tu taller.</p>
+</details>
 <p class="quote-terms"><strong>¿Tu cliente ya te ha dado fecha?</strong> Para comprobar si llegamos, <a aria-describedby="horario-visitas" href="tel:+34690840360">llama al <span class="phone-number">+34 690 840 360</span></a> <span id="horario-visitas">(lunes a viernes, 8:00–17:00, hora peninsular)</span>. Dime qué te pide, para cuándo y en qué municipio está tu taller.</p>
 </div>
 </div>
 </div>
-<nav aria-label="En esta página" class="jump-links"><a href="#entrega">Qué recibes</a><a href="#pasos">Cómo funciona</a><a href="#alcance">Qué cubre</a><a href="#ot-check">OT Check</a><a href="#documentacion">Documentación y privacidad</a><a href="#contacto">Contacto</a></nav>
 <section aria-labelledby="entrega-titulo" id="entrega">
 <h2 id="entrega-titulo">Qué recibes</h2>
 <div class="deliverables">
@@ -74,8 +75,7 @@
 <p>Te explico las dos entregas. Si quieres que hable con tu cliente, lo acordamos aparte.</p>
 <p><a href="/muestra-respuesta.html">Ver la petición, el registro y las dos entregas del ejemplo</a>.</p>
 <p><a download href="/assets/MKDL-RD-ES-CO-001.csv">EJ-RD-001 · Continuidad y recuperación (CSV)</a> · <a href="/muestra-respuesta.html#plazo">Planificar una respuesta en 30 días</a></p>
-<section class="extract">
-<h3 id="ejemplo-accesos">Otro ejemplo ficticio con dos preguntas sobre accesos</h3>
+<details class="resources"><summary>Otro ejemplo ficticio con dos preguntas sobre accesos</summary><div id="ejemplo-accesos">
 <p><a download href="/assets/MKDL-RD-ES-AC-001.csv">EJ-AC-001 · Accesos · Evidencias, responsables y estado (CSV)</a></p>
 <p><strong>Lo que pide el cliente</strong></p>
 <p>Quiere saber cuándo se revisaron los permisos de una carpeta compartida y si se retiró el acceso a una cuenta tras una baja.</p>
@@ -89,11 +89,10 @@
 <dt>Si el responsable confirma la retirada del acceso</dt>
 <dd>Actualizar el borrador con la fecha que figure en el registro. Si esa fecha sigue sin acreditarse, mencionar solo el estado que se haya podido comprobar.</dd>
 </dl>
+</div></details>
 </section>
-</section>
-<section aria-labelledby="pasos-titulo" class="steps" id="pasos">
-<h2 id="pasos-titulo">Cómo funciona</h2>
-<p>Si tienes fecha límite, <a aria-describedby="horario-llamadas" href="tel:+34690840360">llama para ver si llegamos</a>. Dime si para ese día necesitas la primera entrega o la versión revisada. Fuera de horario, <a href="#contacto">puedes escribir</a>. En el presupuesto fijamos las fechas con los festivos que correspondan.</p>
+<details class="chapter"><summary><h2>Cómo funciona</h2></summary>
+<div id="pasos"><div id="pasos-titulo"><p>Indica si necesitas el primer borrador o la versión revisada para la fecha límite. Fijaremos las fechas en el presupuesto teniendo en cuenta los festivos. Fuera del horario de llamadas, <a href="#contacto">puedes escribir</a>.</p>
 <div class="step-group">
 <p class="step-when step-when-before">Antes de contratar</p>
 <ol class="process" role="list">
@@ -141,27 +140,17 @@
 <p><strong>Hasta el martes 10.</strong> Recibes el presupuesto. <strong>Miércoles 11.</strong> Lo aceptas por escrito.</p>
 <p><strong>Jueves 12.</strong> Si ese día termino la visita, consulto los originales y recibo los extractos necesarios ya autorizados, la primera entrega sería como tarde el <strong>jueves 26</strong>.</p>
 <p>En este caso, el total es <strong>2.359,50 € con IVA</strong> antes de retenciones. Comentarios hasta el 10 de diciembre. Si los hay, versión revisada el 17 de diciembre. Gerencia reserva el 18 para decidir si aprueba el envío antes de que venza el plazo del comprador el día 21. El pago es por transferencia a los 30 días naturales de la primera entrega. En el ejemplo, se cumplen el sábado 26 de diciembre.</p>
-</div>
-</section>
-<div class="scope">
-<section aria-labelledby="alcance-titulo" id="alcance">
-<h2 id="alcance-titulo">Qué cubre</h2>
-<p>Una petición de tu cliente y un taller. El presupuesto indica qué preguntas y documentos reviso.</p>
-<p>Marco lo que no reviso como «no evaluado». Si quieres ampliar el encargo o añadir nuevas preguntas, acordamos antes el alcance y el precio.</p>
-</section>
-<section aria-labelledby="limites-titulo" id="limites">
-<h2 id="limites-titulo">Qué no hago</h2>
-<p>Reviso documentos y recomiendo pasos. No implanto medidas, integro herramientas, cambio máquinas ni pruebo sistemas en funcionamiento. Te ayudo gratis con el correo cifrado (PGP) en la visita previa si lo necesitas y quien controla el equipo lo autoriza.</p>
-<p>La revisión no certifica el taller. Tu cliente decide si acepta la respuesta o aprueba al taller como proveedor. El informe solo afirma lo que respaldan los documentos.</p>
-</section>
-</div>
-<section aria-labelledby="ot-check-titulo" id="ot-check">
-<h2 id="ot-check-titulo">¿Revisión documental u OT Check?</h2>
-<p>La revisión documental te ayuda a responder a una petición de tu cliente. Si quieres saber qué riesgos tiene un proceso de tu taller y qué mejorar primero, consulta los <a href="/ot-check.html#precios">precios y alcances de OT Check</a>.</p>
-</section>
-<section aria-labelledby="documentacion-titulo" class="privacy" id="documentacion">
-<h2 id="documentacion-titulo">Documentación y privacidad</h2>
-<div class="privacy-cols">
+</div></div></div></details>
+<details class="chapter"><summary><h2>Qué cubre</h2></summary>
+<div id="alcance"><div id="alcance-titulo"><p>Una petición de tu cliente y un taller. El presupuesto indica qué preguntas y documentos reviso.</p>
+<p>Marco lo que no reviso como «no evaluado». Si quieres ampliar el encargo o añadir nuevas preguntas, acordamos antes el alcance y el precio.</p></div></div></details>
+<details class="chapter"><summary><h2>Qué no hago</h2></summary>
+<div id="limites"><div id="limites-titulo"><p>Reviso documentos y recomiendo pasos. No implanto medidas, integro herramientas, cambio máquinas ni pruebo sistemas en funcionamiento. Te ayudo gratis con el correo cifrado (PGP) en la visita previa si lo necesitas y quien controla el equipo lo autoriza.</p>
+<p>La revisión no certifica el taller. Tu cliente decide si acepta la respuesta o aprueba al taller como proveedor. El informe solo afirma lo que respaldan los documentos.</p></div></div></details>
+<details class="chapter"><summary><h2>¿Revisión documental u OT Check?</h2></summary>
+<div id="ot-check"><div id="ot-check-titulo"><p>La revisión documental te ayuda a responder a una petición de tu cliente. Si quieres saber qué riesgos tiene un proceso de tu taller y qué mejorar primero, consulta los <a href="/ot-check.html#precios">precios y alcances de OT Check</a>.</p></div></div></details>
+<details class="chapter"><summary><h2>Documentación y privacidad</h2></summary>
+<div id="documentacion"><div id="documentacion-titulo"><div class="privacy-cols">
 <div>
 <h3>Originales y copias</h3>
 <p>Reviso los originales en tu taller. Solo guardo las copias necesarias que autorices. Borro mis copias de trabajo a los 90 días naturales del cierre. Guardo aparte los contratos, las facturas y los documentos que deba conservar por ley o para atender reclamaciones, durante el plazo correspondiente.</p>
@@ -178,20 +167,24 @@
 </div>
 </div>
 <p>Dímelo en la primera consulta si tu cliente pide un acuerdo de confidencialidad o si necesitas un encargo de tratamiento de datos. Lo revisamos antes de intercambiar documentos.</p>
-<p class="privacy-link"><a href="/privacidad.html">Política de privacidad</a></p>
-</section><section id="contacto" class="contact-box" aria-labelledby="contacto-titulo">
+<p class="privacy-link"><a href="/privacidad.html">Política de privacidad</a></p></div></div></details><section id="contacto" class="contact-box" aria-labelledby="contacto-titulo">
+<div class="contact-main">
 <h2 id="contacto-titulo">Cuéntame qué necesitas</h2><div class="actions">
 <!--email_off--><a class="btn" href="mailto:mysthrala@mkdl.jp?subject=MKDL%20%7C%20Condiciones%20de%20la%20revisi%C3%B3n%20documental%20%7C%20Consulta&amp;body=Referencia%20de%20cada%20pregunta%20del%20cuestionario%0D%0AQu%C3%A9%20pide%20el%20comprador%20y%20qu%C3%A9%20evidencia%20acepta%0D%0AMunicipio%20y%20fecha%20l%C3%ADmite%20del%20comprador%0D%0AFecha%20necesaria%20para%20la%20primera%20entrega%2C%20revisi%C3%B3n%20y%20aprobaci%C3%B3n%20interna%0D%0AIdioma%20de%20visita%2C%20reuni%C3%B3n%20y%20documentos%0D%0APresupuesto%20m%C3%A1ximo%20antes%20de%20IVA%20%28opcional%29%0D%0APrimer%20contacto%20sin%20credenciales%2C%20configuraciones%20ni%20adjuntos%20confidenciales.">mysthrala@mkdl.jp</a><!--/email_off-->
 <a href="tel:+34690840360">+34 690 840 360</a>
 </div>
 <p id="horario-llamadas">Lunes a viernes de 8:00 a 17:00. Respondo en un máximo de tres días laborables.</p>
+<p>Para concertar una cita · <a href="https://wa.me/34690840360" rel="noreferrer">WhatsApp</a> · <a href="https://t.me/mysthrala_kurogane_defense_labs" rel="noreferrer">Telegram</a></p>
+</div>
+<div class="contact-guide">
+<p id="primer-correo">Evita enviar contraseñas, configuraciones y documentos confidenciales. Primero acordaremos un canal seguro.</p>
+<details><summary>Qué incluir en el primer mensaje</summary>
 <p class="access-reminder">Puedes pedir presupuesto sin adjuntos. Para la revisión documental, antes de mostrar el primer original, completa el
 <a href="/muestra-respuesta.html#autorizacion">apartado 1 de la hoja de autorización</a>.
 Registra las demás decisiones y el cierre cuando correspondan.</p>
 <p>Indica el municipio, qué evidencia admite tu cliente y su fecha límite. Distingue el borrador de la versión revisada y reserva tiempo para aprobarla.</p>
-<p id="primer-correo">Dime qué necesitas y para cuándo. Evita contraseñas, configuraciones y documentos confidenciales. Acordaremos un canal seguro para compartirlos.</p>
-<p>Para concertar una cita · <a href="https://wa.me/34690840360" rel="noreferrer">WhatsApp</a> · <a href="https://t.me/mysthrala_kurogane_defense_labs" rel="noreferrer">Telegram</a></p>
-</section><p class="print-origin">Versión del texto · <time datetime="2026-12-14">14/12/2026</time><br>
+</details>
+</div></section><p class="print-origin">Versión del texto · <time datetime="2026-12-14">14/12/2026</time><br>
 <a href="https://mkdl.jp/detalle-servicio.html">https://mkdl.jp/detalle-servicio.html</a> · © 2026 Mysthrala Kurogane Defense Labs</p>
 </main>
 <footer class="site-footer">

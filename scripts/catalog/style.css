@@ -19,7 +19,8 @@
   --muted: #505265;
   --soft: #efecfc;
   --accent: #dfceff;
-  --gap: clamp(1.5rem, 3.8vw, 3.2rem);
+  --gap: clamp(1.75rem, 3.25vw, 2.75rem);
+  --space: clamp(1rem, 1.8vw, 1.5rem);
 }
 * { box-sizing: border-box }
 body {
@@ -32,11 +33,11 @@ body {
 .mast, main, .site-footer { width: min(90%, 77rem); margin-inline: auto }
 h1, h2, h3, p, dl, dd, figure, blockquote { margin: 0 }
 h1, h2, h3 { font-weight: 600; line-height: 1.1; letter-spacing: -.032em; text-wrap: balance }
-h1 { font-size: clamp(2.4rem, 4.65vw, 4.25rem); max-width: 24ch }
-h2 { font-size: clamp(1.86rem, 3vw, 2.5rem) }
+h1 { font-size: clamp(2.4rem, 4.1vw, 3.65rem); max-width: 29ch }
+h2 { font-size: clamp(1.6rem, 2.42vw, 2.1rem); line-height: 1.17 }
 h3 { font-size: clamp(1.27rem, 1.95vw, 1.53rem); letter-spacing: -.017em; line-height: 1.25 }
 p, li { max-width: 68ch }
-p + p, h2 + p, h3 + p, dl + p, p + a, li + li { margin-top: .75rem }
+p + p, h1 + p, h2 + p, h3 + p, dl + p, p + a, li + li { margin-top: .75rem }
 p + a { display: inline-block }
 img { max-width: 100%; height: auto; display: block }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; font-weight: 600 }
@@ -91,7 +92,7 @@ a:focus-visible, summary:focus-visible, [tabindex="0"]:focus-visible {
 .btn:focus-visible { outline-color: var(--ink) }
 .btn span { font-size: 1.26em; line-height: 1 }
 
-.lead, .entrada, .reading-lead { font-size: clamp(1.17rem, 1.55vw, 1.37rem); line-height: 1.46; margin-top: 1.1rem; max-width: 52ch }
+.lead, .entrada, .reading-lead { font-size: clamp(1.13rem, 1.52vw, 1.32rem); line-height: 1.48; margin-top: .9rem; max-width: 63ch; color: var(--muted); text-wrap: pretty }
 .kicker, .stamp {
   color: var(--violet); font-size: .84rem; letter-spacing: .12em;
   font-weight: 600; text-transform: uppercase; margin-bottom: 1.1rem;
@@ -100,7 +101,7 @@ a:focus-visible, summary:focus-visible, [tabindex="0"]:focus-visible {
   display: grid; align-items: center;
   grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr);
   gap: clamp(1.7rem, 4.5vw, 4.5rem);
-  margin-block: clamp(2rem, 4vw, 3.85rem);
+  margin-block: var(--gap);
 }
 .case, .contact-box {
   background: var(--plum);
@@ -117,41 +118,95 @@ a:focus-visible, summary:focus-visible, [tabindex="0"]:focus-visible {
 .case dd span { display: inline-block; color: #aedfcf; min-width: 1rem; text-align: center; margin-right: .18rem }
 .case dl div:last-child span { color: #ffc795 }
 .case a { margin-top: 1.1rem }
-.examples, .listing, .bio, .status { padding-top: var(--gap); border-top: 1px solid var(--line) }
+.examples, .bio { padding-top: var(--gap); border-top: 1px solid var(--line) }
+.examples { margin-block: var(--gap) }
 .stamp { justify-content: space-between }
-.listing .actions a, .answers h3 { color: var(--violet) }
-.muted, .status, .back, .more, .amount span, .format, .site-footer { color: var(--muted) }
+.muted, .back, .more, .amount span, .format, .site-footer { color: var(--muted) }
 .muted { max-width: 80ch; margin-top: .7rem }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+/* Compare the same fields in the same order on the overview and each service. */
+.listing { margin-block: var(--gap) }
+.listing-head { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center; gap: .8rem }
+.listing-head .service-icon, .open-label, .more a, .answers a, .downloads a:not(.btn) { color: var(--violet) }
+.listing-head a {
+  display: flex; justify-content: space-between; gap: .65rem; align-items: center;
+  min-height: 44px; text-decoration: none;
+}
+.open-label { flex: none; font-size: 1.04rem; letter-spacing: normal }
+.open-label span:first-child { text-decoration: underline; text-underline-offset: .23em }
+.listing-head a:hover { color: var(--violet) }
+.listing-head a:hover .open-label span:first-child { text-decoration-thickness: 2px }
+.prices {
+  margin-top: 1rem;
+  padding-inline: var(--space);
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: .8rem;
+}
 .row {
   display: grid;
-  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1.29fr) minmax(0, .81fr);
-  gap: 1rem clamp(1.4rem, 3.5vw, 3.4rem);
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.77fr) minmax(13rem, .81fr);
+  column-gap: clamp(1rem, 2.5vw, 2.4rem);
   align-items: baseline;
-  padding: 1.6rem 0;
-  border-top: 1px solid var(--line);
+  padding-block: 1.2rem;
 }
-.row:first-child { margin-top: 1.7rem; border-top: 2px solid var(--plum) }
-.row p { margin: 0 }
-.amount span { font-size: 1rem; color: var(--muted) }
-.amount strong {
-  display: block; font-size: 1.23rem; margin-bottom: .28rem;
-  font-variant-numeric: tabular-nums; color: var(--ink); line-height: 1.24;
+.row + .row { border-top: 1px solid var(--line) }
+.row h3 { font-size: clamp(1.13rem, 1.55vw, 1.3rem); color: var(--plum) }
+.scope-text { color: var(--muted); font-size: 1.06rem; line-height: 1.46 }
+.scope-text strong { color: var(--ink) }
+.amount { text-align: right }
+.amount span { display: block; font-size: 1rem; margin-top: .35rem; line-height: 1.4 }
+.amount strong { display: block; font-size: 1.2rem; font-variant-numeric: tabular-nums; line-height: 1.24 }
+.listing .scope { max-width: 90ch; margin-top: .9rem; color: var(--muted); font-size: 1.01rem }
+.listing .resources, .row .inline-note { border: 0; margin-top: .2rem; font-size: 1rem }
+.row .inline-note { grid-column: 2 }
+@media (min-width: 981px) {
+  .row:has(.inline-note) .amount { grid-column: 3; grid-row: 1 / span 2 }
 }
-.examples, .listing, .status { margin-block: var(--gap) }
+.listing .resources summary, .row .inline-note summary {
+  justify-content: flex-start; gap: .65rem; min-height: 44px; padding: .5rem 0; color: var(--violet);
+}
+.listing .resources[open], .row .inline-note[open] { padding-bottom: .5rem }
+.more { border-top: 1px solid var(--line); padding-top: var(--space); max-width: none }
+.answers { max-width: 53rem; margin-top: var(--gap) }
+.answers h2, .questions h2 { margin-bottom: 1rem }
+.answers details:last-child, .questions details:last-child { border-bottom: 1px solid var(--line) }
+.cases { align-items: start }
+.cases .questions { margin-top: 0 }
+.cases .questions > p { margin-top: 1rem }
+
 .bio { grid-template-columns: minmax(7rem, 11rem) 1fr; margin-top: 0 }
 .bio img, .nota-retrato { border-radius: 50%; width: 100% }
 .bio .kicker { margin-bottom: .65rem }
-.contact-box { margin: var(--gap) auto; padding: var(--gap) }
-.contact-box h1 { font-size: clamp(2rem, 4vw, 3.25rem) }
-.contact-box .actions { margin: 1.1rem 0; font-size: 1.23rem }
-.contact-box .btn { background: var(--paper); color: var(--plum) }
+.contact-box {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--gap);
+  margin: var(--gap) auto;
+  padding: clamp(1.3rem, 3vw, 2.5rem);
+}
+.reading .contact-box { grid-template-columns: minmax(0,1fr); gap: var(--space) }
+.contact-box h1 { font-size: clamp(2rem, 3.55vw, 3rem) }
+.contact-box .actions { margin: 1.2rem 0 1rem; font-size: 1.14rem; gap: .5rem 1.25rem }
+.contact-box .btn { background: var(--paper); color: var(--plum); padding-inline: 1rem }
 .contact-box .btn:hover { background: var(--soft) }
-.contact-box .btn:focus-visible { outline-color: white }
-.contact-box p { max-width: 76ch }
-.service-enquiries, .trial-files { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; padding: 0; list-style: none }
+.contact-box p { max-width: 65ch; color: #eeeaf6; font-size: 1.04rem }
+.contact-guide { --line: #726987; --violet: var(--accent) }
+.contact-guide > p + details { margin-top: 1.1rem }
+.contact-guide details:last-child { border-bottom: 1px solid var(--line) }
+.service-enquiries, .trial-files {
+  display: flex; flex-wrap: wrap; gap: 0 1rem; padding: 0; margin: .55rem 0; list-style: none;
+}
 .service-enquiries li, .trial-files li { margin: 0 }
 .service-enquiries a, .trial-files a { display: inline-flex; align-items: center; min-height: 44px }
-.contact-box a:focus-visible { outline-color: white }
+.contact-box a:focus-visible, .contact-box summary:focus-visible { outline-color: white }
+.visit-info { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--gap) }
+
 .site-footer {
   justify-content: space-between;
   align-items: flex-start;
@@ -168,35 +223,62 @@ a:focus-visible, summary:focus-visible, [tabindex="0"]:focus-visible {
 
 /* Service, quote and contact pages */
 .page-head { margin: var(--gap) 0 }
-.back { margin: 1.2rem 0 1rem; font-size: 1rem }
-.back + .page-head { margin-top: .1rem }
-.jump-links { gap: .2rem 1.5rem; margin: 1.3rem 0; font-size: 1rem }
-.jump-links + .listing { margin-top: 1.3rem }
-.listing .scope, .reading .scope, .extract {
+.back { margin: .8rem 0; font-size: 1rem }
+.back + .page-head { margin-top: .25rem }
+.jump-links { gap: .25rem 1.45rem; margin: var(--space) 0; font-size: 1.02rem }
+.jump-links a { color: var(--violet) }
+[data-page="services"] .jump-links { margin-block: 1rem 0; border-bottom: 1px solid var(--line); padding-bottom: .65rem }
+[data-page="services"] .jump-links a:last-child { margin-left: auto; color: var(--muted) }
+[data-page="services"] .page-head, [data-page="services"] .page-head + .listing { margin-bottom: 0 }
+[data-page="services"] .page-head + .listing { margin-top: var(--space) }
+.reading .scope, .extract {
   background: var(--soft); border-left: .22rem solid var(--violet);
-  max-width: 79ch; padding: 1.2rem 1.5rem;
+  max-width: 79ch; padding: var(--space);
 }
-.listing .actions { margin-top: 1rem }
-.listing + .listing { margin-top: 0 }
-.answers, .copy, .reading { max-width: min(100%, 53rem) }
-.answers { margin-top: 2rem }
-.answers section + section { margin-top: 1.6rem }
+.copy, .reading { max-width: min(100%, 53rem) }
 .copy h2 { margin: 1.6rem 0 .75rem }
-.copy { margin-block: 2rem }
-details { border-top: 1px solid var(--line); padding-block: 1rem }
-summary { font-weight: 600; cursor: pointer }
-summary + p, details[open] summary { margin-bottom: .8rem }
-.status { max-width: 74ch }
+.copy { margin-block: var(--gap) }
+.visit-info .copy { margin-block: 0 }
+.visit-info h2 { margin-top: 0 }
+details { border-top: 1px solid var(--line) }
+summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  font-weight: 600; cursor: pointer; list-style: none; line-height: 1.4; padding-block: 1rem;
+}
+summary::-webkit-details-marker { display: none }
+summary::after {
+  content: ""; flex: none; width: .47rem; height: .47rem;
+  border: solid var(--violet); border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg); margin-right: .25rem;
+}
+details[open] > summary::after { transform: translateY(2px) rotate(225deg) }
+summary:hover, details[open] > summary { color: var(--violet) }
+details[open] { padding-bottom: var(--space) }
+details > summary + p { margin-top: 0 }
+details > :is(p,div)[id] { scroll-margin-top: 6rem }
+details > summary + [id]:target { border-left: 3px solid var(--violet); padding-left: 1rem }
+.reading summary h2 { font-size: 1.22rem; color: inherit; margin: 0; text-wrap: pretty; line-height: 1.36 }
+.sample-report .chapter:first-of-type { margin-top: var(--space) }
+.downloads {
+  margin-block: var(--gap); border: 1px solid var(--line); border-radius: .8rem;
+  background: white; padding: var(--space);
+}
+.reading .downloads h2 { margin-top: 0; font-size: clamp(1.35rem, 2vw, 1.7rem) }
+.downloads .actions { margin: .75rem 0; gap: .25rem 1.25rem; font-size: 1.04rem }
+.downloads :is(p,div) + details { margin-top: 1rem }
+.downloads details:last-child:not([open]) summary { padding-bottom: 0 }
+.downloads details:last-child[open] { padding-bottom: 0 }
+.reading figure + h2 { margin-top: var(--space) }
 
 /* Reading and evidence pages */
 .reading h1 { font-size: clamp(2.06rem, 3.8vw, 3.55rem); margin-bottom: 1.1rem }
 .reading h2 { font-size: clamp(1.58rem, 2.7vw, 2.07rem); margin: 2.2rem 0 .85rem }
 .reading h3 { margin: 1.65rem 0 .75rem }
-.reading .contact-box h2, .extract h2, .reading .extract > h3:first-child { margin-top: 0 }
+.reading .contact-box h2, .reading .extract h2:first-child, .reading .extract > h3:first-child { margin-top: 0 }
 .reading > p, .reading section p, .reading li { max-width: 70ch }
 .reading li + li { margin-top: .55rem }
 .reading :is(ul,ol) { padding-left: 1.4rem }
-.reading :is(.extract,figure,details,table,.scope,.page-price) { margin-block: 1.4rem }
+.reading :is(.extract,figure,table,.scope,.page-price) { margin-block: 1.4rem }
 .reading figure { padding: 1.4rem; border-left: 3px solid var(--violet); background: white }
 .reading :is(figcaption,dt,.for,.page-price,.report-title) { font-weight: 600; color: var(--plum) }
 .reading figcaption { margin-bottom: .6rem }
@@ -210,23 +292,42 @@ summary + p, details[open] summary { margin-bottom: .8rem }
 .reading :is(.key,.for) + h3 { margin-top: .25rem }
 .reading .scope section:first-child h2 { margin-top: 0 }
 .questions { margin: 1.6rem 0 0 }
-.questions details:last-child { border-bottom: 1px solid var(--line) }
 .sample-report .return-link { display: inline-block; font-size: 1rem; margin-top: 1.25rem }
 .nota-retrato { width: 5.5rem }
-.supuesto { color: var(--violet); font-weight: 600; margin-bottom: .75rem }
-.print-origin, .print-answer { display: none }
+.print-origin { display: none }
 .reading .sample-report { padding-top: 1.5rem; border-top: 1px solid var(--line) }
 .report-title { font-size: 1.4rem; line-height: 1.28 }
+.reading :is(.notice,.sample-notice,.sample-source,.sample-lead) { color: var(--muted) }
+.legal > section + section > h2:first-child, .legal > h2:not(:first-of-type),
+.reading[data-page="blog"] > section + section {
+  border-top: 1px solid var(--line); padding-top: var(--space); margin-top: var(--gap);
+}
+.reading[data-page="blog"] > section h2 { margin-block: 0 .65rem; font-size: clamp(1.4rem,2.4vw,1.9rem) }
+.reading[data-page="blog"] > section h2 a { text-decoration: none }
+.reading[data-page="blog"] > section h2 a:hover { text-decoration: underline }
+.reading[data-page="blog"] > section time { display: block; color: var(--violet); font-size: 1rem; margin-bottom: .45rem }
+.reading[data-page="blog"] article .for { margin-bottom: .75rem }
+.reading[data-page="terms"] .resources { margin-block: var(--space); border-bottom: 1px solid var(--line) }
+.reading[data-page="terms"] .resources + .chapter { border-top: 0 }
+.reading .page-offer, .reading .calendar-example { margin-top: var(--space) }
+.reading .page-offer .page-price { margin-block: 0 .65rem; color: var(--violet) }
+.reading .deliverable .key { margin-bottom: .4rem }
+.reading .privacy-cols + p, .reading .sample-downloads { margin-block: var(--space) }
+.reading .chapter > div > :first-child { margin-top: 0 }
+.reading :is(.sample-report,.adjunto) dt { font-weight: 600 }
+.reading .adjunto dl div { margin-block: 1rem }
+.reading figure blockquote p + p { margin-top: 1rem }
+.reading .cierre a { color: var(--violet) }
 .sample-report .sample-notice { padding-left: 1rem; border-left: 3px solid var(--violet) }
 .sample-downloads { display: flex; flex-wrap: wrap; gap: .55rem 1.4rem }
 .sample-source { font-size: 1rem }
-.sample-report dl { display: grid; grid-template-columns: 1fr 2.7fr; align-items: baseline; gap: .5rem 1.5rem; margin: 1rem 0 }
+.sample-report dl { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2.7fr); align-items: baseline; gap: .5rem 1.5rem; margin: 1rem 0 }
 .sample-report dt { margin-top: 0 }
 .reading .sample-table, .record-wrap { max-width: 100%; overflow-x: auto }
 .reading table { width: 100%; text-align: left; border-collapse: collapse }
 .reading th, .reading td { padding: .7rem; vertical-align: top; border-bottom: 1px solid var(--line) }
 .reading th { background: var(--soft) }
-.reading h2:not(.contact-box h2), .page-head h1, .listing h2 { color: var(--plum) }
+.reading h2:where(:not(.contact-box h2, summary h2)), .page-head h1, .listing h2 { color: var(--plum) }
 .reading caption { text-align: left; margin-bottom: .65rem; font-weight: 600 }
 .cell-label { display: none }
 
@@ -236,10 +337,12 @@ summary + p, details[open] summary { margin-bottom: .8rem }
 @media (max-width: 980px) {
   .mast .brand img { width: 7rem }
   .cases { grid-template-columns: minmax(0, 1fr) }
-  .home .contact-box { width: 100%; margin: 0 }
-  .row { grid-template-columns: 1fr 1.3fr; gap: .65rem 1.5rem }
-  .amount { grid-column: 2 }
-  .row h3 { grid-row: span 2 }
+  .row { grid-template-columns: minmax(0,1fr) minmax(12rem,.5fr); row-gap: .35rem }
+  .scope-text, .row .inline-note { grid-column: 1 }
+  .amount { grid-column: 2; grid-row: 1 / span 2 }
+}
+@media (max-width: 860px) {
+  .contact-box, .visit-info { grid-template-columns: minmax(0,1fr); gap: var(--space) }
 }
 @media (max-width: 920px) {
   .mast { display: grid; grid-template-columns: auto auto; justify-content: space-between; padding-block: .68rem; gap: .2rem .4rem }
@@ -255,11 +358,20 @@ summary + p, details[open] summary { margin-bottom: .8rem }
   .mast { font-size: 1rem }
   .actions { margin-top: 1.2rem; font-size: 1rem; gap: .5rem 1rem }
   .btn { padding: .7rem 1rem }
-  .row { grid-template-columns: minmax(0, 1fr); gap: .46rem; padding-block: 1.18rem }
-  .row:first-child { margin-top: 1.1rem }
-  .row h3 { grid-row: 1; margin-bottom: .24rem; max-width: 25ch }
-  .amount { grid-column: 1 }
-  .amount strong { font-size: 1.14rem; margin: 0 }
+  .listing-head { gap: .7rem }
+  .open-label { font-size: 1.35rem }
+  .open-label span:first-child { display: none }
+  .row { grid-template-columns: minmax(0,1fr); gap: .55rem; padding-block: 1rem }
+  .row h3 { font-size: 1.16rem }
+  .scope-text { font-size: 1.02rem }
+  .row .inline-note { margin-top: 0 }
+  .amount { grid-column: 1; grid-row: auto; text-align: left }
+  .amount strong { font-size: 1.12rem }
+  .amount span { margin-top: .15rem }
+  [data-page="services"] .jump-links { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .2rem 1rem }
+  [data-page="services"] .jump-links a:last-child { margin-left: 0 }
+  .jump-links { gap: 0 1rem }
+  .reading .contact-box h2 { font-size: 1.55rem }
   .bio { grid-template-columns: 1fr; gap: 1.1rem }
   .bio img { width: 7.25rem }
   .contact-box .actions { font-size: 1.12rem }
@@ -466,7 +578,8 @@ summary + p, details[open] summary { margin-bottom: .8rem }
 }
 
 @media print {
-  .technical, .service-icon, .option-more { display: none }
+  .technical, .service-icon, .option-more, .open-label { display: none }
+  .listing-head { display: block }
   .cover { display: block }
   .cover::before { content: none }
   .intro { padding: .5rem 0 }
@@ -483,8 +596,12 @@ summary + p, details[open] summary { margin-bottom: .8rem }
   .contact-box .actions { display: flex }
   main, .mast, .site-footer { width: 100%; max-width: none }
   .print-origin { display: block; margin-top: 1.5rem; break-inside: avoid }
-  details { display: none }
-  .print-answer { display: block; margin-block: 1rem; break-inside: avoid }
+  details::details-content { content-visibility: visible; display: block }
+  summary { break-after: avoid }
+  summary::after { display: none }
+  .contact-box, .visit-info { display: block }
+  .contact-box p, .contact-box summary { color: black }
+  .visit-info .copy + .copy { margin-top: 1rem }
   .reading .sample-table, .record-wrap { display: block; overflow: visible }
   .sample-report dl { display: block }
   .sample-report dd { margin: .2rem 0 .8rem }
@@ -498,6 +615,6 @@ summary + p, details[open] summary { margin-bottom: .8rem }
   .case, .contact-box { border: 1px solid var(--line) }
   .case, .contact-box, .contact-box .btn { background: white; color: var(--ink); padding: 0 }
   .case .stamp, .case dt, .case dd span, .case dl div:last-child span { color: inherit }
-  .row, .option, .sample-action, .contact-box, tr { break-inside: avoid }
+  .row, .option, .sample-action, tr { break-inside: avoid }
   h2, h3 { break-after: avoid }
 }

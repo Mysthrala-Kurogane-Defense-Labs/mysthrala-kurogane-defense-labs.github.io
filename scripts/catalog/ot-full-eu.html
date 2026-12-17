@@ -27,7 +27,7 @@
 {% for s in sections %}
 {% if mode != 'print' %}<section aria-labelledby="{{ s.id }}">{% endif %}
 <h2 id="{{ s.id }}">{{ s.title }}</h2>{{ s.html|safe }}
-{% if mode != 'print' %}<a class="return-link" href="#indice">Itzuli aurkibidera ↑</a></section>{% endif %}
+{% if mode != 'print' %}{% if mode == 'offline' %}<a class="return-link" href="#indice">Itzuli aurkibidera ↑</a>{% endif %}</section>{% endif %}
 {% endfor %}
 {% if mode != 'print' %}
 <h2>Hornitzaileentzako agiriak</h2>

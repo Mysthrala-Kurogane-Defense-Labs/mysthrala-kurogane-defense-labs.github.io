@@ -153,8 +153,9 @@
     ]
   ],
   "lead": "Kalista naiz. Bezeroari bidaltzeko erantzuna, mantentze-taldearentzako plana edo softwarearen segurtasun-txostena prestatzen dut.",
-  "about": "MKDL industria-enpresa txikientzako zibersegurtasun-aholkularitza da. Elgoibartik lan egiten dut, produkzioko, mantentze-lanetako eta informatikako taldeekin.",
+  "about": "MKDL industria-enpresa txikientzako zibersegurtasun-aholkularitza da.",
   "contact": "Idatzi edo deitu. Lantegian, telefonoz edo bideodei bidez hitz egin dezakegu. Lehen mezuan ez bidali datu sentikorrik.",
+  "meeting": "Lantegian, telefonoz edo bideodei bidez hitz egin dezakegu.",
   "privacy": "Konfidentzialtasun-hitzarmena behar baduzu, jakinarazi lehen kontsultan. Dokumentuak trukatu aurretik kanal segurua adostuko dugu. Zure kontsulta komertzialeko datuekin adimen artifiziala (AA) erabiltzeko, aldez aurretik berariazko baimena eskatuko dizut. Baimen horrek ez du barne hartzen AA erabiltzea enkarguko agiriekin edo frogekin.",
   "zone": "Deba, Eibar, Elgoibar, Ermua, Mallabia, Mendaro, Mutriku eta Soraluze. Zortzi udalerri horietan joan-etorria prezioan sartzen da. Gainerako udalerrietarako, galdetu aurrekontua eskatzean. Hasierako elkarrizketa, aurretiko bisita eta aurrekontua doakoak dira. Ordainketa eskatu aurretik, aurrekontua idatziz onartu behar da.",
   "cases": [
@@ -216,17 +217,24 @@
       ]
     ]
   },
+  "comparison": {
+    "documents": "Eskaera bat eta lantegi bat. Erantzun editagarria bezeroarentzat eta txostena zuzendaritzarentzat.",
+    "start": "Prozesu bat eta gehienez 10 aktibo. Hasierako txostena eta azalpen-bilera.",
+    "industrial": "Gehienez 2 prozesu eta 30 aktibo. Berrikuspena 10. astean.",
+    "follow": "INDUSTRIAL aukeraren irismena, berrikuspenak 13., 26. eta 39. asteetan.",
+    "assessment": "Modulu sinple bat. Arriskuak eta gomendioak, sartze-probarik gabe.",
+    "test": "Konplexutasun ertaineko modulu bat. Txosten bana zuzendaritzarentzat eta talde teknikoarentzat.",
+    "extended": "Bertsio bereko bi modulu lotu. Txosten bateratuak eta azalpen-bilera.",
+    "verify": "Aukerakoa. Jatorrizko txosteneko bost aurkikuntza gehienez, txanda bakarrean."
+  },
   "choices": [
     {
-      "need": "Bezero batek zibersegurtasunari buruzko frogak eskatu dizkit",
       "result": "Bezeroaren galdetegiari erantzuten lagunduko dizut, dituzun frogak erabilita."
     },
     {
-      "need": "Mantentze-taldeari zer eskatu jakin nahi dut",
       "result": "Zure taldeak jakingo du makina bakoitzean zer aztertu eta hornitzaileari zer eskatu."
     },
     {
-      "need": "Softwarearen bertsio bat entregatuko dut",
       "result": "Softwarea aztertu eta lehenik zer akats zuzendu komeni den esango dizut."
     }
   ],
@@ -236,38 +244,12 @@
   },
   "descriptions": {
     "404": "Egiaztatu helbidea edo aukeratu esteka hauetako bat.",
-    "services": "Alderatu zer jasoko duzun, prezioa eta mugak. Irismena, egutegia eta azken prezioa idatziz adostuko ditugu.",
+    "services": "Hauek dira abiapuntuko prezioak. Hasi aurretik, irismena, epea eta azken prezioa idatziz adostuko ditugu.",
     "response": "Kopien erregistroan oinarritutako erantzuna eta zuzendaritzarako txostena. Fikziozko adibidea.",
     "terms": "Dokumentuen berrikuspenaren epeak, bisitak, kostuak eta baldintzak Debabarrenean.",
     "report": "P-204 programaren kopia bat dator jatorrizkoarekin. Gordetako parametroak mantentze-lanetan egindako aldaketaren aurrekoak dira.",
     "example": "Enpresa batek frogatu behar du softwarearen zein bertsiok sortu duen txosten bakoitza. Adibideak erakusten du nola dokumentatu onarpenari buruzko erabakia."
   },
-  "report_index": [
-    [
-      "decision",
-      "Erabakia"
-    ],
-    [
-      "recuperacion",
-      "Berreskuratzea"
-    ],
-    [
-      "comprobaciones",
-      "Egiaztapenak"
-    ],
-    [
-      "plan",
-      "Lan-plana"
-    ],
-    [
-      "evidencias",
-      "Frogak"
-    ],
-    [
-      "aceptacion",
-      "Entrega"
-    ]
-  ],
   "mail": {
     "general": [
       "Argitu nahi dudana",

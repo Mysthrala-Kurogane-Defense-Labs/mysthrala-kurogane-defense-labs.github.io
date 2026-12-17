@@ -525,6 +525,14 @@ def main(es, eu):
                     check(links and all(urlsplit(s).path == "mysthrala@" + domain for s in links), url)
                 if path.name == "index.html":
                     check_home(html, page, parser, domain, service, software)
+                if path.name == "muestra-ot-check.html":
+                    chapters = html.split('<details class="chapter">')[1:]
+                    check(len(chapters) == 12, f"{url}: expected eleven chapters and the appendices")
+                    for part in chapters[:-1]:
+                        chapter = part.partition("</details>")[0]
+                        check(chapter.count('href="#indice"') == 1, f"{url}: one return link per chapter")
+                    check({"indice", "decision", "comprobaciones", "plan", "evidencias", "aceptacion"} <= set(page.ids),
+                          f"{url}: keep the direct links to the report sections")
                 if path.name == f"{service}.html":
                     lead_time = "24 días naturales" if domain == "mkdl.jp" else "24 egun natural"
                     examples = {"/muestra-respuesta.html#plazo", "/muestra-respuesta.html#ejemplo-contratacion",
@@ -567,6 +575,12 @@ def main(es, eu):
                 if path.name in ("servicios.html", "zerbitzuak.html"):
                     amounts = Counter(re.findall(r"([\d.]+) €(?:-tik)? \+ (?:IVA|BEZa)", html))
                     check(amounts == expected, f"{url}: unexpected prices {amounts}")
+                    rows = html.split('<article class="row"')[1:]
+                    check(len(rows) == len(prices), f"{url}: expected one row per price")
+                    for fragment in rows:
+                        row = fragment.partition("</article>")[0].partition("<details")[0]
+                        check('<div class="scope-text">' in row and '<div class="amount">' in row and "€" in row,
+                              f"{url}: keep scope and prices outside optional material")
             check(public == listed and public, f"{domain}: sitemap differs from the packaged pages")
             specific = {link for link in pages[f"https://{domain}/{service}.html"].links if link.startswith("mailto:")}
             reference = ("Referencia de cada pregunta del cuestionario" if domain == "mkdl.jp" else

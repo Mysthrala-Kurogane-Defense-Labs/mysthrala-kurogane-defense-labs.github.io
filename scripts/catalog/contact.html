@@ -1,7 +1,19 @@
 <section id="contacto" class="contact-box" aria-labelledby="contacto-titulo">
+<div class="contact-main">
 {% if key == 'contact' %}<h1 id="contacto-titulo">{{ t('Habla con Kalista','Hitz egin nirekin') }}</h1>{% else %}
 <h2 id="contacto-titulo">{{ t('Cuéntame qué necesitas','Azaldu zer behar duzun') }}</h2>{% endif %}
+<div class="actions">
+<a class="btn" href="{{ mailto }}">{{ address }}</a>
+<a href="tel:+34690840360">+34 690 840 360</a>
+</div>
+<p id="horario-llamadas">{{ t('Lunes a viernes de 8:00 a 17:00. Respondo en un máximo de tres días laborables.','Astelehenetik ostiralera, 8:00etatik 17:00etara. Gehienez hiru lanegunetan erantzungo dizut.') }}</p>
+<p>{{ t('Para concertar una cita','Hitzordua adosteko') }} · <a href="https://wa.me/34690840360" rel="noreferrer">WhatsApp</a> · <a href="https://t.me/mysthrala_kurogane_defense_labs" rel="noreferrer">Telegram</a></p>
+</div>
+<div class="contact-guide">
+{% set subject = parent if key in ['response','example','report','terms'] else key %}
+<p id="primer-correo">{% if key == 'contact' %}{{ t('En el primer mensaje, indica qué te piden y para cuándo.', 'Esan lehen mezuan zer eskatu dizuten eta noizko.') }} {% endif %}{{ t('Evita enviar contraseñas, configuraciones y documentos confidenciales.', 'Ez bidali pasahitzik, konfiguraziorik edo dokumentu konfidentzialik.') }}{% if key != 'contact' %} {{ t('Primero acordaremos un canal seguro.', 'Kanal segurua adostuko dugu lehenik.') }}{% endif %}</p>
 {% if key in ['home', 'contact', 'services'] %}
+<details><summary>{{ t('Pedir presupuesto por servicio', 'Eskatu aurrekontua zerbitzuka') }}</summary>
 <p>{{ t('Elige el servicio para abrir un correo con las preguntas de presupuesto.', 'Aukeratu zerbitzua aurrekontua eskatzeko galderekin mezu bat irekitzeko.') }}</p>
 <ul class="service-enquiries">
 {% for service, link in service_mailtos.items() %}
@@ -10,20 +22,16 @@
 </ul>
 {{ access_reminder() }}
 <p>{{ t('Las pruebas de software requieren otra autorización por escrito, con la versión, el entorno y los límites acordados.', 'Software-probek beste idatzizko baimen bat behar dute. Bertan zehaztu bertsioa, ingurunea eta adostutako mugak.') }}</p>
-<p id="acta"><strong>{{ t('¿Necesitas un acta de recuperación?', 'Leheneratze-probaren akta behar duzu?') }}</strong>
-{{ t('Comprueba primero si el acta existente cubre lo que pide el comprador. Si falta o no basta, pide oferta al mantenedor con A04.', 'Egiaztatu lehenik lehendik duzun aktak erosleak eskatutakoa jasotzen duen. Aktarik ez baduzu edo nahikoa ez bada, eskatu eskaintza mantentzaileari A04 ereduarekin.') }}</p>
+</details>
+<details><summary>{{ t('Pedir un acta de recuperación (A04)', 'Eskatu leheneratze-probaren akta (A04)') }}</summary>
+<div id="acta"><p>{{ t('Comprueba primero si el acta existente cubre lo que pide el comprador. Si falta o no basta, pide oferta al mantenedor con A04.', 'Egiaztatu lehenik lehendik duzun aktak erosleak eskatutakoa jasotzen duen. Aktarik ez baduzu edo nahikoa ez bada, eskatu eskaintza mantentzaileari A04 ereduarekin.') }}</p>
 <ul class="trial-files">
 <li><a download href="{{ trial.trial_word }}">A04 · Word (DOCX)</a></li>
 <li><a download href="{{ trial.trial_text }}">A04 · TXT</a></li>
 </ul>
-<p>{{ t('Para otras consultas, escríbeme o llámame.', 'Beste kontsulta bat egiteko, idatzi edo deitu.') }}</p>
-{% endif %}
-<div class="actions">
-<a class="btn" href="{{ mailto }}">{{ address }}</a>
-<a href="tel:+34690840360">+34 690 840 360</a>
-</div>
-<p id="horario-llamadas">{{ t('Lunes a viernes de 8:00 a 17:00. Respondo en un máximo de tres días laborables.','Astelehenetik ostiralera, 8:00etatik 17:00etara. Gehienez hiru lanegunetan erantzungo dizut.') }}</p>
-{% set subject = parent if key in ['response','example','report','terms'] else key %}
+</div></details>
+{% elif subject in ['documents','ot','software'] %}
+<details><summary>{{ t('Qué incluir en el primer mensaje','Zer idatzi lehen mezuan') }}</summary>
 {% if subject == 'documents' %}
 {{ access_reminder() }}
 <p>{{ t('Indica el municipio, qué evidencia admite tu cliente y su fecha límite. Distingue el borrador de la versión revisada y reserva tiempo para aprobarla.','Adierazi udalerria, zure bezeroak zer froga onartzen duen eta epemuga. Bereizi zirriborroa eta bertsio berrikusia, eta utzi denbora hura onartzeko.') }}</p>
@@ -32,6 +40,9 @@
 {% elif subject == 'software' %}
 <p>{{ t('Indica la versión, los módulos, el plazo y los requisitos de firma y verificación del comprador.','Adierazi bertsioa, moduluak, epea eta eroslearen sinadura- eta egiaztapen-baldintzak.') }}</p>
 {% endif %}
-<p id="primer-correo">{{ t('Dime qué necesitas y para cuándo. Evita contraseñas, configuraciones y documentos confidenciales. Acordaremos un canal seguro para compartirlos.','Esan zer behar duzun eta noizko. Ez bidali pasahitzik, konfiguraziorik edo dokumentu konfidentzialik. Kanal segurua adostuko dugu lehenik.') }}</p>
-<p>{{ t('Para concertar una cita','Hitzordua adosteko') }} · <a href="https://wa.me/34690840360" rel="noreferrer">WhatsApp</a> · <a href="https://t.me/mysthrala_kurogane_defense_labs" rel="noreferrer">Telegram</a></p>
-</section>
+</details>
+{% endif %}
+{% if current or key == 'services' %}
+<details><summary>{{ t('Condiciones de contratación', 'Kontratazio-baldintzak') }}</summary><p>{{ data.status }}</p></details>
+{% endif %}
+</div></section>

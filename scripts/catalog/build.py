@@ -143,10 +143,25 @@ def catalog_data(data, t):
     return amounts, services
 
 
-def report_fragment():
-    report = read("ot-report.html").replace("<h1>", '<p class="report-title">').replace("</h1>", "</p>")
-    # The Basque report is rendered directly from the translated case.
-    return report.replace("</section>", '<a class="return-link" href="#indice">Volver al índice ↑</a></section>')
+def report_sections(fragment):
+    """Split the flat sections shared by the standalone ES and EU reports."""
+    intro, first, rest = fragment.partition('<section ')
+    if not first:
+        raise ValueError("Missing OT report")
+    chapters = []
+    while first:
+        header, closing, rest = rest.partition('</section>')
+        match = re.fullmatch(r'aria-labelledby="([^"]+)">\s*<h2 id="\1">([^<]+)</h2>(.*)', header, re.S)
+        if not closing or not match:
+            raise ValueError("Unexpected OT chapter structure")
+        chapters.append(match.groups())
+        tail, first, rest = rest.partition('<section ')
+        if first and tail.strip():
+            raise ValueError("Unexpected content between OT chapters")
+    intro = intro.replace("<h1>", '<p class="report-title">').replace("</h1>", "</p>")
+    # The PDF is already linked in the download panel. Keep the offline ZIP.
+    intro = re.sub(r'<a href="assets/MKDL_Ejemplo_Informe_Gerencia.pdf"[^>]*>[^<]+</a>', '', intro)
+    return intro, chapters, tail
 
 
 def build(root, lang, cases):
@@ -244,6 +259,7 @@ def build(root, lang, cases):
             desc = data[key]
         if key in LEGAL:
             parent = "home"
+            kind = "reading legal"
         alternates = {l: d + URLS[l][key] for l, d in DOMAINS.items()}
         html = ENV.get_template("layout.html").render(
             **common, key=key, kind=kind, template=template, current=current, parent=parent,
@@ -253,8 +269,9 @@ def build(root, lang, cases):
             image=IMAGES.get(PARENTS.get(key, key), "social-preview"),
             posts=POSTS, post=POSTS.get(key),
             show_contact=key not in POSTS and key not in ("blog", *LEGAL, "404", "contact"),
-            listings=[current] if current else services, report_index=data["report_index"],
-            report=(downloads["report"]["full_html"] if lang == "eu" else report_fragment()) if key == "report" else "")
+            listings=[current] if current else services,
+            report=report_sections(downloads["report"]["full_html"] if lang == "eu" else
+                                   read("ot-report.html")) if key == "report" else None)
         # Preserve readable mail addresses with a strict no-script policy behind Cloudflare.
         html = re.sub(r'<a\b[^>]*href="mailto:[^"]*"[^>]*>.*?</a>',
                       r'<!--email_off-->\g<0><!--/email_off-->', html, flags=re.S)

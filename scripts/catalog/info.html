@@ -1,12 +1,15 @@
 {% if key == 'contact' %}
 {% include 'contact.html' %}
+<div class="visit-info">
 <section class="copy">
 <h2>{{ t('Antes de la primera visita','Lehen bisitaren aurretik') }}</h2>
-<p>{{ data.contact }}</p>
+<p>{{ data.meeting }}</p>
 <p>{{ data.status }}</p>
-<h2>{{ t('Antes de compartir documentos','Dokumentuak partekatu aurretik') }}</h2>
+</section>
+<section class="copy"><h2>{{ t('Antes de compartir documentos','Dokumentuak partekatu aurretik') }}</h2>
 <p>{{ data.privacy }} <a href="{{ urls.privacidad }}">{{ names.privacidad }}</a></p>
 </section>
+</div>
 {% elif key == 'about' %}
 <div class="page-head"><h1>{{ title }}</h1><p class="lead">{{ data.about }}</p></div>
 {% include 'bio.html' %}

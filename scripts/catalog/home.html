@@ -28,18 +28,7 @@
 <div id="home-delivery-title">
 {% for service in services %}
 <a class="option" href="{{ urls[service.key] }}" aria-labelledby="title-{{ service.key }} more-{{ service.key }}" aria-describedby="result-{{ service.key }}">
-<div class="service-icon" aria-hidden="true">
-<svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-{% if service.key == 'documents' %}
-<path d="M6 3h13l6 6v18H6zM18 3v7h7M11 14h8m-8 5h4"/>
-<path fill="var(--soft)" d="M28 22a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0Z"/><path d="m19 22 2 2 3.5-4"/>
-{% elif service.key == 'ot' %}
-<path d="M3 27V14l9-5v6l8-5v6l5-3 1-9h3v23H3Z"/><path d="M8 21h2m5 0h2m5 0h2"/>
-{% else %}
-<rect x="2.5" y="5" width="27" height="22" rx="2"/><path d="M3 11h26M7 8h.2M11 8h.2m0 8-3 3 3 3m10-6 3 3-3 3m-4-7-2 8"/>
-{% endif %}
-</svg>
-</div>
+{{ service_icon(service.key) }}
 <h3 id="title-{{ service.key }}">{{ service.label }}</h3>
 <p class="outcome" id="result-{{ service.key }}">{{ service.result }}</p>
 <span class="option-more" id="more-{{ service.key }}">{{ t('Ver más', 'Gehiago ikusi') }} <span aria-hidden="true">→</span></span>
@@ -50,6 +39,6 @@
 {% include 'case.html' %}
 <section class="examples">
 <h2>{{ t('OT Check en el taller','OT Check lantegian') }}</h2>
-<p>{{ t('En estos tres casos ficticios puedes ver qué reviso y qué queda fuera del encargo.','Asmatutako hiru kasu hauetan ikus dezakezu zer aztertzen dudan eta zer geratzen den enkargutik kanpo.') }}</p>
+<p>{{ t('Tres ejemplos ficticios de lo que puedes pedir en una revisión.','Asmatutako hiru kasu hauetan ikus dezakezu zer aztertzen dudan eta zer geratzen den enkargutik kanpo.') }}</p>
 <div class="questions">{% include 'questions.html' %}</div></section>
 {% include 'bio.html' %}

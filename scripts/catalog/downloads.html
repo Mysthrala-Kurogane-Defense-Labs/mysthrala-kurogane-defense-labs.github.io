@@ -1,4 +1,4 @@
-<section class="extract screen-only" id="descargas" aria-labelledby="sample-heading">
+<section class="downloads screen-only" id="descargas" aria-labelledby="sample-heading">
 <h2 id="sample-heading">{{ t('Documentos del caso ficticio','Fikziozko kasuaren dokumentuak') }}</h2>
 <p>{{ sample.description }}</p>
 <div class="actions">
@@ -9,17 +9,19 @@
 <p><strong>{{ t('Uso interno.', 'Barne-erabilerarako.') }}</strong> {{ t('Envía al comprador únicamente la respuesta y el extracto aprobados.', 'Bidali erosleari onartutako erantzuna eta erregistro-zatia soilik.') }}</p>
 <p>{{ t('El presupuesto de ejemplo incluye el informe y el borrador en dos idiomas. Este paquete contiene la versión en castellano.', 'Adibideko aurrekontuak txostena eta zirriborroa bi hizkuntzatan jasotzen ditu. Pakete honetan euskarazko bertsioa dago.') }}
 <a href="{{ sample.other_zip }}" hreflang="{{ other }}" type="application/zip">{{ t('Descargar el paquete en euskera (ZIP)', 'Deskargatu paketea gaztelaniaz (ZIP)') }}</a></p>
-<h3 id="plazo">{{ t('¿Tu cliente necesita la respuesta en 30 días?', 'Bezeroak 30 egun barru behar du erantzuna?') }}</h3>
-<p>{{ t('En el ejemplo, el borrador llega a los 24 días y la revisión a los 45. Si necesitas la versión revisada en 30 días, confirma las fechas antes de contratar. Cuenta hacia atrás desde el envío y reserva tiempo para la aprobación interna.', 'Adibidean, zirriborroa 24 egunera iristen da eta bertsio berrikusia 45 egunera. Bertsio berrikusia 30 egunetan behar baduzu, berretsi datak kontratatu aurretik. Zenbatu egunak bidalketa-datatik atzera eta utzi tartea barne-onarpenerako.') }}</p>
+<details><summary>{{ t('¿Tu cliente necesita la respuesta en 30 días?', 'Bezeroak 30 egun barru behar du erantzuna?') }}</summary>
+<div id="plazo"><p>{{ t('En el ejemplo, el borrador llega a los 24 días y la revisión a los 45. Si necesitas la versión revisada en 30 días, confirma las fechas antes de contratar. Cuenta hacia atrás desde el envío y reserva tiempo para la aprobación interna.', 'Adibidean, zirriborroa 24 egunera iristen da eta bertsio berrikusia 45 egunera. Bertsio berrikusia 30 egunetan behar baduzu, berretsi datak kontratatu aurretik. Zenbatu egunak bidalketa-datatik atzera eta utzi tartea barne-onarpenerako.') }}</p>
 <div class="actions"><a download href="{{ sample.plan_docx }}">{{ t('Fechas, evidencias pendientes y coste total (DOCX)', 'Datak, falta diren frogak eta kostu osoa (DOCX)') }}</a>
 <a download href="{{ sample.plan_txt }}">{{ t('La misma ficha (TXT)', 'Fitxa bera (TXT)') }}</a></div>
-<h3>{{ t('Para preparar el pedido','Eskaera prestatzeko') }}</h3>
+</div></details>
+<details><summary>{{ t('Para preparar el pedido','Eskaera prestatzeko') }}</summary>
 <p>{{ t('La ficha de homologación contiene los datos reales de MKDL. Está separada de las muestras en la carpeta 00 del ZIP.', 'Homologazio-fitxan MKDLren benetako datuak daude. ZIP fitxategiko 00 karpetan dago, adibideetatik bereizita.') }}
 <a href="{{ supplier }}">{{ t('Ficha de homologación (PDF)', 'Homologazio-fitxa (PDF)') }}</a></p>
 <p>{{ t('Para responder a una sola pregunta del comprador (CONT-01), el taller hace tres comprobaciones. El registro acredita cinco ejecuciones de la tarea de copia. Queda por demostrar qué datos se recuperaron y en cuánto tiempo.', 'Eroslearen galdera bakarrari (CONT-01) erantzuteko, lantegiak hiru egiaztapen egiten ditu. Erregistroak kopia-ataza bost aldiz gauzatu dela jasotzen du. Zer datu eta zenbat denboran leheneratu diren frogatu behar da oraindik.') }}
 <a download href="{{ sample.continuity }}">EJ-RD-001 · {{ t('Cuestionario de continuidad (CSV)', 'Jarraikortasunari buruzko galdetegia (CSV)') }}</a></p>
 <p>{{ t('En otro caso ficticio, el taller puede justificar la revisión de permisos, pero sigue comprobando una baja. El cuestionario separa las dos preguntas, las evidencias, los responsables y el estado de cada respuesta.', 'Beste fikziozko kasu batean, lantegiak baimenen berrikuspena froga dezake, baina baja bat egiaztatzen ari da oraindik. Galdetegiak bi galderak, frogak, arduradunak eta erantzun bakoitzaren egoera bereizten ditu.') }}</p>
 <p><a download href="{{ sample.questionnaire }}">EJ-AC-001 · {{ t('Cuestionario de accesos (CSV)','Sarbideei buruzko galdetegia (CSV)') }}</a></p>
+</details>
 {% elif key == 'example' %}
 <div class="actions"><a download href="{{ sample.csv }}" type="text/csv">{{ t('Registro de hallazgos','Aurkikuntzen erregistroa') }} (CSV)</a>
 <a href="{{ sample.follow }}" type="application/pdf">{{ t('EJ-SW-001 · Verificación de un módulo','EJ-SW-001 · Modulu baten egiaztapena') }} (PDF)</a></div>
@@ -28,18 +30,20 @@
 <a href="/assets/MKDL_Ejemplo_Informe_Gerencia.pdf" hreflang="{{ lang }}" type="application/pdf">{{ t('Informe completo (PDF)','Txosten osoa (PDF)') }}</a></div>
 {% endif %}
 {% if key in ['response', 'report'] %}
-<h3 id="decision-socios">{{ t('Antes de comprometer el presupuesto','Gastua onartu aurretik') }}</h3>
-<p>{{ t('Anota para los socios qué acta existe, qué acepta el comprador, cuánto suman las ofertas y cuándo llegará el acta firmada. Guarda esta ficha en el taller.', 'Jaso bazkideentzat zer akta duzuen, zer onartzen duen erosleak, eskaintzen zenbateko osoa eta akta sinatua noiz iritsiko den. Gorde fitxa lantegian.') }}</p>
+<details><summary>{{ t('Antes de comprometer el presupuesto','Gastua onartu aurretik') }}</summary>
+<div id="decision-socios"><p>{{ t('Anota para los socios qué acta existe, qué acepta el comprador, cuánto suman las ofertas y cuándo llegará el acta firmada. Guarda esta ficha en el taller.', 'Jaso bazkideentzat zer akta duzuen, zer onartzen duen erosleak, eskaintzen zenbateko osoa eta akta sinatua noiz iritsiko den. Gorde fitxa lantegian.') }}</p>
 <div class="actions"><a download href="{{ sample.decision }}">{{ t('Ficha para socios (DOCX)', 'Bazkideentzako fitxa (DOCX)') }}</a>
 <a download href="{{ sample.decision_text }}">{{ t('Ficha para socios (TXT)', 'Bazkideentzako fitxa (TXT)') }}</a></div>
+</div></details>
 {% endif %}
 {% if key == 'report' %}
-<h3 id="a04">{{ t('¿Te piden demostrar que puedes recuperar los datos?', 'Datuak leheneratu ditzakezula frogatu behar duzu?') }}</h3>
-<p>{{ t('Si el acta anterior falta o no cubre lo que pide el comprador, acuerda el alcance, rellena el modelo y envíalo al mantenedor. Pide el precio de cada fase y las fechas de entrega del plan, realización de la prueba y entrega del acta firmada. Cuando recibas la oferta, autoriza por separado la preparación y, si procede, la prueba.', 'Aurreko aktarik ez baduzu edo erosleak eskatutakoa jasotzen ez badu, adostu irismena, bete eredua eta bidali mantentzaileari. Eskatu fase bakoitzaren prezioa eta hiru data, plana noiz entregatuko duten, proba noiz egingo duten eta akta sinatua noiz entregatuko duten jakiteko. Eskaintza jasotakoan, eman baimen bana prestaketarako eta, hala badagokio, probarako.') }}</p>
+<details><summary>{{ t('¿Te piden demostrar que puedes recuperar los datos?', 'Datuak leheneratu ditzakezula frogatu behar duzu?') }}</summary>
+<div id="a04"><p>{{ t('Si el acta anterior falta o no cubre lo que pide el comprador, acuerda el alcance, rellena el modelo y envíalo al mantenedor. Pide el precio de cada fase y las fechas de entrega del plan, realización de la prueba y entrega del acta firmada. Cuando recibas la oferta, autoriza por separado la preparación y, si procede, la prueba.', 'Aurreko aktarik ez baduzu edo erosleak eskatutakoa jasotzen ez badu, adostu irismena, bete eredua eta bidali mantentzaileari. Eskatu fase bakoitzaren prezioa eta hiru data, plana noiz entregatuko duten, proba noiz egingo duten eta akta sinatua noiz entregatuko duten jakiteko. Eskaintza jasotakoan, eman baimen bana prestaketarako eta, hala badagokio, probarako.') }}</p>
 <div class="actions"><a download href="{{ sample.trial_word }}">{{ t('Rellenar A04 en Word (DOCX)', 'Bete A04 Worden (DOCX)') }}</a>
 <a download href="{{ sample.trial_text }}">{{ t('Editar A04 en texto (TXT)', 'Editatu A04 testu arruntean (TXT)') }}</a></div>
 <p><a href="{{ sample.trial }}">{{ t('A04 · Ejemplo ficticio M-01 (PDF)','A04 · M-01 fikziozko adibidea (PDF)') }}</a></p>
-<h3>{{ t('Para mantenimiento','Mantentze-taldearentzat') }}</h3>
+</div></details>
+<details><summary>{{ t('Para mantenimiento','Mantentze-taldearentzat') }}</summary>
 <p>{{ t('Para pedir oferta, adapta un pliego por proveedor. Indica el plazo y el impacto en producción. La intervención requiere autorización escrita aparte.', 'Eskaintza eskatzeko, egokitu baldintza-agiri bana hornitzaile bakoitzarentzat. Zehaztu epea eta ekoizpenean duen eragina. Esku hartzeko beste idatzizko baimen bat behar da.') }}</p>
 {% for code, purpose, docx, txt in [('A01', t('Conservación de copias', 'Kopiak gordetzea'), sample.a01_docx, sample.a01_txt), ('A02', t('Acceso de soporte', 'Laguntzarako sarbidea'), sample.a02_docx, sample.a02_txt)] %}
 <div class="actions"><a download href="{{ docx }}">{{ code }} · {{ purpose }} (DOCX)</a>
@@ -53,9 +57,10 @@
 <p><a download href="{{ sample.industrial }}" type="text/csv">{{ t('INDUSTRIAL · Dos proveedores en la semana 10 (CSV)', 'INDUSTRIAL · Bi hornitzaile 10. astean (CSV)') }}</a>
 {{ t('En este otro ejemplo ficticio, Mantenimiento acepta la copia de mecanizado y deja pendiente la de montaje. La recuperación requiere una prueba aparte.', 'Beste fikziozko adibide honetan, mantentze-taldeak mekanizazioko kopia onartu du eta muntaketakoa egiaztatzeke utzi du. Leheneratzea egiaztatzeko beste proba bat behar da.') }}</p>
 <p><a download href="{{ sample.tracking }}">{{ t('Cómo registrar avances · ejemplo a tres meses (CSV)','Nola jaso aurrerapenak · hiru hilabeteko adibidea (CSV)') }}</a></p>
+</details>
 {% elif key == 'example' %}
-<h3 id="cobertura">{{ t('Si el comprador pide dos módulos','Erosleak bi modulu eskatzen baditu') }}</h3>
-<p>{{ t('EJ-SW-002 muestra dos módulos relacionados en la versión 3.2. Los dos informes completos de este ejemplo ficticio documentan el cotejo de una ficha y su exportación. No se realizó una prueba de intrusión real.', 'EJ-SW-002 adibidean 3.2 bertsioko bi modulu lotu aztertu dira. Fikziozko adibidearen bi txosten osoek fitxa baten eta haren esportazioaren alderaketa jasotzen dute. Ez da benetako sartze-probarik egin.') }}</p>
+<details><summary>{{ t('Si el comprador pide dos módulos','Erosleak bi modulu eskatzen baditu') }}</summary>
+<div id="cobertura"><p>{{ t('EJ-SW-002 muestra dos módulos relacionados en la versión 3.2. Los dos informes completos de este ejemplo ficticio documentan el cotejo de una ficha y su exportación. No se realizó una prueba de intrusión real.', 'EJ-SW-002 adibidean 3.2 bertsioko bi modulu lotu aztertu dira. Fikziozko adibidearen bi txosten osoek fitxa baten eta haren esportazioaren alderaketa jasotzen dute. Ez da benetako sartze-probarik egin.') }}</p>
 <div class="actions"><a href="{{ sample.executive }}">{{ t('Informe ejecutivo de los dos módulos (PDF)','Bi moduluen zuzendaritzarako txostena (PDF)') }}</a>
 <a href="{{ sample.technical }}">{{ t('Informe técnico de los dos módulos (PDF)','Bi moduluen txosten teknikoa (PDF)') }}</a></div>
 <p>{{ t('En el lote de ejemplo, la exportación omite la revisión R4 y conserva una nota interna. Producto aporta la ficha y el PDF corregidos. Calidad del fabricante los coteja internamente. MKDL verifica C-02 y la persona designada para firmar la adenda propone el cierre. Solo el fabricante autoriza el envío.', 'Adibideko lotearen esportazioan R4 berrikuspena falta da eta barne-ohar bat ageri da. Produktu-taldeak fitxa eta PDF zuzendua aurkeztu ditu. Fabrikatzailearen kalitate-taldeak barne-alderaketa egin du. MKDLk C-02 egiaztatu du eta eranskina sinatzeko izendatutako pertsonak puntua ixtea proposatu du. Fabrikatzaileak soilik baimendu dezake bidalketa.') }}</p>
@@ -63,11 +68,14 @@
 <a href="{{ sample.coverage_follow }}">{{ t('EJ-SW-002 · Adenda de C-02 (PDF)','EJ-SW-002 · C-02ren eranskina (PDF)') }}</a>
 <a download href="{{ sample.coverage_csv }}" type="text/csv">{{ t('EJ-SW-002 · Registro de los dos módulos (CSV)','EJ-SW-002 · Bi moduluen erregistroa (CSV)') }}</a></div>
 <p>{{ t('Producto tiene como objetivo corregir C-02 el 11 de diciembre. La verificación del día 14 se registra aparte. La decisión de envío sigue pendiente.', 'Produktu-taldearen helburua abenduaren 11rako C-02 zuzentzea da. Hilaren 14ko egiaztapena bereiz jaso da. Bidaltzeko erabakia hartzeke dago.') }}</p>
-<h3>{{ t('Qué puede recibir el comprador', 'Zer jaso dezake erosleak?') }}</h3>
+</div></details>
+<details><summary>{{ t('Qué puede recibir el comprador', 'Zer jaso dezake erosleak?') }}</summary>
 <p>{{ t('Tras la autorización del fabricante, comparte solo el informe aprobado y el archivo identificado. Conserva el ZIP y el registro en la empresa.', 'Fabrikatzailearen baimena jaso ondoren, partekatu onartutako txostena eta identifikatutako fitxategia soilik. Gorde ZIPa eta erregistroa enpresan.') }}
 <a href="{{ sample.buyer }}">{{ t('Informe de seguridad para el comprador · ejemplo (PDF)', 'Eroslearentzako segurtasun-txostena · adibidea (PDF)') }}</a></p>
-<h3 id="pruebas">{{ t('EJ-SW-003 · Pruebas de seguridad en dos módulos', 'EJ-SW-003 · Bi moduluren segurtasun-probak') }}</h3>
-<p>{{ t('En otro caso ficticio, cada centro ve sus propias órdenes, pero el resumen suma las de ambos. El informe muestra el impacto, las evidencias y la verificación de la corrección. Los resultados son inventados.', 'Beste fikziozko kasu batean, lantegi bakoitzak bere aginduak ikusten ditu, baina laburpenak bienak batzen ditu. Txostenak eragina, frogak eta zuzenketaren egiaztapena jasotzen ditu. Emaitzak asmatuak dira.') }}
+</details>
+<details><summary>{{ t('EJ-SW-003 · Pruebas de seguridad en dos módulos', 'EJ-SW-003 · Bi moduluren segurtasun-probak') }}</summary>
+<div id="pruebas"><p>{{ t('En otro caso ficticio, cada centro ve sus propias órdenes, pero el resumen suma las de ambos. El informe muestra el impacto, las evidencias y la verificación de la corrección. Los resultados son inventados.', 'Beste fikziozko kasu batean, lantegi bakoitzak bere aginduak ikusten ditu, baina laburpenak bienak batzen ditu. Txostenak eragina, frogak eta zuzenketaren egiaztapena jasotzen ditu. Emaitzak asmatuak dira.') }}
 <a href="{{ sample.security }}">{{ t('Informe ejecutivo, detalle técnico y verificación (PDF)', 'Zuzendaritzarako txostena, xehetasun teknikoak eta egiaztapena (PDF)') }}</a></p>
+</div></details>
 {% endif %}
 </section>
