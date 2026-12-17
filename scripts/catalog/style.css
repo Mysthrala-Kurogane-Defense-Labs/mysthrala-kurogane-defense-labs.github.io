@@ -51,7 +51,7 @@ a:focus-visible, summary:focus-visible, [tabindex="0"]:focus-visible {
 #start, #industrial, #follow-up, #ampliado { scroll-margin-top: min(9rem, 28vh) }
 .skip { position: absolute; top: -10rem; left: 1rem; padding: .8rem; background: white; z-index: 3 }
 .skip:focus { top: 1rem }
-.mast, .mast nav, .actions, .stamp, .site-footer, .jump-links, .section-title {
+.mast, .mast nav, .actions, .stamp, .site-footer, .jump-links {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -118,8 +118,8 @@ a:focus-visible, summary:focus-visible, [tabindex="0"]:focus-visible {
 .case dl div:last-child span { color: #ffc795 }
 .case a { margin-top: 1.1rem }
 .examples, .listing, .bio, .status { padding-top: var(--gap); border-top: 1px solid var(--line) }
-.section-title, .stamp { justify-content: space-between }
-.section-title a, .listing .actions a, .answers h3 { color: var(--violet) }
+.stamp { justify-content: space-between }
+.listing .actions a, .answers h3 { color: var(--violet) }
 .muted, .status, .back, .more, .amount span, .format, .site-footer { color: var(--muted) }
 .muted { max-width: 80ch; margin-top: .7rem }
 .row {
@@ -253,8 +253,6 @@ summary + p, details[open] summary { margin-bottom: .8rem }
   .mast { font-size: 1rem }
   .actions { margin-top: 1.2rem; font-size: 1rem; gap: .5rem 1rem }
   .btn { padding: .7rem 1rem }
-  .section-title { gap: .4rem }
-  .section-title a { min-height: 30px }
   .row { grid-template-columns: minmax(0, 1fr); gap: .46rem; padding-block: 1.18rem }
   .row:first-child { margin-top: 1.1rem }
   .row h3 { grid-row: 1; margin-bottom: .24rem; max-width: 25ch }
@@ -344,8 +342,7 @@ summary + p, details[open] summary { margin-bottom: .8rem }
   color: var(--violet);
 }
 .choice { padding-top: 1.65rem; border-top: 1px solid var(--line) }
-.section-title h2 { font-size: clamp(1.7rem, 2.45vw, 2.2rem) }
-.section-title a { display: inline-flex; gap: .45rem; min-height: 44px; align-items: center }
+.choice h2 { font-size: clamp(1.7rem, 2.45vw, 2.2rem) }
 #home-delivery-title {
   display: grid;
   grid-template-columns: repeat(3,minmax(0,1fr));
@@ -353,58 +350,52 @@ summary + p, details[open] summary { margin-bottom: .8rem }
   margin-top: 1rem;
 }
 .option {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: .78rem;
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr);
+  grid-template-rows: auto 1fr auto;
+  gap: .85rem;
   background: white;
-  padding: clamp(1.1rem,1.8vw,1.55rem);
+  padding: clamp(1rem,1.7vw,1.5rem);
   border: 1px solid var(--line);
   border-radius: .95rem;
   box-shadow: 0 4px 12px #24204805;
+  font-weight: 400;
+  text-decoration: none;
 }
-.option:focus-within, .option:has(a:hover) { border-color: var(--violet) }
-.service-icon { display: flex; color: var(--violet) }
-.option h3 { font-size: clamp(1.32rem,1.83vw,1.58rem); letter-spacing: -.026em; line-height: 1.16 }
-.option a { text-decoration: none }
-.option a:is(:hover, :focus-visible) { text-decoration: underline }
-.option h3 span { color: var(--violet); position: absolute; top: 1.15rem; right: 1.42rem; font-size: 1.55rem }
-.option p { margin: 0; font-size: 1.045rem; line-height: 1.43 }
-.option .rate { color: var(--violet); font-size: 1.27rem; font-variant-numeric: tabular-nums }
-.option .terms { color: var(--muted); padding-top: .8rem; border-top: 1px solid var(--line); font-size: 1rem; width: 100% }
-.option-actions {
+.service-icon {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: inherit;
-  grid-column: 1/-1;
-  width: 100%;
-}
-.option .recovery { font-size: 1rem }
-.option .recovery a, .option .rate a, .option .access-reminder a { color: var(--violet); text-decoration: underline }
-.option .example-link {
-  display: inline-flex;
-  margin-top: 0;
-  justify-self: start;
-  align-items: center;
-  gap: .45rem;
-  min-height: 36px;
-  font-size: 1.03rem;
+  align-self: center;
+  padding: .38rem;
+  border-radius: .65rem;
   color: var(--violet);
-  text-decoration: underline;
+  background: var(--soft);
 }
-.trial-downloads { display: flex; flex-wrap: wrap; column-gap: 1.25rem }
-.trial-downloads strong { width: 100% }
-.trial-downloads .example-link { min-height: 44px }
-.option .example-link:hover { text-decoration-thickness: 2px }
+.option h3 { align-self: center; font-size: clamp(1.28rem,1.8vw,1.52rem); letter-spacing: -.026em; line-height: 1.16 }
+.outcome {
+  grid-column: 1/-1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.08rem;
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+.option-more {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  border-top: 1px solid var(--line);
+  padding-top: .75rem;
+  color: var(--violet);
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+.option:is(:hover, :focus-visible) { border-color: var(--violet) }
+.option:is(:hover, :focus-visible) .option-more { text-decoration: underline }
 .price-unit { white-space: nowrap }
-.option .example-link > span:first-child { text-wrap: balance }
-.choice .muted { margin-top: 1rem; font-size: 1rem }
 @supports (grid-template-rows: subgrid) {
   @media (min-width: 861px) {
-    /* Align the first five fields. Each service has a variable number of actions in the last row. */
-    .option { display: grid; grid-row: span 6; grid-template-rows: subgrid; grid-template-columns: minmax(0,1fr) }
+    .option { grid-row: span 3; grid-template-rows: subgrid }
   }
 }
 
@@ -433,11 +424,7 @@ summary + p, details[open] summary { margin-bottom: .8rem }
 }
 @media (max-width: 860px) {
   #home-delivery-title { grid-template-columns: minmax(0,1fr) }
-  .option { display: grid; grid-template-columns: auto minmax(0,1fr); gap: .6rem .85rem }
-  .option h3 { align-self: center; padding-right: 1.8rem }
-  .option .rate { grid-column: 2 }
-  .option .outcome, .option .terms { grid-column: 1/-1 }
-  .option h3 span { top: 1rem; right: 1.1rem }
+  .option { gap: .65rem .85rem }
   .home .case { display: block }
   .home .case .stamp { margin-bottom: 1rem }
   .home .case dl { margin: 1.25rem 0 }
@@ -454,8 +441,7 @@ summary + p, details[open] summary { margin-bottom: .8rem }
   .technical { max-width: 19rem; margin: .45rem auto 0 }
   .technical span { font-size: .63rem }
   .choice { padding-top: 1.25rem }
-  .section-title h2 { font-size: 1.56rem }
-  .section-title a { font-size: 1rem }
+  .choice h2 { font-size: 1.56rem }
   #home-delivery-title { margin-top: .65rem }
   .home .bio { grid-template-columns: minmax(0,1fr); gap: 1rem }
 }
@@ -464,12 +450,13 @@ summary + p, details[open] summary { margin-bottom: .8rem }
   .intro .actions a { gap: .35rem }
   .intro .btn { padding-inline: .8rem }
   .technical { max-width: 16.5rem }
-  .option { gap: .5rem .65rem }
-  .option .rate { font-size: 1.16rem }
+  .option { gap: .6rem .65rem }
+  .outcome { font-size: 1.02rem }
+  .service-icon svg { width: 1.7rem; height: 1.7rem }
 }
 
 @media print {
-  .technical, .service-icon { display: none }
+  .technical, .service-icon, .option-more { display: none }
   .cover { display: block }
   .cover::before { content: none }
   .intro { padding: .5rem 0 }

@@ -219,18 +219,15 @@
   "choices": [
     {
       "need": "Bezero batek zibersegurtasunari buruzko frogak eskatu dizkit",
-      "result": "Erantzun editagarria eta zuzendaritzarako txostena jasoko dituzu. Eskaera bat eta lantegi bat.",
-      "note": "Joan-etorria barne Debabarreneko zortzi udalerritan."
+      "result": "Bezeroaren galdetegiari erantzuten lagunduko dizut, dituzun frogak erabilita."
     },
     {
       "need": "Mantentze-taldeari zer eskatu jakin nahi dut",
-      "result": "START aukerak prozesu bat eta gehienez hamar aktibo hartzen ditu. INDUSTRIAL eta FOLLOW UP aukerek, gehienez bi prozesu. Mantentze-plana jasoko duzu.",
-      "note": "Joan-etorria aparte. Bi aste bisita egin eta agiriak jaso ondoren. Leheneratze-probarik gabe."
+      "result": "Zure taldeak jakingo du makina bakoitzean zer aztertu eta hornitzaileari zer eskatu."
     },
     {
       "need": "Softwarearen bertsio bat entregatuko dut",
-      "result": "Hasierako prezioak modulu sinple baten ahultasunen ebaluazioa hartzen du barne, arriskuekin eta zuzenketa-gomendioekin. Sartze-probak aparteko aurrekontua du.",
-      "note": "Modulu sinple bat ebaluatzeko astebete behar da, ingurune isolatu batean eta idatzizko baimenarekin."
+      "result": "Softwarea aztertu eta lehenik zer akats zuzendu komeni den esango dizut."
     }
   ],
   "examples": {

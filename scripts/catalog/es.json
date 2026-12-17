@@ -219,18 +219,15 @@
   "choices": [
     {
       "need": "Un cliente me pide pruebas de ciberseguridad",
-      "result": "Recibes una respuesta editable y un informe para dirección. Una petición y un taller.",
-      "note": "Desplazamiento incluido en ocho municipios de Debabarrena."
+      "result": "Te ayudo a responder al cuestionario de tu cliente con las pruebas que ya tienes."
     },
     {
       "need": "Quiero saber qué pedir a mantenimiento",
-      "result": "START cubre un proceso y hasta diez activos. INDUSTRIAL y FOLLOW UP admiten hasta dos procesos. Recibes un plan para mantenimiento.",
-      "note": "Desplazamiento aparte. Dos semanas desde la visita y la recepción de los documentos. Sin restauraciones."
+      "result": "Tu equipo sabrá qué revisar en cada máquina y qué pedir al proveedor."
     },
     {
       "need": "Voy a entregar una versión de software",
-      "result": "El precio inicial cubre la evaluación de vulnerabilidades de un módulo sencillo, con riesgos y recomendaciones. La prueba de intrusión se presupuesta aparte.",
-      "note": "Un módulo sencillo requiere una semana en un entorno aislado, con autorización escrita."
+      "result": "Reviso tu software y te indico qué fallos conviene corregir primero."
     }
   ],
   "examples": {

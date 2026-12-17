@@ -61,6 +61,7 @@
 {% elif key == 'ot' %}
 <section class="cases">{% include 'case.html' %}
 <div>{% include 'questions.html' %}
-<p><a href="/assets/MKDL_Decisiones_y_Plan.pdf" hreflang="{{ lang }}">{{ t('Decisiones y plan (PDF)','Erabakiak eta plana (PDF)') }}</a></p></div></section>
+<p><a href="/assets/MKDL_Decisiones_y_Plan.pdf" hreflang="{{ lang }}">{{ t('Decisiones y plan (PDF)','Erabakiak eta plana (PDF)') }}</a></p>
+<p><a download href="{{ trial.zip }}">{{ t('Ejemplos para mantenimiento (ZIP de uso interno)', 'Mantentze-lanetarako adibideak (barne-erabilerarako ZIPa)') }}</a></p></div></section>
 {% endif %}
 <p class="status">{{ data.status }}</p>
