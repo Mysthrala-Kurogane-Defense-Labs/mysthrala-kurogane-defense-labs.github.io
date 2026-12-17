@@ -533,7 +533,8 @@ def main(es, eu):
                 if path.name != "404.html":
                     public.add(url)
                     links = [s for s in page.links if s.startswith("mailto:")]
-                    check(links and all(urlsplit(s).path == "mysthrala@" + domain for s in links), url)
+                    recipient = "security" if domain == "mkdl.jp" and path.name == "security-policy.html" else "mysthrala"
+                    check(links and all(urlsplit(s).path == recipient + "@" + domain for s in links), url)
                 if path.name == "index.html":
                     check_home(html, page, parser, domain, service, software)
                 if path.name == "muestra-ot-check.html":

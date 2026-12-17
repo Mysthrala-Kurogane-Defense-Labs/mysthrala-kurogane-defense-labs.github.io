@@ -1,4 +1,4 @@
-Contact: mailto:mysthrala@mkdl.jp
+Contact: mailto:security@mkdl.jp
 Expires: 2027-05-18T00:00:00.000Z
 Preferred-Languages: es
 Canonical: https://mkdl.jp/.well-known/security.txt

@@ -110,7 +110,7 @@
   "scripts/catalog/es/detalle-servicio.html": "3cea8bae8bd596064f47f41def2adca30c67b1b799f7dba5f37460cf4bb2807b",
   "scripts/catalog/es/muestra-respuesta.html": "acdb735b4bd885e43e3fc76d5a8c915d59ec8dd6eecf429e598ccbf1ee6394bd",
   "scripts/catalog/es/privacidad.html": "75e702c163b64689161b192c9f4883ed1437ecedc0031cf645a502dfbdebe454",
-  "scripts/catalog/es/security-policy.html": "6f81575a79f505efd0871a29ef1c5e82a8e2a30eead890657e859baacfe9559d",
+  "scripts/catalog/es/security-policy.html": "f0a368c6f9e0b478e1b6818a5827152c75cd5a1f27c1395511ec679d819dc376",
   "scripts/catalog/eu.json": "8694b5e31b5f95cfaad40e4f840e795be5b8d474e29a552837f9fc919b307555",
   "scripts/catalog/eu/accesibilidad.html": "f553e7ef70d5b1e780e008bc41df0f7248ea1c2c2f8625877a8409f7a98196da",
   "scripts/catalog/eu/aviso-legal.html": "f01c1089e055182b6d9ec7e921e5ceaadf1b28c45582808e12e3b2db851cc76f",
@@ -154,7 +154,7 @@
   "scripts/catalog/weekly-eu.json": "4036e965304301f538c8e4a0ae40326943182d32ebefc779fbd1cccb84c73bd2",
   "scripts/ot_check_case.py": "62507d5a6f62bbc998aa6a3ce408a443b0eaf18830c7f3c3c9216abadcdb025b",
   "scripts/render_complete_sample.py": "e4a3a5b83e003d796bec6d4d2b84e49541bddf59d1b455198c8c114312272526",
-  "security-policy.html": "0c02ca86672dafb2267000e670bb5d05432f1bc052726146256d4dd3cc9405f8",
+  "security-policy.html": "d0168de5ef0417c775ff59922b624e91eed0e9cf453af963b8a079eaf1372bb4",
   "servicios.html": "e4be97d9629ae328c98983e3ec1a27dac0e7d56629ad18dc94336861c501b47e",
   "sitemap.xml": "cf78b657f9a3e2c025acf6c3a4c487cd0100d019dbb6840b821f53898c28ab88",
   "sobre-mkdl.html": "871c5c99ca1ed75df92f0ef3cd6c222ae7121915ca93ab0947b5bfdbecd9d57b"
