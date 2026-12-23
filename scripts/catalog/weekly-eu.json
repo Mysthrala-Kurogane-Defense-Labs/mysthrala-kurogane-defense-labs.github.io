@@ -8,7 +8,7 @@
       "lead": "Erabaki zer argitu nahi duzun. Eskaera zehatz bati erantzuteko, ikusi dokumentuen berrikuspena ere webgunean.",
       "note": [
         "Nola irakurri gida",
-        "2.–6. orriak, OT Check. 7.–9. orriak, softwarea. Proiektuko gutxi gorabeherako prezioak. Idatzizko eskaintzak irismena, taldea, egutegia eta kostua zehaztuko ditu, OTn aparte aurrekontatzen den joan-etorria barne."
+        "2.–6. orriak, Zibersegurtasun industrialaren diagnostikoa. 7.–9. orriak, softwarea. Proiektuko gutxi gorabeherako prezioak. Idatzizko eskaintzak irismena, taldea, egutegia eta kostua zehaztuko ditu, OTn aparte aurrekontatzen den joan-etorria barne."
       ],
       "blocks": [
         [
@@ -71,7 +71,7 @@
       ]
     },
     {
-      "role": "OT Check  /  Zentro bat",
+      "role": "Zibersegurtasun industrialaren diagnostikoa  /  Zentro bat",
       "title": "Nola aukeratu modalitatea",
       "lead": "Bisita egin eta adostutako agiri guztiak jaso ondoren, bi astetan egingo da lehen entrega.",
       "note": [
@@ -115,7 +115,7 @@
       ]
     },
     {
-      "role": "OT Check  /  Mugak",
+      "role": "Zibersegurtasun industrialaren diagnostikoa  /  Mugak",
       "title": "Zer hartzen du eskaintza bakoitzak?",
       "lead": "Makina batek hainbat aktibo izan ditzake. Berezko kudeaketa duen ekipo edo instantzia bakoitza aktibo bat da.",
       "note": [
@@ -181,7 +181,7 @@
       ]
     },
     {
-      "role": "OT Check  /  Fikziozko adibideak",
+      "role": "Zibersegurtasun industrialaren diagnostikoa  /  Fikziozko adibideak",
       "title": "Lantegirako hiru aurrekontu",
       "lead": "BEZa eta joan-etorriak kanpo daude. Asteko zenbatekoak mugarriaren balioa adierazten du, ez kobratzeko data.",
       "note": [
@@ -247,7 +247,7 @@
       ]
     },
     {
-      "role": "OT Check  /  Fikziozko adibidea",
+      "role": "Zibersegurtasun industrialaren diagnostikoa  /  Fikziozko adibidea",
       "title": "Zer falta da ekintza ixteko?",
       "lead": "Parametroak aldatu ondoren makina leheneratu dezakeen jakin nahi du lantegiak. Dokumentatutako kopia bakarra aldaketaren aurrekoa da.",
       "note": [
@@ -291,11 +291,11 @@
       ]
     },
     {
-      "role": "OT Check  /  Kontratazioa",
+      "role": "Zibersegurtasun industrialaren diagnostikoa  /  Kontratazioa",
       "title": "Eskaera egin aurretik",
       "lead": "Eskatu zentroko prezio osoa joan-etorriarekin eta jaso bisitaren baldintzak idatziz.",
       "note": [
-        "OT Check zerbitzuaren mugak",
+        "Diagnostikoaren mugak",
         "Elkarrizketak, agiriak eta adostutako behaketa. Kanpo geratzen dira eskaneatzeak, sartze-probak, aldaketak, leheneratzea, ezarpena, gorabeherei erantzutea, etengabeko jarduna eta ziurtapena."
       ],
       "blocks": [

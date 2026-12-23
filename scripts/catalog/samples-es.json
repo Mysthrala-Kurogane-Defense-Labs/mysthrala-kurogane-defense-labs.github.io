@@ -61,7 +61,7 @@
     }
   },
   "report": {
-    "service": "OT Check",
+    "service": "Diagnóstico de Ciberseguridad Industrial",
     "ref": "M-01",
     "date": "26/10/2026",
     "description": "Resumen de dos páginas y plan editable de cuatro acciones. El ZIP incluye el informe de 15 páginas, matrices y pliegos para proveedores. La carpeta A04 contiene la solicitud de presupuesto en Word y texto.",
@@ -108,7 +108,7 @@
     "pending": ["Borrador sin enviar", "Cobertura incompleta", "Revisión pendiente", "Especificación en borrador"],
     "evidence": ["C01 C03 C04 C05", "C01 C03 C05", "C04 C06", "C03 C05"],
     "immediate": "A02.0 · Del 26 al 30/10, sin esperar presupuesto, comprobar con Informática si la cuenta está habilitada fuera de la ventana autorizada. Si lo está, aplicar el procedimiento vigente con el mantenedor y una alternativa de soporte acordada. Informática reúne los registros de VPN, puesto de salto y cuenta local de todo el periodo disponible, como mínimo desde la última ventana autorizada. Contrastar cada sesión con su ticket y ventana. Documentar resultados y lagunas. Si hubo uso no autorizado, seguir el procedimiento de incidentes de la empresa.",
-    "reviewed_ot_sha256": "45703aecbb36fee3b2ee8a1e88499e9081f7f6584a74b880eb97bac0210f309b"
+    "reviewed_ot_sha256": "17a7d57cfa41a0b973b587dfc93410def3f2cbe2dab2e934a94f9c33e8b51a10"
   },
   "example": {
     "service": "Seguridad de software",

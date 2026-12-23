@@ -11,6 +11,7 @@ ROOT=Path(__file__).resolve().parents[1]
 ASSETS=ROOT/'assets'
 from catalog import ot_content, purchase
 
+SERVICE = ot_content.service_name('es')
 sections = ot_content.chapters(case)
 
 def text_values():
@@ -36,8 +37,8 @@ def block_html(b):
  if t=='table':return '<div class="sample-table" role="region" tabindex="0" aria-label="Tabla: '+esc(b['headers'][0],quote=True)+'"><table role="table"><thead role="rowgroup"><tr role="row">'+''.join('<th scope="col" role="columnheader">'+esc(v)+'</th>' for v in b['headers'])+'</tr></thead><tbody role="rowgroup">'+''.join('<tr role="row">'+''.join('<td role="cell"><span class="cell-label" aria-hidden="true">'+esc(label)+'</span>'+esc(v)+'</td>' for label,v in zip(b['headers'],row))+'</tr>' for row in b['rows'])+'</tbody></table></div>'
  raise ValueError(t)
 
-head='''<!doctype html><html lang="es"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Informe completo de ejemplo OT Check | MKDL</title><meta name="description" content="Caso ficticio completo: decisión para gerencia, proceso, activos, comprobaciones, encargos a proveedores y evidencias legibles."/><meta name="theme-color" content="#ecebea"/><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self' data:; script-src 'none'; connect-src 'self'; base-uri 'self'; form-action 'none';"/><link rel="canonical" href="https://mkdl.jp/muestra-ot-check.html"/><link rel="icon" href="assets/mkdl-icon.svg" type="image/svg+xml"/><link rel="stylesheet" href="assets/site.css?v=20261030-legal-mobile"/><link rel="stylesheet" href="assets/sample.css?v=20261026-lectura"/></head><body><a class="skip-link" href="#contenido">Saltar al contenido</a>'''
-header='''<header class="site-header"><a class="brand" href="index.html" aria-label="MKDL, inicio"><img src="assets/mkdl-logo.svg" alt="Mysthrala Kurogane Defense Labs" width="970" height="214"/></a><nav aria-label="Navegación principal"><a href="index.html#servicio">OT Check</a><a class="nav-contact" href="index.html#contacto">Contacto</a></nav></header>'''
+head=f'''<!doctype html><html lang="es"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Informe completo de ejemplo · {esc(SERVICE)} | MKDL</title><meta name="description" content="Caso ficticio completo: decisión para gerencia, proceso, activos, comprobaciones, encargos a proveedores y evidencias legibles."/><meta name="theme-color" content="#ecebea"/><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self' data:; script-src 'none'; connect-src 'self'; base-uri 'self'; form-action 'none';"/><link rel="canonical" href="https://mkdl.jp/muestra-ot-check.html"/><link rel="icon" href="assets/mkdl-icon.svg" type="image/svg+xml"/><link rel="stylesheet" href="assets/site.css?v=20261030-legal-mobile"/><link rel="stylesheet" href="assets/sample.css?v=20261026-lectura"/></head><body><a class="skip-link" href="#contenido">Saltar al contenido</a>'''
+header=f'''<header class="site-header"><a class="brand" href="index.html" aria-label="MKDL, inicio"><img src="assets/mkdl-logo.svg" alt="Mysthrala Kurogane Defense Labs" width="970" height="214"/></a><nav aria-label="Navegación principal"><a href="index.html#servicio">{esc(SERVICE)}</a><a class="nav-contact" href="index.html#contacto">Contacto</a></nav></header>'''
 footer='''<footer><div class="footer-brand"><img src="assets/mkdl-logo.svg" alt="" width="970" height="214"/></div><nav class="footer-links" aria-label="Información legal"><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a><a href="accesibilidad.html">Accesibilidad</a><a href="security-policy.html">Seguridad</a></nav><p class="copyright">© 2026 Mysthrala Kurogane Defense Labs</p></footer></body></html>'''
 main='<main id="contenido" tabindex="-1" class="sample-report"><h1>'+esc(case.TITLE)+'</h1><p>'+esc(case.VERSION)+'</p><p class="sample-notice">'+esc(case.NOTICE)+'</p><p class="sample-downloads"><a href="assets/MKDL_Ejemplo_Informe_Gerencia.pdf" download>Descargar el informe completo en PDF</a><a href="assets/MKDL_Muestra_Sintetica.zip" download>Descargar la entrega para leer sin conexión</a></p>'
 for s in sections:main+='<section aria-labelledby="'+s['id']+'"><h2 id="'+s['id']+'">'+esc(s['title'])+'</h2>'+''.join(block_html(b) for b in s['blocks'])+'</section>'
@@ -61,7 +62,7 @@ from weasyprint import HTML
 import os
 
 os.environ.setdefault('SOURCE_DATE_EPOCH', '1792969200')
-css = (ROOT / 'scripts/catalog/annex.css').read_text('utf-8')
+css = (ROOT / 'scripts/catalog/annex.css').read_text('utf-8').replace('{service}', SERVICE)
 
 
 def pdf(name, title, body, expected_pages):
@@ -83,8 +84,8 @@ def report(chapters):
                 + ''.join(block_html(b) for b in s['blocks']) for s in chapters))
 
 
-pdf('MKDL_Ejemplo_Informe_Gerencia.pdf', 'OT Check · Caso ficticio completo', report(sections), 15)
-pdf('MKDL_Decisiones_y_Plan.pdf', 'OT Check · Decisión y recursos', report(sections[:2]), 2)
+pdf('MKDL_Ejemplo_Informe_Gerencia.pdf', SERVICE + ' · Caso ficticio completo', report(sections), 15)
+pdf('MKDL_Decisiones_y_Plan.pdf', SERVICE + ' · Decisión y recursos', report(sections[:2]), 2)
 
 # Supplier-facing requests stand alone; internal action tasks stay in the client matrix.
 supplier_fields = ot_content.supplier_requests(case)
@@ -115,7 +116,7 @@ for a in case.actions:
    parts.append(f'<h2>{code} · {esc(owner)}</h2><p>{esc(content)} {esc(status)} '
                 f'Proveedor a consultar: {esc(providers)}.</p>')
  parts.append('</main>')
- pdf(brief_names[a['id']], 'OT Check · Pliego ' + a['id'], ''.join(parts), 2 if a['id']=='A01' else 1)
+ pdf(brief_names[a['id']], SERVICE + ' · Pliego ' + a['id'], ''.join(parts), 2 if a['id']=='A01' else 1)
 
 import pypdfium2
 from PIL import Image
@@ -163,7 +164,7 @@ with zipfile.ZipFile(ASSETS/'MKDL_Muestra_Sintetica.zip','w') as z:
  forms='<p>A04 · Para pedir presupuesto al mantenedor, rellena el modelo en <a href="assets/MKDL-A04-ES.docx">Word (DOCX)</a> o <a href="assets/MKDL-A04-ES.txt">texto (TXT)</a>.</p>'
  forms+='<p>Adapta el pliego para pedir oferta. Adjunta el catálogo del proveedor con A01. <a href="assets/MKDL-A01-ES.docx">A01 · Copias (DOCX)</a> · <a href="assets/MKDL-A01-ES.txt">A01 (TXT)</a> · <a href="assets/MKDL-A02-ES.docx">A02 · Soporte (DOCX)</a> · <a href="assets/MKDL-A02-ES.txt">A02 (TXT)</a>.</p>'
  add_file('muestra-ot-check.html',offline.replace('</h1>','</h1>'+forms,1))
- add_file('LEEME.txt','MKDL OT Check: ejemplo ficticio\n\nAbre muestra-ot-check.html o assets/MKDL_Ejemplo_Informe_Gerencia.pdf. Incluyen decisiones, proceso, catálogo por activo, plan, seguimiento y quince fichas legibles. Las dos primeras páginas del PDF resumen la decisión y los recursos. No necesitan Internet.\n\nConserva assets junto al HTML. Las tablas CSV se importan con punto y coma y UTF-8. Para A01, comparte MKDL_Encargo_A01.zip: contiene MKDL_Pliego_A01.pdf junto con MKDL_Catalogo_Proveedor.csv. No envíes A01 como PDF suelto. A02 y A04 son pliegos autónomos. El catálogo interno conserva trazabilidad al informe; la copia de proveedor elimina referencias internas no necesarias para presupuestar.\n\nEn MKDL-Seguimiento-ES.csv usa una fila por acción, proceso y proveedor. Si hay varios objetos, abre una fila por objeto e indica el activo y el ID del catálogo. Así puedes aceptar OR08 y dejar OR09 pendiente para el mismo proveedor. Distingue la evidencia exigida para cerrar cada fila de la que has recibido. Anota la fecha de revisión acordada. Si queda algo pendiente, fija en la última columna cuándo lo comprobará el taller. Esa fecha es interna y no añade otra revisión de MKDL. MKDL-A01-10S-ES.csv muestra otro caso ficticio en la semana 10 de INDUSTRIAL. Aceptar la copia de un proveedor deja pendiente la del otro.\n\nCaso inventado. No se ha realizado una visita, cambio, seguimiento o restauración real.\n')
+ add_file('LEEME.txt','MKDL · ' + SERVICE + ' · ejemplo ficticio\n\nAbre muestra-ot-check.html o assets/MKDL_Ejemplo_Informe_Gerencia.pdf. Incluyen decisiones, proceso, catálogo por activo, plan, seguimiento y quince fichas legibles. Las dos primeras páginas del PDF resumen la decisión y los recursos. No necesitan Internet.\n\nConserva assets junto al HTML. Las tablas CSV se importan con punto y coma y UTF-8. Para A01, comparte MKDL_Encargo_A01.zip: contiene MKDL_Pliego_A01.pdf junto con MKDL_Catalogo_Proveedor.csv. No envíes A01 como PDF suelto. A02 y A04 son pliegos autónomos. El catálogo interno conserva trazabilidad al informe; la copia de proveedor elimina referencias internas no necesarias para presupuestar.\n\nEn MKDL-Seguimiento-ES.csv usa una fila por acción, proceso y proveedor. Si hay varios objetos, abre una fila por objeto e indica el activo y el ID del catálogo. Así puedes aceptar OR08 y dejar OR09 pendiente para el mismo proveedor. Distingue la evidencia exigida para cerrar cada fila de la que has recibido. Anota la fecha de revisión acordada. Si queda algo pendiente, fija en la última columna cuándo lo comprobará el taller. Esa fecha es interna y no añade otra revisión de MKDL. MKDL-A01-10S-ES.csv muestra otro caso ficticio en la semana 10 de INDUSTRIAL. Aceptar la copia de un proveedor deja pendiente la del otro.\n\nCaso inventado. No se ha realizado una visita, cambio, seguimiento o restauración real.\n')
  for name,data in ot_content.offline_styles(ASSETS):add_file('assets/'+name,data)
  for name in ['sample.css','mkdl-logo.svg','mkdl-icon.svg','MKDL_Ejemplo_Informe_Gerencia.pdf','MKDL_Decisiones_y_Plan.pdf',*brief_names.values(),*csv_labels,'MKDL_Encargo_A01.zip']:add_file('assets/'+name,(ASSETS/name).read_bytes())
 print('Generado el ejemplo ficticio: catálogo por activo, quince fichas, cinco comprobaciones y cuatro acciones ordenadas.')

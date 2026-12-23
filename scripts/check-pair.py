@@ -471,11 +471,11 @@ def check_ot_pair(es, eu, parser):
                     check(offline.read(name) == (assets / name.removeprefix("assets/")).read_bytes(), f"Stale {name}")
 
 
-def check_home(html, page, parser, domain, service, software):
+def check_home(html, page, parser, domain, service, software, diagnosis):
     spanish = domain == "mkdl.jp"
     language = "ES" if spanish else "EU"
-    titles = (("Revisión documental", "OT Check", "Pruebas de seguridad de software") if spanish else
-              ("Dokumentuen berrikuspena", "OT Check", "Softwarearen segurtasun-probak"))
+    titles = (("Revisión documental", "Diagnóstico de Ciberseguridad Industrial", "Pruebas de seguridad de software") if spanish else
+              ("Dokumentuen berrikuspena", "Zibersegurtasun industrialaren diagnostikoa", "Softwarearen segurtasun-probak"))
     more = "Ver más" if spanish else "Gehiago ikusi"
     catalog = "/servicios.html" if spanish else "/zerbitzuak.html"
     check(catalog in page.links, f"{domain}: keep the full price list accessible from home")
@@ -486,6 +486,7 @@ def check_home(html, page, parser, domain, service, software):
     targets = [f"/{slug}.html" for slug in (service, "ot-check", software)]
     check(choices.links == targets, f"{domain}: one link per service on the home page")
     check("€" not in html and "download" not in block, f"{domain}: keep prices and downloads off the cards")
+    check(f'id="result-ot">{diagnosis}</p>' in block, f"{domain}: missing diagnosis description on home")
     for href, title in zip(targets, titles, strict=True):
         card = block.partition(f'href="{href}"')[2].partition('</a>')[0]
         check(title in card and more in card, f"{domain}: check service title and action for {href}")
@@ -504,6 +505,10 @@ def main(es, eu):
         sites = {domain: root / target for domain, root in roots.items()}
         pages = {}
         for domain, folder in sites.items():
+            lang = "es" if domain == "mkdl.jp" else "eu"
+            source = json.loads((es / "scripts/catalog" / f"{lang}.json").read_text(encoding="utf-8"))
+            name, diagnosis, _ = source["groups"][1]
+            check(source["cards"]["ot"][0] == name, f"{domain}: inconsistent social card title")
             service = "documentacion" if domain == "mkdl.jp" else "dokumentazioa"
             tax = " € + IVA" if domain == "mkdl.jp" else " € + BEZa"
             software = "pruebas-software" if domain == "mkdl.jp" else "segurtasun-probak"
@@ -536,7 +541,11 @@ def main(es, eu):
                     recipient = "security" if path.name == "security-policy.html" else "mysthrala"
                     check(links and all(urlsplit(s).path == recipient + "@" + domain for s in links), url)
                 if path.name == "index.html":
-                    check_home(html, page, parser, domain, service, software)
+                    check_home(html, page, parser, domain, service, software, diagnosis)
+                if path.name in ("servicios.html", "zerbitzuak.html"):
+                    listing = main.partition('<section id="ot"')[2].partition('</section>')[0]
+                    check(f'href="/ot-check.html"><span>{name}</span>' in listing and diagnosis in listing,
+                          f"{url}: check diagnosis title, link and description")
                 if path.name == "muestra-ot-check.html":
                     chapters = html.split('<details class="chapter">')[1:]
                     check(len(chapters) == 12, f"{url}: expected eleven chapters and the appendices")
@@ -551,6 +560,15 @@ def main(es, eu):
                                 "/muestra-ot-check.html#a04"}
                     check(lead_time in html and examples <= set(page.links), f"{url}: check example timing and links")
                 if path.name == "ot-check.html":
+                    cta = "Consultar el diagnóstico" if lang == "es" else "Galdetu diagnostikoari buruz"
+                    for part in (f"<title>{name} | MKDL</title>", f"<h1>{name}</h1>",
+                                 f'<p class="lead">{diagnosis}</p>', f'href="#contacto">{cta}</a>',
+                                 f'name="description" content="{diagnosis}"',
+                                 f'property="og:title" content="{name} | MKDL"',
+                                 f'property="og:description" content="{diagnosis}"'):
+                        check(part in html, f"{url}: missing {part}")
+                    check(any(f"subject=MKDL | {name} | " in unquote(link) for link in links),
+                          f"{url}: check consultation subject")
                     for anchor, sku in (("start", "start"), ("industrial", "industrial"), ("follow-up", "follow")):
                         row = html.partition(f'id="{anchor}"')[2].partition("</article>")[0]
                         amount = f"{prices[sku]:,}".replace(",", ".") + tax

@@ -16,7 +16,7 @@
 <meta property="og:title" content="{{ title }} | MKDL">
 <meta property="og:description" content="{{ desc }}">
 <meta property="og:image" content="{{ base }}/assets/mkdl-{{ image }}.png?v={{ revision }}">
-<meta property="og:image:alt" content="MKDL · {{ data.cards[image][1]|join(' ') }}">
+<meta property="og:image:alt" content="MKDL · {% if image == 'ot' %}{{ names.ot }} · {% endif %}{{ data.cards[image][1]|join(' ') }}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">

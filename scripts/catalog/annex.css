@@ -3,7 +3,7 @@
 @page {
   size: A4; margin: 24mm 16mm 18mm;
   @top-left { content: element(brand); }
-  @top-right { content: "OT Check    /    M-01"; font: bold 10pt Barlow; color: #5030a4 }
+  @top-right { content: "{service}    /    M-01"; font: bold 10pt Barlow; color: #5030a4 }
   @bottom-left { content: "MKDL    /    Ejemplo ficticio    /    26.10.2026"; font: 9pt Barlow; color: #47445b }
   @bottom-right { content: counter(page) "  /  " counter(pages); font: bold 10pt Barlow; color: #5030a4 }
 }

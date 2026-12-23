@@ -61,7 +61,7 @@
     }
   },
   "report": {
-    "service": "OT Check",
+    "service": "Zibersegurtasun industrialaren diagnostikoa",
     "ref": "M-01",
     "date": "2026/10/26",
     "description": "Bi orrialdeko laburpena, lau ekintzako plan editagarria eta 15 orrialdeko txostena euskaraz daude. Paketeak hiru baldintza-agiriak, matrizeak, froga-fitxak eta jarraipenaren adibidea ere badakartza. A04 karpetan aurrekontua eskatzeko eredua dago, Word formatuan eta testu arruntean.",
@@ -108,7 +108,7 @@
     "pending": ["Zirriborroa bidali gabe", "Estaldura osatu gabe", "Berrikusteko", "Agiriaren zirriborroa"],
     "evidence": ["C01 C03 C04 C05", "C01 C03 C05", "C04 C06", "C03 C05"],
     "immediate": "A02.0 · Urriaren 26tik 30era, aurrekontuaren zain egon gabe, egiaztatu Informatikarekin kontua baimendutako tartetik kanpo gaituta dagoen. Hala bada, aplikatu indarreko prozedura mantentze-zerbitzuarekin, ordezko laguntza adostuta. Informatikak VPNaren, tarteko ekipoaren eta tokiko kontuaren erregistroak bilduko ditu, eskura dagoen aldi osokoak, gutxienez baimendutako azken tartetik aurrera. Alderatu saio bakoitza bere tiketarekin eta tartearekin. Jaso emaitza eta hutsuneak. Baimenik gabeko erabilerarik izan bada, jarraitu enpresaren gorabeheretarako prozedurari.",
-    "reviewed_ot_sha256": "45703aecbb36fee3b2ee8a1e88499e9081f7f6584a74b880eb97bac0210f309b"
+    "reviewed_ot_sha256": "17a7d57cfa41a0b973b587dfc93410def3f2cbe2dab2e934a94f9c33e8b51a10"
   },
   "example": {
     "service": "Softwarearen segurtasuna",

@@ -29,7 +29,7 @@
 {% for service in services %}
 <a class="option" href="{{ urls[service.key] }}" aria-labelledby="title-{{ service.key }} more-{{ service.key }}" aria-describedby="result-{{ service.key }}">
 {{ service_icon(service.key) }}
-<h3 id="title-{{ service.key }}">{{ service.label }}</h3>
+<h3 id="title-{{ service.key }}">{{ service.title }}</h3>
 <p class="outcome" id="result-{{ service.key }}">{{ service.result }}</p>
 <span class="option-more" id="more-{{ service.key }}">{{ t('Ver más', 'Gehiago ikusi') }} <span aria-hidden="true">→</span></span>
 </a>
@@ -38,7 +38,7 @@
 </section>
 {% include 'case.html' %}
 <section class="examples">
-<h2>{{ t('OT Check en el taller','OT Check lantegian') }}</h2>
+<h2>{{ t('El diagnóstico en el taller','Diagnostikoa lantegian') }}</h2>
 <p>{{ t('Tres ejemplos ficticios de lo que puedes pedir en una revisión.','Asmatutako hiru kasu hauetan ikus dezakezu zer aztertzen dudan eta zer geratzen den enkargutik kanpo.') }}</p>
 <div class="questions">{% include 'questions.html' %}</div></section>
 {% include 'bio.html' %}

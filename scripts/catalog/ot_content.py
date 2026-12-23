@@ -1,6 +1,13 @@
 """Common OT report structure. The identifiers also serve as stable links in both languages."""
 
+import json
 from html import escape as esc
+from pathlib import Path
+
+
+def service_name(lang):
+    source = Path(__file__).with_name(f"{lang}.json")
+    return json.loads(source.read_text("utf-8"))["groups"][1][0]
 
 
 def industrial_followup(lang):
@@ -81,7 +88,7 @@ def chapters(case, t=str):
             ),
             p(
                 t(
-                    "A02.0 es un paso propuesto al cliente del 26 al 30/10/2026, no iniciado, sin esperar presupuesto: confirmar habilitación y revisar los registros conservados de VPN, puesto de salto y cuenta local de todo el periodo disponible, como mínimo desde la última ventana autorizada, contrastando cada sesión con su ticket y ventana; si procede, aplicar el procedimiento vigente con soporte alternativo acordado. Un uso no autorizado se deriva al procedimiento de incidentes de la empresa, fuera de OT Check. El resto de A02 puede seguir después de conservar el paquete. La asignación es propuesta: gerencia debe designar una persona por rol. A03 puede avanzar en paralelo con A01 y A02. Si sólo se dispone de una franja de trabajo, se prepara la respuesta con plazo sin prometer que las mejoras estén terminadas."
+                    "A02.0 es un paso propuesto al cliente del 26 al 30/10/2026, no iniciado, sin esperar presupuesto: confirmar habilitación y revisar los registros conservados de VPN, puesto de salto y cuenta local de todo el periodo disponible, como mínimo desde la última ventana autorizada, contrastando cada sesión con su ticket y ventana; si procede, aplicar el procedimiento vigente con soporte alternativo acordado. Un uso no autorizado se deriva al procedimiento de incidentes de la empresa, fuera del diagnóstico. El resto de A02 puede seguir después de conservar el paquete. La asignación es propuesta: gerencia debe designar una persona por rol. A03 puede avanzar en paralelo con A01 y A02. Si sólo se dispone de una franja de trabajo, se prepara la respuesta con plazo sin prometer que las mejoras estén terminadas."
                 )
             ),
         ],
@@ -386,7 +393,7 @@ def supplier_requests(case):
             ("Destinatario", case.supplier_repartition("A02")),
             (
                 "Trabajo solicitado",
-                "Paso propuesto al cliente del 26 al 30/10/2026, no iniciado y sin esperar al presupuesto: informática debe confirmar si la habilitación que muestra la exportación de cuentas corresponde a una ventana autorizada y pedir los registros conservados de VPN, puesto de salto y cuenta local de todo el periodo disponible, como mínimo desde la última ventana autorizada, contrastando cada sesión con su ticket y ventana para comprobar uso fuera de ventana sin presumir intrusión. Ante uso no autorizado, aplicar el procedimiento de incidentes de la empresa, fuera de OT Check. Al proveedor se solicita acordar de inmediato la alternativa de soporte para aplicar el procedimiento por ticket y ventana si procede. Cada proveedor cotiza sólo su parte: el proveedor informático cubre identidades remotas y puesto de salto; el mantenedor CNC confirma identidad técnica, necesidad y compatibilidad del acceso a máquina. No se duplica la conservación de configuración solicitada en A01. Conciliar técnico, identidad VPN, puesto de salto, acceso a ingeniería y cuenta local; documentar autorización, ventana y registro de cierre. Separar este paso inmediato del resto de cambios presupuestados.",
+                "Paso propuesto al cliente del 26 al 30/10/2026, no iniciado y sin esperar al presupuesto: informática debe confirmar si la habilitación que muestra la exportación de cuentas corresponde a una ventana autorizada y pedir los registros conservados de VPN, puesto de salto y cuenta local de todo el periodo disponible, como mínimo desde la última ventana autorizada, contrastando cada sesión con su ticket y ventana para comprobar uso fuera de ventana sin presumir intrusión. Ante uso no autorizado, aplicar el procedimiento de incidentes de la empresa, fuera del diagnóstico. Al proveedor se solicita acordar de inmediato la alternativa de soporte para aplicar el procedimiento por ticket y ventana si procede. Cada proveedor cotiza sólo su parte: el proveedor informático cubre identidades remotas y puesto de salto; el mantenedor CNC confirma identidad técnica, necesidad y compatibilidad del acceso a máquina. No se duplica la conservación de configuración solicitada en A01. Conciliar técnico, identidad VPN, puesto de salto, acceso a ingeniería y cuenta local; documentar autorización, ventana y registro de cierre. Separar este paso inmediato del resto de cambios presupuestados.",
             ),
             (
                 "Punto de partida disponible",

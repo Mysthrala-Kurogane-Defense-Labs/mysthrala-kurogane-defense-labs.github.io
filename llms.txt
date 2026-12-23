@@ -7,7 +7,7 @@ Acepto consultas y solicitudes de presupuesto. Confirmo cada encargo por escrito
 - [Inicio](https://mkdl.jp/)
 - [Servicios y precios](https://mkdl.jp/servicios.html)
 - [Revisión documental](https://mkdl.jp/documentacion.html)
-- [OT Check](https://mkdl.jp/ot-check.html)
+- [Diagnóstico de Ciberseguridad Industrial](https://mkdl.jp/ot-check.html)
 - [Pruebas de software](https://mkdl.jp/pruebas-software.html)
 - [Blog](https://mkdl.jp/blog.html)
 - [Sobre MKDL](https://mkdl.jp/sobre-mkdl.html)
@@ -32,9 +32,9 @@ Preparo una respuesta editable para tu cliente y un informe para dirección con 
 
 El precio final depende de las preguntas y del plazo. El desplazamiento está incluido en ocho municipios de Debabarrena.
 
-## OT Check
+## Diagnóstico de Ciberseguridad Industrial
 
-Revisamos uno o dos procesos según la modalidad. El plan indica qué pedir a cada proveedor, quién puede ocuparse y cómo dar cada medida por cerrada.
+Identificamos riesgos de ciberseguridad en planta y priorizamos medidas para reducir el riesgo de paradas. Recibe un plan de actuación con responsables y evidencias para verificar cada medida.
 
 - START · 1.950 € + IVA · 2 semanas · Un proceso, hasta 10 activos, 2 segmentos de red, 2 vías de acceso remoto y 2 proveedores críticos. Incluye informe inicial y reunión de entrega.
 - INDUSTRIAL · 3.450 € + IVA · 2 semanas + 1 revisión · Hasta 2 procesos, 30 activos, 4 segmentos de red, 4 vías de acceso remoto y 3 proveedores críticos. Revisión remota 10 semanas después de la entrega.
@@ -59,7 +59,7 @@ Pruebas sobre una versión concreta, en un entorno aislado y con autorización e
 
 - [Informe interno para gerencia · PDF](https://mkdl.jp/assets/ejemplo-informe-respaldo.pdf) · [Paquete completo con informe interno para el taller · ZIP](https://mkdl.jp/assets/MKDL-RD-ES.zip)
 - [Borrador para el comprador pendiente de revisión de gerencia · DOCX](https://mkdl.jp/assets/ejemplo-respuesta-editable.docx)
-- [OT Check · Resumen y plan · PDF](https://mkdl.jp/assets/MKDL-OT-ES.pdf) · [OT Check con anexos · ZIP](https://mkdl.jp/assets/MKDL-OT-ES.zip)
+- [Diagnóstico de Ciberseguridad Industrial · Resumen y plan · PDF](https://mkdl.jp/assets/MKDL-OT-ES.pdf) · [Diagnóstico de Ciberseguridad Industrial con anexos · ZIP](https://mkdl.jp/assets/MKDL-OT-ES.zip)
 - [Informe de software · PDF](https://mkdl.jp/assets/MKDL-SW-ES.pdf) · [Software con registro y adenda opcional · ZIP](https://mkdl.jp/assets/MKDL-SW-ES.zip)
 
 [A01 · Pliego y catálogo (ZIP)](https://mkdl.jp/assets/MKDL_Encargo_A01.zip)
@@ -80,8 +80,8 @@ Pruebas sobre una versión concreta, en un entorno aislado y con autorización e
 [Cobertura de dos módulos](https://mkdl.jp/assets/MKDL-SW-ES-002.pdf)
 [Adenda de los dos módulos · C-02](https://mkdl.jp/assets/MKDL-SW-ES-002-V1.pdf)
 [EJ-SW-002 · Registro de los dos módulos (CSV)](https://mkdl.jp/assets/MKDL-SW-ES-002.csv)
-[OT Check · PDF](https://mkdl.jp/assets/MKDL_Ejemplo_Informe_Gerencia.pdf)
-[OT Check · HTML](https://mkdl.jp/muestra-ot-check.html)
+[Diagnóstico de Ciberseguridad Industrial · PDF](https://mkdl.jp/assets/MKDL_Ejemplo_Informe_Gerencia.pdf)
+[Diagnóstico de Ciberseguridad Industrial · HTML](https://mkdl.jp/muestra-ot-check.html)
 [Privacidad](https://mkdl.jp/privacidad.html)
 [Seguridad](https://mkdl.jp/security-policy.html)
 [Mapa del sitio](https://mkdl.jp/sitemap.xml)

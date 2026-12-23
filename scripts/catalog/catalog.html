@@ -9,7 +9,7 @@
 </nav>
 {% else %}
 <div class="actions">
-<a class="btn" href="#contacto">{{ t('Consultar este servicio','Galdetu zerbitzu honi buruz') }}</a>
+<a class="btn" href="#contacto">{{ t('Consultar el diagnóstico','Galdetu diagnostikoari buruz') if key == 'ot' else t('Consultar este servicio','Galdetu zerbitzu honi buruz') }}</a>
 <a href="{{ urls[current.sample] }}">{{ t('Ver un ejemplo','Ikusi adibide bat') }} →</a>
 </div>
 {% endif %}
@@ -20,8 +20,9 @@
 <div class="listing-head">
 {{ service_icon(s.key) }}
 <h2 id="{{ s.anchor }}-titulo"><a href="{{ urls[s.key] }}"><span>{{ s.title }}</span>
-<span class="open-label"><span id="open-{{ s.key }}">{{ t('Ver servicio', 'Ikusi zerbitzua') }}</span> <span aria-hidden="true">→</span></span></a></h2>
+<span class="open-label"><span id="open-{{ s.key }}">{{ t('Ver diagnóstico', 'Ikusi diagnostikoa') if s.key == 'ot' else t('Ver servicio', 'Ikusi zerbitzua') }}</span> <span aria-hidden="true">→</span></span></a></h2>
 </div>
+{% if s.key == 'ot' %}<p>{{ s.lead }}</p>{% endif %}
 {% else %}
 <h2 id="ot-check-titulo">{{ t('Precio y plazo' if s.key == 'documents' else 'Precios y plazos','Prezioa eta epea' if s.key == 'documents' else 'Prezioak eta epeak') }}</h2>
 {% endif %}
@@ -69,7 +70,7 @@
 · <a href="{{ urls.response }}#plazo">{{ t('¿Vence en 30 días? Planifica la respuesta', '30 eguneko epea duzu? Antolatu erantzuna') }}</a></p>
 </details>
 <details><summary>{{ t('¿Qué hago si me piden demostrar la recuperación?', 'Zer egin leheneratzea frogatu behar badut?') }}</summary>
-<p>{{ t('Busca primero el acta de esa máquina y confirma qué datos, plazo y acta aceptará. La revisión documental y OT Check no ejecutan esa prueba.', 'Bilatu lehenik makina horren probaren akta eta zehaztu zer datu, epe eta akta onartuko dituen. Ez dokumentuen berrikuspenak ez OT Check zerbitzuak ez dute proba hori egiten.') }}
+<p>{{ t('Busca primero el acta de esa máquina y confirma qué datos, plazo y acta aceptará. La revisión documental y el diagnóstico no ejecutan esa prueba.', 'Bilatu lehenik makina horren probaren akta eta zehaztu zer datu, epe eta akta onartuko dituen. Ez dokumentuen berrikuspenak ez diagnostikoak ez dute proba hori egiten.') }}
 {{ t('Si necesitas una prueba nueva, pide primero oferta al mantenedor.', 'Proba berria behar baduzu, eskatu lehenik eskaintza mantentzaileari.') }}
 <a href="{{ urls.report }}#a04">{{ t('Modelo para pedir precio y fecha al mantenedor (A04)','Mantentzaileari prezioa eta data eskatzeko eredua (A04)') }} →</a>
  · <a download href="{{ trial.decision }}">{{ t('Ficha de decisión para socios (DOCX)', 'Bazkideentzako erabaki-fitxa (DOCX)') }}</a></p>

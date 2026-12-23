@@ -10,7 +10,7 @@
         ["Zerbitzuen irismena", [
           ["Zerbitzua", "Entregagaiak", "Mugak"],
           ["Dokumentuen berrikuspena", "Bezeroarentzako zirriborroa eta frogen barne-txostena.", "Lantegiak baimentzen du bidalketa. Bezeroak erabakitzen du erantzuna onartu ala ez."],
-          ["OT Check", "Lehentasunen araberako plana eta hornitzaileentzako enkarguak.", "Esku-hartzeak eta leheneratze-probak aparte kontratatzen dira."],
+          ["Zibersegurtasun industrialaren diagnostikoa", "Lehentasunen araberako plana eta hornitzaileentzako enkarguak.", "Esku-hartzeak eta leheneratze-probak aparte kontratatzen dira."],
           ["Software-probak", "Adostutako bertsioaren eta moduluen txostenak.", "Ingurune isolatua eta idatzizko baimena. Produkzioa eta ziurtapena kanpo geratzen dira."]
         ]],
         ["Eskaera egin aurretik zer eska dezakezu?", "Eskatu aurrekontu itxia, irismena, zenbatekoa, joan-etorria, datak eta hizkuntzak adierazita. Eskatu kontratua, konfidentzialtasun-hitzarmena eta, hala badagokio, datuak tratatzeko eranskina."],
@@ -32,8 +32,8 @@
       ]
     ],
     [
-      "OT Check",
-      "Modalitatearen arabera, lantegiko prozesu bat edo bi aztertuko ditugu. Planak jasoko du hornitzaile bakoitzari zer eskatu, nork har dezakeen ardura eta nola egiaztatu lana amaitu dela.",
+      "Zibersegurtasun industrialaren diagnostikoa",
+      "Plantako zibersegurtasun-arriskuak identifikatzen ditugu, eta geldialdien arriskua murrizteko neurriak lehenesten. Jarduketa-plan bat jasoko duzu, neurri bakoitza egiaztatzeko arduradunekin eta frogekin.",
       [
         [
           "START",
@@ -114,7 +114,7 @@
       ],
       [
         "Zer geratzen da kanpoan?",
-        "OT Check zerbitzuan ez dugu eskaneatzerik, sartze-probarik, aldaketarik edo leheneratzerik egiten. Ez ditu barne hartzen ziurtapena, gorabeheren kudeaketa edo etengabeko laguntza."
+        "Diagnostikoan ez dugu eskaneatzerik, sartze-probarik, aldaketarik edo leheneratzerik egiten. Ez ditu barne hartzen ziurtapena, gorabeheren kudeaketa edo etengabeko laguntza."
       ],
       [
         "Ekoizpen-lerroak martxan jarrai dezake?",
@@ -161,15 +161,15 @@
   "cases": [
     [
       "Hainbat hornitzaile sartzen dira ekipamenduetara",
-      "Simulazio honetan, mantentze-lanetako eta informatikako arloek sarbideei buruzko informazioaren zati bana dute, baina ez dute esku-hartze bakoitza nork baimentzen duen jasotzen duen zerrenda partekaturik. OT Check zerbitzuak prozesuaren dokumentazioa eta elkarrizketak alderatzen ditu. Sarbideen zerrenda, argitu beharreko baieztapenak eta arduradun-proposamenak ematen ditu, zer berrikuspen eskatu erabakitzeko. Ez du sarbiderik kentzen edo aldatzen."
+      "Simulazio honetan, mantentze-lanetako eta informatikako arloek sarbideei buruzko informazioaren zati bana dute, baina ez dute esku-hartze bakoitza nork baimentzen duen jasotzen duen zerrenda partekaturik. Diagnostikoak prozesuaren dokumentazioa eta elkarrizketak alderatzen ditu. Sarbideen zerrenda, argitu beharreko baieztapenak eta arduradun-proposamenak ematen ditu, zer berrikuspen eskatu erabakitzeko. Ez du sarbiderik kentzen edo aldatzen."
     ],
     [
       "Kopiak daude, baina zer berreskura daitekeen egiaztatu gabe dago",
-      "Simulazio honetan programen kopiak daude eta aurretik proba bat egin zela adierazten da, baina ez da haren erregistrorik aurkitzen. OT Check zerbitzuak ezagutzen den estaldura, falta dena eta hori nork argitu dezakeen dokumentatzen du. Beste proba bat prestatzea komeni den eta zer baldintzatan erabakitzeko balio du. Azterketak ez du proba hori egiten, ezta berreskuratze-denborarik egiaztatzen ere."
+      "Simulazio honetan programen kopiak daude eta aurretik proba bat egin zela adierazten da, baina ez da haren erregistrorik aurkitzen. Diagnostikoak ezagutzen den estaldura, falta dena eta hori nork argitu dezakeen dokumentatzen du. Beste proba bat prestatzea komeni den eta zer baldintzatan erabakitzeko balio du. Azterketak ez du proba hori egiten, ezta berreskuratze-denborarik egiaztatzen ere."
     ],
     [
       "Erosle batek segurtasunari buruzko informazioa eskatzen du",
-      "Simulazio honetan, prozesu bati buruzko erantzunak hainbat arloren esku daude eta batzuek ez dute dokumentu-euskarririk. OT Check zerbitzuak irismenean sartutako galderak eskuragarri dauden ebidentziekin eta erantzuteke dauden galderekin lotzen ditu. Zer erantzun daitekeen eta aurretik zer baliozkotu behar den erabakitzen laguntzen du. Ez du homologazioa bermatzen, eta ez du berez enpresa-galdetegi oso bat barne hartzen."
+      "Simulazio honetan, prozesu bati buruzko erantzunak hainbat arloren esku daude eta batzuek ez dute dokumentu-euskarririk. Diagnostikoak irismenean sartutako galderak eskuragarri dauden ebidentziekin eta erantzuteke dauden galderekin lotzen ditu. Zer erantzun daitekeen eta aurretik zer baliozkotu behar den erabakitzen laguntzen du. Ez du homologazioa bermatzen, eta ez du berez enpresa-galdetegi oso bat barne hartzen."
     ]
   ],
   "status": "Kontsultak eta aurrekontu-eskaerak onartzen ditut. Enkargu bakoitza idatziz baieztatzen dut, irismena, lana egiteko aukera eta estaldura profesionala kontuan hartuta. Kontratatu aurretik adostuko dugu zer hizkuntzatan egingo ditugun bisita, bilera eta txostenak.",
@@ -196,7 +196,7 @@
       ]
     ],
     "ot": [
-      "OT Check",
+      "Zibersegurtasun industrialaren diagnostikoa",
       [
         "Azken aldaketa jasotzen",
         "al du kopiak?"
@@ -231,9 +231,7 @@
     {
       "result": "Bezeroaren galdetegiari erantzuten lagunduko dizut, dituzun frogak erabilita."
     },
-    {
-      "result": "Zure taldeak jakingo du makina bakoitzean zer aztertu eta hornitzaileari zer eskatu."
-    },
+    {},
     {
       "result": "Softwarea aztertu eta lehenik zer akats zuzendu komeni den esango dizut."
     }

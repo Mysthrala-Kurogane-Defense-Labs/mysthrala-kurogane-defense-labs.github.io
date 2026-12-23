@@ -8,7 +8,7 @@
       "lead": "Elige la decisión que necesitas tomar. Para responder a una petición concreta, consulta también la revisión documental en la web.",
       "note": [
         "Cómo leer esta guía",
-        "Páginas 2–6, OT Check. Páginas 7–9, software. Precios orientativos por proyecto. La oferta escrita confirma alcance, equipo, calendario y coste, incluido el desplazamiento que se cotiza aparte en OT."
+        "Páginas 2–6, Diagnóstico de Ciberseguridad Industrial. Páginas 7–9, software. Precios orientativos por proyecto. La oferta escrita confirma alcance, equipo, calendario y coste, incluido el desplazamiento que se cotiza aparte en OT."
       ],
       "blocks": [
         [
@@ -71,7 +71,7 @@
       ]
     },
     {
-      "role": "OT Check  /  Un centro",
+      "role": "Diagnóstico de Ciberseguridad Industrial  /  Un centro",
       "title": "Cómo elegir la modalidad",
       "lead": "La primera entrega llega en dos semanas desde la visita y la recepción de todos los documentos acordados.",
       "note": [
@@ -115,7 +115,7 @@
       ]
     },
     {
-      "role": "OT Check  /  Límites",
+      "role": "Diagnóstico de Ciberseguridad Industrial  /  Límites",
       "title": "Qué cubre cada oferta",
       "lead": "Una máquina puede incluir varios activos. Contamos como activo cada equipo o instancia con gestión propia.",
       "note": [
@@ -181,7 +181,7 @@
       ]
     },
     {
-      "role": "OT Check  /  Ejemplos ficticios",
+      "role": "Diagnóstico de Ciberseguridad Industrial  /  Ejemplos ficticios",
       "title": "Tres presupuestos de planta",
       "lead": "Ejemplos sin IVA ni desplazamientos. Cada fila semanal expresa el valor de un hito, no una fecha de cobro.",
       "note": [
@@ -247,7 +247,7 @@
       ]
     },
     {
-      "role": "OT Check  /  Ejemplo ficticio",
+      "role": "Diagnóstico de Ciberseguridad Industrial  /  Ejemplo ficticio",
       "title": "Qué falta para cerrar una acción",
       "lead": "El taller necesita decidir si puede recuperar una máquina tras cambiar los parámetros. La única copia documentada es anterior al cambio.",
       "note": [
@@ -291,11 +291,11 @@
       ]
     },
     {
-      "role": "OT Check  /  Contratación",
+      "role": "Diagnóstico de Ciberseguridad Industrial  /  Contratación",
       "title": "Antes de dar la orden",
       "lead": "Pide un importe total por centro con viaje incluido y deja por escrito las condiciones de la visita.",
       "note": [
-        "Límites de OT Check",
+        "Límites del diagnóstico",
         "Entrevistas, documentos y observación acordada. Se excluyen escaneos, intrusión, cambios, restauración, implantación, respuesta a incidentes, operación permanente y certificación."
       ],
       "blocks": [

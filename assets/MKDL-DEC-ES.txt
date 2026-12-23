@@ -8,7 +8,7 @@ Criterio  [tiempo máximo, validación y contenido exigido al acta]
 Evidencia existente  [referencia y fecha del acta, alcance y carencias]
 Respuesta del comprador  [acta presentada, aceptación, rechazo o pendiente, fecha y referencia del correo]
 2. Si falta evidencia, pide oferta al mantenedor con A04
-La revisión documental y OT Check no ejecutan la restauración. Anota importes antes de IVA. Si falta un precio, márcalo como pendiente.
+La revisión documental y el diagnóstico no ejecutan la restauración. Anota importes antes de IVA. Si falta un precio, márcalo como pendiente.
 Mantenedor  [preparación, ejecución, desplazamiento y acta firmada]
 Otros servicios  [MKDL y otros costes necesarios, sin duplicar partidas]
 Coste conjunto  [total de las ofertas y presupuesto máximo disponible]
