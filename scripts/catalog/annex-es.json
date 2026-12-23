@@ -153,7 +153,7 @@
         ["Prioridad y responsables", "Resolver C-02 antes de enviar el archivo. Producto preparará una nueva exportación. Calidad la cotejará con la ficha y los campos autorizados. El fabricante decidirá sobre el archivo corregido. El comprador decidirá si lo acepta."],
         ["Reunión de entrega", "Revisar el informe técnico y acordar responsable, fecha objetivo y evidencia de cierre en el registro. Si se encarga la verificación, MKDL documentará el resultado en una adenda. La decisión inicial seguirá vinculada a X-17."]
       ],
-      "note": ["Límites de la muestra", "Comparación ficticia en un entorno aislado común. Se excluyen producción, maquinaria y otras versiones. Este modelo no acredita un pentest real ni certifica el producto."]
+      "note": ["Límites de la muestra", "Comparación ficticia en un entorno aislado común. Se excluyen producción, maquinaria y otras versiones. Este modelo no acredita una prueba de intrusión real ni certifica el producto."]
     }]
   },
   "technical": {
@@ -253,7 +253,7 @@
           ]
         ],
         "note": [
-          "Ejemplo de presentación, sin pentest real",
+          "Ejemplo de presentación, sin prueba de intrusión real",
           "Caso independiente de EJ-SW-001. La verificación opcional se acuerda aparte. Una ronda cubre hasta cinco hallazgos originales. Los demás quedan registrados como pendientes."
         ]
       }

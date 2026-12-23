@@ -21,19 +21,19 @@
               "Precio"
             ],
             [
-              "START",
+              "Diagnóstico inicial",
               "Prioridades de un proceso",
               "2",
               "{start}"
             ],
             [
-              "INDUSTRIAL",
+              "Diagnóstico ampliado",
               "Hasta dos procesos y una revisión",
               "2",
               "{industrial}"
             ],
             [
-              "FOLLOW UP",
+              "Diagnóstico con seguimiento",
               "Hasta dos procesos y tres revisiones",
               "2",
               "{follow}"
@@ -45,14 +45,14 @@
               "{assessment}"
             ],
             [
-              "Pentest acotado",
-              "Un módulo",
+              "Prueba de intrusión de un módulo",
+              "Un informe ejecutivo y otro técnico",
               "2",
               "{test}"
             ],
             [
-              "Pentest ampliado",
-              "Dos módulos relacionados",
+              "Prueba de intrusión de dos módulos",
+              "Informes conjuntos para módulos relacionados",
               "3",
               "{extended}"
             ],
@@ -88,17 +88,17 @@
               "Sin IVA"
             ],
             [
-              "START",
+              "Diagnóstico inicial",
               "Qué priorizar en un proceso.",
               "{start}"
             ],
             [
-              "INDUSTRIAL",
+              "Diagnóstico ampliado",
               "Cómo coordinar hasta dos procesos y revisar una vez los avances.",
               "{industrial}"
             ],
             [
-              "FOLLOW UP",
+              "Diagnóstico con seguimiento",
               "Cómo justificar cambios a lo largo de tres revisiones.",
               "{follow}"
             ]
@@ -120,7 +120,7 @@
       "lead": "Una máquina puede incluir varios activos. Contamos como activo cada equipo o instancia con gestión propia.",
       "note": [
         "Revisiones remotas tras la entrega",
-        "INDUSTRIAL en la semana 10. FOLLOW UP en las semanas 13, 26 y 39. Actualizamos cada acción con las evidencias recibidas. Las ampliaciones requieren precio y plazo acordados por escrito."
+        "El diagnóstico ampliado incluye una revisión en la semana 10. El diagnóstico con seguimiento incluye tres, en las semanas 13, 26 y 39. Actualizamos cada acción con las evidencias recibidas. Las ampliaciones requieren precio y plazo acordados por escrito."
       ],
       "blocks": [
         [
@@ -128,9 +128,9 @@
           [
             [
               "Alcance",
-              "START",
-              "INDUSTRIAL",
-              "FOLLOW UP"
+              "Diagnóstico inicial",
+              "Diagnóstico ampliado",
+              "Diagnóstico con seguimiento"
             ],
             [
               "Procesos",
@@ -185,12 +185,12 @@
       "title": "Tres presupuestos de planta",
       "lead": "Ejemplos sin IVA ni desplazamientos. Cada fila semanal expresa el valor de un hito, no una fecha de cobro.",
       "note": [
-        "FOLLOW UP · Dos procesos y 28 activos",
+        "Diagnóstico con seguimiento · Dos procesos y 28 activos",
         "Matriz inicial en dos semanas y revisiones a las 13, 26 y 39 semanas de la entrega. Total de {follow}, con dos partes de {half_follow} vinculadas al inicio y al primer informe."
       ],
       "blocks": [
         [
-          "START · Un proceso, ocho activos y un mantenedor",
+          "Diagnóstico inicial · Un proceso, ocho activos y un mantenedor",
           [
             [
               "Semana",
@@ -215,7 +215,7 @@
           ]
         ],
         [
-          "INDUSTRIAL · Dos líneas, 24 activos y tres proveedores",
+          "Diagnóstico ampliado · Dos líneas, 24 activos y tres proveedores",
           [
             [
               "Semana",
@@ -366,7 +366,7 @@
       ],
       "blocks": [
         [
-          "Acotado · Un módulo de complejidad moderada",
+          "Prueba de intrusión de un módulo · Complejidad moderada",
           [
             [
               "Semana",
@@ -391,7 +391,7 @@
           ]
         ],
         [
-          "Ampliado · Dos módulos relacionados",
+          "Prueba de intrusión de dos módulos relacionados",
           [
             [
               "Semana",
@@ -440,12 +440,12 @@
               "Sin IVA"
             ],
             [
-              "Acotado",
+              "Prueba de intrusión de un módulo",
               "2 + 1",
               "{small}"
             ],
             [
-              "Ampliado",
+              "Prueba de intrusión de dos módulos",
               "3 + 1",
               "{large}"
             ]

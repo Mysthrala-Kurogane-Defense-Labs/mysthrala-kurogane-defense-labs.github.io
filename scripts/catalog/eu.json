@@ -36,19 +36,19 @@
       "Plantako zibersegurtasun-arriskuak identifikatzen ditugu, eta geldialdien arriskua murrizteko neurriak lehenesten. Jarduketa-plan bat jasoko duzu, neurri bakoitza egiaztatzeko arduradunekin eta frogekin.",
       [
         [
-          "START",
+          "Hasierako diagnostikoa",
           "2 aste",
           "Prozesu bat, gehienez 10 aktibo, 2 sare-segmentu, urruneko 2 sarbide eta 2 hornitzaile kritiko. Hasierako txostena eta emaitzak azaltzeko bilera."
         ],
         [
-          "INDUSTRIAL",
+          "Diagnostiko zabaldua",
           "2 aste + berrikuspen bat",
           "Gehienez 2 prozesu, 30 aktibo, 4 sare-segmentu, urruneko 4 sarbide eta 3 hornitzaile kritiko. Urruneko berrikuspena, txostena entregatu eta 10 astera."
         ],
         [
-          "FOLLOW UP",
+          "Jarraipendun diagnostikoa",
           "2 aste + 3 berrikuspen",
-          "INDUSTRIAL aukeraren irismen bera. Urruneko hiru berrikuspen, txostena entregatu eta 13, 26 eta 39 astera."
+          "Diagnostiko zabalduaren irismen bera. Urruneko hiru berrikuspen, txostena entregatu eta 13, 26 eta 39 astera."
         ]
       ]
     ],
@@ -62,12 +62,12 @@
           "Modulu sinple bat. Arriskuen zerrenda, lehentasunen arabera ordenatuta, eta zuzenketa-gomendioak. Sartze-proba ez dago barne."
         ],
         [
-          "Sartze-proba mugatua",
+          "Modulu bateko sartze-proba",
           "2 aste",
           "Konplexutasun ertaineko modulu bat. Zuzendaritzarako laburpena, txosten teknikoa eta zuzenketak egiaztatzeko irizpideak."
         ],
         [
-          "Sartze-proba zabaldua",
+          "Bi moduluko sartze-proba",
           "3 aste",
           "Elkarri lotutako bi modulu, bertsio eta ingurune berean. Zuzendaritzarako eta teknikarientzako txosten bateratuak, bertsioa, modulu bakoitzaren estaldura, salbuespenak eta aurkikuntza bakoitza ixteko irizpidea jasota. Azalpen-bilera."
         ],
@@ -132,7 +132,7 @@
       ],
       [
         "Aurrekontuaren adibidea",
-        "Sartze-proba mugatua eta egiaztapen bat, {small} € + BEZa. Proba zabaldua eta egiaztapen bat, {large} € + BEZa. Hasierako bi edo hiru aste, hurrenez hurren, zure taldeak zuzenketak egiteko behar duen denbora eta beste aste bat aldaketak egiaztatzeko."
+        "Modulu bateko sartze-proba eta egiaztapen bat, {small} € + BEZa. Bi moduluko sartze-proba eta egiaztapen bat, {large} € + BEZa. Hasierako bi edo hiru aste, hurrenez hurren, zure taldeak zuzenketak egiteko behar duen denbora eta beste aste bat aldaketak egiaztatzeko."
       ],
       [
         "Zer adostu behar dugu hasi aurretik?",
@@ -221,7 +221,7 @@
     "documents": "Eskaera bat eta lantegi bat. Erantzun editagarria bezeroarentzat eta txostena zuzendaritzarentzat.",
     "start": "Prozesu bat eta gehienez 10 aktibo. Hasierako txostena eta azalpen-bilera.",
     "industrial": "Gehienez 2 prozesu eta 30 aktibo. Berrikuspena 10. astean.",
-    "follow": "INDUSTRIAL aukeraren irismena, berrikuspenak 13., 26. eta 39. asteetan.",
+    "follow": "Gehienez 2 prozesu eta 30 aktibo. Hiru berrikuspen, 13., 26. eta 39. asteetan.",
     "assessment": "Modulu sinple bat. Arriskuak eta gomendioak, sartze-probarik gabe.",
     "test": "Konplexutasun ertaineko modulu bat. Txosten bana zuzendaritzarentzat eta talde teknikoarentzat.",
     "extended": "Bertsio bereko bi modulu lotu. Txosten bateratuak eta azalpen-bilera.",

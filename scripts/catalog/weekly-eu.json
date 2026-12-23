@@ -21,19 +21,19 @@
               "Prezioa"
             ],
             [
-              "START",
+              "Hasierako diagnostikoa",
               "Prozesu baten lehentasunak",
               "2",
               "{start}"
             ],
             [
-              "INDUSTRIAL",
+              "Diagnostiko zabaldua",
               "Gehienez bi prozesu eta berrikuspen bat",
               "2",
               "{industrial}"
             ],
             [
-              "FOLLOW UP",
+              "Jarraipendun diagnostikoa",
               "Gehienez bi prozesu eta hiru berrikuspen",
               "2",
               "{follow}"
@@ -45,14 +45,14 @@
               "{assessment}"
             ],
             [
-              "Proba mugatua",
-              "Modulu bat",
+              "Modulu bateko sartze-proba",
+              "Zuzendaritzarako txostena eta txosten teknikoa",
               "2",
               "{test}"
             ],
             [
-              "Proba zabaldua",
-              "Lotutako bi modulu",
+              "Bi moduluko sartze-proba",
+              "Lotutako moduluen txosten bateratuak",
               "3",
               "{extended}"
             ],
@@ -88,17 +88,17 @@
               "BEZik gabe"
             ],
             [
-              "START",
+              "Hasierako diagnostikoa",
               "Zeri eman lehentasuna prozesu batean.",
               "{start}"
             ],
             [
-              "INDUSTRIAL",
+              "Diagnostiko zabaldua",
               "Nola koordinatu gehienez bi prozesu eta behin berrikusi aurrerapenak.",
               "{industrial}"
             ],
             [
-              "FOLLOW UP",
+              "Jarraipendun diagnostikoa",
               "Nola frogatu aldaketak hiru berrikuspenetan.",
               "{follow}"
             ]
@@ -120,7 +120,7 @@
       "lead": "Makina batek hainbat aktibo izan ditzake. Berezko kudeaketa duen ekipo edo instantzia bakoitza aktibo bat da.",
       "note": [
         "Entregaren ondorengo urruneko berrikuspenak",
-        "INDUSTRIAL 10. astean. FOLLOW UP 13., 26. eta 39. asteetan. Ekintza bakoitza jasotako frogekin eguneratuko dugu. Zabalkuntzen prezioa eta epea idatziz adostu behar dira."
+        "Diagnostiko zabalduan, berrikuspen bat 10. astean. Jarraipendun diagnostikoan, hiru berrikuspen 13., 26. eta 39. asteetan. Ekintza bakoitza jasotako frogekin eguneratuko dugu. Zabalkuntzen prezioa eta epea idatziz adostu behar dira."
       ],
       "blocks": [
         [
@@ -128,9 +128,9 @@
           [
             [
               "Irismena",
-              "START",
-              "INDUSTRIAL",
-              "FOLLOW UP"
+              "Hasierako diagnostikoa",
+              "Diagnostiko zabaldua",
+              "Jarraipendun diagnostikoa"
             ],
             [
               "Prozesuak",
@@ -185,12 +185,12 @@
       "title": "Lantegirako hiru aurrekontu",
       "lead": "BEZa eta joan-etorriak kanpo daude. Asteko zenbatekoak mugarriaren balioa adierazten du, ez kobratzeko data.",
       "note": [
-        "FOLLOW UP · Bi prozesu eta 28 aktibo",
+        "Jarraipendun diagnostikoa · Bi prozesu eta 28 aktibo",
         "Hasierako matrizea bi astetan. Berrikuspenak entregatik 13, 26 eta 39 astera. Guztira {follow}, {half_follow}-ko bi zatitan, hasierari eta lehen txostenari lotuta."
       ],
       "blocks": [
         [
-          "START · Prozesu bat, zortzi aktibo eta mantentzaile bat",
+          "Hasierako diagnostikoa · Prozesu bat, zortzi aktibo eta mantentzaile bat",
           [
             [
               "Astea",
@@ -215,7 +215,7 @@
           ]
         ],
         [
-          "INDUSTRIAL · Bi lerro, 24 aktibo eta hiru hornitzaile",
+          "Diagnostiko zabaldua · Bi lerro, 24 aktibo eta hiru hornitzaile",
           [
             [
               "Astea",
@@ -366,7 +366,7 @@
       ],
       "blocks": [
         [
-          "Mugatua · Konplexutasun ertaineko modulu bat",
+          "Modulu bateko sartze-proba · Konplexutasun ertaina",
           [
             [
               "Astea",
@@ -391,7 +391,7 @@
           ]
         ],
         [
-          "Zabaldua · Lotutako bi modulu",
+          "Elkarri lotutako bi moduluko sartze-proba",
           [
             [
               "Astea",
@@ -440,12 +440,12 @@
               "BEZik gabe"
             ],
             [
-              "Mugatua",
+              "Modulu bateko sartze-proba",
               "2 + 1",
               "{small}"
             ],
             [
-              "Zabaldua",
+              "Bi moduluko sartze-proba",
               "3 + 1",
               "{large}"
             ]
