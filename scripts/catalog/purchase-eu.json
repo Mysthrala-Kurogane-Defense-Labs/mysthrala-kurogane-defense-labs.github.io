@@ -12,7 +12,7 @@
       ["field", ["Dagoen froga", "aktaren erreferentzia, data, irismena eta gabeziak"]],
       ["field", ["Eroslearen erantzuna", "aurkeztutako akta, onartua, baztertua edo erantzunaren zain, data eta mezuaren erreferentzia"]],
       ["Heading 1", "2. Frogarik falta bada, eskatu eskaintza mantentzaileari A04 bidez"],
-      ["Normal", "Dokumentuen berrikuspenak eta OT Check zerbitzuak ez dute leheneratzea barne hartzen. Idatzi zenbatekoak BEZik gabe. Preziorik falta bada, utzi zehazteke."],
+      ["Normal", "Dokumentuen berrikuspenak eta diagnostikoak ez dute leheneratzea barne hartzen. Idatzi zenbatekoak BEZik gabe. Preziorik falta bada, utzi zehazteke."],
       ["field", ["Mantentzailea", "prestaketa, proba, joan-etorria eta akta sinatua"]],
       ["field", ["Beste zerbitzuak", "MKDL eta gainerako gastuak, kontzeptuak errepikatu gabe"]],
       ["field", ["Kostua guztira", "eskaintzen batura eta gehieneko aurrekontua"]],

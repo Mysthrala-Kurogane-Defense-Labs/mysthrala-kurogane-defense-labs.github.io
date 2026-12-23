@@ -1,4 +1,4 @@
-"""Fictional OT Check delivery model. No real customer or system data."""
+"""Fictional industrial cybersecurity assessment. No real customer or system data."""
 from pathlib import Path
 import hashlib
 import re
@@ -451,7 +451,7 @@ actions = [{'id': 'A03',
                 'pendientes identificados. Cada objeto que se declare conservado tiene evidencia; el que '
                 'falte queda abierto. La restauración sólo se acepta tras una prueba separada.',
   'dependency': 'El fabricante o mantenedor debe indicar el método compatible. La extracción o modificación '
-                'en equipos no está incluida en OT Check.',
+                'en equipos no está incluida en el diagnóstico.',
   'change_safety': 'Acordar permisos y ventana antes de acceder. No alterar el CNC ni sobrescribir una copia '
                    'hasta conservar la anterior y confirmar el procedimiento.',
   'proof': 'Matriz fechada, ficheros identificados por revisión y registro de comprobación, sin presentar '
@@ -475,7 +475,7 @@ actions = [{'id': 'A03',
   'sources': ['E04', 'E10', 'E11', 'E13'],
   'checks': ['C04', 'C06'],
   'owner': 'Responsable de mantenimiento, propuesta para asignación',
-  'task': 'A02.0 Esta semana (26 a 30/10), confirmar con informática si la cuenta está habilitada fuera de una ventana autorizada. Si lo está, aplicar el procedimiento vigente: habilitar por ticket y ventana, de acuerdo con el mantenedor y con una alternativa de soporte acordada. Pedir a informática los registros conservados de VPN, puesto de salto y cuenta local de todo el periodo disponible, como mínimo desde la última ventana autorizada, contrastando cada sesión con su ticket y ventana para comprobar si hubo uso fuera de ventana sin presumir intrusión. Si aparece uso no autorizado, aplicar el procedimiento de incidentes de la empresa, fuera de OT Check. Es un paso propuesto al cliente, no iniciado, que no espera al presupuesto técnico ni a la próxima sesión. Después, recorrer documentalmente VPN, puesto de salto, ingeniería y cuenta local. Relacionar técnico, '
+  'task': 'A02.0 Esta semana (26 a 30/10), confirmar con informática si la cuenta está habilitada fuera de una ventana autorizada. Si lo está, aplicar el procedimiento vigente: habilitar por ticket y ventana, de acuerdo con el mantenedor y con una alternativa de soporte acordada. Pedir a informática los registros conservados de VPN, puesto de salto y cuenta local de todo el periodo disponible, como mínimo desde la última ventana autorizada, contrastando cada sesión con su ticket y ventana para comprobar si hubo uso fuera de ventana sin presumir intrusión. Si aparece uso no autorizado, aplicar el procedimiento de incidentes de la empresa, fuera del diagnóstico. Es un paso propuesto al cliente, no iniciado, que no espera al presupuesto técnico ni a la próxima sesión. Después, recorrer documentalmente VPN, puesto de salto, ingeniería y cuenta local. Relacionar técnico, '
           'ticket, autorización, ventana y evidencia de cierre. Confirmar si el USB de visita requiere un '
           'procedimiento específico. Si hay limitación del fabricante, documentar excepción y control '
           'compensatorio para aprobación, sin cortar el soporte unilateralmente.',
@@ -516,7 +516,7 @@ actions = [{'id': 'A03',
   'acceptance': 'Se acepta la preparación del encargo cuando su especificación identifica objetivo, entorno, '
                 'responsables, autorizaciones, criterios de éxito y parada y presupuesto por aprobar. Esa '
                 'aceptación documental no autoriza ni acredita ejecutar la prueba.',
-  'dependency': 'Encargo y autorización distintos de OT Check, capacidad de ejecución, entorno seguro y '
+  'dependency': 'Encargo y autorización distintos de los del diagnóstico, capacidad de ejecución, entorno seguro y '
                 'participación del fabricante cuando proceda.',
   'change_safety': 'No restaurar sobre el CNC de producción para demostrar una copia. Definir aislamiento, '
                    'respaldo previo y criterio de parada antes de cualquier ejecución.',
@@ -566,7 +566,7 @@ uncertainties = [('U01',
   'Vínculo entre identidad remota, cuenta local y autorización',
   'Responsable de mantenimiento',
   'A02',
-  'Pedir los registros conservados de VPN, puesto de salto y cuenta local de todo el periodo disponible, como mínimo desde la última ventana autorizada, contrastando cada sesión con su ticket y ventana. Sin inferir intrusión ni MFA; ante uso no autorizado, aplicar el procedimiento de incidentes de la empresa fuera de OT Check.'),
+  'Pedir los registros conservados de VPN, puesto de salto y cuenta local de todo el periodo disponible, como mínimo desde la última ventana autorizada, contrastando cada sesión con su ticket y ventana. Sin inferir intrusión ni MFA; ante uso no autorizado, aplicar el procedimiento de incidentes de la empresa fuera del diagnóstico.'),
  ('U03',
   'Objetivo aprobado y entorno de ensayo',
   'Responsable de producción',

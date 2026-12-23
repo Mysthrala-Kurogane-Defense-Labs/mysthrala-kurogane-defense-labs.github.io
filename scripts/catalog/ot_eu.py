@@ -10,11 +10,12 @@ from runpy import run_path
 from types import SimpleNamespace
 
 import pypdfium2 as pdfium
-from ot_content import block_html, chapters, industrial_followup, offline_styles, supplier_requests
+from ot_content import block_html, chapters, industrial_followup, offline_styles, service_name, supplier_requests
 from PIL import Image
 from weasyprint import HTML
 
 SOURCE = Path(__file__).parent
+SERVICE = service_name("eu")
 ORIGINALS = SOURCE.parents[1] / "assets"
 # Canonical EU names where a short bilingual download was already available.
 ALIASES = {
@@ -84,6 +85,7 @@ def spreadsheets(case, local, table):
 
 def print_pdf(root, title, body, count):
     css = (SOURCE / "annex.css").read_text("utf-8").replace("Ejemplo ficticio", "Fikziozko adibidea")
+    css = css.replace("{service}", SERVICE)
     html = (
         '<!doctype html><html lang="eu"><meta charset="utf-8">'
         '<meta name="author" content="MKDL"><title>' + escape(title) + "</title>"
@@ -114,7 +116,7 @@ def complete_report(root, env, attachments, archive, table, worksheets):
     sections = chapters(case, local)
     for section in sections:
         section["html"] = "".join(block_html(block, case, "eu") for block in section["blocks"])
-    parts = {"case": case, "sections": sections}
+    parts = {"case": case, "sections": sections, "service": SERVICE}
     template = env.get_template("ot-full-eu.html")
     attachments.update(spreadsheets(case, local, table))
     columns = ["Ekintza", "Prozesua", "Hornitzailea", "Izendatutako pertsona", "Helburuko data",
@@ -125,18 +127,18 @@ def complete_report(root, env, attachments, archive, table, worksheets):
     attachments["MKDL-A01-10S-EU.csv"] = table([columns, *industrial_followup("eu")])
     a02 = next(a for a in case.actions if a["id"] == "A02")
     brief = env.get_template("ot-a02-eu.html").render(action=a02, fields=requests["A02"])
-    attachments["MKDL_Pliego_A02.pdf"] = print_pdf(root, "OT Check · A02 baldintza-agiria", brief, 1)
+    attachments["MKDL_Pliego_A02.pdf"] = print_pdf(root, SERVICE + " · A02 baldintza-agiria", brief, 1)
     for name, title, n, pages in (
         ("MKDL_Ejemplo_Informe_Gerencia.pdf", "Fikziozko kasu osoa", len(sections), 15),
         ("MKDL_Decisiones_y_Plan.pdf", "Erabakia eta baliabideak", 2, 2),
     ):
         body = template.render(case=case, sections=sections[:n], mode="print")
-        attachments[name] = print_pdf(root, "OT Check · " + title, body, pages)
+        attachments[name] = print_pdf(root, SERVICE + " · " + title, body, pages)
     attachments.update(previews(attachments["MKDL_Decisiones_y_Plan.pdf"]))
     attachments.update({old: attachments[new] for old, new in ALIASES.items()})
     standalone = {
         "muestra-ot-check.html": template.render(**parts, mode="offline").encode(),
-        "IRAKURRI.txt": (SOURCE / "ot-offline-eu.txt").read_text("utf-8").encode(),
+        "IRAKURRI.txt": (SOURCE / "ot-offline-eu.txt").read_text("utf-8").replace("{service}", SERVICE).encode(),
     }
     for code, key in (("A01", "a01"), ("A02", "a02"), ("A04", "trial")):
         for ext, blob in zip(("docx", "txt"), worksheets[key], strict=True):

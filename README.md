@@ -1,6 +1,6 @@
 # MKDL · Ciberseguridad industrial en Elgoibar
 
-La web explica tres encargos para talleres y empresas de software. La revisión documental prepara una respuesta para el comprador. OT Check organiza un plan de mantenimiento. Las pruebas de software documentan una versión y los criterios de aceptación. Se aceptan consultas y solicitudes de presupuesto. Cada encargo se confirma por escrito según el alcance, la disponibilidad y la cobertura profesional.
+La web explica tres encargos para talleres y empresas de software. La revisión documental prepara una respuesta para el comprador. El Diagnóstico de Ciberseguridad Industrial organiza un plan de mantenimiento. Las pruebas de software documentan una versión y los criterios de aceptación. Se aceptan consultas y solicitudes de presupuesto. Cada encargo se confirma por escrito según el alcance, la disponibilidad y la cobertura profesional.
 
 ## Edición de las dos webs
 
@@ -14,7 +14,7 @@ py -3 -m venv ../mkdl-author
 ../mkdl-author/Scripts/python.exe scripts/catalog/build.py . ../mkdl-eus
 ```
 
-El generador produce 18 páginas por idioma más una por artículo, incluido el 404, el CSS compartido, 6 imágenes sociales por idioma, un catálogo PDF de 4 páginas por idioma, el sitemap, Markdown y los manifiestos SHA-256. Los PDF y las tarjetas usan Barlow local. La cabecera y el pie enlazan al inicio con el mismo logotipo corto, `assets/mkdl-siglas.svg`. El generador `identity.py` reutiliza el símbolo y los contornos de las cuatro letras de `assets/mkdl-logo.svg`. Todas las muestras, el informe completo de OT Check y sus anexos se generan en castellano y euskera. Las URL históricas de mkdl.eus entregan la edición en euskera.
+El generador produce 18 páginas por idioma más una por artículo, incluido el 404, el CSS compartido, 6 imágenes sociales por idioma, un catálogo PDF de 4 páginas por idioma, el sitemap, Markdown y los manifiestos SHA-256. Los PDF y las tarjetas usan Barlow local. La cabecera y el pie enlazan al inicio con el mismo logotipo corto, `assets/mkdl-siglas.svg`. El generador `identity.py` reutiliza el símbolo y los contornos de las cuatro letras de `assets/mkdl-logo.svg`. Todas las muestras, el informe completo del diagnóstico y sus anexos se generan en castellano y euskera. Las URL históricas de mkdl.eus entregan la edición en euskera.
 
 ## Comprobar cada repositorio
 
@@ -58,11 +58,11 @@ El desglose semanal se genera desde `weekly-es.json` y `weekly-eu.json`, con pre
 
 Al regenerar, revisa todas las páginas de los PDF, abre los borradores, presupuestos y contratos en Word y contrasta las descargas con los ZIP. La comprobación de pareja valida las copias incluidas, las filas de los registros y las referencias de las acciones OT. Los ejemplos no acreditan un encargo real.
 
-## Informe extenso de OT Check
+## Informe extenso del diagnóstico
 
 El repositorio de mkdl.jp es la fuente común del informe extenso y de los adjuntos técnicos en ambos idiomas. Si cambian sus datos, trabaja en la raíz de mkdl.jp. No regeneres adjuntos por separado en mkdl.eus. Los resúmenes en castellano y euskera son textos editados y requieren revisión cuando se actualiza el caso.
 
-[`muestra-respuesta.html`](muestra-respuesta.html) presenta la muestra breve de la portada, con versiones descargables y ejemplos editables de presupuesto y contrato. El informe OT Check anterior y sus descargas conservan sus URL.
+[`muestra-respuesta.html`](muestra-respuesta.html) presenta la muestra breve de la portada, con versiones descargables y ejemplos editables de presupuesto y contrato. El informe anterior del diagnóstico y sus descargas conservan sus URL.
 
 `scripts/ot_check_case.py` contiene los datos de un ejercicio enteramente ficticio: seis activos, catálogo de recuperación por activo y 26 objetos trazables, quince fichas, cinco comprobaciones y cuatro acciones ordenadas. No acredita visita, cliente, seguimiento ni recuperación real. No es un procedimiento de intervención en un control CNC.
 

@@ -7,7 +7,7 @@ Acepto consultas y solicitudes de presupuesto. Confirmo cada encargo por escrito
 - [Inicio](https://mkdl.jp/)
 - [Servicios y precios](https://mkdl.jp/servicios.html)
 - [Revisión documental](https://mkdl.jp/documentacion.html)
-- [OT Check](https://mkdl.jp/ot-check.html)
+- [Diagnóstico de Ciberseguridad Industrial](https://mkdl.jp/ot-check.html)
 - [Pruebas de software](https://mkdl.jp/pruebas-software.html)
 - [Blog](https://mkdl.jp/blog.html)
 - [Sobre MKDL](https://mkdl.jp/sobre-mkdl.html)
@@ -32,9 +32,9 @@ Preparo una respuesta editable para tu cliente y un informe para dirección con 
 
 El precio final depende de las preguntas y del plazo. El desplazamiento está incluido en ocho municipios de Debabarrena.
 
-## OT Check
+## Diagnóstico de Ciberseguridad Industrial
 
-Revisamos uno o dos procesos según la modalidad. El plan indica qué pedir a cada proveedor, quién puede ocuparse y cómo dar cada medida por cerrada.
+Identificamos riesgos de ciberseguridad en planta y priorizamos medidas para reducir el riesgo de paradas. Recibe un plan de actuación con responsables y evidencias para verificar cada medida.
 
 - START · 1.950 € + IVA · 2 semanas · Un proceso, hasta 10 activos, 2 segmentos de red, 2 vías de acceso remoto y 2 proveedores críticos. Incluye informe inicial y reunión de entrega.
 - INDUSTRIAL · 3.450 € + IVA · 2 semanas + 1 revisión · Hasta 2 procesos, 30 activos, 4 segmentos de red, 4 vías de acceso remoto y 3 proveedores críticos. Revisión remota 10 semanas después de la entrega.

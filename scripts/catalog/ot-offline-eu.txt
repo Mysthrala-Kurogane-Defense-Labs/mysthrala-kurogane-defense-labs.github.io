@@ -1,4 +1,4 @@
-MKDL OT Check · M-01 fikziozko adibidea
+MKDL · {service} · M-01 fikziozko adibidea
 
 Atera ZIP fitxategiaren eduki osoa karpeta batera. Utzi assets karpeta HTML fitxategiaren ondoan. Ireki muestra-ot-check.html edo assets/MKDL_Ejemplo_Informe_Gerencia.pdf. Internetik gabe irakur daitezke. PDFaren lehen bi orrialdeek erabakia eta baliabideak laburbiltzen dituzte. Txostenak prozesua, aktiboen katalogoa, plana, jarraipena eta hamabost froga-fitxak jasotzen ditu.
 

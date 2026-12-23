@@ -16,7 +16,7 @@
 [Bi moduluren estaldura](https://mkdl.eus/assets/MKDL-SW-EU-002.pdf)
 [Bi moduluen eranskina · C-02](https://mkdl.eus/assets/MKDL-SW-EU-002-V1.pdf)
 [EJ-SW-002 · Bi moduluen erregistroa (CSV)](https://mkdl.eus/assets/MKDL-SW-EU-002.csv)
-[OT Check · Txosten osoa (PDF)](https://mkdl.eus/assets/MKDL_Ejemplo_Informe_Gerencia.pdf)
+[Zibersegurtasun industrialaren diagnostikoa · Txosten osoa (PDF)](https://mkdl.eus/assets/MKDL_Ejemplo_Informe_Gerencia.pdf)
 [Gunearen mapa](https://mkdl.eus/sitemap.xml)
 
 Adibideak fikziozkoak dira. Informazio publikoak ez du beste sistemetara sartzeko baimenik ematen.

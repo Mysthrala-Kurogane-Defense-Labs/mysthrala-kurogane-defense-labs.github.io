@@ -12,6 +12,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from weasyprint import HTML
 
 from identity import render_identity
+from ot_content import service_name
 from purchase import build_terms
 from samples import INPUTS as SAMPLE_INPUTS, build_samples, reviewed_samples, report as make_report
 
@@ -42,7 +43,7 @@ ROUTES = {
     "home": ("", "", "Inicio", "Hasiera"),
     "services": ("servicios", "zerbitzuak", "Servicios y precios", "Zerbitzuak eta prezioak"),
     "documents": ("documentacion", "dokumentazioa", "Revisión documental", "Dokumentuen berrikuspena"),
-    "ot": ("ot-check", "ot-check", "OT Check", "OT Check"),
+    "ot": ("ot-check", "ot-check", service_name("es"), service_name("eu")),
     "software": ("pruebas-software", "segurtasun-probak", "Pruebas de software", "Software-probak"),
     "blog": ("blog", "bloga", "Blog", "Bloga"),
     "about": ("sobre-mkdl", "guri-buruz", "Sobre MKDL", "MKDLri buruz"),
@@ -142,11 +143,10 @@ def catalog_data(data, t):
         if key == "software":
             start = t("Desde " + start, money(prices["assessment"]) + "-tik + BEZa")
         services.append(dict(key=key, title=title, lead=lead, details=details, rows=offers,
-                             label="OT Check" if key == "ot" else title,
                              slug=t(ROUTES[key][0], ROUTES[key][1]),
                              start=start,
                              terms=data["notes"][i], anchor=["documentacion", "ot", "software"][i],
-                             sample=["response", "report", "example"][i], **data["choices"][i]))
+                             sample=["response", "report", "example"][i], result=data["choices"][i].get("result", lead)))
     return amounts, services
 
 
@@ -220,7 +220,8 @@ def build(root, lang, cases):
         euros, remainder = divmod(values[sku], 2)
         amounts["half_" + sku] = grouped(euros) + (",50 €" if remainder else " €")
     source = read(f"weekly-{lang}.json")
-    schedule = json.loads(re.sub(r"\{([a-z_]+)\}", lambda m: amounts[m[1]], source))
+    # Keep the currency sign with its amount in narrow PDF table cells.
+    schedule = json.loads(re.sub(r"\{([a-z_]+)\}", lambda m: amounts[m[1]].replace(" €", "\u00a0€"), source))
     schedule["date"] = email
     save(weekly[1:], make_report(root, ENV, lang, base, t("Ejemplos ficticios", "Fikziozko adibideak"), schedule))
     common = dict(lang=lang, t=t, other=t("eu", "es"), urls=urls, base=base, names=names,
@@ -295,11 +296,11 @@ def build(root, lang, cases):
     markdown = "\n\n".join(intro)
     save("index.md", markdown)
     labels = {"response": t("Informe interno para gerencia", "Zuzendaritzarako barne-txostena"),
-              "report": t("OT Check · Resumen y plan", "OT Check · Laburpena eta plana"),
+              "report": names["ot"] + t(" · Resumen y plan", " · Laburpena eta plana"),
               "example": names["example"]}
     kits = {"response": t("Paquete completo con informe interno para el taller",
                           "Tailerrerako barne-txostena duen pakete osoa"),
-            "report": t("OT Check con anexos", "OT Check eranskinekin"),
+            "report": names["ot"] + t(" con anexos", " eranskinekin"),
             "example": t("Software con registro y adenda opcional",
                          "Softwarea, erregistroa eta aukerako eranskina")}
     samples = [f"- [{labels[k]} · PDF]({base}{v['pdf']}) · [{kits[k]} · ZIP]({base}{v['zip']})"

@@ -12,7 +12,7 @@
       ["field", ["Evidencia existente", "referencia y fecha del acta, alcance y carencias"]],
       ["field", ["Respuesta del comprador", "acta presentada, aceptación, rechazo o pendiente, fecha y referencia del correo"]],
       ["Heading 1", "2. Si falta evidencia, pide oferta al mantenedor con A04"],
-      ["Normal", "La revisión documental y OT Check no ejecutan la restauración. Anota importes antes de IVA. Si falta un precio, márcalo como pendiente."],
+      ["Normal", "La revisión documental y el diagnóstico no ejecutan la restauración. Anota importes antes de IVA. Si falta un precio, márcalo como pendiente."],
       ["field", ["Mantenedor", "preparación, ejecución, desplazamiento y acta firmada"]],
       ["field", ["Otros servicios", "MKDL y otros costes necesarios, sin duplicar partidas"]],
       ["field", ["Coste conjunto", "total de las ofertas y presupuesto máximo disponible"]],
