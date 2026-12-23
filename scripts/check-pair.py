@@ -496,6 +496,28 @@ def check_home(html, page, parser, domain, service, software, diagnosis):
           f"{domain}: offer both editable A04 formats")
 
 
+def check_offer_names(html, url, lang, prices, tax, *, diagnosis, software):
+    offers = []
+    if diagnosis:
+        offers.extend([
+            ("start", "Diagnóstico inicial", "Hasierako diagnostikoa"),
+            ("industrial", "Diagnóstico ampliado", "Diagnostiko zabaldua"),
+            ("follow", "Diagnóstico con seguimiento", "Jarraipendun diagnostikoa"),
+        ])
+    if software:
+        offers.extend([
+            ("test", "Prueba de intrusión de un módulo", "Modulu bateko sartze-proba"),
+            ("extended", "Prueba de intrusión de dos módulos", "Bi moduluko sartze-proba"),
+        ])
+    rows = re.findall(r'<article class="row"[^>]*>(.*?)</article>', html, re.S)
+    for sku, es_name, eu_name in offers:
+        label = es_name if lang == "es" else eu_name
+        matching = [row for row in rows if f"<h3>{label}</h3>" in row]
+        amount = f"{prices[sku]:,}".replace(",", ".") + tax
+        check(len(matching) == 1 and f"<strong>{amount}</strong>" in matching[0],
+              f"{url}: expected one {label} at {amount}")
+
+
 def main(es, eu):
     roots = {"mkdl.jp": es, "mkdl.eus": eu}
     parser = run_path(str(es / "scripts/package-site.py"))["Page"]
@@ -542,7 +564,12 @@ def main(es, eu):
                     check(links and all(urlsplit(s).path == recipient + "@" + domain for s in links), url)
                 if path.name == "index.html":
                     check_home(html, page, parser, domain, service, software, diagnosis)
-                if path.name in ("servicios.html", "zerbitzuak.html"):
+                overview = path.name in ("servicios.html", "zerbitzuak.html")
+                if overview or path.name in ("ot-check.html", f"{software}.html"):
+                    check_offer_names(main, url, lang, prices, tax,
+                                      diagnosis=overview or path.name == "ot-check.html",
+                                      software=overview or path.name == f"{software}.html")
+                if overview:
                     listing = main.partition('<section id="ot"')[2].partition('</section>')[0]
                     check(f'href="/ot-check.html"><span>{name}</span>' in listing and diagnosis in listing,
                           f"{url}: check diagnosis title, link and description")
@@ -632,7 +659,7 @@ def main(es, eu):
             for name in ("ot-check", catalog):
                 industrial = (folder / f"{name}.html").read_text("utf-8").partition('id="industrial"')[2]
                 check(f'/assets/MKDL-A01-10S-{language}.csv' in industrial.partition("</article>")[0],
-                      f"{domain}/{name}: link the two-provider example from INDUSTRIAL")
+                      f"{domain}/{name}: link the two-provider example from the expanded diagnosis")
             guided = {s for name in (service, "ot-check", software)
                       for s in pages[f"https://{domain}/{name}.html"].links if s.startswith("mailto:")}
             check(len(guided) == 3, f"{domain}: expected three distinct service enquiries")
